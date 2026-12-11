@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch04_T05_Hash_Functions",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "It compresses the input so its original contents can later be restored."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_definition",
       "explanation": {
         "ar": "المدخل يقدر يكون أي رسالة بأي طول؛ والمخرج دائماً بصمة ثابتة الطول n بت.",
@@ -65,6 +67,7 @@
           "en": "Both input and output are restricted to exactly n bits in length."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_domain_range",
       "explanation": {
         "ar": "النجمة تعني صفر بت أو أكثر، فالمجال هو كل سلسلة بتات ممكنة، بينما المدى ثابت عند n بت.",
@@ -97,6 +100,7 @@
           "en": "It fixes one input first; second pre-image lets attackers choose both."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_collision_resistance",
       "explanation": {
         "ar": "مقاومة الصورة الأصلية الثانية تنطلق من رسالة واحدة محددة؛ أما مقاومة التصادم فتتيح للمهاجم اختيار الرسالتين بحرية.",
@@ -129,6 +133,7 @@
           "en": "A tiny input change causes a dramatically different digest output."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_avalanche",
       "explanation": {
         "ar": "لأن قلب بت واحد يغيّر البصمة بالكامل، فالرسائل المتقاربة ما تشترك أبداً بهاشات متشابهة.",
@@ -161,6 +166,7 @@
           "en": "Avalanche effect, which spreads a small input change across the digest."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_five_properties",
       "explanation": {
         "ar": "الخصائص الخمس هي الحتمية، ومقاومة الصورة الأصلية، ومقاومة الصورة الأصلية الثانية، ومقاومة التصادم، وتأثير الانهيار الجليدي. والقابلية للعكس عكس المطلوب.",
@@ -193,6 +199,7 @@
           "en": "The digest length is always smaller than the encryption key length."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_pigeonhole",
       "explanation": {
         "ar": "بحكم مبدأ الحمّام، المجال اللانهائي والمدى المحدود يفرضان تصادمات؛ الهاش الجيد يخليها فقط غير مجدية حسابياً.",
@@ -225,6 +232,7 @@
           "en": "A SHA-2 member that outputs 256 bits for blockchain, TLS and certificates."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_sha256",
       "explanation": {
         "ar": "SHA-256 تنتمي إلى عائلة SHA-2 وتنتج بصمة بطول 256 بت.",
@@ -257,6 +265,7 @@
           "en": "It uses a sponge structure and resists brute-force searching for keys."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_sha3_keccak",
       "explanation": {
         "ar": "SHA-3 هي Keccak، مبنية على البنية الإسفنجية، ومقاومة لهجمات تمديد الطول.",
@@ -289,6 +298,7 @@
           "en": "SHA-256 and SHA-3 both have practical collisions found by researchers."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_broken_algorithms",
       "explanation": {
         "ar": "MD5 و SHA-1 كلتاهما مكسورة بتصادمات عملية، فلا يجوز استخدام أي منهما.",
@@ -321,6 +331,7 @@
           "en": "Users with matching passwords always receive different stored hashes."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_password_storage",
       "explanation": {
         "ar": "النظام يهشّش كلمة المرور المُدخلة ويقارنها بالبصمة المخزّنة، فما حاجة أبداً للاحتفاظ بالنص الصريح.",
@@ -353,6 +364,7 @@
           "en": "It disrupts precomputed tables by making each stored hash unique."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_salt_rainbow",
       "explanation": {
         "ar": "الملح قيمة عشوائية تُضاف قبل الهاش، فمستخدمان لهما نفس كلمة المرور يحصلان مع ذلك على بصمتين مختلفتين، وتتوقف الجداول المحسوبة مسبقاً عن العمل.",
@@ -385,6 +397,7 @@
           "en": "The SHA-256 digest prefix is a1b2c3d4 for this password string."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_password_example",
       "explanation": {
         "ar": "الفصل يعطي بصمة SHA-256 للسلسلة password123 وهي ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f.",
@@ -417,6 +430,7 @@
           "en": "The user sends the hash to the server and gets the update returned."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_file_integrity",
       "explanation": {
         "ar": "التحديثات تُوزَّع مع قيم هاش؛ والاختلاف يعني أن الملف تعرّض للتلاعب أثناء التنزيل.",
@@ -449,6 +463,7 @@
           "en": "Each block hashes its predecessor, so later hashes expose any tampering."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hash_blockchain_immutability",
       "explanation": {
         "ar": "لأن كل كتلة تشير إلى هاش سابقتها، فتلاعب بكتلة واحدة يغيّر كل هاش لاحق ويجعل الغش ظاهراً.",

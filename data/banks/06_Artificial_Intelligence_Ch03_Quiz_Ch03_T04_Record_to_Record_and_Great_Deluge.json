@@ -1,0 +1,384 @@
+{
+  "topic": {
+    "ar": "الانتقال من رقم قياسي إلى آخر والطوفان الكبير",
+    "en": "Record-to-record travel and the great deluge"
+  },
+  "quiz_id": "Quiz_Ch03_T04_Record_to_Record_and_Great_Deluge",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ما مدخل الانتقال من رقم قياسي إلى آخر؟",
+        "en": "What does record-to-record take as its input?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عتبة أصغر من صفر",
+          "en": "A threshold below zero"
+        },
+        {
+          "ar": "مجتمع من الحلول",
+          "en": "A population of solutions"
+        },
+        {
+          "ar": "انحراف أكبر من صفر",
+          "en": "A deviation above zero"
+        },
+        {
+          "ar": "قائمة نقلات ممنوعة",
+          "en": "A list of forbidden moves"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "rr_input",
+      "explanation": {
+        "ar": "يُعطى الإجراء انحرافاً يجب أن يكون أكبر من صفر، وهو السماحية الوحيدة التي يسمح بها حول الرقم القياسي. أما العتبة والمجتمع وقائمة النقلات الممنوعة فتخص طرائق أخرى.",
+        "en": "The procedure is given a deviation that must be greater than zero, and that deviation is the only tolerance it allows around the record. A threshold, a population and a forbidden list belong to other methods."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "علامَ يُضبط الرقم القياسي عند بدء التشغيل؟",
+        "en": "What is the record set to when the run begins?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "قيمة الحل الابتدائي",
+          "en": "The initial solution value"
+        },
+        {
+          "ar": "قيمة أفضل جار قريب",
+          "en": "The value of the best neighbour"
+        },
+        {
+          "ar": "قيمة الانحراف المحدد",
+          "en": "The value of the deviation"
+        },
+        {
+          "ar": "قيمة المدة الممنوعة",
+          "en": "The value of the tabu tenure"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "rr_record_init",
+      "explanation": {
+        "ar": "يُهيأ الرقم القياسي على قيمة الحل الابتدائي المولّد، ويحمل بعد ذلك أفضل قيمة ظهرت حتى تلك اللحظة. وهو ليس الانحراف، فالانحراف مدخل منفصل.",
+        "en": "The record is initialised to the value of the generated initial solution, and from then on it holds the best value seen so far. It is not the deviation, which is a separate input."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "متى يقبل الانتقال من رقم قياسي إلى آخر الجار؟",
+        "en": "When does record-to-record accept a neighbour?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عندما يتفوق الجار على السابق",
+          "en": "When it beats the previous neighbour"
+        },
+        {
+          "ar": "عندما يغيب عن قائمة المنع",
+          "en": "When it is absent from the tabu list"
+        },
+        {
+          "ar": "عندما ينزل تحت مستوى الماء",
+          "en": "When it lies below the water level"
+        },
+        {
+          "ar": "عندما يبقى ضمن الحد المسموح",
+          "en": "When it stays within the record band"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "rr_accept",
+      "explanation": {
+        "ar": "تقارن القاعدة الجار بالرقم القياسي مضافاً إليه الانحراف، فالطريقة تتحمل حلاً أسوأ قليلاً من أفضل ما رُئي. والمقارنة صارمة، أما الاختبارات الثلاثة الأخرى فتخص طرائق أخرى.",
+        "en": "The test compares the neighbour with the record increased by the deviation, so the method tolerates a solution somewhat worse than the best one seen. The comparison is strict, and the other three tests belong to other methods."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "متى يُستبدل الرقم القياسي؟",
+        "en": "When is the record replaced?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عندما يُقبل الجار الجديد",
+          "en": "When the new neighbour is accepted"
+        },
+        {
+          "ar": "عندما يتجاوز الجار الرقم",
+          "en": "When a neighbour beats the record"
+        },
+        {
+          "ar": "عندما يُرفع الانحراف المحدد",
+          "en": "When the deviation is increased"
+        },
+        {
+          "ar": "عندما يُعاد بدء التشغيل",
+          "en": "When the whole run is restarted"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "rr_update",
+      "explanation": {
+        "ar": "يُحدّث الرقم القياسي فقط عندما يكون الجار أفضل من الرقم القياسي نفسه، وهو اختبار أشد من اختبار القبول. لذلك لا يحرك قبول الجار الرقم القياسي بحد ذاته.",
+        "en": "The record is updated only when the neighbour is better than the record itself, which is a stricter test than the acceptance test. Accepting a neighbour therefore does not by itself move the record."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "ماذا يحتفظ به أسلوب الطوفان الكبير أثناء التشغيل؟",
+        "en": "What does the great deluge method keep during the run?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "رقم قياسي يتزايد دائماً",
+          "en": "A record that keeps rising"
+        },
+        {
+          "ar": "قائمة منع تتزايد دائماً",
+          "en": "A tabu list that keeps on growing"
+        },
+        {
+          "ar": "عتبة تتزايد دائماً",
+          "en": "A threshold that keeps rising"
+        },
+        {
+          "ar": "مستوى ماء يتناقص دائماً",
+          "en": "A water level that keeps falling"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "gd_level",
+      "explanation": {
+        "ar": "تحمل الطريقة مستوى ماء يُهيأ مرة ثم يُخفض في كل تكرار، وهو الاختبار الوحيد لقبول الجار. أما الأرقام القياسية والقوائم والعتبات المتزايدة فتخص طرائق أخرى.",
+        "en": "The method carries a water level that is initialised once and then lowered at every iteration, and that level is the sole test for accepting a neighbour. Records, lists and rising thresholds belong to other methods."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "ماذا يتحكم به معدل المطر في الطوفان الكبير؟",
+        "en": "What does the rain speed control in the great deluge?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "جودة الحل المطلوبة",
+          "en": "How good a solution is"
+        },
+        {
+          "ar": "سرعة انخفاض المستوى",
+          "en": "How fast the level falls"
+        },
+        {
+          "ar": "عدد مرات إعادة البدء",
+          "en": "How often the run restarts"
+        },
+        {
+          "ar": "حجم القائمة الممنوعة",
+          "en": "How large the list grows"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "gd_rain_speed",
+      "explanation": {
+        "ar": "يُختار معدل المطر كمقدار موجب ويُطرح من مستوى الماء في كل تكرار، فهو يحدد وتيرة انخفاض المستوى ومعها التسامح مع الحلول الأسوأ.",
+        "en": "The rain speed is chosen as a positive quantity and subtracted from the water level each iteration, so it fixes the pace at which the level drops and with it the tolerance for worse solutions."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "متى يقبل الطوفان الكبير الجار؟",
+        "en": "When does the great deluge accept a neighbour?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عندما يبقى تحت مستوى الماء",
+          "en": "When it stays below the water line"
+        },
+        {
+          "ar": "عندما يبقى داخل الانحراف",
+          "en": "When it stays within the deviation"
+        },
+        {
+          "ar": "عندما يغيب عن قائمة المنع",
+          "en": "When it is not on the tabu list"
+        },
+        {
+          "ar": "عندما يتجاوز الرقم القياسي",
+          "en": "When it beats the previous record"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "gd_accept",
+      "explanation": {
+        "ar": "يُقبل الجار عندما تكون قيمته تحت مستوى الماء الحالي، وهي مقارنة واحدة مع حد متحرك. أما الانحراف وقائمة المنع والرقم القياسي فآليات طرائق أخرى.",
+        "en": "A neighbour is accepted when its value is below the current water level, which is a single comparison against a moving bound. The deviation, the tabu list and the record are mechanisms of other methods."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "كيف يتغير مستوى الماء في كل خطوة؟",
+        "en": "How is the water level changed at each step?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يُرفع بمقدار معدل المطر",
+          "en": "It is raised by the rain speed"
+        },
+        {
+          "ar": "يُعاد إلى المستوى الابتدائي",
+          "en": "It is reset to the starting level"
+        },
+        {
+          "ar": "يُخفض بمقدار معدل المطر",
+          "en": "It is lowered by the rain speed"
+        },
+        {
+          "ar": "يُسحب عشوائياً من جديد",
+          "en": "It is drawn again at random"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "gd_update",
+      "explanation": {
+        "ar": "يُطرح معدل المطر من المستوى في كل تكرار، فينخفض المستوى باطراد ويصبح إرضاء التشغيل أصعب مع تقدمه. أما رفعه أو إعادته أو سحبه عشوائياً فيبطل ذلك التضييق.",
+        "en": "Every iteration subtracts the rain speed from the level, so the level falls steadily and the run becomes harder to satisfy as it goes on. Raising, resetting or redrawing the level would break that tightening."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "كيف تختلف الطريقتان في مرجع المقارنة؟",
+        "en": "How do the two methods differ in what they compare against?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "رقم متحرك ومستوى هابط",
+          "en": "A moving record versus a falling level"
+        },
+        {
+          "ar": "رقم ثابت ومستوى صاعد",
+          "en": "A fixed record against a rising level"
+        },
+        {
+          "ar": "قائمة منع وعتبة القبول",
+          "en": "A tabu list against a fixed threshold"
+        },
+        {
+          "ar": "مجتمع كامل وحل واحد",
+          "en": "A population against a single solution"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "rr_vs_gd",
+      "explanation": {
+        "ar": "يقارن الانتقال من رقم قياسي إلى آخر الجار بأفضل قيمة ظهرت مضافاً إليها انحراف، أما الطوفان الكبير فيقارنه بمستوى يعتمد على عدد التكرارات وحده. فحد يتبع البحث وآخر يتبع الزمن.",
+        "en": "Record-to-record compares the neighbour with the best value seen so far plus a deviation, while the great deluge compares it with a level that depends only on the iteration count. One bound follows the search, the other follows the clock."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "أي نوع من المقارنة يستخدمه الانتقال من رقم قياسي إلى آخر للقبول؟",
+        "en": "What kind of comparison does record-to-record use for acceptance?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "اختبار احتمالي مع حد محدد",
+          "en": "A probabilistic test against a bound"
+        },
+        {
+          "ar": "مقارنة صارمة مع حد محدد",
+          "en": "A strict inequality against a bound"
+        },
+        {
+          "ar": "سحب عشوائي من قائمة قصيرة",
+          "en": "A random draw from a shortlist"
+        },
+        {
+          "ar": "فحص مقابل قائمة ممنوعة",
+          "en": "A check against a forbidden list"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "rr_strict_test",
+      "explanation": {
+        "ar": "اختبار القبول متباينة صارمة، فالجار الواقع على الحد تماماً يُرفض ولا يُسحب أي عدد عشوائي في الإجراء كله. وهذا يجعل الطريقة محددة تماماً.",
+        "en": "The acceptance test is a strict inequality, so a neighbour exactly on the bound is refused and no random number is drawn anywhere in the procedure. That makes the method fully deterministic."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "لماذا يجب أن يكون معدل المطر موجباً؟",
+        "en": "Why must the rain speed be positive?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "حتى لا يبدأ هبوط المستوى",
+          "en": "So the level never starts falling"
+        },
+        {
+          "ar": "حتى يستمر الرقم في الصعود",
+          "en": "So the record keeps on rising"
+        },
+        {
+          "ar": "حتى تستمر القائمة في النمو",
+          "en": "So the list keeps on growing"
+        },
+        {
+          "ar": "حتى لا يتوقف هبوط المستوى",
+          "en": "So the level never stops falling"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "gd_speed_positive",
+      "explanation": {
+        "ar": "يُخفض المستوى بمعدل المطر في كل تكرار، فالمعدل الصفري أو السالب يترك الحد ثابتاً أو صاعداً ولا تُحكم الطريقة أبداً. فالحد الهابط هو الآلية كلها.",
+        "en": "The level is reduced by the rain speed at every iteration, so a speed of zero or below would leave the bound fixed or rising and the method would never tighten. The falling bound is the whole mechanism."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T22:01:41Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

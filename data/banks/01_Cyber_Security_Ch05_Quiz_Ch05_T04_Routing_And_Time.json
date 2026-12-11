@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch05_T04_Routing_And_Time",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "Address assignment inside a domain, trusting static routes."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "bgp_design_trust",
       "explanation": {
         "ar": "BGP يتبادل السياسات بين الأنظمة المستقلة ويحمل ثقة ضمنية بخصائص المسار اللي يستلمها.",
@@ -65,6 +67,7 @@
           "en": "Flooding TCP SYN packets and exhausting the server backlog."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "bgp_hijack_types",
       "explanation": {
         "ar": "المهاجم أو خطأ الإعداد يقدر يعلن أصل بادئة خاطئ مدّعياً ملكيتها، أو يقصّر المسار حتى يختاره تفضيل المسارات الأقصر.",
@@ -97,6 +100,7 @@
           "en": "Traffic is diverted to an attacker or dropped into a black hole."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "bgp_hijack_effect",
       "explanation": {
         "ar": "تحويل الترافيك يعطي المهاجم اعتراضاً، والابتلاع يخلي البادئة غير قابلة للوصول، والاثنان يبدآن بإعلان كاذب.",
@@ -129,6 +133,7 @@
           "en": "MAC addresses and switch ports are bound to local policies."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rpki_binds",
       "explanation": {
         "ar": "RPKI بنية تحتية هرمية للمفاتيح العامة تربط البادئات وأرقام AS بالشهادات، وهذا اللي يمكّن التحقّق من الأصل.",
@@ -161,6 +166,7 @@
           "en": "Reverse-DNS delegations that map addresses back to names."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rpki_roa",
       "explanation": {
         "ar": "تصريح أصل المسار يحدّد أي AS مسموح له يعلن بادئة معيّنة، والموجّهات تتحقّق من الإعلانات مقابله.",
@@ -193,6 +199,7 @@
           "en": "Signed, unsigned, and revoked states for route announcements."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "origin_validation_states",
       "explanation": {
         "ar": "RFC 6811 يعرّف الحالات الثلاث، وحالة المجهول موجودة لأن مو كل بادئة مغطّاة بـ ROA لحد الآن.",
@@ -225,6 +232,7 @@
           "en": "Convert the invalid route into a valid announcement."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "origin_validation_policy",
       "explanation": {
         "ar": "الإسقاط يزيل الاختطاف نهائياً، وتقليل الأولوية يبقي الاتصال شغّالاً بكلفة أعلى، وكلاهما يحدّ من خطأ الأصل.",
@@ -257,6 +265,7 @@
           "en": "One signature applied once by the originating AS only."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "bgpsec_mechanism",
       "explanation": {
         "ar": "BGPsec يوسّع BGP بتوقيعات لكل قفزة تحمي AS_PATH من التلاعب، فالمسار المقصّر ما يقدر يجتاز التحقّق.",
@@ -289,6 +298,7 @@
           "en": "Loss of origin validation and compatibility with ROAs."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "bgpsec_cost",
       "explanation": {
         "ar": "التوقيعات لكل قفزة تكلّف معالجاً وذاكرة على كل موجّه وتشترط مشاركة المسار كله، ولهذا كان النشر بطيئاً.",
@@ -321,6 +331,7 @@
           "en": "The AS path itself, since RPKI validates origin only."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rpki_vs_bgpsec",
       "explanation": {
         "ar": "بـ RPKI فقط، المهاجم ما يقدر يسرق الأصل بس يظل يقدر يتلاعب بالمسار، و BGPsec هو اللي يسد هذي الثغرة.",
@@ -353,6 +364,7 @@
           "en": "Packet filtering, address translation, and port forwarding."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ntp_three_dependencies",
       "explanation": {
         "ar": "NTP يشكّل الأساس لترتيب السجلات ودورة حياة تذاكر Kerberos والتحقّق من صلاحية شهادات TLS، فالوقت تبعية أمنية مو رفاهية.",
@@ -385,6 +397,7 @@
           "en": "Expired tickets and certificates may appear to be valid."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ntp_time_shift_impact",
       "explanation": {
         "ar": "الصلاحية تُفحص مقابل الساعة المحلية، فساعة مغيّرة تخلي تذاكر قديمة صالحة وشهادات منتهية تبدو سارية.",
@@ -417,6 +430,7 @@
           "en": "Product across reflectors of response ratio and request rate."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ntp_amplification_equation",
       "explanation": {
         "ar": "كل مُنعكس يساهم بنسبته مضروبة بمعدّل طلباته، والضحية تستقبل مجموعها كله.",
@@ -449,6 +463,7 @@
           "en": "It converts each reflector into a validating time server."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ntp_rate_limit_effect",
       "explanation": {
         "ar": "المُنعكس هو الطرف اللي يقرّر شكثر يشتغل، فتحديد معدّل خدمته يقلّل مساهمته بالهجوم مباشرة.",
@@ -481,6 +496,7 @@
           "en": "Disable time synchronisation and rely only on hardware clocks."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ntp_guidance",
       "explanation": {
         "ar": "الإرشاد الحالي يعطّل الأوامر القديمة ويقيّد التعرض العام، والتنفيذ الصحيح يتبع RFC 5905.",

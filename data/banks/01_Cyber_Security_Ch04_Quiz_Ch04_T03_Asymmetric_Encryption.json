@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch04_T03_Asymmetric_Encryption",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "It uses a related public and private key pair."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "asym_definition",
       "explanation": {
         "ar": "المفتاحان مرتبطان رياضياً، وهذا ما يسمح لأحدهما بعكس ما يفعلّه الآخر.",
@@ -65,6 +67,7 @@
           "en": "Both keys encrypt, and only the public key decrypts."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "asym_key_roles",
       "explanation": {
         "ar": "K_pub يُستخدم للتشفير و K_priv لفكّ التشفير، فحامل المفتاح الخاص فقط يقدر يقرأ الرسالة.",
@@ -97,6 +100,7 @@
           "en": "The need for messages to have an exact and fixed length."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "asym_eliminates_preshared",
       "explanation": {
         "ar": "لأن مفتاح التشفير يقدر يُنشر، فلا حاجة لنقل سرّ متفق عليه مسبقاً.",
@@ -129,6 +133,7 @@
           "en": "RSA relies on the elliptic-curve discrete-log problem."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rsa_year_hardness",
       "explanation": {
         "ar": "RSA تعود إلى 1978 وتقوم على صعوبة تحليل الأعداد الكبيرة إلى عواملها.",
@@ -161,6 +166,7 @@
           "en": "Replace the modulus with Euler’s totient in both operations."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rsa_encrypt_decrypt",
       "explanation": {
         "ar": "النص الأصلي يُرفع إلى الأس العام modulo n، والنص المشفّر يُرفع إلى الأس الخاص modulo n.",
@@ -193,6 +199,7 @@
           "en": "Choose primes, choose e, compute n, compute Euler's totient, compute d, encrypt, decrypt."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rsa_step_order",
       "explanation": {
         "ar": "المعامل لازم يكون موجوداً قبل حساب دالة أويلر منه، ودالة أويلر لازم تكون موجوداً قبل اختيار e و d بالنسبة لها.",
@@ -225,6 +232,7 @@
           "en": "The elliptic curve discrete logarithm problem, in 1985."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ecc_year_problem",
       "explanation": {
         "ar": "ECC تعود إلى 1985 وتقوم على مسألة اللوغاريتم المتقطّع للمنحنى الإهليلجي.",
@@ -257,6 +265,7 @@
           "en": "256-bit ECC and 3072-bit RSA."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ecc_key_equivalence",
       "explanation": {
         "ar": "ECC تعطي أماناً مكافئاً بمفاتيح أقصر بكثير، وهذه ميزتها العملية الأساسية.",
@@ -289,6 +298,7 @@
           "en": "Embedded systems only, without phones or networks."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ecc_efficiency",
       "explanation": {
         "ar": "المفاتيح الأقصر تعني حساباً أقل وعرض نطاق أقل، وهذا يهمّ أكثر بالأجهزة المقيّدة والموبايل.",
@@ -321,6 +331,7 @@
           "en": "Automatic key rotation without user involvement."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "asym_strength_signatures",
       "explanation": {
         "ar": "نفس زوج المفاتيح يدعم التواقيع والمصادقة، ولهذا النموذج أساسي.",
@@ -353,6 +364,7 @@
           "en": "Symmetric key exchange and disk encryption, and nothing else at all."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "asym_strength_pki",
       "explanation": {
         "ar": "البنية التحتية للمفاتيح العامة — الشهادات و HTTPS والبريد الآمن — مبنية على المفاتيح غير المتماثلة.",
@@ -385,6 +397,7 @@
           "en": "Exactly twice as slow for every byte processed."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "asym_weak_slower",
       "explanation": {
         "ar": "العمليات غير المتماثلة أبطأ من AES بمراتب كثيرة، ولهذا لا تُستخدم للبيانات الكبيرة.",

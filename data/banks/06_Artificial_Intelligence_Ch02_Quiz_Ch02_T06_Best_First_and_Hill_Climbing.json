@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "البحث الأفضل-أولاً والتسلق التلّي وأوجه فشله",
+    "en": "Best-first search, hill climbing and its failure modes"
+  },
+  "quiz_id": "Quiz_Ch02_T06_Best_First_and_Hill_Climbing",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "أي قاعدة يستخدمها البحث الأفضل-أولاً في ترتيب الحدود؟",
+        "en": "Which rule does best-first search use to order the frontier?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "بحسب الكلفة المتراكمة على المسار",
+          "en": "By the cost accumulated along each path"
+        },
+        {
+          "ar": "بحسب قيمة التقدير الاستدلالي",
+          "en": "By the heuristic estimate of each node"
+        },
+        {
+          "ar": "بحسب عمق العقدة داخل الشجرة",
+          "en": "By the depth of the node in the tree"
+        },
+        {
+          "ar": "بحسب ترتيب توليد العقد فقط",
+          "en": "By the order the nodes were generated"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "best_first_queue_function",
+      "explanation": {
+        "ar": "يرتب البحث الأفضل-أولاً الحدود حسب القيمة الاستدلالية الملحقة بكل حالة، فتُؤخذ الحالة التي تبدو أقرب إلى الهدف أولاً. أما الترتيب بالكلفة المتراكمة فهو البحث بالكلفة، والترتيب بالعمق أو بترتيب التوليد يعطي الاستراتيجيات غير الموجَّهة.",
+        "en": "Best-first orders the frontier by the heuristic value attached to each state, so the state that looks closest to the goal is taken first. Ordering by accumulated cost is uniform cost search, and ordering by depth or by generation order gives the uninformed strategies."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "ما مدى جودة البحث الأفضل-أولاً مقارنة بالاستراتيجيات الأخرى؟",
+        "en": "How good is best-first search compared with other strategies?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "بقدر جودة مجموعة المؤثرات فيها",
+          "en": "Only as good as its operator set"
+        },
+        {
+          "ar": "بقدر جودة اختبار الهدف فيها",
+          "en": "Only as good as its goal test"
+        },
+        {
+          "ar": "بقدر جودة نموذج الكلفة فيها",
+          "en": "Only as good as its cost model"
+        },
+        {
+          "ar": "بقدر جودة دالتها الاستدلالية",
+          "en": "Only as good as its heuristic"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "best_first_depends_on_heuristic",
+      "explanation": {
+        "ar": "الترتيب هو كل ما تقدّمه الاستراتيجية، فالتقدير الرديء يوجّه البحث إلى الفرع الخطأ، والتقدير الجيد يجعله سريعاً. أما المؤثرات واختبار الهدف ونموذج الكلفة فتأتي من المشكلة وهي نفسها عند كل استراتيجية.",
+        "en": "The ordering carries all the strategy has to offer, so a poor estimate sends the search down the wrong branch and a good one makes it fast. The operators, the goal test and the cost model come from the problem and are identical for every strategy."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ماذا تقيس دالة مسافة مانهاتن في لغز الأرقام الثمانية؟",
+        "en": "What does the Manhattan distance heuristic measure in the eight puzzle?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "مجموع فروق الصفوف والأعمدة",
+          "en": "Sum of the row and column gaps"
+        },
+        {
+          "ar": "عدد القطع في غير موضعها",
+          "en": "Number of tiles that are misplaced"
+        },
+        {
+          "ar": "عدد الحركات المنفذة حتى الآن",
+          "en": "Number of moves made so far"
+        },
+        {
+          "ar": "عمق الهدف داخل الشجرة كلها",
+          "en": "Depth of the goal in the tree"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "manhattan_distance",
+      "explanation": {
+        "ar": "يجمع التقدير، على كل القطع، عدد الصفوف وعدد الأعمدة التي تفصل كل قطعة عن مربعها الهدف، وهو حد أدنى للحركات المتبقية. أما عدّ القطع في غير موضعها فدالة أضعف، والحركات المنفذة كلفة مدفوعة سابقاً.",
+        "en": "The estimate adds, over all tiles, how many rows and how many columns each tile is away from its goal square, which is a lower bound on the moves still needed. Counting misplaced tiles is a weaker heuristic, and moves made so far is a cost already paid."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ماذا يفعل التسلق التلّي في كل خطوة؟",
+        "en": "What does hill climbing do at each step?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الانتقال إلى أي حالة أرخص فقط",
+          "en": "Moving to any state that is strictly cheaper"
+        },
+        {
+          "ar": "توسيع كل حالة في مستوى واحد",
+          "en": "Expanding every state at one level"
+        },
+        {
+          "ar": "الانتقال إلى أفضل حالة مجاورة",
+          "en": "Moving to the best neighbouring state"
+        },
+        {
+          "ar": "ترتيب الحدود حسب كلفة المسار",
+          "en": "Sorting the frontier by path cost"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "hill_climbing_definition",
+      "explanation": {
+        "ar": "التسلق التلّي جشع: ينظر إلى الجيران المباشرين فقط ويحتفظ بالأفضل تقييماً ويهمل بقية الحدود. أما الاحتفاظ بحدود مرتبة لكل الحالات المولّدة فهو ما تفعله الاستراتيجيات المنهجية بدلاً من ذلك.",
+        "en": "Hill climbing is greedy: it looks only at the immediate neighbours and keeps the one that improves the evaluation most, discarding the rest of the frontier. Keeping a sorted frontier of all generated states is what the systematic strategies do instead."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "لماذا لا يكون التسلق التلّي مكتملاً ولا أمثلاً؟",
+        "en": "Why is hill climbing neither complete nor optimal?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "قد توسّع الحالة نفسها مرتين",
+          "en": "It may expand the same state twice"
+        },
+        {
+          "ar": "قد تنفد الذاكرة المتاحة كلها",
+          "en": "It may exhaust the memory available"
+        },
+        {
+          "ar": "قد تتوقف عند قمة محلية فقط",
+          "en": "It may stop at a local peak and miss"
+        },
+        {
+          "ar": "قد تعيد مساراً أعلى كلفة",
+          "en": "It may return a path that costs far more"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "hill_climbing_not_complete",
+      "explanation": {
+        "ar": "لا تحتفظ الاستراتيجية بأي بدائل، فإذا انتهى التحسين عند قمة ليست العامة لم يبق لها مسار، وقد تكون كلفة أي مسار تعيده أكبر من الأفضل الحقيقي. وهي لا تستطيع الرجوع، وهذا أصل العجزين.",
+        "en": "The strategy never keeps alternatives, so an improvement that ends at a peak which is not the global one leaves it with nowhere to go, and any path it returns may cost more than the true best. It cannot backtrack, which is the root of both failures."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "ما هي القمة المحلية في التسلق التلّي؟",
+        "en": "What is a local maximum in hill climbing?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "قمة أعلى من جيرانها وحدها",
+          "en": "A peak that is higher than its neighbours"
+        },
+        {
+          "ar": "قمة هي الأعلى في الفضاء كله",
+          "en": "A peak that is the highest in the whole space"
+        },
+        {
+          "ar": "منطقة مسطحة لا جار أفضل",
+          "en": "A flat region with no better neighbour"
+        },
+        {
+          "ar": "طريق ضيق لا تتبعه خطوة واحدة",
+          "en": "A narrow path that single steps cannot follow"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "local_maxima",
+      "explanation": {
+        "ar": "القمة المحلية تتفوق على كل ما يجاورها مع وجود نقطة أفضل في مكان آخر، فيتوقف التسلق الجشع عندها ويعيدها جواباً. أما القمة العامة والهضبة المسطحة والحرف الضيق فهي الأشكال الثلاثة الأخرى التي يجب أن تميّزها الاستراتيجية.",
+        "en": "A local maximum beats everything next to it while a better point exists elsewhere, so a greedy climb stops there and reports it as the answer. The global maximum, the flat plateau and the narrow ridge are the other three shapes the strategy must distinguish."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "ما هو الحرف في التسلق التلّي؟",
+        "en": "What is a ridge in hill climbing?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "منطقة مسطحة لا جار أفضل فيها",
+          "en": "A flat region where no neighbour is better"
+        },
+        {
+          "ar": "حرف ضيق لا تتبعه خطوة واحدة",
+          "en": "A narrow crest that single steps cannot follow"
+        },
+        {
+          "ar": "قمة أعلى من جيرانها وحدها",
+          "en": "A peak that is higher than its neighbours only"
+        },
+        {
+          "ar": "فرع يعود إلى حالة رُئيت سابقاً",
+          "en": "A branch that returns to a state already seen"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ridges",
+      "explanation": {
+        "ar": "يرتفع الحرف في اتجاه معين، لكن كل الخطوات المفردة المسموح بها تهبط، فينزلق التسلق عن الحرف. أما المنطقة المسطحة فهي الهضبة، والقمة المحلية هي الحد الأقصى، والفرع العائد حالة مكررة.",
+        "en": "A ridge rises in one direction but the single steps the strategy is allowed to take all lead downwards, so the climb slides off the crest. The flat region is a plateau, the local peak is a maximum, and a returning branch is a repeated state."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "ما هي الهضبة في التسلق التلّي؟",
+        "en": "What is a plateau in hill climbing?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "حرف ضيق لا تتبعه خطوة واحدة",
+          "en": "A narrow crest that single steps cannot follow"
+        },
+        {
+          "ar": "قمة أعلى من كل جيرانها",
+          "en": "A peak higher than all of its neighbours"
+        },
+        {
+          "ar": "منطقة لا تحتوي أي حالة",
+          "en": "A region that holds no states at all"
+        },
+        {
+          "ar": "منطقة مسطحة لا جار أفضل",
+          "en": "A flat region where no neighbour is better"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "plateaus",
+      "explanation": {
+        "ar": "في الهضبة تكون كل الحالات المجاورة متساوية التقييم، فلا تجد القاعدة الجشعة اتجاهاً تتبعه فيتيه البحث أو يتوقف. أما الحرف الذي لا تصعده الخطوات فهو الحرف، والنقطة الأعلى من جيرانها هي القمة المحلية.",
+        "en": "On a plateau every neighbouring state evaluates the same, so the greedy rule has no direction to follow and the search wanders or stops. A crest that steps cannot climb is a ridge, and a higher-than-neighbours point is a local maximum."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "أي علاج يُقترح للخروج من قمة محلية؟",
+        "en": "Which remedy is suggested for getting off a local maximum?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المشي العشوائي أو خطوات زائدة",
+          "en": "Random walk or more steps sideways"
+        },
+        {
+          "ar": "قائمة مفتوحة أكبر في الذاكرة",
+          "en": "A larger open list kept in memory"
+        },
+        {
+          "ar": "شرط هدف أكثر صرامة من السابق",
+          "en": "A stricter condition for the goal test"
+        },
+        {
+          "ar": "عامل تفرّع أصغر بكثير من السابق",
+          "en": "A much smaller branching factor"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "random_walk_remedy",
+      "explanation": {
+        "ar": "تستطيع القفزة العشوائية، أو عدد محدود من الخطوات الجانبية التي لا تخفض التقييم، أن تنقل البحث بعيداً عن القمة ليواصل التسلق. أما حجم الذاكرة واختبار الهدف وعامل التفرّع فلا تغيّر الحالات التي يمكن بلوغها.",
+        "en": "A random jump, or a limited number of sideways moves that do not lower the evaluation, can carry the search off the peak and let the climb continue. Memory size, the goal test and the branching factor do not change which states are reachable."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "بأي اسم آخر يُعرف التسلق التلّي؟",
+        "en": "By which other name is hill climbing also known?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "التفرّع والتحديد",
+          "en": "Branch and bound search"
+        },
+        {
+          "ar": "التعميق المتزايد",
+          "en": "Iterative deepening search"
+        },
+        {
+          "ar": "النزول التدريجي",
+          "en": "Gradient descent search"
+        },
+        {
+          "ar": "البحث بالكلفة",
+          "en": "Bidirectional search"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "hill_climbing_alias",
+      "explanation": {
+        "ar": "تتبع الاستراتيجية ميل التقييم هبوطاً، فتُسمى أيضاً النزول التدريجي. أما التفرّع والتحديد فهو الاسم الآخر للبحث بالكلفة، والتعميق المتزايد والبحث بالكلفة استراتيجيتان غير موجَّهتين منفصلتان.",
+        "en": "The strategy follows the slope of the evaluation downwards, so it is also called gradient descent. Branch and bound is the other name of uniform cost search, and iterative deepening and bidirectional search are separate uninformed strategies."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T21:18:00Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

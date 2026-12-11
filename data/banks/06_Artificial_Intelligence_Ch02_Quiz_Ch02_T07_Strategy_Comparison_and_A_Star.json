@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "مقارنة الاستراتيجيات وخوارزمية A* وشرط قبولها",
+    "en": "Comparing strategies, A star and its admissibility"
+  },
+  "quiz_id": "Quiz_Ch02_T07_Strategy_Comparison_and_A_Star",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "أي مجموعة من الاستراتيجيات مكتملة وفق جدول المقارنة؟",
+        "en": "Which group of strategies is complete in the comparison table?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "البحث بالعمق والكلفة والتعميق",
+          "en": "Depth-first, uniform cost and deepening"
+        },
+        {
+          "ar": "البحث بالعرض والعمق والتسلق",
+          "en": "Breadth-first, depth-first and hill climbing"
+        },
+        {
+          "ar": "البحث بالعرض والكلفة والتعميق",
+          "en": "Breadth-first, uniform cost and deepening"
+        },
+        {
+          "ar": "البحث الأفضل والتسلق والعمق",
+          "en": "Best-first, hill climbing and depth-first"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "comparison_complete",
+      "explanation": {
+        "ar": "يحتاج الاكتمال استراتيجية لا تُحتجز في فرع واحد، وهذا يتحقق في البحث بالعرض وبالكلفة وبالتعميق. أما البحث بالعمق فقد يهبط إلى ما لا نهاية، والتسلق والأفضل-أولاً لا يحتفظان ببدائل يرجعان إليها.",
+        "en": "Completeness needs a strategy that cannot be trapped on one branch, which holds for breadth-first, uniform cost and iterative deepening. Depth-first can descend forever, and hill climbing and best-first keep no alternatives to fall back on."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "أي استراتيجية تُعلَّم أمثلية في جدول المقارنة؟",
+        "en": "Which strategy is marked optimal in the comparison table?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "البحث بالكلفة وحده",
+          "en": "Only uniform cost search"
+        },
+        {
+          "ar": "البحث بالعرض وحده",
+          "en": "Only breadth-first search"
+        },
+        {
+          "ar": "التعميق المتزايد وحده",
+          "en": "Only iterative deepening"
+        },
+        {
+          "ar": "البحث الأفضل وحده",
+          "en": "Only best-first search"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "comparison_optimal",
+      "explanation": {
+        "ar": "البحث بالكلفة وحده يضمن أن أول هدف يسحبه من الحدود حل أقل كلفة، لأن الحدود مرتبة بالكلفة المتراكمة. أما البحث بالعرض فأمثلي فقط عند تساوي كلف الخطوات، والاستراتيجيتان الأخريان لا تقدّمان هذا الضمان.",
+        "en": "Only uniform cost guarantees that the first goal it removes from the frontier is a least-cost solution, because the frontier is ordered by accumulated cost. Breadth-first is optimal only when all steps cost the same, and the other two offer no such guarantee."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "أي الاستراتيجيات تُعلَّم بأنها تستخدم دالة استدلالية؟",
+        "en": "Which strategies are marked as using a heuristic?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "البحث بالعرض والبحث بالعمق",
+          "en": "Breadth-first and depth-first"
+        },
+        {
+          "ar": "البحث بالكلفة والتعميق المتزايد",
+          "en": "Uniform cost and iterative deepening"
+        },
+        {
+          "ar": "البحث بالعمق والبحث بالكلفة",
+          "en": "Depth-first and uniform cost"
+        },
+        {
+          "ar": "البحث الأفضل والتسلق التلّي",
+          "en": "Best-first and hill climbing"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "comparison_heuristic",
+      "explanation": {
+        "ar": "يعلّم عمود الدالة الاستدلالية الاستراتيجيتين الموجَّهتين، الأفضل-أولاً والتسلق التلّي، وهما ترتبان الحالات بتقدير المسافة المتبقية. أما الاستراتيجيات الأربع غير الموجَّهة فتستخدم تعريف المشكلة والكلفة المدفوعة فقط.",
+        "en": "The heuristic column marks the two informed strategies, best-first and hill climbing, which order states by an estimate of the remaining distance. The four uninformed strategies use only the problem definition and the cost paid so far."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "لماذا يحتاج التسلق التلّي ذاكرة أقل بكثير من الاستراتيجيات الأخرى؟",
+        "en": "Why does hill climbing need far less memory than the other strategies?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يحتفظ بمستوى كامل من الشجرة",
+          "en": "It keeps one whole level of the tree"
+        },
+        {
+          "ar": "يحتفظ بالعقدة الحالية وأبنائها",
+          "en": "It keeps the current node and its children"
+        },
+        {
+          "ar": "يحتفظ بكل حالة مولّدة حتى الآن",
+          "en": "It keeps every state generated so far"
+        },
+        {
+          "ar": "يحتفظ بمسار الهدف وبدائله كلها",
+          "en": "It keeps the goal path and its alternatives"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "comparison_hc_space",
+      "explanation": {
+        "ar": "تُلقي الحركة الجشعة بكل البدائل، فلا يُحتفظ في أي لحظة إلا بالحالة الحالية والجيران قيد التقييم. أما الاستراتيجيات الأخرى فتحتفظ بحدود تنمو مع المستوى، أو مع الحالات المرئية، أو مع بدائل المسار.",
+        "en": "The greedy move throws away every alternative, so only the current state and the neighbours under evaluation are held at any moment. The other strategies must keep a frontier that grows with the level, with the states seen, or with the alternatives of the path."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "ما الذي تجمعه قيمة التقييم في خوارزمية A*؟",
+        "en": "What does the evaluation value of A star combine?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "التقدير ناقص الكلفة حتى الآن",
+          "en": "The estimate minus the cost so far"
+        },
+        {
+          "ar": "الكلفة مقسومة على التقدير",
+          "en": "The cost so far divided by the estimate"
+        },
+        {
+          "ar": "التقدير وحده دون أي كلفة",
+          "en": "The estimate alone, without cost"
+        },
+        {
+          "ar": "الكلفة حتى الآن مع التقدير",
+          "en": "The cost so far plus the estimate"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "astar_f",
+      "explanation": {
+        "ar": "يجمع التقييم جزأين: ما كلّفه المسار إلى العقدة حتى الآن، وما تتوقعه الدالة الاستدلالية لباقي المسار. وإسقاط الجزء الثاني يعطي البحث بالكلفة، وإسقاط الأول يعطي البحث الأفضل-أولاً.",
+        "en": "The evaluation adds two parts: what the path to the node has already cost, and what the heuristic expects the rest of the path to cost. Dropping the second part gives uniform cost, and dropping the first gives best-first."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "أي استراتيجيتين تجمعهما خوارزمية A*؟",
+        "en": "Which two strategies does A star bring together?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "البحث بالعرض والبحث بالعمق",
+          "en": "Breadth-first and depth-first"
+        },
+        {
+          "ar": "البحث بالكلفة والبحث الأفضل",
+          "en": "Uniform cost and best-first search"
+        },
+        {
+          "ar": "التعميق المتزايد والتسلق التلّي",
+          "en": "Iterative deepening and hill climbing"
+        },
+        {
+          "ar": "ثنائي الاتجاه والكلفة معاً",
+          "en": "Bidirectional and uniform cost search"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "astar_combines",
+      "explanation": {
+        "ar": "يرتب A* الحدود بمجموع الكلفة المدفوعة وتقدير ما تبقى، فيتصرف كالبحث بالكلفة إذا كان التقدير عديم الفائدة، وكالبحث الأفضل إذا أُهملت الكلفة المدفوعة. ولا يسهم البحث بالعرض ولا بالعمق ولا ثنائي الاتجاه في هذا المجموع.",
+        "en": "A star orders the frontier by the sum of the cost already paid and the estimate of what remains, so it behaves like uniform cost when the estimate is useless and like best-first when the paid cost is ignored. Neither breadth nor depth nor bidirectional search contributes to that sum."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "لماذا تكون الدالة المبالغة أسوأ من الدالة المقلِّلة؟",
+        "en": "Why is an overestimating heuristic worse than an underestimating one?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لأنها تخفي المسار الأمثل",
+          "en": "It hides the optimal path from view"
+        },
+        {
+          "ar": "لأنها تكبر الحدود بسرعة كبيرة",
+          "en": "It makes the frontier grow too quickly"
+        },
+        {
+          "ar": "لأنها تكرر حالات كثيرة جداً",
+          "en": "It makes the search repeat many states"
+        },
+        {
+          "ar": "لأنها تغلي اختبار الهدف",
+          "en": "It makes the goal test expensive"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "overestimate_worse",
+      "explanation": {
+        "ar": "التقدير الأعلى من الكلفة المتبقية الحقيقية يجعل المسار الواعد يبدو مكلفاً، فقد يهجره البحث ويعيد حلاً أكبر كلفة. أما التقليل فيجعل البحث يعمل أكثر، وهذا يكلّف زمناً ولا يكلّف صحة النتيجة.",
+        "en": "An estimate above the true remaining cost makes a promising path look expensive, so the search may abandon it and return a costlier solution. Underestimating only makes the search work harder, which costs time but never costs correctness."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "متى تكون الدالة الاستدلالية مقبولة؟",
+        "en": "When is a heuristic function admissible?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "لا تقلل أبداً من الكلفة الحقيقية",
+          "en": "It never underestimates the true cost"
+        },
+        {
+          "ar": "تساوي الكلفة الحقيقية في كل مرة",
+          "en": "It always equals the true cost exactly"
+        },
+        {
+          "ar": "لا تبالغ أبداً في الكلفة الحقيقية",
+          "en": "It never overestimates the true cost"
+        },
+        {
+          "ar": "تبالغ قليلاً في الكلفة الحقيقية دائماً",
+          "en": "It overestimates by a small margin"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "admissible_definition",
+      "explanation": {
+        "ar": "القبول وعد من جهة واحدة: يجوز أن يقل التقدير عن الكلفة الحقيقية إلى أقرب هدف ولا يجوز أن يتجاوزها. أما مساواة الكلفة الحقيقية فأقوى من المطلوب، وأي مبالغة تنقض الشرط.",
+        "en": "Admissibility is a one-sided promise: the estimate may fall short of the true cost to the nearest goal but may never exceed it. Equality with the true cost is stronger than needed, and any overestimate breaks the condition."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ماذا يضمن A* عندما تكون دالته الاستدلالية مقبولة؟",
+        "en": "What does A star guarantee when its heuristic is admissible?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تعيد حلاً أمثلاً للمشكلة",
+          "en": "It returns an optimal solution"
+        },
+        {
+          "ar": "تعيد أسرع حل ممكن في كل مرة",
+          "en": "It returns the fastest solution"
+        },
+        {
+          "ar": "تعيد أي حل صحيح للمشكلة",
+          "en": "It returns any valid solution"
+        },
+        {
+          "ar": "تعيد أقصر مسار في الخطوات",
+          "en": "It returns the shortest path"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "admissible_optimal",
+      "explanation": {
+        "ar": "مع تقدير لا يتجاوز الكلفة المتبقية الحقيقية لا يمكن إخفاء حل أرخص وراء تقييم مرتفع، فأول هدف يُبلغ يكون أمثلاً. أما السرعة وطول المسار بالخطوات فليست مما يضمنه القبول.",
+        "en": "With an estimate that never exceeds the true remaining cost, no cheaper solution can be hidden behind a high evaluation, so the first goal reached is optimal. Speed and path length in steps are not what admissibility buys."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "ماذا يعني وصف البحث نفسه بأنه مقبول؟",
+        "en": "What does it mean to call the search itself admissible?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "البحث يجد أي حل بسرعة",
+          "en": "The search finds any solution quickly"
+        },
+        {
+          "ar": "البحث يجد الحل الأمثل",
+          "en": "The search finds the optimal solution"
+        },
+        {
+          "ar": "البحث لا يكرر أي حالة",
+          "en": "The search never expands a state twice"
+        },
+        {
+          "ar": "البحث لا يستخدم استدلالاً",
+          "en": "The search never uses a heuristic"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "search_admissible",
+      "explanation": {
+        "ar": "يُعرَّف المصطلح بالنتيجة: إذا أعاد البحث الحل الأمثل عند استخدامه دالة استدلالية مقبولة يكون البحث مقبولاً. أما السرعة والحالات المكررة ووجود الدالة الاستدلالية فلا تدخل في التعريف.",
+        "en": "The term is defined by the outcome: if a search returns the optimal solution when it uses an admissible heuristic, the search is admissible. Speed, repeated states and the presence of a heuristic do not enter the definition."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "يشغّل IDA* سلسلة من البحوث بالعمق. أي حد يستخدم بدلاً من حد العمق؟",
+        "en": "IDA star runs a series of depth-first searches. Which bound does it use instead of a depth bound?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "حد على العمق وحده فقط",
+          "en": "A bound on depth alone"
+        },
+        {
+          "ar": "حد على كلفة الهدف كله",
+          "en": "A bound on the goal cost"
+        },
+        {
+          "ar": "حد على الدالة الاستدلالية",
+          "en": "A bound on the heuristic"
+        },
+        {
+          "ar": "حد على قيمة f في العقدة",
+          "en": "A bound on the f value"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ida_star_definition",
+      "explanation": {
+        "ar": "يُستبدل حد العمق في التعميق المتزايد بحد على قيمة التقييم، ولا تُولَّد إلا الأبناء الواقعة داخل ذلك الحد. أما استخدام حد للعمق فيترك الاستراتيجية غير موجَّهة، وحد كلفة الهدف ليس شيئاً يستطيع البحث حسابه.",
+        "en": "The depth limit of iterative deepening is replaced by a limit on the evaluation value, and only children within that limit are generated. Using a depth bound would leave the strategy uninformed, and a bound on the goal cost is not something the search can compute."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "أي القيم تحدد الحدود المتعاقبة في IDA*؟",
+        "en": "Which values set the successive thresholds in IDA star?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عمق الشجرة كاملاً ثم أنقص بواحد",
+          "en": "The full depth of the tree, then one less"
+        },
+        {
+          "ar": "كلفة أول مسار ثم الصفر دائماً",
+          "en": "The cost of the first path found, then zero"
+        },
+        {
+          "ar": "تقدير الجذر ثم أصغر f مقطوعاً",
+          "en": "The estimate of the root, then the smallest f"
+        },
+        {
+          "ar": "أكبر قيمة f في الحدود كل مرة",
+          "en": "The largest f value on the frontier each time"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ida_star_threshold",
+      "explanation": {
+        "ar": "تُحدَّد المحاولة الأولى بتقدير الجذر، وتستخدم كل محاولة لاحقة أصغر تقييم بين الأبناء الذين قُطعوا، وهذا يضمن إضافة عقدة جديدة واحدة على الأقل. أما استخدام أكبر قيمة أو العمق الكامل فيضيف شيئاً أو يفقد ضمان الأمثلية.",
+        "en": "The first pass is limited by the estimate at the root, and each later pass uses the smallest evaluation among the children that were cut off, which guarantees at least one new node is added. Using the largest value or the full depth would either add nothing or lose the optimality guarantee."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T21:18:00Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

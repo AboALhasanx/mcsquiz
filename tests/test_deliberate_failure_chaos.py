@@ -62,7 +62,7 @@ def run():
         # 2. Deformed Data Structures (Null items, missing fields, NaN scores)
         # =========================================================================
         print("\n--- Chaos 2: Deformed Data Objects ---")
-        page.evaluate("""() => {
+        page.evaluate("""async () => {
             // Saved questions with nulls, missing stems, invalid keys
             const deformedSaved = {
                 'null_entry': null,
@@ -76,6 +76,7 @@ def run():
                 }
             };
             localStorage.setItem('portal_saved_v1', JSON.stringify(deformedSaved));
+            await window.PortalSavedStore.setAll(deformedSaved, {});
 
             // History with degenerate NaN / total 0 records
             const degenerateHistory = [

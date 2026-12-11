@@ -183,10 +183,11 @@ def run():
         check('device 2 receives the history', hist2 >= 1, hist2)
 
         # last write wins
-        p2.evaluate("""() => {
-          const s = JSON.parse(localStorage.getItem('portal_saved_v1') || '{}');
-          s['newdevice|q|9'] = { origin: { subjectId: 'newdevice', quizId: 'q', chapterNo: 1, topic: 't' }, snapshot: { id: 9 }, savedAt: Date.now() };
-          localStorage.setItem('portal_saved_v1', JSON.stringify(s));
+        p2.evaluate("""async () => {
+          await window.PortalSavedStore.toggle('newdevice|q|9', {
+            origin: { subjectId: 'newdevice', quizId: 'q', chapterNo: 1, topic: 't' },
+            snapshot: { id: 9 }, savedAt: Date.now()
+          });
           window.PortalCloud.pushSoon();
         }""")
         p2.wait_for_timeout(3000)

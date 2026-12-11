@@ -1,0 +1,516 @@
+{
+  "topic": {
+    "ar": "مفاهيم الاستدلالية الفوقية وتصنيفاتها",
+    "en": "Metaheuristic concepts and classifications"
+  },
+  "quiz_id": "Quiz_Ch03_T01_Concepts_and_Classification",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "أي بند من الستة الأساسية في الاستدلالية الفوقية أحادية الحل؟",
+        "en": "Which item is one of the six basic concepts of a single-solution metaheuristic?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "جدول التبريد",
+          "en": "The cooling schedule"
+        },
+        {
+          "ar": "دالة الصلاحية",
+          "en": "The fitness function"
+        },
+        {
+          "ar": "مدة الاحتفاظ",
+          "en": "The tabu list tenure"
+        },
+        {
+          "ar": "عدد المجموعات",
+          "en": "The population size"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "concepts_six_list",
+      "explanation": {
+        "ar": "المفاهيم الستة هي الترميز والتوليد العشوائي والمؤثرات ودالة الصلاحية ومعايير التوقف والقيود. أما جدول التبريد فيخص التلدين المحاكى، ومدة المنع تخص البحث الممنوع، وحجم المجتمع يخص الطرائق القائمة على المجتمع، فلا واحد منها مفهوم عام.",
+        "en": "The six concepts are coding, random generation, operators, the fitness function, stopping criteria and constraints. A cooling schedule belongs to simulated annealing, a tabu tenure to tabu search, and a population size to population-based methods, so none of them is a general concept."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "ماذا يحدد مفهوم الترميز في الاستدلالية الفوقية؟",
+        "en": "What does the coding concept decide in a metaheuristic?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "طريقة بناء الجار",
+          "en": "The way a neighbour is built"
+        },
+        {
+          "ar": "طريقة إنهاء البحث",
+          "en": "The way the search is ended"
+        },
+        {
+          "ar": "طريقة فحص القيد",
+          "en": "The way a constraint is checked"
+        },
+        {
+          "ar": "طريقة كتابة الحل",
+          "en": "The way a solution is written"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "concepts_coding_role",
+      "explanation": {
+        "ar": "يحدد الترميز كيفية تمثيل الحل المرشح، وكل خطوة لاحقة تعمل على ذلك التمثيل. أما بناء الجيران فوظيفة المؤثرات، وإنهاء التشغيل يخص معايير التوقف، وفحص القيد خطوة إرضاء.",
+        "en": "Coding fixes how a candidate solution is represented, and every later step works on that representation. Building neighbours is the job of the operators, ending the run belongs to the stopping criteria, and checking a constraint is a feasibility step."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "فيمَ يُستخدم التوليد العشوائي في الاستدلالية الفوقية؟",
+        "en": "What is random generation used for in a metaheuristic?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لإنتاج الحل الابتدائي",
+          "en": "It produces the starting solution"
+        },
+        {
+          "ar": "لحكم على جودة الحل",
+          "en": "It judges the quality of a solution"
+        },
+        {
+          "ar": "لتحديد وقت توقف البحث",
+          "en": "It decides when the run must stop"
+        },
+        {
+          "ar": "لإبقاء البحث في الحدود",
+          "en": "It keeps the search inside limits"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "concepts_random_generation_role",
+      "explanation": {
+        "ar": "يوفّر التوليد العشوائي الحل الأول، ويوفّر أيضاً في الطرائق العشوائية الخيارات العشوائية التي تُتخذ لاحقاً. أما الحكم على الجودة فدالة الصلاحية، والتوقف معيار منفصل، والحدود تأتي من القيود.",
+        "en": "Random generation supplies the first solution, and in the stochastic methods it also supplies the random choices made later in the run. Judging quality is the fitness function, stopping is a separate criterion, and limits come from the constraints."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ماذا تفعل مؤثرات الاستدلالية الفوقية؟",
+        "en": "What do the operators of a metaheuristic do?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الحكم على جودة الحل",
+          "en": "They judge how good a solution is"
+        },
+        {
+          "ar": "إيقاف التشغيل بعد وقت",
+          "en": "They stop the run after some time"
+        },
+        {
+          "ar": "بناء الجيران من الحل",
+          "en": "They build neighbours from a solution"
+        },
+        {
+          "ar": "تقييد محتوى أي حل",
+          "en": "They restrict what a solution may contain"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "concepts_operators_role",
+      "explanation": {
+        "ar": "المؤثرات هي التحويلات التي تنقل الحل الحالي إلى حل مرشح آخر، وهي ما يشكّل الجوار. أما التقييم فلدالة الصلاحية، والتوقف للمعايير، والتقييد للقيود.",
+        "en": "Operators are the transformations that turn the current solution into another candidate solution, which is what makes the neighbourhood. Evaluation belongs to the fitness function, stopping to the criteria, and restriction to the constraints."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "ما دور دالة الصلاحية؟",
+        "en": "What is the role of the fitness function?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "بناء جيران الحل",
+          "en": "It builds the neighbours of a solution"
+        },
+        {
+          "ar": "تحديد وقت التوقف",
+          "en": "It decides when the search must stop"
+        },
+        {
+          "ar": "قياس جودة كل حل",
+          "en": "It measures how good each candidate is"
+        },
+        {
+          "ar": "تثبيت تمثيل الحل",
+          "en": "It fixes the representation of a solution"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "concepts_fitness_role",
+      "explanation": {
+        "ar": "تُسند دالة الصلاحية قيمة للحل حتى يمكن مقارنة مرشحين، وكل قرار قبول يعتمد عليها. أما بناء الجيران فبالمؤثرات، والتوقف بالمعايير، والتمثيل بالترميز.",
+        "en": "The fitness function assigns a value to a solution so that two candidates can be compared, and every acceptance decision depends on it. Building neighbours is done by operators, stopping by criteria, and representation by coding."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "ماذا تقرر معايير التوقف؟",
+        "en": "What do the stopping criteria decide?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "متى ينتهي البحث",
+          "en": "When the run should end"
+        },
+        {
+          "ar": "ما جودة أي حل",
+          "en": "How good a solution is"
+        },
+        {
+          "ar": "أي جار سيُقبل",
+          "en": "Which neighbour to accept"
+        },
+        {
+          "ar": "كيف يُكتب أي حل",
+          "en": "How a solution is written"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "concepts_stopping_role",
+      "explanation": {
+        "ar": "تُنهي معايير التوقف البحث، عادة بعد عدد من التكرارات أو حد زمني أو مدة بلا تحسن. أما الجودة والقبول والتمثيل فتعالجها دالة الصلاحية وقاعدة القبول والترميز.",
+        "en": "Stopping criteria end the search, typically after a number of iterations, a time limit or a stretch without improvement. Quality, acceptance and representation are handled by the fitness function, the acceptance rule and the coding."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "ماذا تعرّف قيود المشكلة؟",
+        "en": "What do the constraints of a problem define?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "ما جودة كل حل",
+          "en": "How good a solution is"
+        },
+        {
+          "ar": "أي الحلول مسموح",
+          "en": "Which solutions are allowed"
+        },
+        {
+          "ar": "متى يتوقف البحث",
+          "en": "When the search must stop"
+        },
+        {
+          "ar": "كيف نبني الجيران",
+          "en": "How neighbours are generated"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "concepts_constraints_role",
+      "explanation": {
+        "ar": "تحدد القيود منطقة الإرضاء، فالحل الذي يخالفها لا يمكن إرجاعه مهما بدت قيمته جيدة. أما الجودة فتقيسها دالة الصلاحية، والتوقف بالمعايير، وتوليد الجيران بالمؤثرات.",
+        "en": "Constraints mark the feasible region, so a candidate that violates them cannot be returned however good its value looks. Quality is measured by the fitness function, stopping by the criteria, and neighbour generation by the operators."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي زوج من الطرائق مأخوذ من علم الأحياء؟",
+        "en": "Which pair of methods is taken from biology?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "مستعمرات النمل وأسراب الجزيئات",
+          "en": "Ant colonies and particle swarms"
+        },
+        {
+          "ar": "التلدين المحاكى والبحث الممنوع",
+          "en": "Annealing and tabu search methods"
+        },
+        {
+          "ar": "البحث المحلي وقبول العتبة",
+          "en": "Local search and threshold accepting"
+        },
+        {
+          "ar": "الخوارزميات التطورية والمناعية",
+          "en": "Evolutionary and immune algorithms"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_nature_inspired",
+      "explanation": {
+        "ar": "يوفّر علم الأحياء الخوارزميات التطورية والأنظمة المناعية الاصطناعية. أما مستعمرات النمل والنحل وسرب الجزيئات فتأتي من الذكاء الجمعي، والتلدين المحاكى من الفيزياء، والزوجان الأخيران ليسا مستوحيين من الطبيعة.",
+        "en": "Biology supplies evolutionary algorithms and artificial immune systems. Ant and bee colonies and particle swarm come from swarm intelligence, simulated annealing comes from physics, and the last two pairs are not nature-inspired at all."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "أي عملية طبيعية ألهمت التلدين المحاكى؟",
+        "en": "Which natural process inspired simulated annealing?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "استجابة مناعية في الأحياء",
+          "en": "An immune response in biology"
+        },
+        {
+          "ar": "عملية تبريد في الفيزياء",
+          "en": "A cooling process in physics"
+        },
+        {
+          "ar": "سلوك سربي عند الأنواع",
+          "en": "A swarm behaviour in species"
+        },
+        {
+          "ar": "بنية ذاكرة داخل البحث",
+          "en": "A memory structure in search"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_sa_physics",
+      "explanation": {
+        "ar": "يستعير التلدين المحاكى حرارته وجدول تبريده من التلدين الفيزيائي للمعادن. أما الاستجابات المناعية فتنتمي إلى الأنظمة المناعية الاصطناعية، والسلوك السربي إلى النمل والنحل وسرب الجزيئات.",
+        "en": "Simulated annealing borrows its temperature and cooling schedule from the physical annealing of metals. Immune responses belong to artificial immune systems, and swarm behaviour to ant, bee and particle swarm methods."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "أي مجموعة تسرد طرائق لا تحتفظ بذاكرة أثناء البحث؟",
+        "en": "Which group lists methods that keep no memory during the search?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "البحث الممنوع وذاكرتيه",
+          "en": "Tabu search and its memories"
+        },
+        {
+          "ar": "الطرائق التطورية والمناعية",
+          "en": "Evolutionary and immune methods"
+        },
+        {
+          "ar": "سرب الجزيئات ومستعمرات النمل",
+          "en": "Particle swarm and ant colonies"
+        },
+        {
+          "ar": "البحث المحلي وGRASP والتلدين",
+          "en": "Local search, GRASP, annealing"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_memoryless",
+      "explanation": {
+        "ar": "الطرائق بلا ذاكرة لا تستخرج شيئاً من البحث ولا تحتفظ بشيء للاحق، وأمثلتها البحث المحلي وGRASP والتلدين المحاكى. أما البحث الممنوع فهو الحالة المعاكسة، إذ يحتفظ بذاكرة قصيرة الأمد وأخرى طويلة الأمد.",
+        "en": "Memoryless methods extract nothing from the search and keep nothing for later, and local search, GRASP and simulated annealing are given as the examples. Tabu search is the opposite case, keeping short-term and long-term memories."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "أي طريقة تُعطى مثالاً على الاستدلالية الفوقية القائمة على الذاكرة؟",
+        "en": "Which method is given as the example of a memory-based metaheuristic?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "البحث الممنوع بذاكرتيه",
+          "en": "Tabu search, through its memories"
+        },
+        {
+          "ar": "البحث المحلي بلا ذاكرة",
+          "en": "Local search, which is memoryless"
+        },
+        {
+          "ar": "التلدين المحاكى بلا ذاكرة",
+          "en": "Simulated annealing, also memoryless"
+        },
+        {
+          "ar": "GRASP الذي لا يمتلك ذاكرة",
+          "en": "GRASP, which is memoryless"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_memory_example",
+      "explanation": {
+        "ar": "البحث الممنوع هو الطريقة التي تخزّن معلومات مستخرجة أثناء البحث، في ذاكرة قصيرة الأمد وأخرى طويلة الأمد. أما الثلاث الأخرى فمذكورة بين الطرائق بلا ذاكرة، وهي لا تستخدم شيئاً تعلمته أثناء التشغيل.",
+        "en": "Tabu search is the method that stores information extracted online, in a short-term and a long-term memory. The other three are listed among the memoryless methods, which use nothing that was learned during the run."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "ماذا يحدث عند إعادة تشغيل استدلالية فوقية محددة من الحل الابتدائي نفسه؟",
+        "en": "What happens when a deterministic metaheuristic is restarted from the same initial solution?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "قد تظهر نتيجة مختلفة من البداية نفسها",
+          "en": "A different result may appear from the same start"
+        },
+        {
+          "ar": "البحث يبلغ الأمثل العام في كل محاولة",
+          "en": "The search always reaches the global optimum"
+        },
+        {
+          "ar": "الحل الابتدائي نفسه يعطي نفس النتيجة",
+          "en": "The same initial solution gives the same result"
+        },
+        {
+          "ar": "البحث لا يعيد نفس الحل السابق أبداً",
+          "en": "The search never repeats an earlier solution"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_deterministic_repeat",
+      "explanation": {
+        "ar": "الطريقة المحددة تتخذ قرارات محددة، فيكون المسار ثابتاً بمجرد تثبيت البداية. أما الطريقة العشوائية فتطبّق قواعد عشوائية، فقد تنتهي البداية نفسها إلى حلول مختلفة، وهذا مهم عند مقارنة الأداء.",
+        "en": "A deterministic method makes deterministic decisions, so the trajectory is fixed once the start is fixed. A stochastic method applies random rules, so the same start can end in different solutions, and that matters when comparing performance."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "ما الذي يفصل الطرائق أحادية الحل عن القائمة على المجتمع؟",
+        "en": "What separates single-solution from population-based methods?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تكرار واحد يُنفَّذ أو إعادة كاملة",
+          "en": "One iteration is run or a whole restart"
+        },
+        {
+          "ar": "حل واحد يُحوَّل أو مجموعة كاملة",
+          "en": "One solution is transformed or a whole set"
+        },
+        {
+          "ar": "مؤثر واحد يُستخدم أو عائلة كاملة",
+          "en": "One operator is used or a whole family"
+        },
+        {
+          "ar": "ذاكرة واحدة تُحفظ أو تاريخ طويل",
+          "en": "One memory is kept or a whole long history"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_single_vs_population",
+      "explanation": {
+        "ar": "تتعامل الطريقة أحادية الحل مع حل واحد وتحوّله، أما الطريقة القائمة على المجتمع فتطوّر مجموعة كاملة من الحلول معاً. وأمثلة الأحادية المعطاة هي البحث المحلي والتلدين، وأمثلة المجتمع سرب الجزيئات والخوارزميات التطورية.",
+        "en": "A single-solution method manipulates and transforms one solution, while a population-based method evolves a whole set of solutions at once. Local search and simulated annealing are the given single-solution examples, and particle swarm and evolutionary algorithms the population examples."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "كيف تختلف العائلتان في سلوك البحث؟",
+        "en": "How do the two families differ in search behaviour?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الأحادية تستغل والمجتمع يستكشف",
+          "en": "Single-solution exploits, population explores"
+        },
+        {
+          "ar": "الأحادية تستكشف والمجتمع يستغل",
+          "en": "Single-solution explores, population exploits"
+        },
+        {
+          "ar": "كلتاهما تستغل المنطقة المحلية نفسها",
+          "en": "Both exploit only the same narrow region"
+        },
+        {
+          "ar": "كلتاهما تستكشف الفضاء بالتساوي",
+          "en": "Both explore the whole space equally well"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_exploitation_exploration",
+      "explanation": {
+        "ar": "الطرائق الأحادية موجَّهة نحو الاستغلال وتكثّف البحث داخل مناطق محلية، أما طرائق المجتمع فموجَّهة نحو الاستكشاف وتنوّع البحث في الفضاء كله. ولهذا السبب تحديداً تُوصف العائلتان بأنهما متكاملتان.",
+        "en": "Single-solution methods are exploitation oriented and intensify the search inside local regions, while population methods are exploration oriented and diversify across the whole space. The two families are described as complementary for exactly that reason."
+      }
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "ar": "كيف تبدأ الطريقة الجشعة مقارنة بالتكرارية؟",
+        "en": "How does a greedy method start compared with an iterative one?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "من حل كامل بتحويله في كل خطوة",
+          "en": "From a complete solution, transforming it each step"
+        },
+        {
+          "ar": "من مجتمع كامل من الحلول التامة",
+          "en": "From a whole population of complete solutions"
+        },
+        {
+          "ar": "من أمثل محلي بلغه بحث قصير",
+          "en": "From a local optimum reached by a short search"
+        },
+        {
+          "ar": "من حل فارغ بإضافة متغير كل مرة",
+          "en": "From an empty solution, adding a variable per step"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_iterative_greedy",
+      "explanation": {
+        "ar": "تبدأ الطريقة الجشعة من لا شيء وتُسند متغير قرار واحداً في كل خطوة حتى يكتمل الحل، أما التكرارية فتبدأ بحل كامل وتحوّله في كل تكرار. ومعظم الاستدلاليات الفوقية تنتمي إلى العائلة التكرارية.",
+        "en": "A greedy method begins with nothing and assigns one decision variable per step until a complete solution exists, whereas an iterative method starts complete and transforms the solution each iteration. Most metaheuristics belong to the iterative family."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T22:01:41Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

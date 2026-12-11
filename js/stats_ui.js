@@ -15,6 +15,7 @@
     var toast = ctx.toast || function (msg, type) { if (window.toast) window.toast(msg, type); };
     var touchData = ctx.touchData || function () {};
     var persistSaved = ctx.persistSaved || function () {};
+    var replaceSaved = ctx.replaceSaved || null;
     var writeSavedRemoved = ctx.writeSavedRemoved || function () {};
     var updateSavedBadge = ctx.updateSavedBadge || function () {};
     var updateMenuCounts = ctx.updateMenuCounts || function () {};
@@ -691,10 +692,19 @@
             return;
           }
           var restoredCount = 0;
+          var storageFailed = false;
           if (d.saved && typeof d.saved === 'object' && Object.keys(d.saved).length > 0) {
-            S.saved = d.saved;
-            writeSavedRemoved({});
-            persistSaved(); updateSavedBadge(); updateMenuCounts();
+            var restore = replaceSaved
+              ? replaceSaved(d.saved, {})
+              : (function () {
+                S.saved = d.saved;
+                writeSavedRemoved({});
+                return persistSaved();
+              })();
+            Promise.resolve(restore).then(function (ok) {
+              if (ok === false) { toast('تعذّر حفظ المحفوظات المستعادة على الجهاز.', 'error'); return; }
+              updateSavedBadge(); updateMenuCounts();
+            });
             restoredCount++;
           }
           if (Array.isArray(d.history) && d.history.length > 0) {

@@ -48,7 +48,7 @@ def main() -> int:
         print('\nCI: audit clean')
         return 0
 
-    server = subprocess.Popen([sys.executable, '-m', 'http.server', PORT],
+    server = subprocess.Popen([sys.executable, str(ROOT / 'tests' / 'gzip_server.py'), PORT],
                               cwd=str(ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
         if not wait('http://127.0.0.1:%s/' % PORT):

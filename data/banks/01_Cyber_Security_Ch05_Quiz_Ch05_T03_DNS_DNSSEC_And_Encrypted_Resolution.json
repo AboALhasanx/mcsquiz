@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch05_T03_DNS_DNSSEC_And_Encrypted_Resolution",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "Because it accepts replies matching its current query."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "dns_no_auth",
       "explanation": {
         "ar": "بلا مصادقة على الجواب، مطابقة الاستعلام المعلّق تكفي، فالرد المزوّر اللي يفوز بالسباق يُقبل كحقيقة.",
@@ -65,6 +67,7 @@
           "en": "It races forged replies against the resolver's open query."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "kaminsky_mechanism",
       "explanation": {
         "ar": "سنة 2008 تقنية عامة بيّنت إن إغراق المحلّل بردود مزوّرة خلال نافذة استعلامه يقدر يحقن سجلات كاذبة بجهد متواضع.",
@@ -97,6 +100,7 @@
           "en": "m multiplied by p, without any exponent."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "success_probability_formula",
       "explanation": {
         "ar": "كل رد مزوّر ينجح باستقلال باحتمال p، فاحتمال نجاح واحد على الأقل عبر m محاولة هو واحد ناقص احتمال فشلها كلها.",
@@ -129,6 +133,7 @@
           "en": "They sign each response with the zone key."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ratelimiting_effect",
       "explanation": {
         "ar": "بما إن النجاح يزيد بعدد المحاولات، فتحديد المحاولات هو الرافعة الوحيدة الباقية للدفاع الاحتمالي.",
@@ -161,6 +166,7 @@
           "en": "CNAME, PTR, SRV and SOA record types for DNS."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "dnssec_records",
       "explanation": {
         "ar": "DNSSEC يضيف DNSKEY و RRSIG و DS وسجلات NSEC أو NSEC3، ويقدّم مفهوم المنطقة الموقّعة.",
@@ -193,6 +199,7 @@
           "en": "Every resolver signs its own answers before caching."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "dnssec_chain_of_trust",
       "explanation": {
         "ar": "المحلّل المتحقّق يتبع التوقيعات صعوداً إلى مفتاح يثق به أصلًا عند الجذر، فما تقدر منطقة تشهد لنفسها.",
@@ -225,6 +232,7 @@
           "en": "It compresses DNS exchanges into one UDP datagram for delivery."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "doh_rfc_mechanism",
       "explanation": {
         "ar": "DoH يحوّل تبادلات DNS إلى طلبات HTTPS، فيرث مصادقة HTTP وسلوك التخزين المؤقت.",
@@ -257,6 +265,7 @@
           "en": "They protect the data, while DNSSEC protects the path."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "dot_doh_vs_dnssec",
       "explanation": {
         "ar": "DoT و DoH يشفّران قناة المحلّل، فالمراقب ما يقدر يقرأها أو يعدّلها أثناء النقل، و DNSSEC يخلي المحتوى نفسه قابل للتحقّق، فالاثنان مكمّلان.",
@@ -289,6 +298,7 @@
           "en": "Probabilistic defences are strictly stronger than signatures."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "probabilistic_vs_crypto",
       "explanation": {
         "ar": "العشوائية تشتري إنتروبيا فقط، فخصم قوي الموارد يقدر يفوز بالسباق، أما التحقّق التشفيري فيرفض الجواب المزوّر مهما كان عدد المحاولات.",
@@ -321,6 +331,7 @@
           "en": "Because caching stops for zones with signed records."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "port_randomization_limits",
       "explanation": {
         "ar": "رفعت إنتروبيا السباق بس تركت افتراض إن الجواب المطابق هو جواب صحيح، وهذا الافتراض هو اللي يزيله DNSSEC.",

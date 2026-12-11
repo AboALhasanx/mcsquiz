@@ -39,11 +39,11 @@ try:
         'avatar': 'assets/avatars/person-02.png'
     }
 
-    p.evaluate(f"""() => {{
+    p.evaluate(f"""async () => {{
         localStorage.setItem('portal_account_v1', JSON.stringify({json.dumps(mock_user)}));
         localStorage.setItem('portal_pin_v1', '1234');
         localStorage.setItem('portal_history_v1', JSON.stringify({json.dumps(mock_history)}));
-        localStorage.setItem('portal_saved_v1', JSON.stringify({json.dumps(mock_saved)}));
+        await window.PortalSavedStore.setAll({json.dumps(mock_saved)}, {{}});
         localStorage.setItem('portal_vs_recent_v1', JSON.stringify({json.dumps(mock_vs)}));
     }}""")
 

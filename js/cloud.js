@@ -34,6 +34,7 @@
   function clearPersonalData() {
     try { localStorage.removeItem(LS_HISTORY); } catch (e) {}
     try { localStorage.removeItem(LS_SAVED); } catch (e) {}
+    try { if (global.PortalSavedStore) global.PortalSavedStore.wipe(); } catch (e) {}
     try {
       for (var i = localStorage.length - 1; i >= 0; i--) {
         var k = localStorage.key(i);
@@ -60,6 +61,9 @@
   var IDX_KEY = 'mcq_idx';
   var CHUNK_PREFIX = 'mcq_p';
   var CHUNK_SIZE = 3800;
+  // Keep room under the database's jsonb text-size constraint for its
+  // canonical formatting (which can be slightly larger than JSON.stringify).
+  var MAX_SYNC_ROW_BYTES = 900000;
   var SB_CLIENT_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
   var pushTimer = null;
@@ -270,6 +274,7 @@
     try {
       localStorage.removeItem(LS_HISTORY);
       localStorage.removeItem(LS_SAVED);
+      if (global.PortalSavedStore) global.PortalSavedStore.wipe();
       localStorage.removeItem('portal_data_owner_v1');
       localStorage.removeItem('portal_session_v1');
       localStorage.removeItem(PENDING_KEY);
@@ -339,9 +344,24 @@
   }
   function markSync() { lsSet(SYNC_KEY, String(Date.now())); }
 
-  function collectBundle() {
-    var saved = {}, history = [], bests = {};
+  function savedSnapshot() {
+    var store = global.PortalSavedStore;
+    if (store) {
+      try {
+        var snap = store.snapshot();
+        return { saved: snap.saved || {}, removed: snap.removed || {} };
+      } catch (e) {}
+    }
+    var saved = {}, removed = {};
     try { saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}') || {}; } catch (e) {}
+    try { removed = JSON.parse(localStorage.getItem('portal_saved_removed_v1') || '{}') || {}; } catch (e) {}
+    return { saved: saved, removed: removed };
+  }
+
+  function collectBundle() {
+    var snapshot = savedSnapshot();
+    var saved = snapshot.saved, history = [], bests = {};
+    var removed = snapshot.removed;
     try { history = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]') || []; } catch (e) {}
     try {
       var len = localStorage.length;
@@ -360,8 +380,7 @@
     // that has been offline cannot overwrite newer data from another device
     var touched = 0;
     try { touched = Number(localStorage.getItem('portal_data_touched_v1')) || 0; } catch (e) {}
-    var removed = {}, clearedAt = 0;
-    try { removed = JSON.parse(localStorage.getItem('portal_saved_removed_v1') || '{}') || {}; } catch (e) {}
+    var clearedAt = 0;
     try { clearedAt = Number(localStorage.getItem('portal_history_cleared_v1')) || 0; } catch (e) {}
     var review = {}, days = {}, flags = {};
     try { review = JSON.parse(localStorage.getItem('portal_review_v1') || '{}') || {}; } catch (e) {}
@@ -372,9 +391,21 @@
              review: review, days: days, flags: flags };
   }
 
-  function applyBundle(d) {
+  async function applyBundle(d) {
     if (!d || typeof d !== 'object') throw new Error('bad-bundle');
-    if (d.saved && typeof d.saved === 'object') {
+    var store = global.PortalSavedStore;
+    if (store) {
+      try {
+        if (typeof store.merge === 'function') {
+          await store.merge(d.saved || {}, d.removed || {}, { notify: true, source: 'sync' });
+        }
+        else await store.setAll(d.saved || {}, d.removed || {});
+      } catch (e) {
+        // the download must not be reported as applied when the device could
+        // not keep it; the caller keeps the local copy and stays pending
+        throw new Error('local-save-failed');
+      }
+    } else if (d.saved && typeof d.saved === 'object') {
       try { localStorage.setItem(LS_SAVED, JSON.stringify(d.saved)); } catch (e) {}
     }
     if (Array.isArray(d.history)) {
@@ -397,7 +428,7 @@
         }
       });
     }
-    if (d.removed && typeof d.removed === 'object') {
+    if (!store && d.removed && typeof d.removed === 'object') {
       try { localStorage.setItem('portal_saved_removed_v1', JSON.stringify(d.removed)); } catch (e) {}
     }
     if (d.clearedAt) {
@@ -418,8 +449,7 @@
   }
 
   function localCount() {
-    var n = 0;
-    try { n += Object.keys(JSON.parse(localStorage.getItem(LS_SAVED) || '{}') || {}).length; } catch (e) {}
+    var n = Object.keys(savedSnapshot().saved || {}).length;
     try { n += (JSON.parse(localStorage.getItem(LS_HISTORY) || '[]') || []).length; } catch (e) {}
     return n;
   }
@@ -538,12 +568,23 @@
     return !!(obj && typeof obj === 'object' && obj.enc === 1 && typeof obj.iv === 'string' && typeof obj.ct === 'string');
   }
 
+  async function gunzipBytes(bytes) {
+    if (!global.DecompressionStream || !global.Blob || !global.Response) {
+      throw new Error('decompression-unavailable');
+    }
+    var stream = new global.Blob([bytes]).stream()
+      .pipeThrough(new global.DecompressionStream('gzip'));
+    return await new global.Response(stream).arrayBuffer();
+  }
+
   async function encryptBundle(bundle) {
     var key = await personalKey();
     if (!key) return null;
     try {
       var iv = global.crypto.getRandomValues(new Uint8Array(12));
       var data = new TextEncoder().encode(JSON.stringify(bundle));
+      // Old installed clients can only read encrypted JSON, not compressed bytes.
+      // Keep writes compatible while continuing to read existing gzip envelopes.
       var ct = await global.crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, data);
       return { enc: 1, iv: b64(iv), ct: b64(ct) };
     } catch (e) { return null; }
@@ -555,8 +596,31 @@
     try {
       var plain = await global.crypto.subtle.decrypt(
         { name: 'AES-GCM', iv: new Uint8Array(unb64(envelope.iv)) }, key, unb64(envelope.ct));
+      if (envelope.zip === 'gzip') plain = await gunzipBytes(plain);
+      else if (envelope.zip != null) return null;
       return JSON.parse(new TextDecoder().decode(plain));
     } catch (e) { return null; }                    // wrong key or tampered bytes
+  }
+
+  function syncErrorCode(err) {
+    var msg = String(err && (err.message || err.details || err) || '').toLowerCase();
+    if (msg.indexOf('sync-payload-too-large') >= 0 ||
+        msg.indexOf('portal_data_data_check') >= 0 ||
+        msg.indexOf('octet_length') >= 0) return 'payload-too-large';
+    if (msg.indexOf('sync-conflict') >= 0) return 'conflict';
+    if (msg.indexOf('no-key') >= 0) return 'needs-pin';
+    if (msg.indexOf('failed to fetch') >= 0 || msg.indexOf('network') >= 0 ||
+        msg.indexOf('timeout') >= 0 || msg.indexOf('econn') >= 0) return 'network';
+    return 'unknown';
+  }
+
+  function syncErrorMessage(err) {
+    var code = syncErrorCode(err);
+    if (code === 'payload-too-large') return 'بيانات المزامنة تجاوزت الحد — بقيت نسختك المحلية محفوظة.';
+    if (code === 'conflict') return 'تزامنت تعديلات من جهاز آخر — بقيت بياناتك محفوظة، أعد المحاولة.';
+    if (code === 'needs-pin') return 'أدخل رمز الدخول على هذا الجهاز لتفعيل المزامنة.';
+    if (code === 'network') return 'تعذر الاتصال بالخادم — بقيت البيانات محفوظة وسيعاد التزامن تلقائياً.';
+    return 'تعذرت المزامنة — بقيت البيانات محفوظة على هذا الجهاز.';
   }
 
   // ---------- backend: Supabase portal_data (shared table, RLS-gated) ----------
@@ -581,36 +645,65 @@
   }
   var supaStore = {
     name: 'supabase',
-    load: async function () {
+    loadSnapshot: async function () {
       var sb = await sbClient();
       var uid = userId();
       if (!uid) throw new Error('not-linked');
-      var r = await sb.from('portal_data').select('data').eq('user_id', uid).maybeSingle();
+      var r = await sb.from('portal_data').select('data, updated_at').eq('user_id', uid).maybeSingle();
       if (r.error) throw new Error(r.error.message || 'read-failed');
       var raw = (r.data && r.data.data) || null;
-      if (!raw) return null;
+      var version = (r.data && r.data.updated_at) || null;
+      if (!raw) return { bundle: null, version: null };
       if (isEnvelope(raw)) {
         var plain = await decryptBundle(raw);
         // no PIN on this device, or the bytes were tampered with: keep the
         // local copy and say so instead of overwriting it with garbage
-        return plain || { enc: 1, locked: true };
+        return { bundle: plain || { enc: 1, locked: true }, version: version };
       }
-      return raw;                                   // legacy plain row
+      return { bundle: raw, version: version };    // legacy plain row
     },
-    save: async function (bundle) {
+    load: async function () {
+      return (await this.loadSnapshot()).bundle;
+    },
+    save: async function (bundle, expectedVersion) {
       var sb = await sbClient();
       var uid = userId();
       if (!uid) throw new Error('not-linked');
+      if (typeof expectedVersion === 'undefined') {
+        expectedVersion = (await this.loadSnapshot()).version;
+      }
       var payload = bundle || collectBundle();
       var envelope = await encryptBundle(payload);
       // without a key (no PIN on this device) we do not put readable bytes on
       // the server: the data stays on the device until the PIN is entered
       if (!envelope) throw new Error('no-key');
-      var stored = envelope;
-      var res = await sb.from('portal_data').upsert({
-        user_id: uid, data: stored, updated_at: new Date().toISOString(),
-      }, { onConflict: 'user_id' });
-      if (res.error) throw new Error(res.error.message || 'write-failed');
+      if (new TextEncoder().encode(JSON.stringify(envelope)).byteLength > MAX_SYNC_ROW_BYTES) {
+        throw new Error('sync-payload-too-large');
+      }
+      var updatedAtMs = Date.now();
+      var expectedAtMs = Date.parse(expectedVersion || '');
+      if (Number.isFinite(expectedAtMs)) updatedAtMs = Math.max(updatedAtMs, expectedAtMs + 1);
+      var row = { user_id: uid, data: envelope, updated_at: new Date(updatedAtMs).toISOString() };
+      var res;
+      if (expectedVersion === null) {
+        res = await sb.from('portal_data').insert(row).select('updated_at').maybeSingle();
+      } else {
+        res = await sb.from('portal_data').update({
+          data: row.data, updated_at: row.updated_at,
+        }).eq('user_id', uid).eq('updated_at', expectedVersion).select('updated_at').maybeSingle();
+      }
+      if (res.error) {
+        var message = String(res.error.message || 'write-failed');
+        if (/portal_data_data_check|octet_length/i.test(message)) {
+          throw new Error('sync-payload-too-large');
+        }
+        if (res.error.code === '23505' || /duplicate key|unique constraint/i.test(message)) {
+          throw new Error('sync-conflict');
+        }
+        throw new Error(message);
+      }
+      // No returned row means another device won the compare-and-swap.
+      if (!res.data) throw new Error('sync-conflict');
     },
   };
 
@@ -621,18 +714,28 @@
     return null;
   }
 
-  async function download() {
+  async function downloadSnapshot() {
     var s = activeStore();
     if (!s) throw new Error('no-store');
-    return s.load();
+    if (typeof s.loadSnapshot === 'function') return s.loadSnapshot();
+    return { bundle: await s.load(), version: null };
   }
-  async function upload(bundle) {
+  async function download() {
+    return (await downloadSnapshot()).bundle;
+  }
+  async function upload(bundle, expectedVersion) {
     var s = activeStore();
     if (!s) throw new Error('no-store');
     var b = bundle || collectBundle();
-    await s.save(b);
+    var touchedBefore = lsGet('portal_data_touched_v1');
+    await s.save(b, expectedVersion);
     // what just went up is now the server's copy: keep the same write time
-    try { localStorage.setItem('portal_data_touched_v1', String(Number(b.updatedAt) || Date.now())); } catch (e) {}
+    // Never replace a timestamp written by an edit while the upload was in flight.
+    try {
+      if (lsGet('portal_data_touched_v1') === touchedBefore) {
+        localStorage.setItem('portal_data_touched_v1', String(Number(b.updatedAt) || Date.now()));
+      }
+    } catch (e) {}
     markSync();
   }
 
@@ -642,6 +745,18 @@
   // survive, the best score per quiz is the higher one, and a deliberate
   // removal (unsave / clear history) is carried as a timestamp so it is not
   // resurrected by the other device.
+  function stableValue(value) {
+    if (Array.isArray(value)) return value.map(stableValue);
+    if (value && typeof value === 'object') {
+      var out = {};
+      Object.keys(value).sort().forEach(function (key) { out[key] = stableValue(value[key]); });
+      return out;
+    }
+    return value;
+  }
+  function tieWinner(a, b) {
+    return JSON.stringify(stableValue(a)) >= JSON.stringify(stableValue(b)) ? a : b;
+  }
   function mergeBundles(a, b) {
     a = a || {}; b = b || {};
     var out = {
@@ -663,9 +778,10 @@
         var at = Number(it && it.savedAt) || 0;
         var curAt = Number(cur && cur.savedAt) || 0;
         if (!cur || at > curAt) saved[k] = it;
+        else if (at === curAt) saved[k] = tieWinner(cur, it);
       });
     });
-    var now = Date.now(), old = now - 30 * 86400000;
+    var now = Date.now();
     var maxFuture = now + 86400000; // max 24h ahead sanity cap against clock-skew poisoning
     Object.keys(saved).forEach(function (k) {
       var rm = Number(removed[k]) || 0;
@@ -679,7 +795,7 @@
     });
     Object.keys(removed).forEach(function (k) {
       if (saved[k]) { delete removed[k]; return; }
-      if (Number(removed[k]) < old || Number(removed[k]) > maxFuture) delete removed[k];
+      if (Number(removed[k]) > maxFuture) delete removed[k];
     });
 
     var clearedAt = Math.max(Number(a.clearedAt) || 0, Number(b.clearedAt) || 0);
@@ -703,6 +819,7 @@
       Object.keys(m || {}).forEach(function (k) {
         var v = m[k], cur = bests[k];
         if (!cur || Number(v && v.pct) > Number(cur && cur.pct)) bests[k] = v;
+        else if (Number(v && v.pct) === Number(cur && cur.pct)) bests[k] = tieWinner(cur, v);
       });
     });
 
@@ -733,8 +850,10 @@
       out.flags = Object.assign({}, a.flags || {}, b.flags || {});
       var af = a.flags || {}, bf = b.flags || {};
       Object.keys(bf).forEach(function (k) {
-        if (!af[k] || (bf[k].updatedAt || 0) >= (af[k].updatedAt || 0)) {
+        if (!af[k] || (bf[k].updatedAt || 0) > (af[k].updatedAt || 0)) {
           out.flags[k] = bf[k];
+        } else if ((bf[k].updatedAt || 0) === (af[k].updatedAt || 0)) {
+          out.flags[k] = tieWinner(af[k], bf[k]);
         }
       });
     }
@@ -748,7 +867,8 @@
     var bNewer = (Number(b.updatedAt) || 0) >= (Number(a.updatedAt) || 0);
     Object.keys(allKeys).forEach(function (k) {
       if (k in a && k in b) {
-        out[k] = bNewer ? b[k] : a[k];
+        out[k] = (Number(a.updatedAt) || 0) === (Number(b.updatedAt) || 0)
+          ? tieWinner(a[k], b[k]) : (bNewer ? b[k] : a[k]);
       } else if (k in a) {
         out[k] = a[k];
       } else {
@@ -767,6 +887,7 @@
   var autoSyncTimer = null;
   var autoSyncRetries = 0;
   var MAX_AUTO_RETRIES = 3;
+  var MAX_SYNC_RECONCILES = 5;
 
   function needsSync() {
     if (lsGet(PENDING_KEY) === '1') return true;
@@ -781,6 +902,21 @@
     try { localStorage.removeItem(PENDING_KEY); } catch (e) {}
   }
 
+  function personalDataFingerprint() {
+    var bundle = collectBundle();
+    delete bundle.exportedAt;
+    delete bundle.updatedAt;
+    return JSON.stringify(bundle);
+  }
+  function finishUploadedSync(before) {
+    if (before !== personalDataFingerprint()) {
+      markNeedsSync();
+      scheduleAutoSync('changed-during-upload', { delayMs: 1200, retries: 2 });
+      return;
+    }
+    clearNeedsSync();
+  }
+
   async function pullOrPush() {
     if (activeSyncPromise) return activeSyncPromise;
     if (!linked()) throw new Error('not-linked');
@@ -788,42 +924,64 @@
     syncing = true;
     activeSyncPromise = (async function () {
       try {
-        var remote = null;
-        try { remote = await download(); } catch (e) { remote = null; }
-        if (remote && remote.locked) {
-          // the server copy is encrypted and this device has no PIN yet: keep the
-          // local data and do not overwrite anything
-          return { action: 'needs-pin' };
-        }
-        var local = collectBundle();
-        if (!remote) {
-          if (localCount() > 0) {
-            try {
-              await upload(local);
-              clearNeedsSync();
-              return { action: 'uploaded-new', count: localCount() };
+        for (var attempt = 0; attempt < MAX_SYNC_RECONCILES; attempt++) {
+          // A failed read is not an empty server. Propagating it prevents a
+          // transient read/RLS failure from turning into an overwrite attempt.
+          var snapshot = await downloadSnapshot();
+          var remote = snapshot.bundle;
+          if (remote && remote.locked) {
+            // The server copy is encrypted and this device has no PIN yet:
+            // keep the local copy and do not overwrite anything.
+            return { action: 'needs-pin' };
+          }
+          var local = collectBundle();
+          if (!remote) {
+            if (localCount() > 0) {
+              try {
+                var beforeNewUpload = personalDataFingerprint();
+                await upload(local, snapshot.version);
+                finishUploadedSync(beforeNewUpload);
+                return { action: 'uploaded-new', count: localCount() };
+              } catch (e) {
+                if (String(e && e.message) === 'no-key') return { action: 'needs-pin' };
+                if (String(e && e.message) === 'sync-conflict') continue;
+                throw e;
+              }
             }
-            catch (e) { if (String(e && e.message) === 'no-key') return { action: 'needs-pin' }; throw e; }
+            markSync();
+            clearNeedsSync();
+            return { action: 'empty' };
+          }
+
+          // CAS ensures that a concurrent device cannot silently overwrite the
+          // row we just read. On conflict, reload the winner and merge again.
+          var merged = mergeBundles(local, remote);
+          await applyBundle(merged);
+          // Applying a remote snapshot may yield while another same-origin tab
+          // commits locally. Recollect after the awaited IndexedDB transaction
+          // so the upload includes that edit rather than clearing its pending
+          // sync marker while sending an older bundle.
+          merged = mergeBundles(collectBundle(), remote);
+          if (!sameBundle(remote, merged)) {
+            try {
+              var beforeMergedUpload = personalDataFingerprint();
+              await upload(merged, snapshot.version);
+              finishUploadedSync(beforeMergedUpload);
+              return { action: 'merged-uploaded', count: (merged.history || []).length };
+            } catch (e) {
+              if (String(e && e.message) === 'no-key') return { action: 'needs-pin' };
+              if (String(e && e.message) === 'sync-conflict') continue;
+              throw e;
+            }
           }
           markSync();
           clearNeedsSync();
-          return { action: 'empty' };
+          return { action: 'merged' };
         }
-        // the two copies are merged, never swapped: neither device loses what the
-        // other added while they were apart
-        var merged = mergeBundles(local, remote);
-        applyBundle(merged);
-        if (!sameBundle(remote, merged)) {
-          try {
-            await upload(merged);
-            clearNeedsSync();
-            return { action: 'merged-uploaded', count: (merged.history || []).length };
-          }
-          catch (e) { if (String(e && e.message) === 'no-key') return { action: 'needs-pin' }; throw e; }
-        }
-        markSync();
-        clearNeedsSync();
-        return { action: 'merged' };
+        throw new Error('sync-conflict');
+      } catch (e) {
+        markNeedsSync();
+        throw e;
       } finally {
         syncing = false;
         activeSyncPromise = null;
@@ -854,7 +1012,8 @@
         }
       } catch (err) {
         markNeedsSync();
-        if (autoSyncRetries > 0) {
+        if (autoSyncRetries > 0 && syncErrorCode(err) !== 'payload-too-large' &&
+            syncErrorCode(err) !== 'needs-pin') {
           autoSyncRetries--;
           var backoff = autoSyncRetries === 2 ? 3500 : (autoSyncRetries === 1 ? 8000 : 14000);
           scheduleAutoSync('retry-' + (MAX_AUTO_RETRIES - autoSyncRetries), { delayMs: backoff });
@@ -949,6 +1108,8 @@
     pushSoon: pushSoon,
     scheduleAutoSync: scheduleAutoSync,
     needsSync: needsSync,
+    syncErrorCode: syncErrorCode,
+    syncErrorMessage: syncErrorMessage,
     markNeedsSync: markNeedsSync,
     pullOrPush: pullOrPush,
     mergeBundles: mergeBundles,

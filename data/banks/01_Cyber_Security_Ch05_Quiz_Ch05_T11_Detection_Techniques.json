@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch05_T11_Detection_Techniques",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "It matches observed traffic against known threat patterns."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_signature_logic",
       "explanation": {
         "ar": "يعتمد على مطابقة الأنماط مع قاعدة بيانات تهديدات معروفة، فما يشوف إلا اللي وصفه أحد سابقاً.",
@@ -65,6 +67,7 @@
           "en": "It first learns a baseline model of normal user behaviour."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_signature_strength",
       "explanation": {
         "ar": "المقارنة مع مجموعة أنماط مُعدّة سريعة وتنتج إنذارات كاذبة قليلة لمّا يكون التهديد فعلاً بالقاعدة.",
@@ -97,6 +100,7 @@
           "en": "Signature matching inspects packet headers only."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_signature_blindness",
       "explanation": {
         "ar": "التوقيع وصف لشيء انشاف سابقاً، فالهجوم بلا مشاهدة سابقة ما عنده شي يطابقه.",
@@ -129,6 +133,7 @@
           "en": "When the observation equals the baseline mean exactly."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_anomaly_formula",
       "explanation": {
         "ar": "القاعدة اختبار مسافة: الانحراف المطلق عن المتوسط يُقارن بـ k مضروبة بالانحراف المعياري.",
@@ -161,6 +166,7 @@
           "en": "How many threat signatures are loaded into its database."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_anomaly_k_sensitivity",
       "explanation": {
         "ar": "k الصغيرة تخلي الكاشف حسّاساً وصاخباً، و k الكبيرة تخليه متسامحاً وهادئاً، فـ k هي مقبض الحساسية.",
@@ -193,6 +199,7 @@
           "en": "Its threat-signature database is updated too slowly."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_anomaly_fp_problem",
       "explanation": {
         "ar": "الجدّة والخبث مو نفس الشي، فأي تغيير شرعي بالسلوك يرفع تنبيهاً لحد ما يتكيّف خط الأساس.",
@@ -225,6 +232,7 @@
           "en": "A feature vector to benign or malicious traffic labels."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_ml_setup",
       "explanation": {
         "ar": "الترافيك يُحوَّل لمتجه سمات ببُعد d، والمصنّف يعطيه تسمية من مجموعة ثابتة.",
@@ -257,6 +265,7 @@
           "en": "By minimising the number of examples in the training set."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_ml_loss",
       "explanation": {
         "ar": "النموذج يعدّل نفسه كل ما اختلف توقّعه عن التسمية، وذلك الاختلاف هو اللي تقيسه دالة الخسارة.",
@@ -289,6 +298,7 @@
           "en": "Hash chains, Merkle trees, Bloom filters, and search tries."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_ml_algorithms",
       "explanation": {
         "ar": "العائلات الخاضعة للإشراف مثل الأشجار وآلات المتجهات الداعمة والشبكات العصبية تُذكر جنباً إلى التجميع غير الخاضع للإشراف.",
@@ -321,6 +331,7 @@
           "en": "Supervised data is encrypted; unsupervised data is plaintext."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_ml_supervised_vs_unsupervised",
       "explanation": {
         "ar": "التسميات هي الفرق: عائلة تتعلّم من أجوبة معروفة، والثانية تدوّر على بنية بلا ما تُعطى الأجوبة.",
@@ -353,6 +364,7 @@
           "en": "Attacks are rare, leaving few labelled training examples."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_ml_data_need",
       "explanation": {
         "ar": "المصنّف ما يتعلّم إلا الفئات اللي عنده أمثلة عليها، وترافيك هجوم حقيقي بتسميات موثوقة نادر ومكلف الإنتاج.",
@@ -385,6 +397,7 @@
           "en": "Because it stores its training set on a local disk."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_ml_evasion",
       "explanation": {
         "ar": "حدّ القرار مُتعلَّم من البيانات، فخصم يفهم النموذج يقدر يشوّه المدخل لحد ما يقع بالجهة البريئة.",
@@ -417,6 +430,7 @@
           "en": "Anomaly detection matches known threats; signatures find new ones."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_compare_three",
       "explanation": {
         "ar": "المقايضة بين الدقة على المعروف والتغطية للمجهول، ولهذا بالضبط النشر الواقعي يجمع بينهما.",
@@ -449,6 +463,7 @@
           "en": "A faster matcher, because speed alone reveals new attacks."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_which_for_zero_day",
       "explanation": {
         "ar": "الجدّة بالضبط هي اللي صُمّم نهج انحراف خط الأساس لملاحظتها، أما نهج التوقيع فلا يعرف إلا الموصوف سابقاً.",
@@ -481,6 +496,7 @@
           "en": "Signature matching, because it is precise and inexpensive."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_which_for_known",
       "explanation": {
         "ar": "إذا أحد وصف الهجوم سابقاً، فمطابقة ذلك الوصف أرخص طريق موثوق للكشف.",
@@ -513,6 +529,7 @@
           "en": "The baseline model must be retrained after every alert."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_signature_maintenance",
       "explanation": {
         "ar": "التغطية هدف متحرّك، فقاعدة توقيعات ما تُحدَّث هي كاشف يتوقّف عن الكشف بهدوء.",
@@ -545,6 +562,7 @@
           "en": "Each engine inspects a different layer of the network protocol."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "det_hybrid_practice",
       "explanation": {
         "ar": "الدقة وتغطية الجديد والقدرة على التكيّف تفشل بطرق مختلفة، فتراكبها يعوّض كل نقطة عمياء منفردة.",

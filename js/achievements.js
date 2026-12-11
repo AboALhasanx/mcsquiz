@@ -68,7 +68,11 @@
     } else {
       try { history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch (e) {}
     }
-    try { saved = JSON.parse(localStorage.getItem(SAVED_KEY) || '{}'); } catch (e) {}
+    try {
+      saved = window.PortalSavedStore
+        ? (window.PortalSavedStore.snapshot().saved || {})
+        : (JSON.parse(localStorage.getItem(SAVED_KEY) || '{}') || {});
+    } catch (e) {}
 
     var totalQuizzes = history.length;
     var totalQuestions = 0;

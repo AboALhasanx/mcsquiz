@@ -28,6 +28,9 @@ def run():
     
     ctx = browser.new_context(viewport=common.VP, is_mobile=True, has_touch=True)
     ctx.add_init_script("try { localStorage.setItem('portal_tour_done', '1'); localStorage.setItem('portal_quiz_hint', '1'); } catch (e) {}")
+    # Keep this audit local. The suite's gzip_server makes transferSize reflect
+    # encoded bytes; stock python -m http.server would measure identity bodies.
+    ctx.route(common.SUPABASE_HOST_RE, lambda route: route.abort())
     
     try:
         # =========================================================================

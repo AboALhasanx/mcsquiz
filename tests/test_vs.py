@@ -54,7 +54,42 @@ def run():
         check('fast answer is in 900-1000 range', 900 <= scores['fast'] <= 1000, scores['fast'])
         check('final round doubles the score', scores['finalFast'] == scores['fast'] * 2, '%s vs %s' % (scores['finalFast'], scores['fast']))
 
-        # 3. Live RPC Room Creation & Joining
+        # 3. RPC contract with a local fake. Never create/delete production rooms
+        # during the local browser suite.
+        page.evaluate("""() => {
+          const room = {
+            ok: true,
+            room_id: 'local-room-test',
+            code: '4321',
+            seed: 456789,
+            subject_id: '01_Cyber_Security',
+            chapter_id: 'Quiz_Ch01'
+          };
+          window.__vsMockCalls = [];
+          window.PortalVS._setClient({
+            rpc: async (name, params) => {
+              window.__vsMockCalls.push({ name, params });
+              if (name === 'portal_create_vs_room') {
+                return { data: { ...room }, error: null };
+              }
+              if (name === 'portal_join_vs_room') {
+                return {
+                  data: {
+                    ...room,
+                    guest_id: params.p_guest_id,
+                    guest_name: params.p_guest_name,
+                    role: 'guest'
+                  },
+                  error: null
+                };
+              }
+              if (name === 'portal_finish_vs_match') {
+                return { data: { ok: true }, error: null };
+              }
+              return { data: null, error: { message: 'unexpected-rpc' } };
+            }
+          });
+        }""")
         room_info = page.evaluate("""async () => {
           const vs = window.PortalVS;
           const hostId = 'u:test_h_' + Date.now();
@@ -71,13 +106,17 @@ def run():
         check('joinRoom accepts the 4-digit code', bool(joined and joined.get('ok')), joined)
         check('joinRoom assigns guest role', joined.get('role') == 'guest', joined.get('role'))
         check('both participants receive the identical seed', joined.get('seed') == created.get('seed'), '%s vs %s' % (joined.get('seed'), created.get('seed')))
-
         # 4. Finish Match RPC
         finish_res = page.evaluate("""async (roomId) => {
           const vs = window.PortalVS;
           return await vs.finishMatch(roomId, 4200, 3100, 'u:host');
         }""", created['room_id'])
         check('finishMatch marks match completed', bool(finish_res and finish_res.get('ok')), finish_res)
+        rpc_calls = page.evaluate('() => window.__vsMockCalls')
+        check('room lifecycle uses the expected local RPC contract',
+              [call['name'] for call in rpc_calls] == [
+                  'portal_create_vs_room', 'portal_join_vs_room', 'portal_finish_vs_match'
+              ], [call['name'] for call in rpc_calls])
 
         # 5. UI Route & Lobby Rendering
         page.evaluate("() => { location.hash = '#/vs'; }")

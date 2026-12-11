@@ -22,6 +22,13 @@ python tools/ci.py --fast      # audit, ~2 s
 Read the files you are about to change. This is a small vanilla-JS app with no build
 step: `index.html` + `js/*.js` + `css/*.css` are shipped as-is.
 
+- **Approval gate for product changes:** inspection, testing, review, and proposal
+  requests are read-only. Do not change app logic, student-facing UI/presentation, or
+  question content until the user clearly authorizes implementation of a defined
+  change. An acknowledgement such as “okay” or “continue” after findings or a proposal
+  is not, by itself, approval. Content publishing and release/deploy remain separately
+  gated by the existing rules.
+
 ## 3. The gate (no exceptions)
 
 ```bash

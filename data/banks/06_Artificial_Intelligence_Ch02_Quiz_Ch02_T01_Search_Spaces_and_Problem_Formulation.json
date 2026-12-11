@@ -1,0 +1,516 @@
+{
+  "topic": {
+    "ar": "فضاءات البحث وصياغة المشكلة وشجرة البحث",
+    "en": "Search spaces, problem formulation and the search tree"
+  },
+  "quiz_id": "Quiz_Ch02_T01_Search_Spaces_and_Problem_Formulation",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في منظور حل المشكلات، عن ماذا يبحث الوكيل الذكي؟",
+        "en": "In the problem-solving view, what is an intelligent agent searching for?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "فعل واحد يزيل الصعوبة الحالية",
+          "en": "A single action that removes the current difficulty"
+        },
+        {
+          "ar": "مجموعة قواعد تغني عن الإدراك",
+          "en": "A rule set that replaces the need for perception"
+        },
+        {
+          "ar": "نموذج يتنبأ بالمدرك التالي بدقة",
+          "en": "A model that predicts the next percept exactly"
+        },
+        {
+          "ar": "تسلسل أفعال يوصل إلى حالة هدف",
+          "en": "A sequence of actions that leads to a goal state"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "search_core_question",
+      "explanation": {
+        "ar": "يحاول الوكيل إيجاد مجموعة أو تسلسل من الأفعال يحقق هدفاً، وهذا تحديداً ما يجعله وكيلاً قائماً على الهدف. أما الخيارات الأخرى فتصف آليات داخلية قد يستخدمها الوكيل، لا الشيء الذي يبحث عنه.",
+        "en": "The agent tries to find a set or sequence of actions that achieves a goal, and that is exactly what makes it a goal-based agent. The other options name mechanisms the agent may use internally, not the object it searches for."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "إلى أي نوع من الوكلاء ينتمي الوكيل البسيط لحل المشكلات؟",
+        "en": "Which agent type does the simple problem-solving agent belong to?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "وكيل قائم على الاستجابة",
+          "en": "A reflex-based agent"
+        },
+        {
+          "ar": "وكيل قائم على الأهداف",
+          "en": "A goal-based agent"
+        },
+        {
+          "ar": "وكيل قائم على المنفعة",
+          "en": "A utility-based agent"
+        },
+        {
+          "ar": "وكيل قائم على التعلم",
+          "en": "A learning agent"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "psa_is_goal_based",
+      "explanation": {
+        "ar": "يُصنَّف الوكيل الذي يحل المشكلات بحسب ما يحرّكه: فهو يصوغ هدفاً ثم يبحث عن أفعال توصله إليه. أما الوكيل الاستجابي فيتفاعل مع المدرك الحالي، والمنفعي يرتب الحالات بمقياس تفضيل، والمتعلم يتحسن بالخبرة.",
+        "en": "The problem-solving agent is classified by what drives it: it formulates a goal and then searches for actions that reach it. Reflex agents react to the current percept, utility agents rank states by a preference measure, and learning agents improve with experience."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ماذا يفعل الوكيل البسيط لحل المشكلات عندما يكون تسلسل الأفعال المخزون فارغاً؟",
+        "en": "In the simple problem-solving agent, what does it do when the stored sequence of actions is empty?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "ينفّذ الفعل الأخير مرة أخرى",
+          "en": "It executes the last action once again"
+        },
+        {
+          "ar": "يمسح سجل المدركات بالكامل",
+          "en": "It clears the percept history completely"
+        },
+        {
+          "ar": "يصوغ هدفاً ثم يصوغ المشكلة",
+          "en": "It formulates a goal and then a problem"
+        },
+        {
+          "ar": "يطلب من البيئة مكافأة جديدة",
+          "en": "It asks the environment for a new reward"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "psa_formulate_step",
+      "explanation": {
+        "ar": "التسلسل الفارغ هو إشارة إعادة التخطيط: يصوغ الوكيل هدفاً من الحالة الحالية، ثم يصوغ المشكلة المطابقة، وبعد ذلك فقط ينادي إجراء البحث. أما تكرار فعل قديم فيعيد عملاً أنجزه الوكيل سابقاً.",
+        "en": "The empty sequence is the signal to plan again: the agent formulates a goal from the current state, formulates the matching problem, and only then calls the search routine. Executing an old action again would repeat work the agent has already finished."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "بعد تنفيذ الفعل الأول من التسلسل المحسوب، ماذا يفعل الوكيل ببقية التسلسل؟",
+        "en": "After the agent executes the first action of a computed sequence, what does it do with the remainder?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يحتفظ بالباقي للخطوات اللاحقة",
+          "en": "It keeps the remainder for the later steps"
+        },
+        {
+          "ar": "يتخلص من الباقي ويعيد التخطيط",
+          "en": "It discards the remainder and plans again"
+        },
+        {
+          "ar": "يعكس ترتيب الباقي قبل تنفيذه",
+          "en": "It reverses the remainder before executing it"
+        },
+        {
+          "ar": "يخزن الباقي كحالة هدف جديدة",
+          "en": "It stores the remainder as a new goal state"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "psa_sequence_reuse",
+      "explanation": {
+        "ar": "يُحتفظ بالباقي كي يتصرف الوكيل دون إعادة بحث في كل خطوة، ولا يحدث بحث جديد إلا عندما ينفد التسلسل. أما إعادة التخطيط بعد كل فعل فتهدر خطة صحيحة، والباقي خطة لا هدف.",
+        "en": "The remainder is carried forward so that the agent can act without re-searching on every step; a new search happens only when the sequence runs out. Re-planning after every single action throws away a valid plan, and the remainder is a plan, not a goal."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "أي وصف للبيئة يفترضه نموذج البحث الكلاسيكي؟",
+        "en": "Which environment description is assumed by the classical search problem?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "ديناميكية ومرئية ومستمرة وغير محددة",
+          "en": "Dynamic, observable, continuous and stochastic"
+        },
+        {
+          "ar": "ساكنة ومرئية ومنفصلة ومحددة للوكيل",
+          "en": "Static, observable, discrete, deterministic"
+        },
+        {
+          "ar": "ساكنة وخافية ومستمرة وغير محددة",
+          "en": "Static, hidden, continuous and stochastic"
+        },
+        {
+          "ar": "ديناميكية وخافية ومنفصلة وعشوائية",
+          "en": "Dynamic, hidden, discrete and stochastic"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "search_env_assumptions",
+      "explanation": {
+        "ar": "يفترض البحث الكلاسيكي عالماً لا يتغير أثناء تفكير الوكيل، ويراه الوكيل بالكامل، وحالاته منفصلة، ونتيجة كل فعل معروفة. هذه الافتراضات الأربعة هي ما يجعل فضاء البحث محدوداً وقابلاً للتنبؤ.",
+        "en": "Classical search assumes a world that does not change while the agent thinks, that the agent can see completely, that states are separate, and that each action has a known outcome. Those four assumptions are what make the search space finite and predictable."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "ماذا يجب أن يحدد الوكيل عند صياغة مشكلة بحث؟",
+        "en": "What must the agent supply when it formulates a search problem?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الحالات والمؤثرات التي تنقل بينها",
+          "en": "The states plus the operators between them"
+        },
+        {
+          "ar": "اختبار الهدف والمكافأة عند كل خطوة",
+          "en": "The goal test and the reward for each step"
+        },
+        {
+          "ar": "سجل المدركات والاعتقاد الحالي",
+          "en": "The percept history and the current belief"
+        },
+        {
+          "ar": "القائمة المفتوحة ودالة الترتيب",
+          "en": "The open list and the queuing function used"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "problem_definition_parts",
+      "explanation": {
+        "ar": "صياغة المشكلة تعني تثبيت مجموعة الحالات والمؤثرات التي تنقل بينها، وهذا ما يعرّف فضاء البحث. أما اختبار الهدف فيخص الهدف، والقائمة المفتوحة ودالة الترتيب تخصان خوارزمية البحث المختارة لاحقاً.",
+        "en": "Formulating the problem means fixing the set of states and the operators that move between them, which is what defines the search space. The goal test belongs to the goal, and the open list and queuing function belong to the search algorithm chosen afterwards."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "ما هي الحالة في فضاء البحث؟",
+        "en": "What is a state in a search space?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "قاعدة تولّد الحالة التالية للعالم",
+          "en": "A rule that generates the next condition of the world"
+        },
+        {
+          "ar": "سجل بالأفعال التي نفذها الوكيل",
+          "en": "A record of the actions that the agent has taken"
+        },
+        {
+          "ar": "مقياس لبعد الحالة الحالية عن الهدف",
+          "en": "A measure of how far the current state is from the goal"
+        },
+        {
+          "ar": "وصف لحالة ممكنة من حالات العالم",
+          "en": "A description of a possible condition of the world"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "state_definition",
+      "explanation": {
+        "ar": "تصف الحالةُ حالةً ممكنة من حالات العالم وتضمّن كل سمة مهمة للمشكلة دون زيادة. أما القاعدة التي تولّد الحالة التالية فهي مؤثر، وسجل الأفعال السابقة مسار، ومقياس البعد استدلالي.",
+        "en": "A state describes a possible condition of the world and includes every feature that matters for the problem, nothing more. A rule that generates the next condition is an operator, a record of past actions is a path, and a distance measure is a heuristic."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "كيف تختلف حالة الهدف عن اختبار الهدف؟",
+        "en": "How does a goal state differ from the goal test?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الاختبار حالة والهدف شرط يجب تحقيقه",
+          "en": "The test is a state and the goal is a condition"
+        },
+        {
+          "ar": "حالة الهدف واحدة والاختبار عام",
+          "en": "The goal state is unique while the test is general"
+        },
+        {
+          "ar": "كل حالة تحقق الاختبار هي حالة هدف",
+          "en": "Any state that satisfies the test is a goal state"
+        },
+        {
+          "ar": "الاثنان يسمّيان الحالة نفسها من العالم",
+          "en": "Both of them name the same single state of the world"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "goal_test_vs_goal_state",
+      "explanation": {
+        "ar": "اختبار الهدف شرط، وكل حالة تحققه تُعدّ حالة هدف، لذلك قد يكون للمشكلة أكثر من حالة هدف. أما عكس المصطلحين أو افتراض حالة هدف واحدة فيخالف هذه العلاقة.",
+        "en": "The goal test is a condition, and every state that meets it counts as a goal state, so a problem may have several goal states. Reversing the two terms or assuming a single goal state contradicts that relationship."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ما هو الفعل في التعريف الصوري لمشكلة البحث؟",
+        "en": "What is an action in the formal definition of a search problem?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "قائمة بكل حالة زارها الوكيل",
+          "en": "A list of every state the agent has visited"
+        },
+        {
+          "ar": "دالة تنقل من حالة إلى حالة أخرى",
+          "en": "A function mapping a state to another state"
+        },
+        {
+          "ar": "قيمة عددية تُنسب إلى كل حالة هدف",
+          "en": "A numeric value attached to each goal state"
+        },
+        {
+          "ar": "اختبار يقرر ما إذا تحقق الهدف",
+          "en": "A test that decides whether the goal is met"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "action_as_transition",
+      "explanation": {
+        "ar": "يُعرَّف الفعل بأنه دالة تنتقل من حالة إلى أخرى، فهو ما يربط عقد فضاء البحث. أما قائمة الحالات المزارة فهي مسار، والقيمة العددية كلفة، والقرار بشأن الهدف هو اختبار الهدف.",
+        "en": "An action is defined as a function that transitions from one state to another, so it is what links the nodes of the search space. A list of visited states is a path, a numeric value is a cost, and a decision about the goal is the goal test."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في لغز الأرقام الثمانية، لماذا تساوي كلفة المسار عدد الحركات؟",
+        "en": "In the eight puzzle, why does the path cost equal the number of moves?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لأن عدد قطع اللغز ثابت لا يتغير",
+          "en": "Because the puzzle has a fixed number of tiles"
+        },
+        {
+          "ar": "لأن الهدف يُبلغ في فرع واحد قصير",
+          "en": "Because the goal is reached in one short branch"
+        },
+        {
+          "ar": "لأن الكلفة تقاس بعدد القطع المزاحة",
+          "en": "Because the cost is measured in tiles displaced"
+        },
+        {
+          "ar": "لأن كل حركة تكلف وحدة واحدة فقط",
+          "en": "Because every move costs one and the same unit"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "solution_cost_equals_length",
+      "explanation": {
+        "ar": "يفرض اللغز وحدة واحدة لكل حركة، فمجموع كلف الخطوات يساوي عدد الحركات. أما عدد القطع المزاحة فكمية مختلفة تنتمي إلى الدالة الاستدلالية لا إلى كلفة المسار.",
+        "en": "The puzzle charges one unit per move, so summing the step costs gives the same number as counting the moves. Tiles displaced is a different quantity, and it belongs to a heuristic rather than to the path cost."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "كيف يُرسم فضاء البحث على شكل شجرة؟",
+        "en": "How is a search space drawn as a tree?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الحالات عقد والأفعال حواف",
+          "en": "States are nodes and actions are edges"
+        },
+        {
+          "ar": "الأفعال عقد والحالات حواف",
+          "en": "Actions are nodes and states are edges"
+        },
+        {
+          "ar": "الكلف عقد والحالات حواف",
+          "en": "Costs are nodes and states are edges"
+        },
+        {
+          "ar": "الأهداف عقد والمدركات حواف",
+          "en": "Goals are nodes and percepts are edges"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "search_tree_mapping",
+      "explanation": {
+        "ar": "في تمثيل الشجرة تكون الحالة الابتدائية هي الجذر، وكل حالة مولّدة عقدة ابن، والحافة التي أنتجتها هي الفعل، وقد تُرفق بها كلفة. لذلك يكون الحل مساراً من الجذر إلى عقدة هدف.",
+        "en": "In the tree view the initial state is the root, each generated state is a child node, and the edge that produced it is the action, with an optional cost attached. A solution is therefore a path from the root to a goal node."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في صياغة رحلة الطريق، ما هي الحالات وما هي المؤثرات؟",
+        "en": "In the road-trip formulation, what are the states and what are the operators?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الحالات طرق، والمؤثرات تربط المدن",
+          "en": "States are roads; operators connect the cities"
+        },
+        {
+          "ar": "الحالات مسافات، والمؤثرات ترتب المدن",
+          "en": "States are distances; operators order the cities"
+        },
+        {
+          "ar": "الحالات مدن، والمؤثرات القيادة بينها",
+          "en": "States are cities; operators drive between them"
+        },
+        {
+          "ar": "الحالات سيارات، والمؤثرات تسير على الطرق",
+          "en": "States are cars; operators move along the roads"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "travel_states_operators",
+      "explanation": {
+        "ar": "يوصَف العالم بالمدينة التي يقف فيها المسافر، والقيادة الواحدة تنقل الوصف من مدينة إلى مدينة مجاورة. أما الطرق والمسافات والسيارات فسمات في الخريطة لا في الحالة التي يعالجها البحث.",
+        "en": "The world is described by which city the traveller stands in, and a single drive moves the description from one city to a neighbouring one. Roads, distances and cars are features of the map, not of the state the search manipulates."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "في صياغة رحلة الطريق، كيف يبدو الحل؟",
+        "en": "In the road-trip formulation, what does a solution look like?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "مدينة واحدة تحقق اختبار الهدف",
+          "en": "A single city that satisfies the goal test"
+        },
+        {
+          "ar": "قائمة بكل مدينة في الخريطة",
+          "en": "A list of every city on the whole map"
+        },
+        {
+          "ar": "تسلسل مدن ينتهي عند حالة هدف",
+          "en": "A sequence of cities ending at a goal"
+        },
+        {
+          "ar": "كلفة ملحقة بكل طريق في الخريطة",
+          "en": "A cost attached to every road on the map"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "solution_is_city_sequence",
+      "explanation": {
+        "ar": "الحل هو المسار نفسه: المدن المرتبة التي يمر بها المسافر من الحالة الحالية إلى حالة تحقق شرط الهدف. أما المدينة الواحدة فهي حالة، وقائمة المدن الكاملة أو كلف الطرق تصف الخريطة لا مساراً.",
+        "en": "A solution is the path itself: the ordered cities the traveller passes through from the current state to a state that meets the goal condition. One city alone is a state, and the full city list or the road costs describe the map rather than a path."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "أي افتراض عن البيئة يعني أن كل فعل يؤثر في الأفعال التي تليه؟",
+        "en": "Which environment assumption means that each action affects the ones that follow?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "البيئة تسلسلية للقرارات",
+          "en": "The environment is sequential"
+        },
+        {
+          "ar": "البيئة مستقلة بين القرارات",
+          "en": "The environment is episodic"
+        },
+        {
+          "ar": "البيئة ساكنة أثناء التفكير",
+          "en": "The environment is static"
+        },
+        {
+          "ar": "البيئة محددة في نتائجها",
+          "en": "The environment is deterministic"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "sequential_assumption",
+      "explanation": {
+        "ar": "في البيئة التسلسلية يغيّر القرار الحالي الموقف الذي يواجهه القرار التالي، ولهذا يخطط الوكيل لتسلسل كامل. أما الاستقلالية فتعني العكس، والسكون والحتمية لا تقولان شيئاً عن اعتماد الأفعال بعضها على بعض.",
+        "en": "In a sequential environment the current decision changes the situation the next decision faces, which is exactly why the agent plans a whole sequence. Episodic means the opposite, while static and deterministic say nothing about how actions depend on each other."
+      }
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "ar": "في تمثيل الشجرة لفضاء البحث، أين تُلحق الكلف؟",
+        "en": "In the tree view of a search space, where are costs attached?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "إلى العقد التي تمثل الحالات كلها",
+          "en": "To the nodes, which represent states"
+        },
+        {
+          "ar": "إلى الحواف التي تمثل الأفعال",
+          "en": "To the edges, which represent actions"
+        },
+        {
+          "ar": "إلى الجذر الذي هو البداية",
+          "en": "To the root, which is the initial state"
+        },
+        {
+          "ar": "إلى الهدف الذي هو ورقة شجرة",
+          "en": "To the goal, which is a leaf node"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "tree_edge_costs",
+      "explanation": {
+        "ar": "تنتمي الكلفة إلى الفعل المنفَّذ، فتحملها الحافة بين حالة الأب وابنها، وبعض الحواف بلا كلفة. أما الحالات فهي العقد ولا تحمل كلفة الخطوة بنفسها.",
+        "en": "A cost belongs to the action that was taken, so it is carried by the edge between a parent state and its child, and some edges have none. States are the nodes and never carry the step cost themselves."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T21:28:41Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

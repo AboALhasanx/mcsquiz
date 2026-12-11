@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch05_T06_Firewalls",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "Firewalls, proxy services, and virtual private network gateways."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_triad_intro",
       "explanation": {
         "ar": "ثلاثية الجدارات والبروكسيات والشبكات الخاصة الافتراضية تُشكّل أساس الدفاع الشبكي المعاصر وحوكمة حركة المرور.",
@@ -65,6 +67,7 @@
           "en": "Bandwidth limits, storage capacity, and cooling requirements."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_three_pressures",
       "explanation": {
         "ar": "كل واحد تطوّر تحت ضغط الأداء والتشفير وتعقيد المهاجمين، وكل واحد يجسّد تجريداً مختلفاً لحدود الثقة.",
@@ -97,6 +100,7 @@
           "en": "A formal proof that the whole network is secure by design."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_trust_abstraction",
       "explanation": {
         "ar": "تتداخل عملياً، بس تمييزها المفاهيمي يبقى مفيداً بالضبط لأن كل واحد يرسم حدود الثقة بطريقة مختلفة.",
@@ -129,6 +133,7 @@
           "en": "TLS interception used to examine encrypted application payloads."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_stateless_mechanism",
       "explanation": {
         "ar": "الجدارات المبكّرة كانت تطابق ترويسات الحزم مع قوائم التحكّم بالوصول، بلا أي ذاكرة للاتصال.",
@@ -161,6 +166,7 @@
           "en": "Tracking connection state, such as SYN and ESTABLISHED."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_stateful_mechanism",
       "explanation": {
         "ar": "الفحص المتتبّع للحالة يتتبّع حالة الاتصال ويفحص تسلسلات المرور، فالحزمة تُحكم من خلال الجلسة اللي تنتمي لها.",
@@ -193,6 +199,7 @@
           "en": "The internal network is assumed hostile from the start."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_perimeter_model",
       "explanation": {
         "ar": "يعامل الحافة كحدّ فاصل بين الداخل والخارج، وهذا يشتغل بس ما دام الترافيك فعلاً يمرّ بتلك النقطة الواحدة.",
@@ -225,6 +232,7 @@
           "en": "Antivirus, sandboxing, patching, and endpoint imaging tools."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_ngfw_components",
       "explanation": {
         "ar": "الـ NGFW تجمع الفحص العميق للحزم، واعتراض TLS، ومنع التسلّل المدمج، والتكامل مع مزوّدي الهوية.",
@@ -257,6 +265,7 @@
           "en": "Vendors removed support for stateful packet inspection."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_ngfw_why",
       "explanation": {
         "ar": "قواعد المنافذ تفقد معناها لمّا تتقافز التطبيقات بين المنافذ وتشفّر حمولاتها، فلهذا لزم التعبير عن السياسة بطبقة التطبيق.",
@@ -289,6 +298,7 @@
           "en": "Source addresses instead of checking the destination addresses."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_dpi_role",
       "explanation": {
         "ar": "الفحص العميق يصنّف الترافيك ببصمة التطبيق، وهذا اللي يخليه مفيداً لمّا ما يعود المنفذ يعرّف التطبيق.",
@@ -321,6 +331,7 @@
           "en": "Encryption of policy databases while they are stored at rest."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_identity_integration",
       "explanation": {
         "ar": "تكامل الهوية يخلي السياسة تلحق الشخص مو عنوان IP، وهذا مهم لمّا تتنقّل الأجهزة.",
@@ -353,6 +364,7 @@
           "en": "Scanning, address spoofing, flooding, and protocol fuzzing."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_evasion_fragmentation",
       "explanation": {
         "ar": "المهاجمون يستخدمون التجزئة، والأنفاق عبر تغليف HTTP أو HTTPS، وإساءة استخدام التشفير، وتشكيل المرور، لتجاوز الكشف.",
@@ -385,6 +397,7 @@
           "en": "Splitting a network packet into multiple smaller fragments."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_evasion_tunneling",
       "explanation": {
         "ar": "الترافيك المتهرّب يبدو كترافيك ويب مسموح، فالسياسة اللي تسمح بالناقل تمرّر الحمولة معه.",
@@ -417,6 +430,7 @@
           "en": "Longer access lists that require repeated manual security review."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_adaptive_response",
       "explanation": {
         "ar": "الجدارات التكيّفية تحدّد خصائص الترافيك حتى تحت التمويه، لأنها تنمذج السلوك مو بس تطابق البصمات.",
@@ -449,6 +463,7 @@
           "en": "One minus the product of the false-positive and false-negative rates."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_accuracy_formula",
       "explanation": {
         "ar": "الدقة هي واحد ناقص (احتمال السماح الخاطئ زائد احتمال الحجب الخاطئ).",
@@ -481,6 +496,7 @@
           "en": "Malicious share × allow error × impact, plus the benign-risk term."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_risk_formula",
       "explanation": {
         "ar": "كل طرف بالمعادلة يقرن نسبة ذلك الترافيك بالخطأ المرتكب بحقه وبأثر ذلك الخطأ.",
@@ -513,6 +529,7 @@
           "en": "Because the accuracy measure already includes both error impacts."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_impact_weighting",
       "explanation": {
         "ar": "تفويت تدفق ضارّ واحد يقدر يكلّف أكثر بكثير من حجب تدفق سليم، فلازم تُوزن المعدّلات بما يكلّفه كل خطأ فعلاً.",
@@ -545,6 +562,7 @@
           "en": "Because the impact of a missed detection may exceed a false block."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "fw_strict_posture",
       "explanation": {
         "ar": "لمّا يكون أثر تفويت الكشف أكبر بكثير من أثر الإنذار الخاطئ، فتحمّل بعض الانقطاع هو المقايضة العقلانية.",

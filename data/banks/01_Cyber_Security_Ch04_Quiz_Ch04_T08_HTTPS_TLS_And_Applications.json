@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch04_T08_HTTPS_TLS_And_Applications",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "HTTP combined with SSL/TLS transport protection."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "https_definition",
       "explanation": {
         "ar": "الـ HTTPS، أو HTTP Secure، هو ببساطة HTTP فوق بروتوكولات SSL/TLS.",
@@ -65,6 +67,7 @@
           "en": "Confidentiality, availability and scalability of services."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "tls_provides",
       "explanation": {
         "ar": "الـ TLS يوفّر السرية عبر التشفير المتماثل، والسلامة عبر الهاشات و MACs، والأصالة عبر الشهادات والـ PKI.",
@@ -97,6 +100,7 @@
           "en": "The server encrypts it with the client's public key."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "handshake_step3_rsa",
       "explanation": {
         "ar": "بالمصافحة RSA القديمة يشفّر العميل مفتاح الجلسة بالمفتاح العام للسيرفر، فما يقدر يستعيده إلا السيرفر.",
@@ -129,6 +133,7 @@
           "en": "The client sends a certificate so the server can verify it."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "handshake_step3_ecdhe",
       "explanation": {
         "ar": "بالمصافحة ECDHE الحديثة يسوي العميل والسيرفر تبادل منحنيات إهليلجية مؤقّت باش يشتقّون مفتاح جلسة مشترك، وهالشي يعطي أيضاً سرية تقدّمية.",
@@ -161,6 +166,7 @@
           "en": "ClientHello, ServerHello and certificate, session key, key exchange, encrypted traffic."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "handshake_order",
       "explanation": {
         "ar": "الترتيب ثابت: العميل يسلّم أولاً، السيرفر يرد بشهادته، يتبادل الطرفان مواد المفتاح، يُشتق مفتاح الجلسة، وبعدها بس تبدأ الحركة المشفّرة.",
@@ -193,6 +199,7 @@
           "en": "They encrypt the bulk of the application data."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "tls_pki_role",
       "explanation": {
         "ar": "الشهادات، المدعومة بالـ PKI، هي اللي تخلي العميل يثق إنه يتكلّم مع السيرفر الحقيقي مو مع منتحل.",
@@ -225,6 +232,7 @@
           "en": "PGP uses a web of trust, while S/MIME relies on PKI."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "email_pgp_vs_smime",
       "explanation": {
         "ar": "المعياران للبريد الآمن يختلفان بمصدر الثقة: PGP يستخدم موديل شبكة الثقة اللي يوقّع الناس فيها مفاتيح بعضهم، و S/MIME يعتمد على PKI ويرتكز على جهات إصدار رسمية.",
@@ -257,6 +265,7 @@
           "en": "Hashing, digital signatures and encryption for email security."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "email_primitives",
       "explanation": {
         "ar": "المعياران يجمعان هاش SHA-256 للسلامة، وتواقيع رقمية بـ RSA أو ECC للأصالة، وتشفير AES للسرية.",
@@ -289,6 +298,7 @@
           "en": "That certificate authorities are fundamentally untrustworthy."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "efail_case",
       "explanation": {
         "ar": "ثغرة EFAIL بيّنت إن خلط عرض HTML مع الرسائل المشفّرة يقدر يسرّب النص الصريح — درس الفصل إن تصميم البروتوكول وتنفيذه مهمين بقدر الخوارزميات نفسها.",
@@ -321,6 +331,7 @@
           "en": "Hashes, certificates and certificate revocation lists."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "blockchain_layers",
       "explanation": {
         "ar": "أنظمة البلوكتشين مثل Bitcoin و Ethereum تستخدم التشفير بثلاث طبقات: هاشات لعدم قابلية التغيير، وتواقيع رقمية لأصالة المعاملات، وآليات توافق للاتفاق بين العقد.",
@@ -353,6 +364,7 @@
           "en": "Secrecy of the private key held by every network node."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "blockchain_consensus",
       "explanation": {
         "ar": "أمن التوافق يرتكز على الصلابة الحسابية بـ Proof-of-Work أو على الالتزامات التشفيرية بـ Proof-of-Stake.",
@@ -385,6 +397,7 @@
           "en": "That SHA-256 is too weak to secure a blockchain."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "bitcoin_overflow",
       "explanation": {
         "ar": "ثغرة overflow سنة 2010 سمحت بإنشاء مليارات العملات بسبب نقص فحوصات الأعداد الصحيحة — خلل بروتوكولي مو تشفيري — وهالشي يبيّن إن سلامة البروتوكول مهمة بقدر المكوّنات الأولية نفسها.",

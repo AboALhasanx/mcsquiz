@@ -20,6 +20,8 @@ def run():
         " localStorage.setItem('portal_quiz_hint', '1'); } catch (e) {}")
     ctx.add_init_script(common.telegram_script({'id': 424242, 'first_name': 'طيار'}))
     page = ctx.new_page()
+    # This spec is a local-cache test, not a live content/API integration test.
+    page.route('**/supabase.co/**', lambda route: route.abort())
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e).split('\n')[0]))
     try:

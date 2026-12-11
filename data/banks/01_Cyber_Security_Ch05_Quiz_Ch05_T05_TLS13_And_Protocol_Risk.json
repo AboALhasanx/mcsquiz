@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch05_T05_TLS13_And_Protocol_Risk",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "Certificates, session keys, and forward-secrecy protections."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "tls13_removes",
       "explanation": {
         "ar": "TLS 1.3 يحذف الشيفرات القديمة والضغط ومزالق إعادة التفاوض، وكل واحدة منها أنتجت هجمات حقيقية بالإصدارات السابقة.",
@@ -65,6 +67,7 @@
           "en": "Static RSA key exchange without forward-secrecy protection."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "tls13_aead",
       "explanation": {
         "ar": "يعيّر التشفير الموثّق مع البيانات المرتبطة، فالسلامة والسرية تجي من إنشاء واحد بدل ما تُركّب يدوياً.",
@@ -97,6 +100,7 @@
           "en": "Optional encryption using static long-term key exchange."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "tls13_forward_secrecy",
       "explanation": {
         "ar": "السرية التقدّمية تعني إن كشف المفتاح لاحقاً ما يقدر يفكّ جلسات سابقة، و TLS 1.3 يخليها الافتراضي مو خياراً.",
@@ -129,6 +133,7 @@
           "en": "Servers must disable HTTP/2 and HTTP/3 to preserve visibility."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "tls13_visibility_tension",
       "explanation": {
         "ar": "التشفير من الطرف للطرف هو هدف TLS 1.3، فأي سياسة فحص لازم تبرّر الرؤية اللي تحصل عليها مقابل الثقة اللي تكسرها.",
@@ -161,6 +166,7 @@
           "en": "Because it caches DNS records for the whole enterprise."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "split_tls_proxy_risk",
       "explanation": {
         "ar": "البروكسي اللي ينهي TLS يجمع النص الصريح ومفاتيح كل تدفق مفحوص بمكان واحد، فاختراقه يعطي كل شي دفعة واحدة.",
@@ -193,6 +199,7 @@
           "en": "Σ[(1−eᵢ) × pᵢ × Iᵢ] across protected protocols."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rnet_formula",
       "explanation": {
         "ar": "هو مجموع محفظة خطي على طراز ISO 27005، وكل بروتوكول يساهم بالكسر اللي تتركه الضوابط من خطره فقط.",
@@ -225,6 +232,7 @@
           "en": "Remove the protocols with the fewest controls."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rnet_prioritisation",
       "explanation": {
         "ar": "بما إن الحدود تُجمع خطياً، فأكبر تخفيض يجي من تحسين الضابط على أكبر حاصل احتمال مضروب بتأثير.",
@@ -257,6 +265,7 @@
           "en": "Enforcing BCP 38 at provider edges."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rnet_control_examples",
       "explanation": {
         "ar": "الفصل يربط DNSSEC بحد DNS، و RPKI بحد BGP، و BCP 38 بحد انعكاس UDP، وكل واحد يرفع فاعليته الخاصة.",
@@ -289,6 +298,7 @@
           "en": "Because standards expire after a fixed number of years."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "governance_deployment",
       "explanation": {
         "ar": "المعايير تُقنّن التخفيفات، بس فاعلية BCP 38 تتدرّج مع التبنّي وفائدة RPKI تتراكم مع زيادة ROAs وزيادة الأنظمة المتحقّقة.",
@@ -321,6 +331,7 @@
           "en": "It silently signs the unsigned zones on their behalf instead."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "governance_dnssec_partial",
       "explanation": {
         "ar": "التحقّق الجزئي مو كل شي أو لا شي: كل جواب موقّع يجتاز التحقّق هو جواب ما يقدر المهاجم يسمّمه، وقياسات المحلّل تتحسّن هم.",
@@ -353,6 +364,7 @@
           "en": "As an ongoing ecosystem programme, not a toggle."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "governance_ecosystem",
       "explanation": {
         "ar": "لأن الفاعلية تزيد بتبنّي الآخرين، فأمن البروتوكولات برنامج مستمر لازم يُراجع كل ما تتغيّر بقية الشبكة.",

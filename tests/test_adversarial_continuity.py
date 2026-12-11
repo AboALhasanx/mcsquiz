@@ -77,8 +77,8 @@ def run():
         # -------------------------------------------------------------
         # 2. Corrupt Saved Snapshot Resilience
         # -------------------------------------------------------------
-        saved_res = page.evaluate("""() => {
-          // Inject corrupt items alongside a healthy one into portal_saved_v1
+        saved_res = page.evaluate("""async () => {
+          // Inject corrupt items alongside a healthy one into the saved store.
           const corruptData = {
             "corrupt_null": { "origin": { "subjectId": "01_Cyber_Security", "chapterNo": 1 }, "snapshot": null },
             "corrupt_empty": { "origin": { "subjectId": "01_Cyber_Security", "chapterNo": 1 } },
@@ -92,7 +92,7 @@ def run():
               }
             }
           };
-          localStorage.setItem('portal_saved_v1', JSON.stringify(corruptData));
+          await window.PortalSavedStore.setAll(corruptData, {});
           
           let crashed = false;
           try {

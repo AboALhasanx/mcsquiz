@@ -118,18 +118,90 @@
     } catch (e) {}
   }
 
+  // the bookmarks and their removal markers are one record (js/saved_store.js)
+  function savedStore() { return window.PortalSavedStore || null; }
   function loadSaved() {
-    try { S.saved = JSON.parse(localStorage.getItem(SAVED_KEY) || '{}') || {}; }
-    catch (e) { S.saved = {}; }
+    const store = savedStore();
+    try {
+      const snap = store ? store.snapshot() : JSON.parse(localStorage.getItem(SAVED_KEY) || '{}');
+      S.saved = (snap && snap.saved) || {};
+    } catch (e) { S.saved = {}; }
     try { S.history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]') || []; }
     catch (e) { S.history = []; }
     if (!Array.isArray(S.history)) S.history = [];
   }
-  try { loadSaved(); } catch (e) {}
-  function persistSaved() {
-    try { localStorage.setItem(SAVED_KEY, JSON.stringify(S.saved)); } catch (e) {}
+  // Hydrates the atomic store before the first save can happen. Callers that
+  // can wait use savedStoreReady(); the rest read the synchronous snapshot.
+  function savedStoreReady() {
+    const store = savedStore();
+    if (!store) return Promise.resolve({ saved: S.saved, removed: savedRemovedMap() });
+    return store.load().then((state) => {
+      S.saved = state.saved || {};
+      return state;
+    });
+  }
+  let savedStorePending = savedStoreReady().catch(() => null);
+  savedStorePending.then(() => { try { loadSaved(); updateSavedBadge(); } catch (e) {} });
+
+  // One atomic step for save + removal marker; the store is the source of truth.
+  async function toggleSavedKey(key, item) {
+    const store = savedStore();
+    if (!store) return false;
+    try {
+      await savedStorePending;
+      const next = await store.toggle(key, item);
+      S.saved = JSON.parse(JSON.stringify(next.saved || {}));
+      touchData();
+      cloudPush();
+      return true;
+    } catch (e) { return false; }
+  }
+  async function removeSavedKey(key) {
+    const store = savedStore();
+    if (!store) return false;
+    try {
+      await savedStorePending;
+      const next = await store.remove(key);
+      S.saved = JSON.parse(JSON.stringify(next.saved || {}));
+      touchData();
+      cloudPush();
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function persistSaved() {
+    const store = savedStore();
+    if (!store) return false;
+    try {
+      await savedStorePending;
+      const next = typeof store.merge === 'function'
+        ? await store.merge(S.saved, savedRemovedMap())
+        : await store.setAll(S.saved, savedRemovedMap());
+      S.saved = JSON.parse(JSON.stringify(next.saved || {}));
+    } catch (e) {
+      return false;
+    }
+    S.saved = JSON.parse(JSON.stringify(S.saved || {}));
     touchData();
     cloudPush();
+    return true;
+  }
+
+  // Backup restore is an explicit replacement, unlike routine persistence and
+  // cloud reconciliation, which must preserve writes from sibling tabs.
+  async function replaceSaved(saved, removed) {
+    const store = savedStore();
+    if (!store) return false;
+    try {
+      await savedStorePending;
+      const next = await store.setAll(saved || {}, removed || {});
+      S.saved = JSON.parse(JSON.stringify(next.saved || {}));
+    } catch (e) {
+      return false;
+    }
+    touchData();
+    cloudPush();
+    return true;
   }
 
   // the moment the personal data really changed — the sync compares this with
@@ -141,9 +213,18 @@
   // a removal is a fact too: it travels as a timestamp so the other device
   // cannot bring the bookmark back on the next merge
   function savedRemovedMap() {
+    const store = savedStore();
+    if (store) { try { return store.snapshot().removed || {}; } catch (e) { return {}; } }
     try { return JSON.parse(localStorage.getItem('portal_saved_removed_v1') || '{}') || {}; } catch (e) { return {}; }
   }
   function writeSavedRemoved(m) {
+    const store = savedStore();
+    if (store) {
+      const write = typeof store.merge === 'function'
+        ? store.merge(S.saved, m || {}) : store.setAll(S.saved, m || {});
+      write.catch(() => {});
+      return;
+    }
     try { localStorage.setItem('portal_saved_removed_v1', JSON.stringify(m)); } catch (e) {}
   }
   function markSavedRemoved(key) { const m = savedRemovedMap(); m[key] = Date.now(); writeSavedRemoved(m); }
@@ -460,6 +541,25 @@
       updateAccountRow();
     } catch (e) {}
   }
+
+  // A sibling tab (including a legacy localStorage-only build) may have
+  // committed saved-question changes. Refresh this tab's view and sync marker.
+  window.addEventListener('portal-saved-store-change', (event) => {
+    const detail = event && event.detail;
+    if (!detail || !detail.saved) return;
+    S.saved = detail.saved;
+    if (detail.source === 'storage') {
+      touchData();
+      cloudPush();
+    }
+    updateSavedBadge();
+    const ui = getSavedUI();
+    if (ui) {
+      ui.updateSaveBtn();
+      const view = $('saved-view');
+      if (view && !view.classList.contains('hidden')) ui.renderSaved();
+    }
+  });
 
   // ---- hierarchy: subject -> chapter -> topic (the finest unit) ----
   const DIFF_LABELS = { 1: 'سهل', 2: 'سهل-متوسط', 3: 'متوسط', 4: 'فوق المتوسط', 5: 'صعب' };
@@ -1135,6 +1235,8 @@
         toast: toast,
         saveUI: saveUI,
         persistSaved: persistSaved,
+        toggleSavedKey: toggleSavedKey,
+        removeSavedKey: removeSavedKey,
         markSavedRemoved: markSavedRemoved,
         clearSavedRemoved: clearSavedRemoved,
         saveKeyOf: saveKeyOf,
@@ -1826,6 +1928,7 @@
         toast: toast,
         touchData: touchData,
         persistSaved: persistSaved,
+        replaceSaved: replaceSaved,
         writeSavedRemoved: writeSavedRemoved,
         updateSavedBadge: updateSavedBadge,
         updateMenuCounts: updateMenuCounts
@@ -2032,10 +2135,14 @@
         };
         saveBtn.type = 'button';
         setState();
-        saveBtn.addEventListener('click', () => {
-          if (S.saved[key]) delete S.saved[key];
-          else S.saved[key] = { origin: q.origin, snapshot: JSON.parse(JSON.stringify(q)), savedAt: Date.now() };
-          persistSaved();
+        saveBtn.addEventListener('click', async () => {
+          const previous = S.saved[key];
+          const item = { origin: q.origin, snapshot: JSON.parse(JSON.stringify(q)), savedAt: Date.now() };
+          if (await toggleSavedKey(key, item) === false) {
+            if (previous) S.saved[key] = previous; else delete S.saved[key];
+            toast('تعذّر حفظ التغيير على الجهاز.', 'error');
+            return;
+          }
           updateSavedBadge();
           setState();
           toast(S.saved[key] ? 'تم حفظ السؤال' : 'أُزيل من المحفوظة', S.saved[key] ? 'success' : 'info');
@@ -2918,7 +3025,10 @@
       updateAccountRow();
       // a fresh identity must not read the previous board cache
       S.leagueRows = null; S.leagueMe = null; S.leagueStamp = 0;
-      try { await C.pullOrPush(); } catch (e) { dbg('sync failed:', (e && e.message) || e); }
+      try { await C.pullOrPush(); } catch (e) {
+        dbg('sync failed:', (e && e.message) || e);
+        toast(C.syncErrorMessage ? C.syncErrorMessage(e) : 'تعذرت مزامنة بيانات الحساب.', 'error');
+      }
       try { if (window.PortalLeague) await window.PortalLeague.syncWeek(); } catch (e) { dbg('league sync failed:', (e && e.message) || e); }
       renderLeague();
       try { loadSaved(); } catch (e) {}
@@ -2992,7 +3102,10 @@
           S.leagueRows = null; S.leagueMe = null; S.leagueStamp = 0;
           try { loadSaved(); } catch (e) {}
           let sync = { action: '' };
-          try { sync = await C.pullOrPush(); } catch (e) { dbg('sync failed:', (e && e.message) || e); }
+           try { sync = await C.pullOrPush(); } catch (e) {
+             dbg('sync failed:', (e && e.message) || e);
+             toast(C.syncErrorMessage ? C.syncErrorMessage(e) : 'تعذرت مزامنة بيانات الحساب.', 'error');
+           }
           // the merge just replaced the local copy: re-read it before any screen
           // renders, otherwise the new device shows stale/empty stats until a reload
           try { loadSaved(); } catch (e) {}
@@ -3165,7 +3278,7 @@
       else if (r && r.action === 'downloaded') toast('تمت المزامنة من حساب تليجرام ✓');
     } catch (e) {
       try { if (L) L.warn('tg', 'sync failed: ' + ((e && e.message) || e)); } catch (e2) {}
-      toast('تعذرت المزامنة الأولى — سيُحاوَل تلقائياً');
+      toast(C.syncErrorMessage ? C.syncErrorMessage(e) : 'تعذرت المزامنة الأولى — سيُحاوَل تلقائياً');
     }
   }
   // ---------------- weekly league (delegated to js/league_ui.js) ----------------
@@ -3401,10 +3514,25 @@
       const C = cloud();
       const linkable = C && C.account && C.account();
       if (!confirm('تسجيل الخروج؟\n\n• المزامنة تتوقف على هذا الجهاز\n• محفوظاتك وسجلك تنمسح من هذا الجهاز — وتبقى بحسابك\n• رمزك ينمسح، فتحتاجه لتسجيل الدخول مرة ثانية')) return;
+      if (linkable && C.pinOnDevice && !C.pinOnDevice() && C.needsSync && C.needsSync()) {
+        toast('أدخل رمز الدخول لمزامنة التغييرات قبل تسجيل الخروج.', 'error');
+        return;
+      }
       if (linkable && C.pinOnDevice && C.pinOnDevice()) {
         if (navigator.onLine) {
           // last chance to keep what this device added while it was offline
-          try { await C.pullOrPush(); } catch (e) { dbg('logout sync failed:', (e && e.message) || e); }
+          try {
+            const result = await C.pullOrPush();
+            if ((result && (result.action === 'needs-pin' || result.action === 'local-only')) ||
+                (C.needsSync && C.needsSync())) {
+              toast('لم تكتمل المزامنة؛ بقيت بياناتك على الجهاز.', 'error');
+              return;
+            }
+          } catch (e) {
+            dbg('logout sync failed:', (e && e.message) || e);
+            toast('تعذرت المزامنة؛ بقيت بياناتك على الجهاز.', 'error');
+            return;
+          }
         } else if (!confirm('ماكو إنترنت — أي شي أضفته وما انزام راح ينمسح. تكمل؟')) {
           return;
         }
@@ -3457,7 +3585,7 @@
         const msg = String((e && e.message) || '');
         if (msg.indexOf('too_many_attempts') >= 0) toast('محاولات كثيرة — حاول بعد قليل', 'error');
         else if (msg.indexOf('bad_pin') >= 0) toast('الرمز غير صحيح', 'error');
-        else toast('تعذر التفعيل — تحقق من الاتصال', 'error');
+        else toast(C.syncErrorMessage ? C.syncErrorMessage(e) : 'تعذر التفعيل — تحقق من الاتصال', 'error');
       }
     });
     bindClick('account-sync-now', async () => {
@@ -3474,7 +3602,7 @@
         updateSavedBadge(); updateMenuCounts();
         if (r && r.action === 'needs-pin') toast('بياناتك محمية — أدخل رمز الدخول على هذا الجهاز لتفعيل المزامنة', 'info');
         else toast('تمت المزامنة', 'success');
-      } catch (e) { toast('تعذر المزامنة', 'error'); }
+      } catch (e) { toast(C.syncErrorMessage ? C.syncErrorMessage(e) : 'تعذر المزامنة', 'error'); }
     });
     bindClick('account-export-flags', () => {
       if (window.PortalAdminFlags) {
@@ -3830,7 +3958,7 @@ const weekBar = $('league-week-bar');
 
   // ---------------- boot ----------------
   // ---------------- version guard: never run a stale shell ----------------
-  const SHELL_VERSION = '1.13.2';
+  const SHELL_VERSION = '1.13.3';
   async function guardShell() {
     try {
       const marker = localStorage.getItem('portal_shell_version');

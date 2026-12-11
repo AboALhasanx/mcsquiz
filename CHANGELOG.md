@@ -5,6 +5,12 @@ versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.13.3] — 2026-12-12
+
+### Changed
+- fix: harden encrypted sync and atomic saved-question persistence; refresh offline banks
+
+
 ## [1.13.2] — 2026-11-16
 
 ### Changed

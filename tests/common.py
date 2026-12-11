@@ -7,6 +7,7 @@ local URL so they can also be pointed at production (`PORTAL_BASE_URL`).
 import os
 import sys
 import json
+import re
 
 from playwright.sync_api import sync_playwright
 
@@ -15,6 +16,7 @@ _THORIUM = r'C:\Users\gokoq\AppData\Local\Thorium\Application\thorium.exe'
 _DEFAULT_EXE = _PW_CR if os.path.exists(_PW_CR) else _THORIUM
 EXE = os.environ.get('PORTAL_CHROMIUM', _DEFAULT_EXE)
 BASE = os.environ.get('PORTAL_BASE_URL', 'http://127.0.0.1:8081')
+SUPABASE_HOST_RE = re.compile(r'^https?://[^/]+\.supabase\.co(?:/|$)', re.I)
 # the app exposes its state object only in debug mode; specs drive it there
 APP = BASE + ('&' if '?' in BASE else '?') + 'debug=1'
 VP = {'width': 390, 'height': 844}
@@ -92,11 +94,13 @@ def new_page(pw, tour_done=True, telegram=None, add_init=None):
     # (wrapping it in "() => {...}" would only define a function, never call it).
     ctx.add_init_script(
         "try { " + done_line + " localStorage.setItem('portal_quiz_hint', '1'); } catch (e) {}")
-    if BASE.startswith(('http://127.0.0.1:', 'http://localhost:')):
-        # Local UI specs exercise the bundled bank mirror. Letting every fresh
-        # browser page fetch the public manifest would fan out into hundreds
-        # of remote bank RPCs and make unrelated UI tests rate-limit/flap.
-        # The live portal path is verified separately against production.
+    if os.environ.get('PORTAL_ALLOW_PRODUCTION_MUTATIONS') != '1':
+        # Keep browser specs isolated from the shared Supabase project by default.
+        # Account/security integration specs require an explicit opt-in.
+        ctx.route(SUPABASE_HOST_RE, lambda route: route.abort())
+    elif BASE.startswith(('http://127.0.0.1:', 'http://localhost:')):
+        # Even in an explicitly enabled integration run, local UI specs use
+        # the bundled bank mirror instead of fanning out remote content RPCs.
         ctx.route('**/rest/v1/rpc/content_manifest', lambda route: route.abort())
     if telegram is not None:
         ctx.add_init_script(telegram_script(telegram))

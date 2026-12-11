@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from playwright.sync_api import sync_playwright
-from common import EXE
+from common import EXE, SUPABASE_HOST_RE
 
 base = os.environ.get('PORTAL_BASE_URL', 'http://127.0.0.1:18081')
 
@@ -13,7 +13,7 @@ with sync_playwright() as p:
     context = browser.new_context(viewport={'width': 402, 'height': 850}, service_workers='block')
     page = context.new_page()
     page.add_init_script("localStorage.setItem('portal_tour_done', '1')")
-    page.route('**/supabase.co/**', lambda route: route.abort())
+    page.route(SUPABASE_HOST_RE, lambda route: route.abort())
     page.goto(base, wait_until='domcontentloaded')
     page.wait_for_selector('#btn-menu-catalog', timeout=30000)
 

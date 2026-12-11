@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch04_T01_Classical_Ciphers_And_Unicity",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "Mechanical complexity → operational cryptanalysis."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "crypto_three_transitions",
       "explanation": {
         "ar": "الانتقالات الثلاثة هي: السرية الكلاسيكية ← التحليل الإحصائي، والتعقيد الميكانيكي ← التحليل التشغيلي، والصعوبة الرياضية ← التحليل الحسابي.",
@@ -65,6 +67,7 @@
           "en": "Mathematics and user count alone determine security."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "crypto_security_formula",
       "explanation": {
         "ar": "الشيفرة تكون سليمة رياضياً ومع ذلك تفشل بتنفيذ خاطئ أو زلة إجرائية، ولهذا العوامل الثلاثة تتضارب لا تتجمع.",
@@ -97,6 +100,7 @@
           "en": "It is replaced with (x + k) mod 26, where k is the shift."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "caesar_equation",
       "explanation": {
         "ar": "التشفير يزيح الحرف إلى الأمام k موضعاً modulo 26، وفكّ التشفير يعكس ذلك بـ (x − k) mod 26.",
@@ -129,6 +133,7 @@
           "en": "256 keys."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "caesar_keyspace",
       "explanation": {
         "ar": "الإزاحة صفر تترك النص كما هو، لذا 25 فقط من الـ 26 إزاحة الممكنة تُعدّ مفاتيح غير تافهة.",
@@ -161,6 +166,7 @@
           "en": "Only vowel frequencies change; consonant frequencies stay fixed."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "caesar_statistics_leak",
       "explanation": {
         "ar": "كل حرف يحتفظ بتكراره النسبي ويُنقل فقط على الأبجدية، فنمط تكرار النص المشفّر يطابق نمط لغة معروفة متى ما طُبّقت الإزاحة الصحيحة.",
@@ -193,6 +199,7 @@
           "en": "Any cipher becomes safe once the message is short enough."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "caesar_fatal_lesson",
       "explanation": {
         "ar": "أي مخطط يفشل في إخفاء إحصاءات النص الأصلي يصير هشّاً بمجرد أن يجمع الخصم نصاً مشفّراً كافياً، أيّاً كانت اللغة.",
@@ -225,6 +232,7 @@
           "en": "It reverses the alphabet once for each keyword letter."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "vigenere_mechanism",
       "explanation": {
         "ar": "مع الكلمة المفتاحية KEY تسير الإزاحات 10، 4، 24، 10، 4، 24 وهكذا، فلا يبقى توزيع تكرار واحد واصفاً للنص كله.",
@@ -257,6 +265,7 @@
           "en": "Single-letter frequency analysis."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "vigenere_kasiski",
       "explanation": {
         "ar": "فحص كاسيسكي يلاحظ المقاطع المكرّرة التي يكون الفاصل بينها عادةً مضاعفاً لطول المفتاح.",
@@ -289,6 +298,7 @@
           "en": "The fixed-output pigeonhole principle."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "vigenere_friedman",
       "explanation": {
         "ar": "مؤشّر التطابق يقيس مدى تفاوت توزيع الحروف، وهذا التفاوت يشير إلى دورة المفتاح المتكرّر.",
@@ -321,6 +331,7 @@
           "en": "Independent Caesar ciphers by key position."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "vigenere_reduces_to_caesar",
       "explanation": {
         "ar": "معرفة الدورة تقسّم النص المشفّر إلى أعمدة، وكل عمود مسألة قيصر عادية تُحلّ بتحليل التكرار.",
@@ -353,6 +364,7 @@
           "en": "No; it has no key and is neither symmetric nor asymmetric."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "vigenere_symmetric_trap",
       "explanation": {
         "ar": "المعيار هو هل مفتاح التشفير يساوي مفتاح فكّ التشفير، لا عدد حروف المفتاح. قيصر وفيجينير كلاهما يستخدم نفس المفتاح بالاتجاهين.",
@@ -385,6 +397,7 @@
           "en": "U is approximately the key entropy H (K) divided by the redundancy D."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "unicity_equation",
       "explanation": {
         "ar": "U ≈ H(K)/D تقدّر عدد الأحرف التي يحتاجها المهاجم وسطياً لتحديد مفتاح وحيد.",
@@ -417,6 +430,7 @@
           "en": "The number of distinct keys in the keyspace."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "unicity_d_redundancy_trap",
       "explanation": {
         "ar": "حشو الإنجليزية يقارب 1 إلى 1.5 بت للحرف؛ وتسمية D بالمسافة خطأ في التسمية، مع أن حساب المثال ما زال صحيحاً.",
@@ -449,6 +463,7 @@
           "en": "About 26 characters."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "unicity_worked_example",
       "explanation": {
         "ar": "اللوغاريتم الثنائي لـ 26! يقارب 88 بت، فـ U ≈ 88 / 1.5 ≈ 59 حرفاً.",
@@ -481,6 +496,7 @@
           "en": "The cipher remains secure for messages shorter than 59 words."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "unicity_result_meaning",
       "explanation": {
         "ar": "الرقم محسوب بالأحرف لا بالكلمات، ولا يحتاج حاسوباً أبداً — الإحصاء وحده يحدّد المفتاح متى ما تجاوز النص المشفّر قيمة U.",

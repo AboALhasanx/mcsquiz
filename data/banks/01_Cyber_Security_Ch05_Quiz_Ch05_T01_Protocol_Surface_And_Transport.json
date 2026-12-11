@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch05_T01_Protocol_Surface_And_Transport",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "Moving, resolving, routing and timing network traffic."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "proto_scope_four_functions",
       "explanation": {
         "ar": "الفصل يؤطّر خطر البروتوكولات حول ما تفعله الحزم فعلاً: تُنقل، وتُحلّل أسماؤها، وتُوجّه بين الشبكات، ويُزامن وقتها — وكل واحدة من هذي الوظائف سطح هجوم.",
@@ -65,6 +67,7 @@
           "en": "That all hosts share one administrative domain."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "stack_not_adversarial",
       "explanation": {
         "ar": "كثير بروتوكولات نزلت بحماية تشفيرية ضئيلة أو معدومة، ومعها ثقة ضمنية بالأطراف أو الوسطاء — افتراض ما يصح ببيئة معادية.",
@@ -97,6 +100,7 @@
           "en": "BGPsec validates the origin; RPKI validates the path."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "retrofit_map_routing",
       "explanation": {
         "ar": "RPKI (RFC 6480) يجيب: هل هذي AS مخوّلة تعلن هذا البادئة؟ و BGPsec (RFC 8205) يجيب: هل المسار المعلن نفسه صحيح؟",
@@ -129,6 +133,7 @@
           "en": "DNSSEC, specified in RFC 6480 and RFC 8205."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "retrofit_map_ipv6",
       "explanation": {
         "ar": "RA-Guard (RFC 6105/7113) يحجب إعلانات الموجّه المزيّفة عند المبدّل، بينما SEND يؤمّن Neighbor Discovery نفسه؛ و RFCs الـ DNS والتوجيه تنتمي لترقيعات ثانية.",
@@ -161,6 +166,7 @@
           "en": "The routing table entries of the upstream router."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "syn_flood_mechanism",
       "explanation": {
         "ar": "الخصم يجبر السيرفر على الاحتفاظ باتصالات نصف مفتوحة واستنزاف موارد الـ backlog، فيُحجب الخدمة عن العملاء الشرعيين.",
@@ -193,6 +199,7 @@
           "en": "They remove the need for a three-way handshake."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "syn_cookie_effect",
       "explanation": {
         "ar": "SYN cookies فعلياً تزيد معدّل الخدمة وتقلّل الضغط على الـ backlog، لأنه ما تُخزَّن حالة لحد ما يوصل الـ ACK.",
@@ -225,6 +232,7 @@
           "en": "Ingress filtering blocks spoofed sources upstream."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "bcp38_effect",
       "explanation": {
         "ar": "BCP 38 (RFC 2827) تقلّل معدّل الوصول بترشيح المصادر المزيّفة بالمنبع، فحزم SYN العدائية ما توصل أصلًا لـ backlog الضحية.",
@@ -257,6 +265,7 @@
           "en": "The probability of dropping a legitimate SYN."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "erlang_blocking_meaning",
       "explanation": {
         "ar": "هو احتمال إسقاط SYN شرعية لأن الطابور ممتلئ، وهذا بالضبط تأثير حجب الخدمة اللي يريده المهاجم.",
@@ -289,6 +298,7 @@
           "en": "Because it encrypts the payload but not the header."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "udp_stateless_risk",
       "explanation": {
         "ar": "بسبب غياب المصافحة، لا يتحقق UDP من ملكية عنوان الإرسال؛ لذلك قد تتلقى الضحية ردوداً لم تطلبها.",
@@ -321,6 +331,7 @@
           "en": "Reflector count multiplied by the request rate."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "amplification_factor",
       "explanation": {
         "ar": "هي نسبة بايتات الرد إلى بايتات الطلب، وعرض النطاق الكلي الواصل للضحية يقارب هذا العامل مضروباً بمجموع المعدلات عبر كل المُنعكسات.",
@@ -353,6 +364,7 @@
           "en": "DNSSEC runs during DNS resolution over UDP."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "quic_integration",
       "explanation": {
         "ar": "QUIC يدمج TLS 1.3 داخل طبقة النقل نفسها ويشتغل فوق UDP، فالتشفير صار افتراضياً مو طبقة اختيارية.",
@@ -385,6 +397,7 @@
           "en": "It removes certificate needs but exposes session keys."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "quic_tradeoff",
       "explanation": {
         "ar": "QUIC يسدّ أصنافاً كبيرة من المراقبة السلبية والحقن ويحسّن الأداء، بس ينقل تعقيداً أكبر — وبالتالي مسؤولية أمنية أكبر — إلى مكدّسات مساحة المستخدم وتفاعلات الوسطاء.",

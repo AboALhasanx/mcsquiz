@@ -78,16 +78,24 @@ adb forward tcp:9222 localabstract:chrome_devtools_remote
 node tools/audit_runtime.js
 ```
 
-### 3. `tests/run_all.py` — the behaviour suite (139 checks)
+### 3. `tests/run_all.py` — the behaviour suite
 
-Ten specs: banks, accounts, catalogue, quiz, league, share, tour, offline, a11y, **security**. They run
-against a locally served copy (their own server on `:8081`) or against production with
-`PORTAL_BASE_URL`. The tablet sweeps (`sync_cross_device.py`, `tablet_sweep.js`,
+The runner executes the specs listed in `tests/run_all.py`. Without
+`PORTAL_BASE_URL`, it starts `tests/gzip_server.py`; otherwise it uses the
+explicitly supplied base URL. For a local run that must not write production
+data, skip the live account, PIN-change, and security integration specs with
+`PORTAL_SKIP_SPECS=test_accounts.py,test_pin_change.py,test_security.py`.
+The tablet sweeps (`sync_cross_device.py`, `tablet_sweep.js`,
 `tablet_offline_sweep.js`) live in the vault under `90_Shared_Toolbox/tools/qa/`.
 
-`tests/test_security.py` (18 checks) covers what the app promises about the data:
-the PIN is rate limited, the stored payload is an encrypted envelope, the personal rows are
-scoped to the claimed account, and deleting an account removes everything it owned.
+`tests/test_security.py` covers rate limiting, encrypted personal payloads,
+row scoping, and account deletion. It requires the explicit
+`PORTAL_ALLOW_PRODUCTION_MUTATIONS=1` opt-in because it calls live RPCs directly.
+
+The local suite uses `tests/gzip_server.py` for text assets. The cold-start 3.5 MB
+budget measures gzip-encoded `PerformanceResourceTiming.transferSize`; stock
+`python -m http.server` serves identity bodies and is not a comparable wire-size
+measurement. The threshold itself remains unchanged.
 
 ### 4. `db/*.sql` — the database as code
 

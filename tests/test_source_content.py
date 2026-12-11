@@ -64,6 +64,7 @@ def run(vault):
     try:
         ctx=browser.new_context(viewport={'width':402,'height':874},service_workers='block')
         ctx.add_init_script("localStorage.setItem('portal_tour_done','1');localStorage.setItem('portal_quiz_hint','1');")
+        ctx.route(common.SUPABASE_HOST_RE,lambda r:r.abort())
         ctx.route('**/rest/v1/rpc/**',lambda r:r.abort())
         ctx.route('**/data/index.json*',lambda r:r.fulfill(json=manifest))
         def source_route(payload):

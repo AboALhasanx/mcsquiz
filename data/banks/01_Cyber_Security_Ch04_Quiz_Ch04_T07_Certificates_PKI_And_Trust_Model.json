@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch04_T07_Certificates_PKI_And_Trust_Model",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "A public key to a symmetric key created for one session."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "cert_definition",
       "explanation": {
         "ar": "الشهادة الرقمية وثيقة إلكترونية تربط مفتاحاً عاماً بهوية كيان ما.",
@@ -65,6 +67,7 @@
           "en": "The identity and identifying details of the certificate subject."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "cert_x509_fields",
       "explanation": {
         "ar": "شهادة X.509 تحتوي على صاحب الشهادة، والمفتاح العام، وجهة الإصدار، وفترة الصلاحية، وتوقيع جهة الإصدار — وما تحتوي أبداً على النص الصريح للرسالة الموقّعة.",
@@ -97,6 +100,7 @@
           "en": "The issuing authority signs the certificate using its own private key."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "cert_issuer_signature_role",
       "explanation": {
         "ar": "توقيع جهة الإصدار هو الحقل اللي يحوّل قائمة الادعاءات إلى وثيقة موثوقة، لأنه ما يقدر ينتجه إلا الـ CA المُصدِرة.",
@@ -129,6 +133,7 @@
           "en": "Web browsers store certificate records for their users and devices."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ca_definition_examples",
       "explanation": {
         "ar": "الـ CA منظّمة موثوقة تتحقّق من الهويات وتُصدر الشهادات، والفصل يذكر DigiCert و Let's Encrypt و GlobalSign كأمثلة.",
@@ -161,6 +166,7 @@
           "en": "Because the internet service provider re-encrypts the certificate."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "browser_trust_model",
       "explanation": {
         "ar": "المتصفحات وأنظمة التشغيل تثق بالشهادات الموقّعة من جهات إصدار معترف بها، والتحقّق يعني فحص سلسلة الشهادات مقابل تلك الجذور الموثوقة.",
@@ -193,6 +199,7 @@
           "en": "Validation checks the certificate chain against trusted root records."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "pki_three_operations",
       "explanation": {
         "ar": "الـ PKI تُدير الشهادات عبر ثلاث عمليات: الإصدار، والتحقّق، والإبطال، مدعومة بالسياسات والتقنيات والعمليات.",
@@ -225,6 +232,7 @@
           "en": "The browser removes an expired certificate from its trust store."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "pki_issuance",
       "explanation": {
         "ar": "الإصدار هي العملية اللي تتحقّق فيها الـ CA من الهوية المزعومة وبعدها توقّع الشهادة بمفتاحها الخاص.",
@@ -257,6 +265,7 @@
           "en": "CRL, because it is the only certificate mechanism that works offline."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "crl_vs_ocsp",
       "explanation": {
         "ar": "الآليتان هدفهما واحد — منع قبول شهادة مبطلة — بس الـ CRL قائمة يسحبها العميل، و OCSP استعلام مباشر عن شهادة واحدة.",
@@ -289,6 +298,7 @@
           "en": "VPNs and secure email authenticate users, servers and connected devices."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "cert_usecases",
       "explanation": {
         "ar": "الفصل يذكر ثلاث حالات استخدام: HTTPS (TLS/SSL)، وتوقيع الشيفرة، وشبكات VPN مع البريد الآمن — الشهادات تُصادِق على الأطراف قبل أن تكمل أي واحدة منها.",
@@ -321,6 +331,7 @@
           "en": "Attackers may issue fraudulent certificates that browsers still accept."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "weakness_ca_compromise",
       "explanation": {
         "ar": "لو اختُرقت جهة إصدار، يقدر المهاجمون يصدرون شهادات مزيّفة تجتاز التحقّق — واختراق DigiNotar سنة 2011 هو مثال الفصل.",
@@ -353,6 +364,7 @@
           "en": "A revoked certificate causes a service outage if it is not re-signed."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "weakness_expired_certs",
       "explanation": {
         "ar": "الشهادات المنتهية تسبّب انقطاعات بالخدمة إذا ما تُجدَّد، مثل ما صار مع Microsoft Teams سنة 2020.",
@@ -385,6 +397,7 @@
           "en": "A Dutch CA was compromised; fake certificates enabled Gmail MITM attacks."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "diginotar_case",
       "explanation": {
         "ar": "DigiNotar كانت جهة إصدار هولندية اختُرقت سنة 2011، والشهادات المزيّفة اللي أصدرتها استُخدمت بهجمات وسيط على Gmail.",

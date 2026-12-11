@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "البحث في الأحياء المتغيرة",
+    "en": "Variable neighbourhood search"
+  },
+  "quiz_id": "Quiz_Ch03_T07_Variable_Neighborhood_Search",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ما مدخل البحث في الأحياء المتغيرة؟",
+        "en": "What does variable neighbourhood search take as its input?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "بنية واحدة من الجوار",
+          "en": "One single neighbourhood structure"
+        },
+        {
+          "ar": "مجموعتان من بنى الجوار",
+          "en": "Two families of neighbourhoods"
+        },
+        {
+          "ar": "جدول تبريد وقائمة منع",
+          "en": "A cooling schedule and a list"
+        },
+        {
+          "ar": "مجتمع من الحلول وعتبته",
+          "en": "A population and a threshold"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_input",
+      "explanation": {
+        "ar": "يُعطى الإجراء عائلتين من بنى الجوار، واحدة مفهرسة للتشويش وأخرى للبحث المحلي. أما بنية واحدة وجدول التبريد والمجتمع فليست ما يطلبه.",
+        "en": "The procedure is given two families of neighbourhood structures, one indexed for shaking and one for the local search. A single structure, a cooling schedule and a population are not what it asks for."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "فيمَ تُستخدم عائلتا الجوار؟",
+        "en": "What are the two neighbourhood families used for?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "واحدة للذاكرة وأخرى للنسيان",
+          "en": "One for memory, one for forgetting"
+        },
+        {
+          "ar": "واحدة للتبريد وأخرى للتسخين",
+          "en": "One for cooling, one for heating"
+        },
+        {
+          "ar": "واحدة للجزاء وأخرى للكلف",
+          "en": "One for penalties, one for costs"
+        },
+        {
+          "ar": "واحدة للتشويش وأخرى للهبوط",
+          "en": "One for shaking, one for descent"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_two_sets",
+      "explanation": {
+        "ar": "تُفهرس العائلة الأولى بعداد التشويش والثانية بعداد الهبوط، فتشوّش الطريقة في بنية وتهبط في أخرى. أما الذاكرة والحرارة والجزاءات فلا دور لها إطلاقاً.",
+        "en": "The first family is indexed by the shaking counter and the second by the descent counter, so the method shakes in one structure and descends in another. Memory, temperature and penalties are not involved at all."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ماذا تفعل خطوة التشويش؟",
+        "en": "What does the shaking step do?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تسحب حلاً عشوائياً من جوار",
+          "en": "Picks a random solution from a neighbourhood"
+        },
+        {
+          "ar": "تسحب أفضل حل من الفضاء كله",
+          "en": "Picks the best solution from the whole space"
+        },
+        {
+          "ar": "تطبق جزاء على سمة واحدة",
+          "en": "Applies a penalty to a single feature"
+        },
+        {
+          "ar": "تفرغ قائمة المنع تماماً",
+          "en": "Empties the whole tabu list completely"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_shaking",
+      "explanation": {
+        "ar": "يسحب التشويش حلاً عشوائياً من الجوار رقم k للحل الحالي، فالدفعة عشوائية لا جشعة. أما أخذ أفضل نقطة في الفضاء كله فخطوة استنفادية لا تشويش.",
+        "en": "Shaking draws a random solution from the k-th neighbourhood of the current one, so the kick is random rather than greedy. Taking the best point of the whole space would be an exhaustive step, not a shake."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "أي بحث محلي يلي خطوة التشويش؟",
+        "en": "Which local search follows the shaking step?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تشغيل تلدين محاكى كامل",
+          "en": "A full simulated annealing run"
+        },
+        {
+          "ar": "بحث ممنوع بالقائمة",
+          "en": "A tabu search over the list"
+        },
+        {
+          "ar": "هبوط عبر الأحياء كلها",
+          "en": "A descent over neighbourhoods"
+        },
+        {
+          "ar": "تمهيد لبيانات الحالة",
+          "en": "A smoothing of the instance"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_vnd",
+      "explanation": {
+        "ar": "يُحسّن الحل المشوّش بهبوط يمر على العائلة الثانية من الأحياء، ولهذا توصف الطريقة بأنها تشويش يتبعه هبوط متغير. أما الثلاثة الأخرى فخوارزميات منفصلة.",
+        "en": "The shaken solution is improved by a descent that walks the second family of neighbourhoods, which is why the method is described as shaking followed by a variable descent. The other three are separate algorithms."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "ماذا يحدث عند ظهور جار أفضل في الجوار رقم l؟",
+        "en": "What happens when a better neighbour appears in the l-th neighbourhood?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "ينتقل الهبوط إلى الجوار الأخير",
+          "en": "The descent skips to the last neighbourhood"
+        },
+        {
+          "ar": "يخرج البحث من الحلقة نهائياً",
+          "en": "The search leaves the loop for good"
+        },
+        {
+          "ar": "يعود الهبوط إلى الجوار الأول",
+          "en": "The descent goes back to the first one"
+        },
+        {
+          "ar": "يُجمّد عداد الجوار كما هو",
+          "en": "The neighbourhood counter is frozen"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_improve",
+      "explanation": {
+        "ar": "يُعتمد الجار المحسّن ويُعاد ضبط العداد الداخلي إلى الجوار الأول، فيبدأ الهبوط مسحه دائماً من أرخص بنية. أما التقدم للأمام فيترك البنى الأولى دون فحص.",
+        "en": "An improving neighbour is adopted and the inner counter is reset to the first neighbourhood, so the descent always restarts its sweep from the cheapest structure. Skipping forward would leave the early structures untested."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "ماذا يحدث عندما لا يظهر جار أفضل؟",
+        "en": "What happens when no better neighbour appears?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يُجرّب الجوار التالي فوراً",
+          "en": "The next neighbourhood is tried"
+        },
+        {
+          "ar": "يُعاد الجوار نفسه مرة أخرى",
+          "en": "The same neighbourhood is repeated"
+        },
+        {
+          "ar": "يتوقف التشغيل في الحال",
+          "en": "The run is stopped at once"
+        },
+        {
+          "ar": "يُعاد الحل إلى نقطة البداية",
+          "en": "The solution is reset to the start"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_no_improve",
+      "explanation": {
+        "ar": "بلا تحسن ينتقل العداد ببساطة إلى الجوار التالي، فتتسع البنية التي يُبحث فيها. ولا يتوقف التشغيل ولا يُعاد الحل عند تلك النقطة.",
+        "en": "Without an improvement the counter simply moves to the next neighbourhood, which widens the structure being searched. The run is not stopped and the solution is not reset at that point."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "متى ينتقل البحث إلى الأمثل المحلي الجديد؟",
+        "en": "When does the search move to the new local optimum?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عندما يبلغ العداد نهايته",
+          "en": "When the inner counter reaches its end"
+        },
+        {
+          "ar": "حين يتفوق الأمثل على الحالي",
+          "en": "When the optimum beats the current one"
+        },
+        {
+          "ar": "عندما يعاد التشويش مرة أخرى",
+          "en": "When the shaking step is repeated"
+        },
+        {
+          "ar": "عندما تفرغ مجموعة الجوار",
+          "en": "When the neighbourhood set is empty"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_move",
+      "explanation": {
+        "ar": "تُنفذ النقلة فقط إذا كان الأمثل المحلي الذي بلغه أفضل من الحل الحالي، فتُهمل نتيجة الهبوط الأسوأ. ويقع ذلك الاختبار بعد انتهاء الحلقة الداخلية لا داخلها.",
+        "en": "The move is taken only if the local optimum reached is better than the current solution, so a worse descent result is discarded. That test sits after the inner loop has finished, not inside it."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "بعد نقلة ناجحة، من أين يستمر البحث؟",
+        "en": "After a successful move, where does the search continue?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "من آخر جوار جُرّب",
+          "en": "From the last neighbourhood tried"
+        },
+        {
+          "ar": "من جوار مختار عشوائياً",
+          "en": "From a random neighbourhood"
+        },
+        {
+          "ar": "من الجوار الذي فشل",
+          "en": "From the neighbourhood that failed"
+        },
+        {
+          "ar": "من الجوار الأول ثانية",
+          "en": "From the first neighbourhood again"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_reset",
+      "explanation": {
+        "ar": "تعيد النقلة الناجحة البحث إلى الجوار الأول، فكل تحسن مقبول يتبعه المسح الرخيص نفسه. أما الاستمرار من الفهرس الأخير فيتخطى البنى الصغيرة.",
+        "en": "A successful move sends the search back to the first neighbourhood, so every accepted improvement is followed by the same cheap sweep. Continuing from the last index would skip the small structures."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ما الذي ينهي الحلقة الخارجية للطريقة؟",
+        "en": "What ends the outer loop of the method?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "بلوغ عداد التشويش الواحد",
+          "en": "The shaking counter hits one"
+        },
+        {
+          "ar": "تحقق معايير التوقف كلها",
+          "en": "The stopping criteria being met"
+        },
+        {
+          "ar": "بدء عداد الهبوط من جديد",
+          "en": "The descent counter starting over"
+        },
+        {
+          "ar": "العثور على أول تحسن",
+          "en": "The first improvement being found"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_stop",
+      "explanation": {
+        "ar": "تستمر الحلقة الخارجية حتى تتحقق معايير التوقف، والعدادات داخلها مجرد تنظيم. أما إعادة ضبط عداد أو أول تحسن فلا ينهي التشغيل.",
+        "en": "The outer loop runs until the stopping criteria hold, and the counters inside it are only bookkeeping. A reset counter or a first improvement never terminates the run."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "ماذا يعيد البحث في الأحياء المتغيرة؟",
+        "en": "What does variable neighbourhood search return?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "أفضل حل تم إيجاده",
+          "en": "The best solution found"
+        },
+        {
+          "ar": "آخر حل تم تشويشه",
+          "en": "The last shaken solution"
+        },
+        {
+          "ar": "أول أمثل محلي بلغه",
+          "en": "The first local optimum"
+        },
+        {
+          "ar": "مجموعة الجوار كلها",
+          "en": "The whole neighbourhood set"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_output",
+      "explanation": {
+        "ar": "المخرج هو أفضل حل وُجد في التشغيل كله، وقد يكون أفضل من آخر حل كان البحث يحمله. أما النقاط المشوّشة والأمثلات الوسيطة فلا تُعلن.",
+        "en": "The output is the best solution found over the whole run, which may be better than the last solution the search was holding. Shaken points and intermediate optima are not reported."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "لماذا تُغيّر بنية الجوار أثناء البحث؟",
+        "en": "Why vary the neighbourhood structure during the search?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "لأن دالة الهدف تتغير",
+          "en": "Because the objective keeps changing"
+        },
+        {
+          "ar": "لأن بيانات الحالة تتزايد",
+          "en": "Because the instance keeps growing"
+        },
+        {
+          "ar": "لأن بنية واحدة قد تحبس",
+          "en": "Because one structure may trap it"
+        },
+        {
+          "ar": "لأن القائمة تظل تمتلئ",
+          "en": "Because the list keeps filling up"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_purpose",
+      "explanation": {
+        "ar": "قد تترك بنية واحدة الهبوط عالقاً عند نقطة مثلى بالنسبة إليها وحدها، فتغييرها يفتح نقلات لم ترها الأولى. أما دالة الهدف وبيانات الحالة فتبقيان ثابتتين طوال التشغيل.",
+        "en": "A single structure can leave the descent stuck at a point that is optimal only for that structure, so changing it opens moves the first one could not see. The objective and the instance stay fixed throughout."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "على ماذا يمتد عداد التشويش؟",
+        "en": "What does the shaking counter range over?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "أحياء الهبوط بالترتيب",
+          "en": "The descent neighbourhoods in turn"
+        },
+        {
+          "ar": "تكرارات البحث المحلي",
+          "en": "The iterations of the local search"
+        },
+        {
+          "ar": "مدخلات القائمة الممنوعة",
+          "en": "The entries of the tabu list"
+        },
+        {
+          "ar": "أحياء التشويش بالترتيب",
+          "en": "The shaking neighbourhoods in turn"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vns_kmax",
+      "explanation": {
+        "ar": "يمر العداد الخارجي على عائلة التشويش من أول بنية إلى آخرها، ويمر عداد الهبوط على العائلة الثانية باستقلال. والعدادان ليسا الفهرس نفسه أبداً.",
+        "en": "The outer counter walks the shaking family from the first structure to its last, and the descent counter walks the second family independently. The two counters are never the same index."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T22:01:41Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

@@ -17,6 +17,8 @@
     var toast = ctx.toast || function (msg, type) { if (window.toast) window.toast(msg, type); };
     var saveUI = ctx.saveUI || function () {};
     var persistSaved = ctx.persistSaved || function () {};
+    var toggleSavedKey = ctx.toggleSavedKey || null;
+    var removeSavedKey = ctx.removeSavedKey || null;
     var markSavedRemoved = ctx.markSavedRemoved || function () {};
     var clearSavedRemoved = ctx.clearSavedRemoved || function () {};
     var saveKeyOf = ctx.saveKeyOf || function () { return ''; };
@@ -57,24 +59,32 @@
       btn.setAttribute('aria-pressed', !!key && !!S.saved[key] ? 'true' : 'false');
     }
 
-    function toggleSaveCurrent() {
+    async function toggleSaveCurrent() {
       var ses = S.session;
       if (!ses) return;
       var q = ses.questions[ses.idx];
       if (!q || !q.origin) return;
       var key = saveKeyOf(q.origin, q.id);
-      if (S.saved[key]) {
-        delete S.saved[key];
-        markSavedRemoved(key);
-        toast('أُزيل من المحفوظ');
+      var previous = S.saved[key];
+      // one record: the bookmark and its removal marker commit together
+      var item = { origin: q.origin, snapshot: JSON.parse(JSON.stringify(q)), savedAt: Date.now() };
+      var ok;
+      if (toggleSavedKey) {
+        ok = await toggleSavedKey(key, item);          // saved + marker in one transaction
       } else {
-        S.saved[key] = { origin: q.origin, snapshot: JSON.parse(JSON.stringify(q)), savedAt: Date.now() };
-        clearSavedRemoved(key);
-        toast('حُفظ السؤال');
+        if (S.saved[key]) delete S.saved[key];
+        else S.saved[key] = item;
+        ok = await persistSaved() !== false;
+        if (ok) { if (previous) markSavedRemoved(key); else clearSavedRemoved(key); }
       }
-      persistSaved();
+      if (!ok) {
+        if (previous) S.saved[key] = previous; else delete S.saved[key];
+        toast('تعذّر حفظ التغيير على الجهاز.', 'error');
+        return;
+      }
       updateSaveBtn();
       updateSavedBadge();
+      if (previous) toast('أُزيل من المحفوظ'); else toast('حُفظ السؤال');
     }
 
     function updateSavedBadge() {
@@ -123,9 +133,11 @@
 
     function renderSaved() {
       try {
-        var sv = JSON.parse(localStorage.getItem(SAVED_KEY) || '{}');
+        var sv = window.PortalSavedStore
+          ? window.PortalSavedStore.snapshot().saved
+          : JSON.parse(localStorage.getItem(SAVED_KEY) || '{}');
         if (sv && typeof sv === 'object') S.saved = sv;
-      } catch (e) {} // audit-ignore: optional localStorage read
+      } catch (e) {} // audit-ignore: optional store read
       var box = $('saved-groups');
       box.innerHTML = '';
       var topActions = $('saved-top-actions');
@@ -341,11 +353,15 @@
         rm.innerHTML = '<i data-lucide="bookmark-minus"></i><span>إزالة</span>';
         rm.setAttribute('aria-label', 'إزالة السؤال من المحفوظ');
         rm.title = 'إزالة من المحفوظات';
-        rm.addEventListener('click', function () {
-          delete S.saved[it.key];
-          markSavedRemoved(it.key);
+        rm.addEventListener('click', async function () {
+          var previous = S.saved[it.key];
+          var ok = removeSavedKey ? await removeSavedKey(it.key) : false;
+          if (!ok) {
+            toast('تعذّر حفظ التغيير على الجهاز.', 'error');
+            return;
+          }
           if (Object.keys(S.saved).length === 0) { S.savedSubject = null; S.savedChapter = null; }
-          persistSaved(); updateSavedBadge(); renderSaved(); icons();
+          updateSavedBadge(); renderSaved(); icons();
           toast('أُزيل من المحفوظ');
         });
         cardTop.appendChild(rm);

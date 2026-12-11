@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "البحث بالكلفة المتساوية والبحث المتعمق المتزايد والبحث ثنائي الاتجاه",
+    "en": "Uniform cost, iterative deepening and bidirectional search"
+  },
+  "quiz_id": "Quiz_Ch02_T05_Cost_Bounded_and_Bidirectional_Search",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "أي قاعدة ترتيب يطبّقها البحث بالكلفة المتساوية؟",
+        "en": "Which queuing rule does uniform cost search apply?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "حسب الكلفة المتبقية المقدَّرة",
+          "en": "By the cost still estimated"
+        },
+        {
+          "ar": "بإضافة الحالات إلى النهاية",
+          "en": "To the end of the frontier"
+        },
+        {
+          "ar": "بوضع الحالات في المقدمة",
+          "en": "To the front of the queue"
+        },
+        {
+          "ar": "حسب الكلفة المدفوعة حتى الآن",
+          "en": "By the cost paid thus far"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ucs_queue_function",
+      "explanation": {
+        "ar": "يبقي البحث بالكلفة الحدودَ مرتبةً حسب الكلفة المتراكمة من الجذر، فيُمدّ دائماً أرخص مسار غير مكتمل. أما الترتيب بالتقدير المتبقي فيجعله بحثاً أفضل-أولاً.",
+        "en": "Uniform cost keeps the frontier ordered by the accumulated cost from the root, so the cheapest unfinished path is always extended next. Sorting by the remaining estimate would make it best-first search instead."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "ماذا تعني القيمة الملحقة بالعقدة في البحث بالكلفة المتساوية؟",
+        "en": "What does the value attached to a node mean in uniform cost search?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الكلفة المقدَّرة إلى أقرب هدف",
+          "en": "Estimated cost from it to the goal"
+        },
+        {
+          "ar": "كلف المؤثرات من الجذر إليها",
+          "en": "Cost of operators from the root to it"
+        },
+        {
+          "ar": "عدد المؤثرات المطبَّقة منذ الجذر",
+          "en": "Number of operators applied since the root"
+        },
+        {
+          "ar": "عمق العقدة محسوباً من الجذر",
+          "en": "Depth of the node counted from the root"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ucs_g_meaning",
+      "explanation": {
+        "ar": "القيمة المخزنة هي كلفة المسار الذي بلغ العقدة، وتُحصل بإضافة كلفة كل مؤثر على الطريق. أما عدّ المؤثرات فلا يصح إلا إذا تساوت الكلف، والتقدير المتبقي ينتمي إلى البحث الموجَّه.",
+        "en": "The stored value is the cost of the path that reached the node, obtained by adding each operator cost along the way. Counting operators would only be valid if all costs were equal, and the remaining estimate belongs to informed search."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "لماذا يكون أول هدف يُسحب من الحدود في البحث بالكلفة حلاً أقل كلفة؟",
+        "en": "Why is the first goal taken from the frontier in uniform cost search a least-cost solution?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "كل مسار آخر في الحدود أطول خطوات",
+          "en": "Every other frontier path is longer in steps"
+        },
+        {
+          "ar": "الحدود تحتفظ بمسار واحد في اللحظة",
+          "en": "The frontier holds one single path at a time"
+        },
+        {
+          "ar": "كل مسار آخر كلفته لا تقل عن كلفته",
+          "en": "Every other frontier path costs as much or more"
+        },
+        {
+          "ar": "الدالة لا تبالغ في تقدير المسافة",
+          "en": "The heuristic never overestimates the true distance"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ucs_first_goal_optimal",
+      "explanation": {
+        "ar": "لأن الحدود مرتبة بالكلفة، فأي حل أرخص يجب أن يُبلغ عبر مسار كلفته للوصول أكبر بالفعل. ولا تدخل أي دالة استدلالية هنا، وطول المسار ليس معيار الترتيب.",
+        "en": "Because the frontier is ordered by cost, any cheaper solution would have to be found through a path that is already more expensive to reach. No heuristic is involved here, and path length is not the ordering criterion."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ماذا يحدث للبحث بالكلفة المتساوية عندما تكلف كل المؤثرات المقدار نفسه؟",
+        "en": "What happens to uniform cost search when every operator costs the same?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يتصرف كالبحث بالعرض في العمق",
+          "en": "It behaves like breadth-first in depth"
+        },
+        {
+          "ar": "يتصرف كالبحث بالعمق في فرع واحد",
+          "en": "It behaves like depth-first on one branch"
+        },
+        {
+          "ar": "يفقد اكتماله وقد يفوته الهدف",
+          "en": "It stops being complete and misses goals"
+        },
+        {
+          "ar": "يفقد أمثليته ويعيد مساراً مكلفاً",
+          "en": "It stops being optimal and costs more"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ucs_equal_costs",
+      "explanation": {
+        "ar": "مع تساوي كلف الخطوات تكون الكلفة المتراكمة هي عدد الخطوات نفسه، فيصبح الترتيب بالكلفة ترتيباً بالعمق. وتحتفظ الاستراتيجية في هذه الحالة باكتمالها وأمثليتها معاً.",
+        "en": "With equal step costs the accumulated cost is just the number of steps, so ordering by cost becomes ordering by depth. The strategy keeps both its completeness and its optimality in that case."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "لماذا قد يستغرق البحث بالكلفة المتساوية زمناً وذاكرةً أُسّيين مع ذلك؟",
+        "en": "Why can uniform cost search still take exponential time and space?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تُستكشف فروع رخيصة قبل المسارات",
+          "en": "Cheap long branches are expanded first"
+        },
+        {
+          "ar": "تبقى الحدود غير مرتبة حتى النهاية",
+          "en": "The frontier stays unsorted till the end"
+        },
+        {
+          "ar": "لا تُحذف الحالات المكررة من الحدود",
+          "en": "Repeated states are never removed"
+        },
+        {
+          "ar": "تُبنى الشجرة قبل اختبار الهدف",
+          "en": "The tree is built before any goal test"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ucs_exponential_cause",
+      "explanation": {
+        "ar": "الترتيب بالكلفة يتجاهل عمق الفرع، فقد تُوسَّع منطقة واسعة من الخطوات الرخيصة قبل لمس طريق قصير لكنه مكلف. والحدود مرتبة في كل خطوة، وهذا ينفي التفسيرات الأخرى.",
+        "en": "Ordering by cost ignores how deep a branch is, so a wide region of cheap steps can be expanded before a short but expensive route is touched. The frontier is sorted at every step, which rules out the other explanations."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "ما هو البحث المتعمق المتزايد؟",
+        "en": "What is iterative deepening search?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "بحث بالعرض يُعاد بحدود متناقصة",
+          "en": "Breadth-first search with a shrinking frontier"
+        },
+        {
+          "ar": "بحث بالكلفة باختبار هدف متغيّر",
+          "en": "Uniform cost search with a changing goal test"
+        },
+        {
+          "ar": "بحث بالعمق يُعاد بحد متزايد",
+          "en": "Depth-first search with a growing depth bound"
+        },
+        {
+          "ar": "بحث أفضل-أولاً باستدلال آخر",
+          "en": "Best-first search with another heuristic"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ids_definition",
+      "explanation": {
+        "ar": "تشغّل الاستراتيجية بحثاً بالعمق محدوداً بحد، وإذا فشل ترفع الحد وتبدأ من الجذر من جديد. فتحتفظ ببصمة ذاكرة البحث بالعمق وتكسب في الوقت نفسه تغطية المستويات التي يوفرها البحث بالعرض.",
+        "en": "The strategy runs a depth-limited depth-first search, and when that fails it raises the bound and starts again from the root. It keeps the memory profile of depth-first while gaining the level-by-level coverage of breadth-first."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "ما أول حد عمق يستخدمه البحث المتعمق المتزايد؟",
+        "en": "What is the first depth bound used by iterative deepening search?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عمق الشجرة كاملاً ثم يُخفَّض",
+          "en": "The full depth of the tree, then lowered"
+        },
+        {
+          "ar": "العمق الذي يكون تقديره أصغر",
+          "en": "The depth of the smallest estimate"
+        },
+        {
+          "ar": "عمق أرخص مسار وُجد في المحاولة",
+          "en": "The depth of the cheapest path found"
+        },
+        {
+          "ar": "مستوى واحد تحت الجذر ثم يُرفع",
+          "en": "One level below the root, then raised"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ids_first_threshold",
+      "explanation": {
+        "ar": "تستكشف المحاولة الأولى الجذر وأبناءه المباشرين فقط، وكل محاولة لاحقة تسمح بمستوى إضافي واحد. أما البدء من العمق الكامل أو من قيمة استدلالية فيُلغي ضمان عدم تخطي أي مستوى.",
+        "en": "The first pass explores only the root and its immediate children, and each later pass allows one more level. Starting from the full depth or from a heuristic value would remove the guarantee that no level is skipped."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي قيد يتبعه التوسيع في البحث المتعمق المتزايد؟",
+        "en": "What restriction does the expansion step follow in iterative deepening search?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الأبناء الذين تناسب كلفتهم الحد",
+          "en": "Only the children whose cost fits the bound"
+        },
+        {
+          "ar": "الأبناء الذين يناسب عمقهم الحد",
+          "en": "Only children whose depth fits the bound"
+        },
+        {
+          "ar": "ابناً واحداً تختاره الدالة",
+          "en": "Only one child chosen by the heuristic"
+        },
+        {
+          "ar": "الأبناء مرتبين حسب كلفتهم",
+          "en": "The children sorted by their path cost"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ids_expand_rule",
+      "explanation": {
+        "ar": "الحد هو حد للعمق، فالابن الذي يقع أعمق من الحد الحالي لا يُولَّد أصلاً، ولا يستطيع البحث الهبوط في مسار لا نهائي. أما حد الكلفة فينتمي إلى صيغة أخرى من الفكرة نفسها.",
+        "en": "The bound is a depth bound, so a child that would sit deeper than the current limit is not generated at all, and the search cannot descend an infinite path. A cost bound belongs to a different variant of the same idea."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ما بصمة الذاكرة في البحث المتعمق المتزايد؟",
+        "en": "What is the memory profile of iterative deepening search?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تنمو مع المستوى لأن مستوى يُحفظ",
+          "en": "Grows with the level, one level kept"
+        },
+        {
+          "ar": "تنمو مع كلفة أرخص مسار مفتوح",
+          "en": "Grows with the cheapest open path cost"
+        },
+        {
+          "ar": "تبقى ثابتة عند أي عمق مبلوغ",
+          "en": "Stays constant at any depth reached"
+        },
+        {
+          "ar": "تنمو مع العمق لأن فرعاً يُحفظ",
+          "en": "Grows with the depth, one branch kept"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ids_space_profile",
+      "explanation": {
+        "ar": "كل محاولة بحث عادي بالعمق، فلا يُحتفظ إلا بالفرع الحالي وبالأشقاء غير المستكشفة لعقده. أما المحاولات المتكررة فتكلف زمناً لا ذاكرة، وهذا هو المقايضة التي تقبلها الاستراتيجية.",
+        "en": "Each pass is an ordinary depth-first search, so only the current branch and the unexplored siblings of its nodes are held. The repeated passes cost time, not memory, and that is the trade the strategy accepts."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "كيف يعمل البحث ثنائي الاتجاه؟",
+        "en": "How does bidirectional search work?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "من البداية للأمام ومن الهدف للخلف",
+          "en": "Forward from the start, back from the goal"
+        },
+        {
+          "ar": "في اتجاهي الحدود نفسها داخل الشجرة",
+          "en": "In both directions of one single frontier"
+        },
+        {
+          "ar": "بتبادل محاولات العرض والعمق",
+          "en": "Alternating breadth-first and depth-first"
+        },
+        {
+          "ar": "بدالتين استدلاليتين تُشغَّلان معاً",
+          "en": "Two heuristics with the cheaper of them kept"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bidirectional_two_fronts",
+      "explanation": {
+        "ar": "تكوّن الطريقة شجرتين في وقت واحد، واحدة من الحالة الابتدائية وأخرى من الهدف، وتتوقف عندما تلتقيان. أما تبادل الاستراتيجيات أو دمج الدوال الاستدلالية فتقنيات مختلفة تماماً.",
+        "en": "The method grows two trees at once, one from the initial state and one from the goal, and stops when the two meet. Alternating strategies or combining heuristics are different techniques entirely."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "أي سؤال يجب حسمه قبل أن يتوقف البحث ثنائي الاتجاه؟",
+        "en": "Which question must be settled before a bidirectional search can stop?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "كيف تُختار دالة البحث الأمامي",
+          "en": "How to choose the heuristic of the forward search"
+        },
+        {
+          "ar": "كيف تُرتَّب مؤثرات البحث الخلفي",
+          "en": "How to order the operators of the backward search"
+        },
+        {
+          "ar": "كيف يُكشف التقاء البحثين عند حالة",
+          "en": "How to detect that the two searches have met"
+        },
+        {
+          "ar": "كيف يُختبر شرط الهدف في الاتجاهين",
+          "en": "How to test the goal in both directions"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bidirectional_overlap",
+      "explanation": {
+        "ar": "قد تلتقي الحدود عند حالة أو عبر حافة، ويجب أن تعرف الخوارزمية أي شرط يُعدّ التقاءً قبل أن تعيد مساراً. أما اختبار الهدف والمؤثرات فيأتيان من تعريف المشكلة.",
+        "en": "The two frontiers can meet at a state or across an edge, and the algorithm must know which condition counts as an overlap before it can return a path. The goal test and the operators come from the problem definition."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "لماذا يكون البحث ثنائي الاتجاه أرخص من البحث في اتجاه واحد؟",
+        "en": "Why is bidirectional search cheaper than searching in one direction?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "كل حدود تخزن نصف المؤثرات",
+          "en": "Each frontier only stores half the operators"
+        },
+        {
+          "ar": "كل حدود تبلغ نصف العمق فقط",
+          "en": "Each frontier reaches only half the depth"
+        },
+        {
+          "ar": "البحثان يتشاركان قائمة واحدة",
+          "en": "Both searches share one single open list"
+        },
+        {
+          "ar": "اختبار الهدف يُطبَّق مرة واحدة",
+          "en": "The goal test runs once instead of often"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bidirectional_complexity",
+      "explanation": {
+        "ar": "تقسيم العمل ينصّف العمق الذي يجب أن يقطعه كل بحث، والكلفة الأُسّية يهيمن عليها العمق، فيكون التوفير كبيراً. أما البحثان فيحتفظان بحدود منفصلة، واختبار الهدف يُطبَّق بعدد المرات نفسه.",
+        "en": "Splitting the work halves the depth each search must cover, and the exponential cost is dominated by the depth, so the saving is dramatic. The searches keep separate frontiers, and the goal test runs as often as before."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T21:18:00Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

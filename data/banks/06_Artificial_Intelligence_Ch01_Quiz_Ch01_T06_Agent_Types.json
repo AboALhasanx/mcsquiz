@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "أنواع الوكلاء الخمسة",
+    "en": "The five agent types"
+  },
+  "quiz_id": "Quiz_Ch01_T06_Agent_Types",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "أي قائمة تعطي أنواع الوكلاء بترتيب تزايد العمومية؟",
+        "en": "Which list gives the agent types in order of increasing generality?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "انعكاسي بسيط، متعلم، هدفي، منفعي، نموذجي جداً",
+          "en": "Simple reflex, learning, goal-based, utility, and model-based"
+        },
+        {
+          "ar": "قائم على القواعد، والبحث، والمنطق، والاحتمال، والعصبي",
+          "en": "Rule-based, search-based, logic-based, probabilistic, and neural"
+        },
+        {
+          "ar": "انعكاسي بسيط، انعكاسي بحالة، هدفي، منفعي، متعلم",
+          "en": "Simple reflex, reflex with state, goal-based, utility, learning"
+        },
+        {
+          "ar": "تفاعلي، وتداولي، وهجين، وطبقي، وناشئ تماماً",
+          "en": "Reactive, deliberative, hybrid, layered, and emergent"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "five_agent_types_order",
+      "explanation": {
+        "ar": "يتدرج الترتيب من قواعد الشرط والفعل الخالصة إلى وكيل يحسّن نفسه. أما القوائم الأخرى فإما تعيد ترتيب التسلسل أو تصف أساليب تنفيذ لا الأنواع الخمسة.",
+        "en": "The progression runs from pure condition-action rules up to an agent that improves itself. The other lists either reorder the sequence or describe implementation styles rather than the five types."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "ما الذي يعرّف الوكيل الانعكاسي البسيط؟",
+        "en": "What defines a simple reflex agent?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يخزن المدركات السابقة ليكمل ما لا يراه",
+          "en": "It stores past percepts to fill in what it cannot see"
+        },
+        {
+          "ar": "يختار الأفعال من قواعد شرط وفعل فقط",
+          "en": "It selects actions from condition-action rules only"
+        },
+        {
+          "ar": "يتوقع الأفعال ليختبر ها على هدف",
+          "en": "It projects actions to test them against a goal"
+        },
+        {
+          "ar": "يوازن بين أهداف متعارضة بدالة منفعة",
+          "en": "It weighs competing goals with a utility function"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "simple_reflex_definition",
+      "explanation": {
+        "ar": "لا يملك الوكيل الانعكاسي البسيط إلا المدرك الحالي وجدول قواعد. أما تخزين المدركات السابقة وتوقع الأفعال وموازنة المنافع فكل منها ينتمي إلى نوع لاحق.",
+        "en": "A simple reflex agent has nothing but the current percept and a rule table. Storing past percepts, projecting actions and weighing utilities each belong to a later agent type."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ما الضعف الرئيسي للوكيل الانعكاسي البسيط؟",
+        "en": "What is the main weakness of a simple reflex agent?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يكون قصير النظر لأنه يتجاهل ما لا يراه",
+          "en": "It is short sighted because it ignores unseen state"
+        },
+        {
+          "ar": "يكون بطيئاً لأنه يخزن تاريخاً طويلاً",
+          "en": "It is far too slow because it stores too much history"
+        },
+        {
+          "ar": "يكون غير مستقر لأنه يعظّم المنفعة دائماً",
+          "en": "It is unstable because it always optimises utility"
+        },
+        {
+          "ar": "يكون أعمى لأنه لا يملك أي مستشعرات",
+          "en": "It is blind because it has no sensors at all fitted"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "simple_reflex_weakness",
+      "explanation": {
+        "ar": "بلا ذاكرة للعالم لا يستطيع الوكيل إلا التفاعل مع ما أمامه، فيكون قصير النظر. وهو لا يخزن تاريخاً ولا يعظّم شيئاً، فلا يمكن أن تقع العيوب الثلاثة الأخرى في هذا النوع.",
+        "en": "With no memory of the world, the agent can only react to what is in front of it, so it is short sighted. It stores no history and optimises nothing, so the other three faults are impossible for this type."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ماذا يضيف الوكيل الانعكاسي ذو الحالة إلى الانعكاسي البسيط؟",
+        "en": "What does a reflex agent with state add to the simple reflex agent?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يرتب الأفعال بحسب منفعة نتائجها كلها",
+          "en": "It ranks actions by the utility of all their outcomes"
+        },
+        {
+          "ar": "يبحث قدماً في تسلسلات الأفعال الممكنة",
+          "en": "It searches ahead through all of the possible action sequences"
+        },
+        {
+          "ar": "يتعلم قواعد جديدة من الثواب والعقاب",
+          "en": "It learns new rules from rewards and from punishments"
+        },
+        {
+          "ar": "يحفظ معلومات سبق أن لاحظها عن العالم",
+          "en": "It keeps previously observed information about the world"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "reflex_with_state_addition",
+      "explanation": {
+        "ar": "المكوّن المضاف هو حالة مخزونة تسجّل ما رُئي، فتتيح للوكيل الاستدلال على أجزاء لا يلاحظها الآن. أما الترتيب بالمنفعة والبحث قدماً والتعلم فأنواع لاحقة.",
+        "en": "The added component is a stored state that records what was seen, which lets the agent reason about parts it cannot currently observe. Ranking by utility, searching ahead and learning are the later types."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "ما الذي يميّز الوكيل الهدفي؟",
+        "en": "What distinguishes a goal-based agent?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يتوقع الأفعال ليختبرها على هدفه",
+          "en": "It projects actions to test them against a goal"
+        },
+        {
+          "ar": "يطابق المدرك الحالي مع قاعدة ثابتة",
+          "en": "It matches the current percept to a fixed rule"
+        },
+        {
+          "ar": "يقارن النتائج بدالة تقييم عددية",
+          "en": "It compares outcomes with an evaluation function"
+        },
+        {
+          "ar": "يتعلم سياسة عمله بالتجربة والخطأ",
+          "en": "It learns a policy from trial and error"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "goal_based_distinction",
+      "explanation": {
+        "ar": "يستدل الوكيل الهدفي إلى الأمام ليرى هل يقود فعل مرشح نحو هدفه، وهذا يستهلك وقتاً. أما مطابقة قاعدة ثابتة فانعكاس، ومقارنة النتائج عددياً نوع منفعي.",
+        "en": "A goal-based agent reasons forward to see whether a candidate action leads toward its goal, which costs time. Matching a fixed rule is reflex, and comparing outcomes numerically is the utility-based type."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "متى يُفضّل الوكيل المنفعي على الوكيل الهدفي؟",
+        "en": "When is a utility-based agent preferred over a goal-based agent?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عندما تغطي قاعدة واحدة كل موقف يواجهه فعلاً",
+          "en": "When a single rule covers every situation it meets"
+        },
+        {
+          "ar": "عندما يلزم أن يتذكر كل ما رآه سابقاً",
+          "en": "When it must remember everything it saw before"
+        },
+        {
+          "ar": "عندما تتعارض الأهداف ويلزم ترتيب النتائج",
+          "en": "When goals compete and outcomes must be ranked"
+        },
+        {
+          "ar": "عندما يكفي الهدف وحده لاختيار كل فعل",
+          "en": "When the goal alone is enough to pick every action"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "utility_based_when",
+      "explanation": {
+        "ar": "توجد دالة المنفعة لمقارنة نتائج تحقق الهدف كلها لكنها تختلف في الجودة. فإن كفت قاعدة واحدة كان الوكيل انعكاسياً، وإن كفى الهدف وحده فلا حاجة لمقارنة المنفعة.",
+        "en": "A utility function exists to compare outcomes that all satisfy the goal but differ in quality. If one rule suffices the agent is reflex, and if the goal alone decides, no utility comparison is needed."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في عالم المكنسة الكهربائية، أي مجموعة تعطي أفعال الوكيل؟",
+        "en": "In the vacuum world, which set gives the agent's actions?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يسار ويمين وأعلى وأسفل",
+          "en": "Left, right, up and down"
+        },
+        {
+          "ar": "يسار ويمين وشفط وتوقف",
+          "en": "Left, right, suck and idle"
+        },
+        {
+          "ar": "شفط وتنظيف وحركة سريعة",
+          "en": "Suck, clean, move and stop"
+        },
+        {
+          "ar": "إحساس ثم قرار ثم فعل",
+          "en": "Sense, decide, act and learn"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vacuum_action_set",
+      "explanation": {
+        "ar": "للمكنسة أربعة أفعال بالضبط: الانتقال يساراً، والانتقال يميناً، والشفط، والبقاء متوقفاً. أما أعلى وأسفل فلا وجود لهما في عالم من مربعين، والخياران الأخيران يخلطان الآثار بالمراحل الداخلية.",
+        "en": "The vacuum agent has exactly four actions: move left, move right, suck, and stay idle. Up and down do not exist in a two-square world, and the last two options mix effects with internal stages."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "ما الذي تستشعره المكنسة الكهربائية؟",
+        "en": "What does the vacuum agent sense?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عدد المربعات المتبقية للتنظيف",
+          "en": "The number of squares still left to clean"
+        },
+        {
+          "ar": "الوقت الذي أمضاه في كل مربع",
+          "en": "The time it has already spent in each square"
+        },
+        {
+          "ar": "المسار الذي سلكه من قبل",
+          "en": "The path it has already travelled through"
+        },
+        {
+          "ar": "موقعه وهل المربع الحالي متسخ",
+          "en": "Its location and whether the square is dirty"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vacuum_sensor_content",
+      "explanation": {
+        "ar": "المدرك زوج: المربع الحالي ونظافته. أما عدّ المربعات المتبقية والزمن المنقضي والمسار المسلوك فكلها تتطلب ذاكرة لا يملكها الوكيل الانعكاسي البسيط.",
+        "en": "The percept is a pair: the current square and its cleanliness. Counting remaining squares, elapsed time and travelled path all require memory, which the simple reflex vacuum agent does not have."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ماذا تفعل المكنسة الانعكاسية عندما يكون مربعها الحالي متسخاً؟",
+        "en": "What does the reflex vacuum agent do when its current square is dirty?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "ينتقل يساراً أولاً ثم يفحص مرة أخرى",
+          "en": "It moves left first and then checks once again"
+        },
+        {
+          "ar": "يتوقف وينتظر حتى يُزال الاتساخ",
+          "en": "It stops and waits until the dirt is removed"
+        },
+        {
+          "ar": "يشفط، وإلا انتقل إلى المربع الآخر",
+          "en": "It sucks, otherwise it moves to the other square"
+        },
+        {
+          "ar": "يعود إلى مربع البداية ثم يتوقف",
+          "en": "It returns to its starting square and then idles"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "reflex_vacuum_rule",
+      "explanation": {
+        "ar": "القاعدة فرع واحد: يشفط عند الاتساخ، وإلا انتقل إلى المربع الذي ليس فيه. وهو لا ينتظر زوال الاتساخ ولا يعود إلى مربع بداية لا يتذكره.",
+        "en": "The rule is a single branch: suck when dirty, otherwise move to the square it is not on. It never waits for the dirt to disappear and never returns to a starting square it does not remember."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "ما الذي يميّز الوكيل المتعلم عن الأنواع الأربعة الأخرى؟",
+        "en": "What distinguishes a learning agent from the other four types?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يحسّن أداءه بالخبرة مع الوقت",
+          "en": "It improves its performance from experience"
+        },
+        {
+          "ar": "يخزن كل مدرك استقبله حتى الآن",
+          "en": "It stores every percept it has received so far"
+        },
+        {
+          "ar": "يرتب الأفعال بدالة تقييم",
+          "en": "It ranks actions by an evaluation function"
+        },
+        {
+          "ar": "يتبع قواعد شرط وفعل بلا ذاكرة",
+          "en": "It follows condition-action rules without memory"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "learning_agent_role",
+      "explanation": {
+        "ar": "يغيّر الوكيل المتعلم سلوكه ليصبح أداؤه لاحقاً أفضل، ولا يفعل ذلك أي من الأنواع السابقة. أما التخزين وحده فللوكيل ذي الحالة، والترتيب بدالة تقييم للوكيل المنفعي.",
+        "en": "A learning agent changes its own behaviour so that later performance is better, which none of the earlier types does. Storage alone is the state-based agent, and ranking by an evaluation function is the utility-based one."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T20:46:45Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch05_T10_IDS_Foundations_And_Architectures",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "Disk wiping, log clearing, and clock tampering."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ids_three_bypasses",
       "explanation": {
         "ar": "البرمجيات متعدّدة الأشكال تغيّر شكلها لتفادي التوقيعات، والحمولات المشفّرة تخفي المحتوى، وثغرات يوم صفر ما عندها توقيع بعد.",
@@ -65,6 +67,7 @@
           "en": "It encrypts application traffic between communicating endpoints."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ids_definition",
       "explanation": {
         "ar": "يراقب الترافيك ونشاط النظام بحثاً عن مؤشرات الاختراق ويصدر تنبيهات، بس الاستجابة تُترك للإنسان.",
@@ -97,6 +100,7 @@
           "en": "The IDS inspects payloads, while the IPS checks headers."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ids_ips_core_difference",
       "explanation": {
         "ar": "الاثنان يقدران يستخدمان نفس تقنيات الكشف؛ اللي يفصلهم هو هل يُسمح للنظام يتدخّل بمسار الترافيك.",
@@ -129,6 +133,7 @@
           "en": "Distributed sensors integrated with central SIEM reporting."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ids_gen1",
       "explanation": {
         "ar": "أنظمة الجيل الأول طابقت التوقيعات المعروفة، ونموذج Denning للشذوذ وفّر الأساس النظري اللي استغلّه الجيل التالي.",
@@ -161,6 +166,7 @@
           "en": "Encrypted traffic inspection without decrypting the payload."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ids_gen2",
       "explanation": {
         "ar": "الجيل الثاني انتقل من مطابقة المعروف إلى نمذجة الطبيعي، باستخدام تعلّم إحصائي وتعلّم آلي مبكّر.",
@@ -193,6 +199,7 @@
           "en": "Hybrid methods, distributed sensors, and SIEM integration."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ids_contemporary",
       "explanation": {
         "ar": "الممارسة الحديثة تجمع منظور المضيف والشبكة، وتوزّع المستشعرات، وتغذّي SIEM مركزياً حتى ترتبط الأحداث.",
@@ -225,6 +232,7 @@
           "en": "It defined an early practical database of attack signatures."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ids_denning",
       "explanation": {
         "ar": "نموذج Denning القائم على الشذوذ أعطى المجال أساسه المفاهيمي، رغم إن منتجات الجيل الأول نزلت بمطابقة التوقيعات.",
@@ -257,6 +265,7 @@
           "en": "They forward every packet to SIEM for long-term storage."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ids_visibility_nodes",
       "explanation": {
         "ar": "شغلهما يضمن إن النشاط الخبيث اللي ما انفلتر عند الحافة يظل يُكتشف ويُخفَّف داخلياً.",
@@ -289,6 +298,7 @@
           "en": "System calls, file integrity changes, and application logs."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hids_scope",
       "explanation": {
         "ar": "يراقب الأحداث داخل مضيف واحد، ولهذا يقدر يشوف ملف متغيّر أو عملية مشبوهة.",
@@ -321,6 +331,7 @@
           "en": "Broad network coverage, but no detailed view of a single host."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hids_tradeoff",
       "explanation": {
         "ar": "الـ HIDS يعطي دقّة داخل الجهاز، بس ما يقدر يقولك شنو يصير بالأجهزة الثانية.",
@@ -353,6 +364,7 @@
           "en": "At the DNS root, where it analyses transfers between zones."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "nids_scope",
       "explanation": {
         "ar": "يراقب تدفّق الترافيك عبر المقاطع من نقاط استراتيجية، ويقدر يحلّل الترويسات والحمولات معاً.",
@@ -385,6 +397,7 @@
           "en": "It requires an agent installed on every monitored host."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "nids_weakness",
       "explanation": {
         "ar": "لمّا تكون الحمولة مشفّرة، المستشعر يظل يشوف الترويسات وسلوك التدفق، بس مو المحتوى اللي تعتمد عليه التوقيعات.",
@@ -417,6 +430,7 @@
           "en": "Host and network monitoring combined with log analysis."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "hybrid_ids",
       "explanation": {
         "ar": "يدمج تحليل السجلات وكشف الشذوذ ومراقبة السلوك من نقطتي المراقبة.",
@@ -449,6 +463,7 @@
           "en": "Off the traffic path, where it observes and alerts only."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ips_inline",
       "explanation": {
         "ar": "وجوده بالمسار هو اللي يسمح بالحجب الفوري، لأن الحزمة لازم تمرّ بالجهاز قبل ما توصل وجهتها.",
@@ -481,6 +496,7 @@
           "en": "It quarantines the affected endpoint automatically on detection."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ids_out_of_band",
       "explanation": {
         "ar": "خارج المسار يعني يشوف نسخة من الترافيك، فيقدر يبلّغ فقط، والإنسان هو اللي يقرّر شنو يسوي.",
@@ -513,6 +529,7 @@
           "en": "It operates without requiring its own electrical power supply."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ips_inline_risk",
       "explanation": {
         "ar": "لأنه داخل المسار، فهو هم نقطة فشل واحدة للتوافر، وهذا ثمن قدرته على الحجب.",
@@ -545,6 +562,7 @@
           "en": "A host-based IDS, because it monitors local file integrity."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ids_architecture_selection",
       "explanation": {
         "ar": "تغيّر الملف حدث داخلي بالمضيف، والمراقبة على مستوى المضيف وحدها تفحص سلامة الملفات مباشرة.",

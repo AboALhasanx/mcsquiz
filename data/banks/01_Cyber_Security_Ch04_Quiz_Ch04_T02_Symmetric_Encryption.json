@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch04_T02_Symmetric_Encryption",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "One shared secret key performs both encryption and decryption."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_definition",
       "explanation": {
         "ar": "الطرفان لازم يمتلكان نفس K سراً، وهذا ما يفصل هذا النموذج عن التشفير غير المتماثل.",
@@ -65,6 +67,7 @@
           "en": "P: private key; C: cipher key."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_notation",
       "explanation": {
         "ar": "E_K هي دالة التشفير تحت المفتاح K، و D_K دالة فكّ التشفير تحت نفس المفتاح.",
@@ -97,6 +100,7 @@
           "en": "The ciphertext is always shorter than the original message."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_roundtrip_condition",
       "explanation": {
         "ar": "D_K(E_K(P)) = P — لازم فكّ التشفير يعكس التشفير بالضبط.",
@@ -129,6 +133,7 @@
           "en": "Slow but scalable, heavy resource usage, and easy revocation."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_key_characteristics",
       "explanation": {
         "ar": "الأولى ميزتان للنموذج والثالث هو ضعفه المركزي.",
@@ -161,6 +166,7 @@
           "en": "A 1977 stream cipher with a 128-bit key."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_des_facts",
       "explanation": {
         "ar": "كان DES مسيطراً زمان، وهو الآن مكسور بالقوة الغاشمة.",
@@ -193,6 +199,7 @@
           "en": "Block ciphers are inherently weaker than stream ciphers."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_des_broken",
       "explanation": {
         "ar": "سقط DES أمام القوة الغاشمة، وهذا أثبت خطر الاستهانة بمدى سرعة تطور الحواسيب.",
@@ -225,6 +232,7 @@
           "en": "A 2014 block cipher with 128-, 192- or 256-bit keys."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_aes_facts",
       "explanation": {
         "ar": "AES آمنة ضد كل التحليل التشفيري العملي، وهي المعيار للـ VPNs و TLS وتشفير الأقراص.",
@@ -257,6 +265,7 @@
           "en": "16 rounds for a 128-bit key, 16 for 192-bit and 16 for 256-bit."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_aes_rounds_trap",
       "explanation": {
         "ar": "عدد الجولات يزيد مع حجم المفتاح: 10 و12 و14. وكتابة 16 خطأ شائع.",
@@ -289,6 +298,7 @@
           "en": "A 2014 block cipher built for speed and resistance to timing attacks."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_chacha20_facts",
       "explanation": {
         "ar": "ChaCha20 منتشرة على نطاق واسع في TLS 1.3 وتطبيقات الموبايل.",
@@ -321,6 +331,7 @@
           "en": "Megabits per second."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_strength_performance",
       "explanation": {
         "ar": "AES توصل إنتاجية بالغيغابت/ثانية، ولهذا تتعامل مع الأحجام الكبيرة بسرعة.",
@@ -353,6 +364,7 @@
           "en": "It applies fewer operations than a hash function alone."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_strength_simplicity",
       "explanation": {
         "ar": "البساطة مذكورة كنقطة قوة إلى جانب الأداء والاختصار.",
@@ -385,6 +397,7 @@
           "en": "Small keys can still provide strong security."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_strength_compactness",
       "explanation": {
         "ar": "الاختصار يعني حجم المفتاح مقابل مستوى الأمان، لا طول النص المشفّر.",
@@ -417,6 +430,7 @@
           "en": "Confidentiality lasts until formal key revocation."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_weak_key_distribution",
       "explanation": {
         "ar": "مشكلة توزيع المفتاح هي الضعف المركزي للنموذج: من يملك K يقرأ كل شي.",
@@ -449,6 +463,7 @@
           "en": "Each user pair needs its own separate shared secret key."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_keycount_trap",
       "explanation": {
         "ar": "المفتاح الواحد لكل مستخدم يغطي حركة ذلك المستخدم فقط؛ التواصل الآمن بين كل زوج يحتاج مفتاحاً مشتركاً متميزاً لكل زوج غير مرتّب، وهو n(n-1)/2.",
@@ -481,6 +496,7 @@
           "en": "The exposed key cannot be changed after it has been used once."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_weak_revocation",
       "explanation": {
         "ar": "يجب إيصال السر البديل بأمان إلى كل طرف مخوّل، وهذا يعيد مشكلة توزيع المفاتيح.",
@@ -513,6 +529,7 @@
           "en": "Bulk encryption protects stored data, traffic and backups."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sym_usecases",
       "explanation": {
         "ar": "التشفير المتماثل يغطي البيانات المخزّنة، وحركة الشبكة بما فيها VPNs و WPA2/WPA3، والتشفير الكمّي للنسخ السحابية.",

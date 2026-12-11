@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "مشكلات البحث الكلاسيكية ومكوّناتها الأربعة",
+    "en": "Classic search problems and their four components"
+  },
+  "quiz_id": "Quiz_Ch02_T02_Classic_Search_Problems",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ما هي مؤثرات لغز الأرقام الثمانية؟",
+        "en": "What are the operators of the eight puzzle?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تبديل أي قطعتين وقعتا في غير موضعهما",
+          "en": "Swapping any two tiles that are out of place"
+        },
+        {
+          "ar": "تدوير اللوحة كلها بربع دورة واحدة",
+          "en": "Rotating the whole board by a quarter turn"
+        },
+        {
+          "ar": "تحريك القطعة الفارغة في أربع جهات",
+          "en": "Moving the blank tile left, right, up, down"
+        },
+        {
+          "ar": "عكس ترتيب القطع كلها في صف واحد",
+          "en": "Reversing the order of the tiles in one row"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "eight_puzzle_operators",
+      "explanation": {
+        "ar": "تتحرك القطعة الفارغة وحدها، وبمربع واحد في كل مرة في أحد الاتجاهات الأربعة، أما بقية القطع فتنتقل بسبب تغيّر موضع الفراغ. وتبديل قطع اعتباطية أو تدوير اللوحة يولّد حالات لا يمكن للغز أن يبلغها.",
+        "en": "Only the blank tile moves, and it moves one square at a time in one of four directions; the other tiles shift because the blank changed place. Swapping arbitrary tiles or rotating the board would generate states the physical puzzle cannot reach."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "ما هي كلفة المسار لحل في لغز الأرقام الثمانية؟",
+        "en": "What is the path cost of a solution in the eight puzzle?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدد القطع التي انتهت في موضع غير صحيح",
+          "en": "The number of tiles that ended in a wrong place"
+        },
+        {
+          "ar": "وحدة لكل حركة، فالكلفة طول المسار",
+          "en": "One unit per move, so it equals the path length"
+        },
+        {
+          "ar": "عدد العقد الموسّعة قبل بلوغ الهدف",
+          "en": "The number of expanded nodes before the goal"
+        },
+        {
+          "ar": "الزمن الذي احتاجه البحث للوصول إليه",
+          "en": "The time the search needed to reach the goal"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "eight_puzzle_cost_is_length",
+      "explanation": {
+        "ar": "يُسند اللغز كلفة واحدة لكل حركة، فيصبح ثمن الحل مطابقاً لعدد الحركات في المسار. أما العقد الموسّعة والزمن المنقضي فهي كلفة البحث لا كلفة الحل.",
+        "en": "The puzzle assigns a cost of one to every move, which makes the solution cost identical to the number of moves in the path. Expanded nodes and elapsed time are costs of search, not costs of the solution."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "أي قيد يحكم الحركات في أبراج هانوي؟",
+        "en": "Which constraint governs the moves in the Towers of Hanoi?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لا يجوز وضع قرص فوق قرص أصغر منه",
+          "en": "A disk may never rest on a smaller disk"
+        },
+        {
+          "ar": "لا يجوز أن يترك القرص عموده",
+          "en": "A disk may never leave its original pole"
+        },
+        {
+          "ar": "لا يُحرّك إلا القرص الأصغر دائماً",
+          "en": "Only the smallest disk may ever be moved"
+        },
+        {
+          "ar": "لا يجوز أن يحمل العمود قرصين معاً",
+          "en": "Each pole may hold at most two disks"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "hanoi_disk_constraint",
+      "explanation": {
+        "ar": "لا يتحرك القرص إلا إذا لم يكن فوقه شيء، وإلا إلى عمود فارغ أو إلى قرص أكبر، فيبقى ترتيب الأحجام محفوظاً في كل عمود. أما حصر الحركة في القرص الأصغر أو تحديد سعة العمود فيجعل اللغز غير قابل للحل.",
+        "en": "A disk can move only when nothing lies on top of it and only onto an empty pole or a larger disk, so size order is preserved on every pole. Restricting movement to the smallest disk or capping the pole height would make the puzzle unsolvable."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ما هو شرط الهدف في أبراج هانوي؟",
+        "en": "What is the goal condition in the Towers of Hanoi?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كل الأقراص موزّعة بالتساوي على الأعمدة الثلاثة",
+          "en": "All disks spread evenly over the three available poles"
+        },
+        {
+          "ar": "كل قرص تحرك مرة على الأقل بعيداً عن عموده",
+          "en": "Every disk moved at least once away from its start pole"
+        },
+        {
+          "ar": "القرص الأصغر وحده منقول إلى عمود الهدف",
+          "en": "The smallest disk alone transferred to the goal pole"
+        },
+        {
+          "ar": "كل الأقراص على عمود الهدف من الأكبر إلى الأصغر",
+          "en": "All disks stacked on the goal pole, biggest at bottom"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "hanoi_goal_order",
+      "explanation": {
+        "ar": "الهدف هو إعادة بناء الكومة كاملة على عمود الهدف بتدرّج الحجم من الأسفل إلى الأعلى. أما توزيع الأقراص أو نقل الأصغر وحده فيترك البرج ناقصاً ولا يحقق الاختبار.",
+        "en": "The goal is the full stack rebuilt on the goal pole in decreasing size from bottom to top. Spreading the disks or moving only the smallest one leaves the tower incomplete and does not satisfy the test."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "كيف تُمثَّل الحالة في مشكلة مكعب روبيك؟",
+        "en": "How is a state represented in the Rubik cube problem?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "قائمة بألوان كل خلية في كل وجه",
+          "en": "A list of colours for every cell on every face"
+        },
+        {
+          "ar": "قائمة بالدورات المنفذة منذ البداية",
+          "en": "A list of the rotations performed since the start"
+        },
+        {
+          "ar": "رقم واحد يعدّ الخلايا في غير موضعها",
+          "en": "A single number counting the misplaced cells"
+        },
+        {
+          "ar": "زوج إحداثيات لموضع مركز المكعب",
+          "en": "A pair of coordinates for the centre of the cube"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "rubik_state_representation",
+      "explanation": {
+        "ar": "تسجّل الحالة لون كل خلية في كل وجه، وهي التهيئة المرئية الكاملة للمكعب. أما تسلسل الدورات فهو المسار الذي أنتج الحالة لا الحالة نفسها.",
+        "en": "The state records the colour of each cell on each face, which is the complete visible configuration of the cube. The sequence of rotations is the path that produced the state, not the state itself."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "أي شرط يجب أن يتحقق في حالة هدف مسألة الوزراء الثمانية؟",
+        "en": "What condition must hold in the goal state of the eight queens problem?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "لا يقف أي وزيرين على مربعين بلون واحد",
+          "en": "No two queens stand on squares of the same colour"
+        },
+        {
+          "ar": "كل وزير يقف على حدود رقعة الشطرنج",
+          "en": "Every queen stands on the border of the chessboard"
+        },
+        {
+          "ar": "لا يشترك أي وزيرين في صف أو عمود واحد",
+          "en": "No two queens share a row, a column or a diagonal"
+        },
+        {
+          "ar": "كل وزير يشغل مربعاً في زاوية مختلفة",
+          "en": "Every queen occupies a square in a different corner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "queens_goal_condition",
+      "explanation": {
+        "ar": "يهاجم الوزير على امتداد صفه وعموده وقطريه، فالهدف ترتيب لا يشترك فيه أي وزيرين في أحد هذه الخطوط الثلاثة. أما لون المربع والوقوف على الحدود فلا علاقة لهما بالهجوم.",
+        "en": "A queen attacks along its row, its column and both diagonals, so the goal is a placement where none of those three lines is shared. Colour of square and position on the border have no bearing on attacks."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "لماذا تُجعل كلفة المسار صفراً لكل حركة في مسألة الوزراء الثمانية؟",
+        "en": "Why is the path cost set to zero per move in the eight queens problem?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لأن الوزراء غير قادرين على مهاجمة بعضهم البعض",
+          "en": "Because the queens cannot attack one another"
+        },
+        {
+          "ar": "لأن التهيئة النهائية وحدها تهم لا الطريق",
+          "en": "Because only the final configuration matters"
+        },
+        {
+          "ar": "لأن الرقعة صغيرة جداً لفروق في الكلفة",
+          "en": "Because the board is too small for cost differences"
+        },
+        {
+          "ar": "لأن البحث يبلغ الهدف مباشرة في كل مرة",
+          "en": "Because the search always reaches the goal directly"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "queens_zero_path_cost",
+      "explanation": {
+        "ar": "تسأل المسألة هل يوجد ترتيب صحيح، فكل مسار ينتهي بترتيب صحيح متساوٍ في الجودة ولا يُفضَّل مسار على آخر. ولهذا تشبه مسألة إرضاء قيود أكثر من كونها مسألة تحسين.",
+        "en": "The problem asks whether a valid arrangement exists, so every path that ends in one is equally good and no route is preferred. This is why it behaves like a constraint-satisfaction task rather than an optimisation task."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي مجموعة تعطي مؤثرات مشكلة الجرار المائية؟",
+        "en": "Which set gives the operators of the water jug problem?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تسخين جرّ، وتبريد جرّ، وإحكام إغلاقه",
+          "en": "Heat a jug, cool a jug, seal the jug tightly"
+        },
+        {
+          "ar": "وزن جرّ، ووسم جرّ، ووضع جرّ فوق آخر",
+          "en": "Weigh a jug, label a jug, stack one jug on another"
+        },
+        {
+          "ar": "فتح الصنبور، وإغلاقه، وقياس التدفق",
+          "en": "Open the faucet, close the faucet, measure the flow"
+        },
+        {
+          "ar": "ملء جرّ، وسكب جرّ في آخر، وإفراغ جرّ",
+          "en": "Fill a jug, pour one jug into another, empty a jug"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "water_jug_operators",
+      "explanation": {
+        "ar": "تعمل المؤثرات الثلاثة على محتوى الجرار: الملء من الصنبور، والسكب من جرّ إلى آخر حتى يمتلئ الثاني، والإفراغ في المصرف. أما التسخين أو الوزن أو التراكم فلا يغيّر كمية الماء.",
+        "en": "The three operators act on the contents of the jugs: filling from the faucet, pouring from one jug into another until the second is full, and dumping a jug down the drain. Heating, weighing or stacking change nothing about the amount of water held."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "يُكتب هدف مشكلة الجرار على شكل زوج ثابت العنصر الأول. ماذا يشترط هذا العنصر الثابت؟",
+        "en": "The water jug goal is written as a pair whose first entry is fixed. What does that fixed entry require?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "أن يحتوي الجرّان الكمية نفسها في النهاية",
+          "en": "Both jugs must end up holding the same amount"
+        },
+        {
+          "ar": "أن يمتلئ الجرّ الأكبر تماماً في النهاية",
+          "en": "The larger jug must end up completely full"
+        },
+        {
+          "ar": "أن يحمل أحد الجرّين الكمية المطلوبة",
+          "en": "One jug must hold exactly the required amount"
+        },
+        {
+          "ar": "أن يفرغ الجرّان تماماً في النهاية",
+          "en": "The two jugs must end up completely empty"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "water_jug_goal_state",
+      "explanation": {
+        "ar": "يسمّي العنصر الأول في زوج الهدف الجرّ والكمية التي يجب أن يحتويها، ويبقى العنصر الثاني حراً، فتُقبل الحالة بمجرد أن يحمل ذلك الجرّ الكمية المطلوبة. أما ملء جرّ تماماً أو إفراغ الاثنين فلا يحقق الشرط بذاته.",
+        "en": "The first entry of the goal pair names the jug and the amount it must hold, while the second entry stays free, so the state is accepted as soon as that jug carries the required quantity. Filling a jug completely or emptying both does not by itself meet the condition."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "تُعطى حالة مشكلة تجميع الروبوت بإحداثيات حقيقية. ماذا يعني ذلك عن فضاء بحثها؟",
+        "en": "The state of the robot assembly problem is given by real-valued coordinates. What does that tell us about its search space?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "إنه مستمر، فالبحث المنفصل الكلاسيكي لا يناسبه",
+          "en": "It is continuous, so the classical discrete search is unfit"
+        },
+        {
+          "ar": "إنه منفصل، لأن كل زاوية مفصل تُعدّ بخطوات صحيحة",
+          "en": "It is discrete, because each joint angle is counted in whole steps"
+        },
+        {
+          "ar": "إنه ساكن، لأن القطع المجمّعة لا تتحرك إطلاقاً",
+          "en": "It is static, because the assembled parts never move at all"
+        },
+        {
+          "ar": "إنه بسيط، لأن للتجميع ترتيباً واحداً ممكناً",
+          "en": "It is trivial, because the assembly has only one possible order"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "assembly_continuous_state",
+      "explanation": {
+        "ar": "تعطي زوايا المفاصل ومواضع القطع قيماً حقيقية مجموعةً غير قابلة للعد من الحالات، بينما تفترض خوارزميات البحث الكلاسيكية مجموعة حالات منفصلة بعامل تفرّع محدود. تبقى المشكلة بحثية، لكنها تحتاج طرائق مستمرة أو منفصلة تقريبياً.",
+        "en": "Real-valued joint angles and part positions give an uncountable set of states, and the classical search algorithms assume a discrete state set with a finite branching factor. The problem is still a search problem, but it needs continuous or discretised methods."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "أي مجموعة تسمّي مشكلات بحث لا مهام حسابية عادية؟",
+        "en": "Which group names search problems rather than ordinary computational tasks?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "ترتيب قائمة وتحليل ملف وتجزئة مفتاح",
+          "en": "Sorting a list, parsing a file, hashing a key"
+        },
+        {
+          "ar": "تلوين المخططات وطيّ البروتين والألعاب",
+          "en": "Graph colouring, protein folding, game playing"
+        },
+        {
+          "ar": "ترجمة شيفرة وتهيئة قرص وطبع مستند",
+          "en": "Compiling code, formatting a disk, printing"
+        },
+        {
+          "ar": "ضغط بيانات وتشفير رسالة وتسجيل الأحداث",
+          "en": "Compressing data, encrypting a message, logging"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "sample_problem_breadth",
+      "explanation": {
+        "ar": "هذه الثلاث تُطرح كمشكلات بحث لأن كل واحدة تطلب تهيئة أو تسلسلاً يحقق شرطاً، مختاراً من تركيبات كثيرة. أما الترتيب والتحليل والتهيئة وغيرها فلها إجراء ثابت ينتج الجواب مباشرة.",
+        "en": "These three are stated as search problems because each one asks for a configuration or a sequence that satisfies a condition, chosen from many combinations. Sorting, parsing, formatting and the rest have a fixed procedure that produces the answer directly."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "ما هي مؤثرات مشكلة تجميع الروبوت؟",
+        "en": "What are the operators of the robot assembly problem?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تحريك القطع المجمّعة باليد",
+          "en": "Moving the assembled parts by hand"
+        },
+        {
+          "ar": "قياس زمن كل عملية تجميع",
+          "en": "Measuring the time each assembly takes"
+        },
+        {
+          "ar": "طلاء كل قطعة قبل التجميع",
+          "en": "Painting every part before assembly"
+        },
+        {
+          "ar": "تدوير زوايا مفاصل الروبوت",
+          "en": "Rotating the joint angles of the robot"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "robot_assembly_operators",
+      "explanation": {
+        "ar": "المؤثر هو تدوير زاوية مفصل، وهو يغيّر الحالة الحقيقية للروبوت وللقطع التي يحملها. أما تحريك القطع باليد وقياس الزمن والطلاء فخارج النموذج، والزمن هو كلفة المسار لا فعل.",
+        "en": "An operator is a rotation of a joint angle, which changes the real-valued state of the robot and the parts it holds. Moving parts by hand, timing the assembly and painting are outside the model, and timing is the path cost rather than an action."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T21:28:41Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

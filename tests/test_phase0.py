@@ -119,7 +119,7 @@ def run():
               all(k in m for k in ('saved', 'history', 'bests', 'removed', 'clearedAt')), list(m.keys()))
 
         # ---- 0.4 the session knows its own kind (and a REAL quiz drives achievements) -
-        ev("""() => { ['portal_history_v1','portal_saved_v1','%s'].forEach(k => localStorage.removeItem(k)); }""" % ACH)
+        ev("""async () => { ['portal_history_v1','portal_saved_v1','%s'].forEach(k => localStorage.removeItem(k)); await window.PortalSavedStore.setAll({}, {}); }""" % ACH)
         subs = common.subjects(page)
         sid, qid = subs[0]['id'], subs[0]['chapters'][0]
         ev("(h) => { location.hash = h; }", '#/quiz/%s/%s' % (sid, qid))

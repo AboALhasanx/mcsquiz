@@ -80,13 +80,17 @@ try:
     # -------------------------------------------------------------
     # 2. UI Verification on Account Honors Shelf
     # -------------------------------------------------------------
-    # AI subject ('06_Artificial_Intelligence') has 4 chapters in index.json:
-    ai_quizzes = [
-        'Quiz_Ch01_ModelA_AI_Foundations',
-        'Quiz_Ch01_ModelB_AI_Foundations',
-        'Quiz_Ch02_ModelA_Search_and_Learning',
-        'Quiz_Ch02_ModelB_Search_and_Learning'
-    ]
+    # Seed every current practice quiz for AI; content banks can add chapters.
+    ai_quizzes = p.evaluate("""() => {
+        const subject = window.__portal.S.index.subjects.find(
+            (s) => s.subject_id === '06_Artificial_Intelligence'
+        );
+        return subject ? (subject.chapters || [])
+            .filter((ch) => ch && ch.quiz_id && ch.bank_kind !== 'source'
+                && !/^Quiz_Ch\\d+_S\\d+_Source_/.test(String(ch.quiz_id)))
+            .map((ch) => ch.quiz_id) : [];
+    }""")
+    common.check('AI mastery fixture uses current practice quizzes', len(ai_quizzes) > 0, len(ai_quizzes))
 
     mock_user = {
         'id': 'test-uuid-subject-mastery',
@@ -110,7 +114,9 @@ try:
 
     # Check mastery section count
     mastery_count = p.locator('#profile-mastery-count').text_content()
-    common.check('subject mastery count displayed (1 / 6)', '1 / 6' in mastery_count)
+    total_subjects = len(common.subjects(p))
+    common.check('subject mastery count displays the single mastered subject',
+                 '1 / %d' % total_subjects in mastery_count)
 
     # Check that 6 subject badges are rendered
     mastery_items = p.locator('#profile-mastery-grid .profile-badge-item')
@@ -132,8 +138,18 @@ try:
     sheet_title = p.locator('#badge-sheet-title').text_content()
     common.check('sheet displays subject mastery title', 'الذكاء الاصطناعي' in sheet_title)
 
+    ai_mastery = p.evaluate("""() => window.PortalAchievements.evaluateSubjectMastery()
+        .subjects.find((s) => s.subjectId === '06_Artificial_Intelligence')""")
+    expected_progress = '%d / %d' % (
+        ai_mastery['completedQuizzes'], ai_mastery['totalQuizzes'])
+    common.check('AI fixture masters every current practice quiz',
+                 ai_mastery['isMastered']
+                 and ai_mastery['completedQuizzes'] == ai_mastery['totalQuizzes'],
+                 expected_progress)
+
     sheet_prog = p.locator('#badge-sheet-progress-val').text_content()
-    common.check('sheet displays 4 / 4 completed quizzes', '4 / 4' in sheet_prog)
+    common.check('sheet displays the current completed quiz count',
+                 expected_progress in sheet_prog, sheet_prog)
 
     share_btn_visible = p.evaluate("() => !document.getElementById('badge-sheet-share-btn').classList.contains('hidden')")
     common.check('share card button is visible for mastered subject', share_btn_visible)
@@ -184,6 +200,6 @@ try:
     common.check('player card highlights mastered subject pill', 'إتقان الذكاء الاصطناعي' in player_card_text)
 
     b.close()
-    common.report()
+    sys.exit(common.report())
 finally:
     pw.stop()

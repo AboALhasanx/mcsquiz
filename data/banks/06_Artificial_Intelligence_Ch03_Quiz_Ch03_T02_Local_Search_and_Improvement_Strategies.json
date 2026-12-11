@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "البحث المحلي والاستراتيجيات التي تحسّنه",
+    "en": "Local search and the strategies that improve it"
+  },
+  "quiz_id": "Quiz_Ch03_T02_Local_Search_and_Improvement_Strategies",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "من أين يبدأ البحث المحلي؟",
+        "en": "Where does local search begin?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "من مجتمع ابتدائي كامل",
+          "en": "From a whole initial population"
+        },
+        {
+          "ar": "من حل جزئي غير كامل",
+          "en": "From an empty partial solution"
+        },
+        {
+          "ar": "من حل ابتدائي واحد فقط",
+          "en": "From a single initial solution"
+        },
+        {
+          "ar": "من مجموعة جيران عشوائية",
+          "en": "From a random set of neighbours"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ls_start",
+      "explanation": {
+        "ar": "يضع الإجراء الحل الحالي مساوياً لحل ابتدائي مولّد ثم ينتقل منه. أما المجتمع والحل الجزئي الفارغ ومجموعة الجيران فتنتمي إلى عائلات أخرى من الطرائق.",
+        "en": "The procedure sets the current solution to a generated initial solution and moves from there. A population, an empty partial solution and a set of neighbours belong to other families of methods."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "متى تتوقف حلقة البحث المحلي؟",
+        "en": "When does the local search loop stop?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عندما لا يوجد أي جار أفضل",
+          "en": "When no better neighbour exists"
+        },
+        {
+          "ar": "عندما تمتلئ القائمة الممنوعة",
+          "en": "When the tabu list is full"
+        },
+        {
+          "ar": "عندما تبلغ الحرارة الصفر",
+          "en": "When the temperature reaches zero"
+        },
+        {
+          "ar": "عندما يتقارب مجتمع كامل",
+          "en": "When a whole population converges"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ls_stop_rule",
+      "explanation": {
+        "ar": "تستمر الحلقة في الانتقال إلى جار أفضل وتتوقف بمجرد أن يصبح كل جار مرشح أسوأ، فتنتهي عند أمثل محلي. أما القوائم والحرارة والمجتمعات فآليات استدلاليات فوقية أخرى.",
+        "en": "The loop keeps moving to a better neighbour and stops as soon as every candidate neighbour is worse, which leaves it at a local optimum. Lists, temperatures and populations are mechanisms of other metaheuristics."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ماذا يعيد البحث المحلي عند انتهائه؟",
+        "en": "What does local search return when it ends?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الأمثل العام في كل مرة",
+          "en": "The global optimum always"
+        },
+        {
+          "ar": "الحل الابتدائي دون تغيير",
+          "en": "The starting solution unchanged"
+        },
+        {
+          "ar": "جاراً عشوائياً للبداية",
+          "en": "A random neighbour of the start"
+        },
+        {
+          "ar": "الأمثل المحلي الذي وجده",
+          "en": "The local optimum it found"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ls_output",
+      "explanation": {
+        "ar": "المخرج هو الحل النهائي الذي وُجد، ويوصف بأنه أمثل محلي، ولا شيء في الإجراء يخرج من ذلك الحوض. أما بلوغ الأمثل العام أو إبقاء البداية أو إعادة جار عشوائي فليست مما تنتجه الحلقة.",
+        "en": "The output is stated as the final solution found, described as a local optimum, and nothing in the procedure escapes that basin. Reaching the global optimum, keeping the start, or returning a random neighbour are not what the loop produces."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ما الذي يُولَّد داخل حلقة البحث المحلي؟",
+        "en": "What is generated inside the local search loop?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "المجتمع الكامل من كل الحلول",
+          "en": "The whole population of all solutions"
+        },
+        {
+          "ar": "الجيران المرشحون للحل الحالي",
+          "en": "Candidate neighbours of a solution"
+        },
+        {
+          "ar": "مدخلات المنع في الخطوة الأخيرة",
+          "en": "The tabu entries of the last step"
+        },
+        {
+          "ar": "حدود الجزاء لكل سمة من سماته",
+          "en": "The penalty terms of every feature"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ls_neighbours",
+      "explanation": {
+        "ar": "كل تكرار يولّد جوار الحل الحالي ويختار عضواً أفضل منه. أما المجتمع فيخص الطرائق القائمة على المجتمع، ومدخلات المنع تخص البحث الممنوع، وحدود الجزاء تخص البحث المحلي الموجَّه.",
+        "en": "Each iteration generates the neighbourhood of the current solution and picks a better member of it. A population belongs to population-based methods, tabu entries to tabu search, and penalty terms to guided local search."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "أي زوج ينتمي إلى استراتيجية التكرار بحلول مختلفة؟",
+        "en": "Which pair belongs to the strategy of iterating with different solutions?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "التلدين المحاكى والبحث الممنوع",
+          "en": "Annealing and tabu search methods"
+        },
+        {
+          "ar": "الطرائق الموجَّهة والصاخبة",
+          "en": "Guided and noisy local methods"
+        },
+        {
+          "ar": "التمهيد والأحياء المتغيرة",
+          "en": "Smoothing and variable neighbourhoods"
+        },
+        {
+          "ar": "التعدد والبحث المحلي المتكرر",
+          "en": "Multistart and iterated local search"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "improve_iterate_branch",
+      "explanation": {
+        "ar": "إعادة تشغيل البحث من نقاط بداية أخرى هي الفرع الذي يضم البحث المحلي متعدد البدايات والبحث المحلي التكراري ومع GRASP. أما التلدين والمنع فيقبلان جيراناً أسوأ، والزوجان الآخران يغيّران المشهد أو الجوار.",
+        "en": "Restarting the search from other starting points is the branch that holds multistart local search and iterative local search, together with GRASP. Annealing and tabu accept worse neighbours, and the other two pairs change the landscape or the neighbourhood."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "أي استراتيجية تجمع الطرائق الموجَّهة والصاخبة والممهِّدة؟",
+        "en": "Which strategy groups the guided, noisy and smoothing methods?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "قبول الجيران غير المحسّنين",
+          "en": "Accepting neighbours that do not improve"
+        },
+        {
+          "ar": "تغيير دالة الهدف أو البيانات",
+          "en": "Changing the objective function or data"
+        },
+        {
+          "ar": "التكرار من حلول مختلفة كثيرة",
+          "en": "Iterating from many different solutions"
+        },
+        {
+          "ar": "البحث داخل أحياء غير متشابهة",
+          "en": "Searching inside different neighbourhoods"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "improve_landscape_branch",
+      "explanation": {
+        "ar": "تعدّل تلك الطرائق الثلاث المشهد نفسه، إما دالة الهدف أو بيانات الحالة، فتقع تحت فرع المشهد. أما الفروع الثلاثة الأخرى فتعيد البدء أو تقبل جيراناً أسوأ أو تغيّر الجوار.",
+        "en": "Those three methods all modify the landscape itself, either the objective function or the data of the instance, so they sit under the landscape branch. The other three branches restart, accept worse neighbours, or change the neighbourhood."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "أي طريقتين تحسّنان البحث المحلي بقبول جيران غير محسّنين؟",
+        "en": "Which two methods improve local search by accepting non-improving neighbours?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "التلدين المحاكى والبحث الممنوع",
+          "en": "Simulated annealing and tabu search"
+        },
+        {
+          "ar": "التعدد الابتدائي والبحث المتكرر",
+          "en": "Multistart and iterated local search"
+        },
+        {
+          "ar": "البحث المحلي الموجَّه والتمهيد",
+          "en": "Guided local search and smoothing"
+        },
+        {
+          "ar": "البحث في الأحياء المتغيرة",
+          "en": "Variable neighbourhood and GRASP"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "improve_accept_branch",
+      "explanation": {
+        "ar": "تترك الطريقتان الحل الحالي إلى حل أسوأ عن قصد، الأولى بالحرارة والثانية بقائمة منع، وهذا ما يتيح لهما عبور الحاجز. أما إعادة البدء وجزاء السمات وتغيير الأحياء فوسائل أخرى.",
+        "en": "Both methods leave the current solution for a worse one on purpose, one by temperature and one by a tabu list, which is what lets them cross a barrier. Restarting, penalising features and changing neighbourhoods are the other remedies."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي طريقة تحسّن البحث المحلي باستخدام أحياء مختلفة؟",
+        "en": "Which method improves local search by using different neighbourhoods?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "البحث المحلي المتكرر للبداية",
+          "en": "Iterated local search approach"
+        },
+        {
+          "ar": "البحث المحلي الموجَّه بالجزاء",
+          "en": "Guided local search approach"
+        },
+        {
+          "ar": "البحث داخل الأحياء المتغيرة",
+          "en": "Variable neighbourhood search"
+        },
+        {
+          "ar": "طريقة قبول العتبة المتدرجة",
+          "en": "Threshold accepting approach"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "improve_neighborhood_branch",
+      "explanation": {
+        "ar": "تغيير بنية الجوار أثناء البحث هو الوسيلة الثالثة، والبحث في الأحياء المتغيرة هو الطريقة المبنية عليها. أما الثلاث الأخرى فتعيد البدء أو تجزئ السمات أو تقبل جيراناً أسوأ.",
+        "en": "Changing the neighbourhood structure during the search is the third remedy, and variable neighbourhood search is the method built on it. The other three restart, penalise features, or accept worse neighbours."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "كم استراتيجية رئيسية لتحسين البحث المحلي تعرضها الشجرة؟",
+        "en": "How many main strategies for improving local search are shown in the tree?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "ثلاث استراتيجيات رئيسية",
+          "en": "Three main strategies"
+        },
+        {
+          "ar": "استراتيجيتان رئيسيتان فقط",
+          "en": "Two main strategies only"
+        },
+        {
+          "ar": "أربع استراتيجيات رئيسية",
+          "en": "Four main strategies"
+        },
+        {
+          "ar": "خمس استراتيجيات رئيسية",
+          "en": "Five main strategies"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "improve_three_branches",
+      "explanation": {
+        "ar": "للشجرة ثلاثة فروع: التكرار بحلول مختلفة، وتغيير مشهد المشكلة، وقبول جيران غير محسّنين، ويقع استخدام أحياء مختلفة تحت فرع المشهد. وكل طريقة مسمّاة تتبع أحد تلك الفروع الثلاثة.",
+        "en": "The tree has three branches: iterate with different solutions, change the landscape of the problem, and accept non-improving neighbours, with using different neighbourhoods sitting under the landscape branch. Every named method hangs from one of those three."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "إلى ماذا يتفرع فرع المشهد؟",
+        "en": "What does the landscape branch split into?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تغيير البداية أو قاعدة التوقف",
+          "en": "Changing the start, or the stopping rule"
+        },
+        {
+          "ar": "تغيير الذاكرة أو مدة المنع",
+          "en": "Changing the memory, or the tabu tenure"
+        },
+        {
+          "ar": "تغيير المجتمع أو حجمه كله",
+          "en": "Changing the population, or its size"
+        },
+        {
+          "ar": "تغيير الهدف أو تغيير الأحياء",
+          "en": "Changing the objective or neighbourhoods"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "improve_landscape_children",
+      "explanation": {
+        "ar": "ينقسم فرع المشهد إلى تغيير دالة الهدف أو بيانات الإدخال، وفيه الطرائق الموجَّهة والصاخبة والممهِّدة، وإلى استخدام أحياء مختلفة، وفيه البحث في الأحياء المتغيرة. أما نقاط البدء وقواعد التوقف فتخص موضعاً آخر.",
+        "en": "The landscape branch divides into changing the objective function or the data input, which holds guided, noisy and smoothing methods, and using different neighbourhoods, which holds variable neighbourhood search. Starting points and stopping rules belong elsewhere."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T22:01:41Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

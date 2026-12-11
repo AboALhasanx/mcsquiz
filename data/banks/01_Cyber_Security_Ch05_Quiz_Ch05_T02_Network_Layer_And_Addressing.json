@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch05_T02_Network_Layer_And_Addressing",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "Because IP lets an endpoint set its own sender address."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ip_source_spoofing_root",
       "explanation": {
         "ar": "IP يسمح للأطراف تحدد عنوان مصدرها بنفسها، فالمهاجم يقدر يزوّره ليخفي أصله ويكسر الفلاتر الساذجة ويفعّل الانعكاس.",
@@ -65,6 +67,7 @@
           "en": "Authentication of every router along the forwarding path."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "bcp38_requirement",
       "explanation": {
         "ar": "يفرض ترشيح الدخول عند حدود مزود الخدمة، فلا تمر إلى الشبكة إلا عناوين المرسلين المتوافقة مع طوبولوجيا المسار؛ وما زال تعميم هذا الإجراء غير مكتمل.",
@@ -97,6 +100,7 @@
           "en": "Escalate privileges, persist and exfiltrate the data."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "spoofing_three_consequences",
       "explanation": {
         "ar": "الانتحال يخفي أصل المهاجم ويكسر الفلاتر الساذجة اللي تثق بحقل عنوان المرسل، وهو الشرط المسبق لانعكاس وتضخيم UDP.",
@@ -129,6 +133,7 @@
           "en": "Reverse ARP, with static tables for address assignment."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ipv6_nd_replaces_arp",
       "explanation": {
         "ar": "IPv6 يستبدل ARP بـ Neighbor Discovery ويستخدم إعلانات الموجّه للتكوين التلقائي، والاثنين يقدرون يتزوّرون.",
@@ -161,6 +166,7 @@
           "en": "Tampering with the zone’s signed DNS records."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rogue_ra_impact",
       "explanation": {
         "ar": "الاثنان ND و RA يقدرون يتزوّرون لتنفيذ هجوم رجل بالوسط على الرابط أو لحجب التوجيه عن الضحية.",
@@ -193,6 +199,7 @@
           "en": "Cryptographically generated addresses and signatures."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "send_mechanism",
       "explanation": {
         "ar": "SEND (RFC 3971) يؤمّن Neighbor Discovery عبر عناوين مولّدة تشفيرياً وتوقيعات، بس ثقيل عملياً.",
@@ -225,6 +232,7 @@
           "en": "Because it requires IPv4 to be disabled first."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "send_drawback",
       "explanation": {
         "ar": "SEND يشتغل، بس كلفة تشغيل العناوين المولّدة والتحقّق من التوقيعات على نطاق واسع هي السبب إن RA-Guard بطبقة الربط صار البديل الشائع.",
@@ -257,6 +265,7 @@
           "en": "At layer three, in the border router."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "raguard_layer",
       "explanation": {
         "ar": "RA-Guard يضيف ترشيح طبقة الربط لإعلانات الموجّه، ولهذا يجلس على المبدّل مو على الموجّه.",
@@ -289,6 +298,7 @@
           "en": "Because the router rewrites the RA before forwarding."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "raguard_evasion",
       "explanation": {
         "ar": "الفلاتر الساذجة اللي تفحص أول ترويسة فقط تنخدع بإخفاء الإعلان أعمق بسلسلة ترويسات امتداد، فلهذا لازم تُتحقّق السلسلة كاملة.",
@@ -321,6 +331,7 @@
           "en": "They complicate parsing and can enable filter evasion."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "ext_header_middlebox",
       "explanation": {
         "ar": "ترويسات الامتداد تعقّد معالجة الأجهزة الوسيطة، والغموض بمعالجة السلاسل سابقاً سمح للمهاجمين يهرّبون ترافيك ورا الفلاتر.",
@@ -353,6 +364,7 @@
           "en": "When every header carries a valid digital signature."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "dfa_model",
       "explanation": {
         "ar": "سلاسل الترويسات القانونية تُعامل كآلة حالات محدودة حتمية، والسلسلة تُقبل بس إذا وصل انتقالها من حالة البداية إلى حالة قبول.",
@@ -385,6 +397,7 @@
           "en": "It historically had no server-side authentication."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "dhcp_no_auth",
       "explanation": {
         "ar": "DHCP يؤتمت تكوين الـ IP بس تاريخياً كان بلا مصادقة، وهذا يفتح الباب لخوادم مزوّرة وإعادة توجيه الحركة.",
@@ -417,6 +430,7 @@
           "en": "It was withdrawn before formal standardisation."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "rfc3118_limited",
       "explanation": {
         "ar": "RFC 3118 يحدّد مصادقة رسائل DHCP، بس إدارة المفاتيح ومخاوف الأداء منعت نشره على نطاق واسع.",
@@ -449,6 +463,7 @@
           "en": "A single central DHCP server with no relay."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "dhcp_l2_controls",
       "explanation": {
         "ar": "ضوابط الطبقة الثانية تربط منافذ المبدّل بخوادم وعملاء شرعيين، وتشغيلها أرخص من مصادقة الرسائل بإدارة مفاتيح.",
@@ -481,6 +496,7 @@
           "en": "Sum residual-risk contributions by probability and impact."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "dhcp_residual_model",
       "explanation": {
         "ar": "الخطر المتبقي هو مجموع، عبر أنواع الهجوم، الكسر غير المضبوط من الاحتمال مضروباً بالتأثير، فضابط فاعليته قريبة من واحد يصفّر حده.",
@@ -513,6 +529,7 @@
           "en": "It exposes the router's full routing table to hosts."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "icmp_blanket_block_harm",
       "explanation": {
         "ar": "بلا رسائل ICMP الضرورية، الموجّهات ما تقدر تخبر الأطراف إن الرزمة كبيرة عليهم، فيعلّق الاتصال بثقب أسود بلا سبب واضح.",

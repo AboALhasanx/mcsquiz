@@ -6,6 +6,7 @@
   "quiz_id": "Quiz_Ch04_T06_Digital_Signatures",
   "has_math": false,
   "semester": 1,
+  "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
@@ -33,6 +34,7 @@
           "en": "Anyone can compute a hash; it cannot prove who sent the message."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_purpose",
       "explanation": {
         "ar": "الهاش يوفّر السلامة بس ما يقدر يؤكّد منو أنشأ البيانات، وهذه بالضبط الفجوة التي يسدّها التوقيع الرقمي.",
@@ -65,6 +67,7 @@
           "en": "Confidentiality, integrity and availability for every signed message."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_three_guarantees",
       "explanation": {
         "ar": "الفصل يسمّي السلامة والأصالة وعدم الإنكار الضمانات الثلاثة التي يوفّرها التوقيع.",
@@ -97,6 +100,7 @@
           "en": "The signature becomes invalid automatically after a fixed period."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_nonrepudiation_meaning",
       "explanation": {
         "ar": "لأن الموقّع وحده يملك المفتاح الخاص، فالتوقيع الصحيح ما يقدر يُنكر بعد ذلك.",
@@ -129,6 +133,7 @@
           "en": "By appending the message digest openly to the original content."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_step2_sign",
       "explanation": {
         "ar": "Sig = E_Priv(h(M)) — البصمة هي ما يُوقَّع، لا الرسالة نفسها.",
@@ -161,6 +166,7 @@
           "en": "Verification needs no key because the hash value is sufficient."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_key_reversal_trap",
       "explanation": {
         "ar": "التشفير يسير من العام إلى الخاص من أجل السرّية، أما التوقيع فيسير من الخاص إلى العام من أجل الأصالة. الاتجاه معكوس.",
@@ -193,6 +199,7 @@
           "en": "RSA signatures, DES encryption and Diffie–Hellman key exchange."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_algorithms",
       "explanation": {
         "ar": "RSA وDSA وECDSA خوارزميات توقيع؛ أما AES وChaCha20 فللتشفير وSHA-256 للهاش.",
@@ -225,6 +232,7 @@
           "en": "A United States federal standard for creating digital signatures."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_dsa_standard",
       "explanation": {
         "ar": "DSA، خوارزمية التوقيع الرقمي، موصوفة كمعيار فدرالي أمريكي.",
@@ -257,6 +265,7 @@
           "en": "It can sign unlimited data without computing a digest first."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_ecdsa_advantage",
       "explanation": {
         "ar": "ECDSA تعطي أماناً أقوى بمفاتيح أصغر، وتُستخدم بالبيتكوين والخدمات الويب الحديثة.",
@@ -289,6 +298,7 @@
           "en": "ECDSA signatures, used by Bitcoin to prove control of coins."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_ecdsa_bitcoin",
       "explanation": {
         "ar": "البيتكوين يستخدم تواقيع ECDSA لإثبات ملكية العملة.",
@@ -321,6 +331,7 @@
           "en": "Key exchange, certificate issuance and network access control."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_usecases",
       "explanation": {
         "ar": "تشمل التطبيقات توقيع تحديثات أنظمة التشغيل وبريد S/MIME وPGP ومعاملات Bitcoin والتواقيع الإلكترونية المعترف بها قانوناً.",
@@ -353,6 +364,7 @@
           "en": "Read only the messages that were sent to the signer in the past."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_attack_key_theft",
       "explanation": {
         "ar": "سرقة المفتاح الخاص تتيح للمهاجم تزوير أي توقيع، ولهذا حماية المفتاح هي محور الاهتمام.",
@@ -385,6 +397,7 @@
           "en": "They produce digests that are too short for signing to work."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_attack_weak_hash",
       "explanation": {
         "ar": "إذا كان الهاش الأساسي مكسوراً، فالتصادم يسمح للمهاجم بإنتاج رسالة ثانية تطابق توقيعاً صدر للرسالة الأولى.",
@@ -417,6 +430,7 @@
           "en": "They reduce the digest below the output length that was published."
         }
       ],
+      "bank_kind": "practice",
       "concept_id": "sig_attack_sidechannel",
       "explanation": {
         "ar": "قنوات التوقيت والطاقة الجانبية تقدر تسرّب المفتاح الخاص حتى لو كانت الخوارزمية نفسها سليمة.",

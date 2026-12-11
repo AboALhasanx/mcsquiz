@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "البحث الممنوع",
+    "en": "Tabu search"
+  },
+  "quiz_id": "Quiz_Ch03_T05_Tabu_Search",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "كيف تبدأ قائمة المنع؟",
+        "en": "How does the tabu list start?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "مملوءة بالحل الابتدائي",
+          "en": "Full of the initial solution"
+        },
+        {
+          "ar": "مليئة بنقلات عشوائية",
+          "en": "Filled with random moves"
+        },
+        {
+          "ar": "محملة بأفضل الحلول",
+          "en": "Loaded with the best solution"
+        },
+        {
+          "ar": "فارغة تماماً بلا مدخل",
+          "en": "Empty, with nothing in it"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_init_list",
+      "explanation": {
+        "ar": "تنشئ خطوة التهيئة قائمة منع فارغة إلى جانب الحل الابتدائي، فلا شيء ممنوع في النقلة الأولى. أما المدخلات فتُضاف لاحقاً، واحداً في كل تكرار.",
+        "en": "The initialisation step creates an empty tabu list alongside the initial solution, so nothing is forbidden at the first move. Entries are added later, one per iteration."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "علامَ يُضبط أفضل حل في البداية؟",
+        "en": "What is the best solution set to at the start?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "قيمة مؤقتة فارغة",
+          "en": "An empty placeholder value"
+        },
+        {
+          "ar": "الحل الابتدائي نفسه",
+          "en": "The initial solution itself"
+        },
+        {
+          "ar": "جار عشوائي قريب منه",
+          "en": "A random neighbour of it"
+        },
+        {
+          "ar": "آخر حل في التشغيل",
+          "en": "The last solution of the run"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_best_init",
+      "explanation": {
+        "ar": "تجعل التهيئة أفضل حل مساوياً للحل الابتدائي، فيكون لدى التشغيل ما يعيده حتى لو لم يتحسن شيء. ولا يُستبدل إلا عند ظهور حل أفضل.",
+        "en": "The initialisation sets the best solution equal to the initial solution, so the run always has a candidate to return even if nothing improves. It is replaced only when a better solution appears."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ما الذي يُضاف إلى قائمة المنع في كل تكرار؟",
+        "en": "What is added to the tabu list in each iteration?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "أفضل حل حتى الآن",
+          "en": "The best solution so far"
+        },
+        {
+          "ar": "قيمة دالة الهدف",
+          "en": "The value of the objective"
+        },
+        {
+          "ar": "الحل الحالي نفسه",
+          "en": "The current solution found"
+        },
+        {
+          "ar": "حجم القائمة ذاتها",
+          "en": "The size of the list itself"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_add_current",
+      "explanation": {
+        "ar": "يُكتب الحل الحالي في القائمة قبل البحث عن حل جديد، وهذا ما يمنع البحث من العودة إليه مباشرة. أما أفضل حل وقيمة الهدف فليستا ما تخزنه القائمة.",
+        "en": "The current solution is written into the list before a new one is looked for, which is what stops the search from coming straight back to it. The best solution and the objective value are not what the list stores."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ماذا يحدث عندما تمتلئ قائمة المنع؟",
+        "en": "What happens when the tabu list is full?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يُحذف أقدم مدخل فيها",
+          "en": "The oldest entry is deleted"
+        },
+        {
+          "ar": "يُحذف أحدث مدخل فيها",
+          "en": "The newest entry is deleted"
+        },
+        {
+          "ar": "تُفرغ القائمة بأكملها",
+          "en": "The whole list is emptied"
+        },
+        {
+          "ar": "تتوقف القائمة عن الاستقبال",
+          "en": "The list stops accepting entries"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_full",
+      "explanation": {
+        "ar": "تُحفظ القائمة بطول ثابت عبر حذف أقدم مدخل فيها، فيعود الحل مسموحاً بمجرد أن يتقادم مدخله. أما حذف أحدث مدخل فلا يمنع شيئاً على الإطلاق.",
+        "en": "The list is kept at a fixed length by removing its oldest entry, so a solution becomes allowed again once its entry has aged out. Deleting the newest entry would forbid nothing at all."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "كيف يُنتج حل جديد في البحث الممنوع؟",
+        "en": "How is a new solution produced in tabu search?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "بتحويل الحل الحالي نفسه",
+          "en": "By transforming the current solution"
+        },
+        {
+          "ar": "بإعادة البدء من الحل الأول",
+          "en": "By a restart from the initial one"
+        },
+        {
+          "ar": "بسحب عشوائي من الفضاء كله",
+          "en": "By a random draw from the whole space"
+        },
+        {
+          "ar": "بنسخ أفضل حل تم إيجاده",
+          "en": "By copying the best solution found"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_transform",
+      "explanation": {
+        "ar": "يُحصل على الحل الجديد بتطبيق تحويل ما على الحل الحالي، فهو جار وليس نقطة غير ذات صلة. أما السحب العشوائي فيُحتفظ به كبديل عند فشل التحويل.",
+        "en": "The new solution is obtained by applying some transformation to the current solution, so it is a neighbour rather than an unrelated point. A random draw is kept only as a fallback when the transformation fails."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "متى يُولّد حل جديد عشوائياً؟",
+        "en": "When is a new solution generated at random?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عندما تمتلئ القائمة تماماً",
+          "en": "When the tabu list is completely full"
+        },
+        {
+          "ar": "عندما يتغير أفضل حل للتو",
+          "en": "When the best solution has just changed"
+        },
+        {
+          "ar": "عندما لا يوجد حل ولا تحسن",
+          "en": "When no solution was found or improved"
+        },
+        {
+          "ar": "عندما تتحقق شروط التوقف كلها",
+          "en": "When the termination conditions are met"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_random_fallback",
+      "explanation": {
+        "ar": "يعمل البديل في حالتين: إما أن يتعذر بناء حل جديد، وإما أن لا يظهر حل محسّن لمدة طويلة. فهو مخرج من جوار مسدود لا خطوة روتينية.",
+        "en": "The fallback fires in two cases, either no new solution could be built or no improving one has appeared for a long time. It is a way out of a blocked neighbourhood, not a routine step."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "متى ينتقل الحل الحالي إلى الحل الجديد؟",
+        "en": "When does the current solution move to the new solution?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عندما يتجاوز الجديد الحل الأفضل",
+          "en": "When the new one beats the best solution"
+        },
+        {
+          "ar": "عندما يبقى في القائمة متسع",
+          "en": "When the list still has free space"
+        },
+        {
+          "ar": "عندما تبقى قيمة الهدف ثابتة",
+          "en": "When the objective value is unchanged"
+        },
+        {
+          "ar": "عندما يكون الجديد خارج القائمة",
+          "en": "When the new one is off the tabu list"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_accept_rule",
+      "explanation": {
+        "ar": "تُنفذ النقلة كلما لم يكن الحل الجديد في قائمة المنع، حتى لو كان أسوأ من الحالي. وهذا التسامح هو ما يتيح للبحث الابتعاد عن الأمثل المحلي.",
+        "en": "The move is made whenever the new solution is not on the tabu list, even if it is worse than the current one. That tolerance is what lets the search step away from a local optimum."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "متى يُستبدل أفضل حل في البحث الممنوع؟",
+        "en": "When is the best solution replaced in tabu search?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عندما تمتلئ القائمة بالكامل",
+          "en": "When the tabu list becomes full"
+        },
+        {
+          "ar": "عندما يتجاوز الحالي أفضل حل",
+          "en": "When the current one is better"
+        },
+        {
+          "ar": "عندما تُنفذ نقلة عشوائية",
+          "en": "When a random move is made"
+        },
+        {
+          "ar": "عندما تنتهي الحلقة أخيراً",
+          "en": "When the loop finally ends"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_best_update",
+      "explanation": {
+        "ar": "يقع الاختبار في رأس الحلقة، فيُحدّث أفضل حل بمجرد أن يصبح الحالي أفضل منه. ولا دور للقائمة ولا للبديل العشوائي في تلك المقارنة.",
+        "en": "The test sits at the top of the loop, so the best solution is refreshed as soon as the current one is better than it. The list and the random fallback play no part in that comparison."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ما الذي ينهي حلقة البحث الممنوع؟",
+        "en": "What ends the loop of tabu search?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "فراغ قائمة المنع تماماً",
+          "en": "The tabu list becoming empty"
+        },
+        {
+          "ar": "استبدال أفضل حل موجود",
+          "en": "The best solution being replaced"
+        },
+        {
+          "ar": "استخدام البديل العشوائي",
+          "en": "The random fallback being used"
+        },
+        {
+          "ar": "تحقق شروط التوقف كلها",
+          "en": "The termination conditions hold"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_stop",
+      "explanation": {
+        "ar": "يستمر التشغيل ما دامت شروط التوقف غير محققة ويرفع رايته عند تحققها، فتنتهي حلقة التكرار. أما فراغ القائمة أو استبدال واحد فليس إشارة توقف.",
+        "en": "The run continues while the termination conditions are unmet and sets its flag when they hold, which ends the repeat loop. An empty list or a single replacement is not a stopping signal."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "ما الذي توجد قائمة المنع لمنعه؟",
+        "en": "What is the tabu list there to prevent?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "العودة إلى حلول زارها للتو",
+          "en": "Returning to solutions just seen"
+        },
+        {
+          "ar": "قبول أي حل أسوأ منها تماماً",
+          "en": "Accepting any worse solution"
+        },
+        {
+          "ar": "الاحتفاظ بأفضل حل موجود",
+          "en": "Keeping the best solution found"
+        },
+        {
+          "ar": "الخروج من الأمثل المحلي",
+          "en": "Escaping the current local optimum"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_role_of_list",
+      "explanation": {
+        "ar": "تمنع القائمة النقلات التي تعيد البحث إلى ما كان فيه للتو، وبذلك تتجنب الدوران بين حلول قليلة. أما الخروج من الأمثل المحلي فهو أثرها لا ما تمنعه.",
+        "en": "The list forbids the moves that would bring the search back to where it has just been, which is how it avoids cycling between a few solutions. Escaping the local optimum is the effect it produces, not what it blocks."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "لماذا يُصنّف البحث الممنوع محدداً؟",
+        "en": "Why is tabu search classed as deterministic?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "لأن نقلاته تتبع قواعد عشوائية",
+          "en": "Its moves follow random rules"
+        },
+        {
+          "ar": "لأنه لا يحتفظ بأي ذاكرة",
+          "en": "It keeps no memory at all"
+        },
+        {
+          "ar": "لأن نقلاته تتبع قواعد ثابتة",
+          "en": "Its moves follow fixed rules"
+        },
+        {
+          "ar": "لأنه يطور مجتمعاً كاملاً",
+          "en": "It evolves a whole population"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_deterministic",
+      "explanation": {
+        "ar": "كل قرار يُتخذ بقاعدة، فالبداية نفسها تؤدي إلى المسار نفسه والحل النهائي نفسه. أما العشوائية فلا تظهر إلا في البديل، ولهذا تُصنّف الطريقة بين المحددة.",
+        "en": "Every decision is taken by a rule, so the same start leads to the same trajectory and the same final solution. Randomness appears only in the fallback, which is why the method is placed among the deterministic ones."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "أي ذاكرتين يحتفظ بهما البحث الممنوع؟",
+        "en": "Which memories does tabu search keep?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عشوائية ومحددة",
+          "en": "A random and a deterministic one"
+        },
+        {
+          "ar": "قصيرة وطويلة",
+          "en": "A short-term and a long-term one"
+        },
+        {
+          "ar": "محلية وعالمية",
+          "en": "A local and a global one"
+        },
+        {
+          "ar": "للمجتمع فقط",
+          "en": "A population and a solution one"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ts_two_memories",
+      "explanation": {
+        "ar": "البحث الممنوع هو المثال المعطى على ذاكرة تحتفظ بمعلومات مستخرجة أثناء البحث، وتلك الذاكرة تأتي قصيرة الأمد وطويلة الأمد. أما الطرائق بلا ذاكرة فلا تحتفظ بشيء من التشغيل.",
+        "en": "Tabu search is the example given for a memory that holds information extracted online, and that memory comes in a short-term and a long-term form. Memoryless methods, by contrast, keep nothing from the run."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T22:01:41Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

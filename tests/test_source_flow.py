@@ -131,6 +131,9 @@ def run():
               'تصحيح المصدر' not in page.locator('#question-card').inner_text() and
               'Fixture source' not in page.locator('#question-card').inner_text())
         page.locator('#btn-save-question').click()
+        page.wait_for_function("""() => Object.values(window.__portal.S.saved)
+          .some(item => item && item.snapshot && item.snapshot.bank_kind === 'source')""",
+                               timeout=5000)
         check('saved snapshot retains source identity', page.evaluate('Object.values(window.__portal.S.saved)[0].snapshot.bank_kind') == 'source')
         # Session restore must not normalize away internal order metadata.
         page.reload(wait_until='domcontentloaded')
@@ -152,11 +155,11 @@ def run():
         }""")
         check('unresolved source keys are excluded from scores', grade == {'total': 2, 'correct': 2, 'wrong': 0, 'retry': ['q2']}, grade)
         page.evaluate("""() => {
-          const s = window.__portal.S;
-          const q = JSON.parse(JSON.stringify(s.banks['Quiz_Ch01_S01_Source_MCQs'].questions[2]));
-          q.origin = {subjectId:'04_Advanced_Software_Eng', quizId:'Quiz_Ch01_S01_Source_MCQs', chapterNo:1};
-          window.__beforeUnscoredReview = JSON.stringify(window.PortalReview.loadStore());
-          window.__portal.startReviewPractice([q], 'مراجعة سؤال ملتبس', 'review');
+           const s = window.__portal.S;
+           const q = JSON.parse(JSON.stringify(s.banks['Quiz_Ch01_S01_Source_MCQs'].questions[2]));
+           q.origin = {subjectId:'04_Advanced_Software_Eng', quizId:'Quiz_Ch01_S01_Source_MCQs', chapterNo:1};
+           window.__beforeUnscoredReview = JSON.stringify(window.PortalReview.loadStore());
+           window.__portal.startReviewPractice([q], 'مراجعة سؤال ملتبس', 'review');
         }""")
         page.locator('#btn-start-quiz').click()
         check('ungraded question shows no provenance label',

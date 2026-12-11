@@ -47,6 +47,11 @@ def rest(path, headers=None, method='GET', body=None):
 
 
 def run():
+    if os.environ.get('PORTAL_ALLOW_PRODUCTION_MUTATIONS') != '1':
+        print('REFUSED: set PORTAL_ALLOW_PRODUCTION_MUTATIONS=1 for live security integration tests',
+              flush=True)
+        return 2
+
     handle = 'sectest%d' % (int(time.time()) % 1000000)
     pin = '1234'
 
@@ -121,10 +126,11 @@ def run():
                                {'h': handle2, 'p': pin})
         check('the app can sign in', signed is True, signed)
         # write a bookmark straight into the local store, then sync it
-        page.evaluate("""() => {
-          const saved = JSON.parse(localStorage.getItem('portal_saved_v1') || '{}');
-          saved['probe|probe|q1'] = { origin: { subjectId: 'p', subjectTitle: 'p', chapterNo: 1, chapterLabel: '1', quizId: 'probe', topic: 't' }, snapshot: { id: 'q1' }, savedAt: Date.now() };
-          localStorage.setItem('portal_saved_v1', JSON.stringify(saved));
+        page.evaluate("""async () => {
+          await window.PortalSavedStore.toggle('probe|probe|q1', {
+            origin: { subjectId: 'p', subjectTitle: 'p', chapterNo: 1, chapterLabel: '1', quizId: 'probe', topic: 't' },
+            snapshot: { id: 'q1' }, savedAt: Date.now()
+          });
           localStorage.setItem('portal_data_touched_v1', String(Date.now()));
         }""")
         res = page.evaluate("() => window.PortalCloud.pullOrPush()")

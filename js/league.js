@@ -192,7 +192,11 @@
 
   function loadLocal() {
     var saved = {}, history = [], bests = {};
-    try { saved = JSON.parse(localStorage.getItem(LS_SAVED) || '{}') || {}; } catch (e) {}
+    try {
+      saved = window.PortalSavedStore
+        ? (window.PortalSavedStore.snapshot().saved || {})
+        : (JSON.parse(localStorage.getItem(LS_SAVED) || '{}') || {});
+    } catch (e) {}
     try { history = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]') || []; } catch (e) {}
     return { saved: saved, history: history, bests: bests };
   }

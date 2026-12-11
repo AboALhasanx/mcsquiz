@@ -1,0 +1,483 @@
+{
+  "topic": {
+    "ar": "الخوارزمية الصاخبة وGRASP",
+    "en": "The noisy algorithm and GRASP"
+  },
+  "quiz_id": "Quiz_Ch03_T09_Noisy_Algorithm_and_GRASP",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ما مدخل الخوارزمية الصاخبة؟",
+        "en": "What is the noisy algorithm given as its input?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عامل الضجيج",
+          "en": "A noise schedule"
+        },
+        {
+          "ar": "مدة القائمة",
+          "en": "A tabu tenure"
+        },
+        {
+          "ar": "حجم المجتمع",
+          "en": "A population size"
+        },
+        {
+          "ar": "قيمة العتبة",
+          "en": "A threshold value"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "noisy_input",
+      "explanation": {
+        "ar": "يُعطى الإجراء عامل ضجيج، وهو الكمية الوحيدة التي تتغير أثناء التشغيل. أما مدة المنع وحجم المجتمع وقيمة العتبة فمعلمات طرائق مختلفة.",
+        "en": "The procedure is given a noise factor, which is the only quantity that changes during the run. A tenure, a population size and a threshold are parameters of different methods."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "علامَ يُضبط عامل الضجيج في البداية؟",
+        "en": "What is the noise factor set to at the start?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "أدنى قيمة له",
+          "en": "Its own minimum value"
+        },
+        {
+          "ar": "الصفر بلا ضجيج",
+          "en": "Zero, so no noise exists"
+        },
+        {
+          "ar": "أعلى قيمة له",
+          "en": "Its own maximum value"
+        },
+        {
+          "ar": "قيمة الحل الآن",
+          "en": "The value of the solution"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "noisy_noise_init",
+      "explanation": {
+        "ar": "يبدأ العامل من قيمته العظمى، فترى الجولات الأولى أكثر المشاهد تشويهاً ثم يقل التشويه بعد ذلك. أما القيمة الصغرى فتشير إلى نهاية التشغيل.",
+        "en": "The factor begins at its maximum, so the first rounds see the most distorted landscape and the distortion is reduced from there. The minimum value marks the end of the run instead."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ما الذي يُضاف إلى تغير القيمة؟",
+        "en": "What is added to the change in value?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "حد جزاء مضاف",
+          "en": "A penalty term"
+        },
+        {
+          "ar": "مدخل منع محدد",
+          "en": "A tabu entry"
+        },
+        {
+          "ar": "قيمة عتبة ثابتة",
+          "en": "A threshold"
+        },
+        {
+          "ar": "حد ضجيج مضاف",
+          "en": "A noise term"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "noisy_delta",
+      "explanation": {
+        "ar": "التغير الصاخب هو التغير الحقيقي مضافاً إليه حد ضجيج، فقد يختلف تقييمان للزوج نفسه. وهذا ما يجعل البحث يسلك كأن القيم نفسها غير مؤكدة.",
+        "en": "The noisy change is the true change plus a noise term, so two evaluations of the same pair can disagree. That is what makes the search behave as if the values themselves were uncertain."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ما الذي يبحث في المشهد أثناء تطبيق الضجيج؟",
+        "en": "What searches the landscape while the noise is applied?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مجتمع كامل من الحلول",
+          "en": "A population of solutions"
+        },
+        {
+          "ar": "البحث المحلي بالضجيج",
+          "en": "The local search with noise"
+        },
+        {
+          "ar": "قائمة نقلات ممنوعة",
+          "en": "A tabu list of forbidden moves"
+        },
+        {
+          "ar": "قائمة مرشحين مقيدة",
+          "en": "A restricted candidate list"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "noisy_ls",
+      "explanation": {
+        "ar": "يُشغّل البحث المحلي بعامل الضجيج الحالي، فيتبع الهبوط القيم المشوهة لا الحقيقية. أما المجتمع والقوائم فتخص طرائق أخرى.",
+        "en": "The local search is run with the current noise factor, so the descent follows the distorted values rather than the true ones. A population and lists belong to other methods."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "كيف يتغير عامل الضجيج أثناء التشغيل؟",
+        "en": "How does the noise factor change during the run?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يُرفع بعد كل جولة",
+          "en": "It is raised each round"
+        },
+        {
+          "ar": "يُخفض بعد كل جولة",
+          "en": "It is reduced at each round"
+        },
+        {
+          "ar": "يُسحب من جديد دائماً",
+          "en": "It is drawn again each round"
+        },
+        {
+          "ar": "يبقى ثابتاً للنهاية",
+          "en": "It stays fixed until the end"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "noisy_update",
+      "explanation": {
+        "ar": "يُخفض العامل بقاعدته الخاصة بعد كل جولة، فيعود المشهد تدريجياً إلى شكله الحقيقي. أما تجميده أو سحبه من جديد فيفقد ذلك العود التدريجي.",
+        "en": "The factor is reduced by its own rule after every round, so the landscape returns gradually to its true shape. Freezing it or drawing it afresh would lose that gradual return."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "متى تنتهي الحلقة الصاخبة؟",
+        "en": "When does the noisy loop end?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عندما يبلغ العامل قيمته العظمى",
+          "en": "When the factor reaches its maximum"
+        },
+        {
+          "ar": "عندما يصبح الحل فارغاً كلياً",
+          "en": "When the solution becomes empty"
+        },
+        {
+          "ar": "عندما تمتلئ القائمة تماماً",
+          "en": "When the whole list becomes full"
+        },
+        {
+          "ar": "عندما يبلغ العامل قيمته الصغرى",
+          "en": "When the factor reaches its minimum"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "noisy_stop",
+      "explanation": {
+        "ar": "تتوقف الحلقة بمجرد هبوط العامل إلى قيمته الصغرى، وعندها تكون المشكلة المشوهة قد عادت إلى أصلها. وعند ذلك فقط يُعلن أفضل حل.",
+        "en": "The loop stops once the factor has fallen to its minimum, at which point the distorted problem has become the original one. Only then is the best solution reported."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "أي أنواع من الضجيج تُسرد للطريقة؟",
+        "en": "Which noise types are listed for the method?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المنتظم واللوغاريتمي",
+          "en": "Uniform and logarithmic"
+        },
+        {
+          "ar": "الخطي والتربيعي معاً",
+          "en": "Linear and quadratic"
+        },
+        {
+          "ar": "الدوري والفوضوي معاً",
+          "en": "Periodic and chaotic"
+        },
+        {
+          "ar": "المتقطع والمتصل معاً",
+          "en": "Discrete and continuous"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "noise_types",
+      "explanation": {
+        "ar": "يُذكر شكلان مسمّيان هما الضجيج المنتظم والضجيج اللوغاريتمي، وتُترك القائمة مفتوحة لغيرهما. أما الأزواج الباقية فلا ذكر لها في المعالجة.",
+        "en": "Two named forms are given, uniform noise and logarithmic noise, and the list is left open for others. The remaining pairs are not mentioned anywhere in the treatment."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "علامَ يدل اسم GRASP؟",
+        "en": "What does the name GRASP stand for?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عملية بحث عامة ومتكيفة",
+          "en": "General randomized adaptive search process"
+        },
+        {
+          "ar": "مسار بحث موجه تقريبي عشوائي",
+          "en": "Guided randomized approximate search path"
+        },
+        {
+          "ar": "إجراء بحث جشع عشوائي متكيف",
+          "en": "Greedy randomized adaptive search methods"
+        },
+        {
+          "ar": "خطة حل عشوائية متكيفة",
+          "en": "Global randomized adaptive solution planning"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "grasp_name",
+      "explanation": {
+        "ar": "تتوسع الحروف إلى إجراء بحث جشع عشوائي متكيف، وكل كلمة تسمي خطوة من خطوات الطريقة. أما التوسعات الأخرى فتعيد ترتيب الكلمات نفسها في توليفات لا تسمي شيئاً.",
+        "en": "The letters expand to greedy randomized adaptive search procedure, and each word names a step of the method. The other expansions rearrange the same words into combinations that name nothing."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ماذا تستخدم خطوة البناء في GRASP؟",
+        "en": "What does the construction step of GRASP use?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "إسناد عشوائي محض تماماً",
+          "en": "A purely random assignment"
+        },
+        {
+          "ar": "قائمة نقلات ممنوعة",
+          "en": "A tabu list of forbidden moves"
+        },
+        {
+          "ar": "استدلالية جشعة عشوائية",
+          "en": "A randomized greedy heuristic"
+        },
+        {
+          "ar": "جدول تبريد محدد سلفاً",
+          "en": "A cooling schedule and a list"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "grasp_construct",
+      "explanation": {
+        "ar": "يبني البناء حلاً باستدلالية جشعة عشوائية، فهو جشع في خياراته لكنه غير محدد تماماً. أما الإسناد العشوائي المحض فيفقد الجشع الذي يوعده الاسم.",
+        "en": "The construction builds a solution with a randomized greedy heuristic, so it is greedy in its choices but not fully determined. A purely random assignment would lose the greediness the name promises."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "ما الذي يلي خطوة البناء؟",
+        "en": "What follows the construction step?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "بحث محلي على المبني",
+          "en": "A local search on the built solution"
+        },
+        {
+          "ar": "تشويش على أفضل حل",
+          "en": "A perturbation of the best solution"
+        },
+        {
+          "ar": "جزاء على كل سمة فيه",
+          "en": "A penalty applied on every feature"
+        },
+        {
+          "ar": "إعادة بدء من حل فارغ",
+          "en": "A restart from a completely empty solution"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "grasp_improve",
+      "explanation": {
+        "ar": "يُمرر الحل المبني إلى بحث محلي، والحل المحسّن هو المرشح للجولة التالية. أما التشويش والجزاءات وإعادة البدء فتخص طرائق أخرى.",
+        "en": "The constructed solution is passed to a local search, and the improved solution is the candidate for the next round. Perturbation, penalties and restarts belong to other methods."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "فيمَ تُستخدم قائمة المرشحين المقيدة؟",
+        "en": "What is the restricted candidate list used for?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مخزن للحلول التي زارها البحث",
+          "en": "It stores the solutions already visited"
+        },
+        {
+          "ar": "قائمة قصيرة للعنصر القادم",
+          "en": "The shortlist for the next element"
+        },
+        {
+          "ar": "حافظة لجزاءات السمات كلها",
+          "en": "It holds the penalties of the features"
+        },
+        {
+          "ar": "سجل لشروط التوقف المحددة",
+          "en": "It records the stopping conditions"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "grasp_rcl",
+      "explanation": {
+        "ar": "تُبنى القائمة في كل خطوة ويُسحب منها عنصر واحد عشوائياً، وهنا يدخل عشوائية البناء. أما الحلول المزارة والجزاءات فتحفظها طرائق أخرى.",
+        "en": "The list is built at each step and one element is drawn from it at random, which is where the randomness of the construction enters. Visited solutions and penalties are kept by other methods."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "ما الذي يُفحص قبل إضافة عنصر؟",
+        "en": "What is checked before an element is added?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "هل العنصر هو الأرخص",
+          "en": "Whether the element is the cheapest"
+        },
+        {
+          "ar": "هل القائمة ما تزال تنمو",
+          "en": "Whether the list is still growing"
+        },
+        {
+          "ar": "هل بقي وقت للتشغيل",
+          "en": "Whether the run has time left"
+        },
+        {
+          "ar": "هل يبقى الحل ممكناً",
+          "en": "Whether the solution stays feasible"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "grasp_feasible",
+      "explanation": {
+        "ar": "لا يُضاف العنصر إلا إذا كانت المجموعة الموسعة ما تزال تحقق المشكلة، فتُفحص الإمكانية عند كل إضافة. أما الكلفة وحجم القائمة فليسا ما يفحصه ذلك الاختبار.",
+        "en": "An element is appended only if the enlarged set still satisfies the problem, so feasibility is tested at every addition. Cost and list size are not what that test looks at."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "ما الذي يُعاد حسابه بعد إضافة كل عنصر؟",
+        "en": "What is recomputed after each element is added?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الكلف الإضافية للمرشحين",
+          "en": "The incremental costs of the candidates"
+        },
+        {
+          "ar": "معايير توقف التشغيل كلها",
+          "en": "The stopping criteria of the entire run"
+        },
+        {
+          "ar": "حجم قائمة المرشحين كلها",
+          "en": "The size of the whole candidate list"
+        },
+        {
+          "ar": "قيمة أفضل حل حتى الآن",
+          "en": "The value of the best solution so far"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "grasp_costs",
+      "explanation": {
+        "ar": "تُقيَّم الكلف الإضافية لكل العناصر المرشحة من جديد بعد انضمام عنصر إلى الحل، لأن كل إضافة تغيّر كلفة الباقي. أما الكميات الأخرى فلا تتأثر بذلك.",
+        "en": "The incremental costs of all candidate elements are evaluated again once an element joins the solution, because every addition changes what the remaining ones would cost. The other quantities are untouched by it."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "ما الذي ينهي حلقة البناء في GRASP؟",
+        "en": "What ends the construction loop in GRASP?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "فراغ قائمة المرشحين",
+          "en": "The candidate list being emptied"
+        },
+        {
+          "ar": "العثور على أفضل حل",
+          "en": "The best solution being found"
+        },
+        {
+          "ar": "بلوغ حل كامل مكتمل",
+          "en": "A complete solution is reached"
+        },
+        {
+          "ar": "تجاوز الحد الزمني",
+          "en": "A time limit being exceeded"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "grasp_loop",
+      "explanation": {
+        "ar": "يتكرر البناء حتى يوجد حل كامل، لأن الإجراء يبدأ من حل فارغ ويضيف عنصراً في كل جولة. أما فراغ القوائم والحدود الزمنية فليست اختبار خروجه.",
+        "en": "The construction repeats until a complete solution exists, since the procedure starts from an empty solution and adds one element per round. Emptied lists and time limits are not its exit test."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-11T22:01:41Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

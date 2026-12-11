@@ -1,7 +1,7 @@
 /* MCQ Portal service worker â€” static + data cache, no API fabrication.
  * Telemetry POSTs do not exist in the portal, so failed POSTs are never
  * answered with fake 200s (unlike the Master-Studio sw.js defect). */
-const VERSION = '1.13.2';
+const VERSION = '1.13.3';
 const CACHE = 'mcq-portal-' + VERSION;
 const CORE = [
   './',
@@ -29,6 +29,7 @@ const CORE = [
   './js/quiz-vault.js',
   './js/review.js',
   './js/review_ui.js',
+  './js/saved_store.js',
   './js/saved_ui.js',
   './js/search.js',
   './js/search_ui.js',
@@ -339,10 +340,28 @@ const CORE = [
   './data/banks/05_Soft_Computing_Ch05_Quiz_Ch05_T04_Fuzzy_Logic_Controllers.json',
   './data/banks/05_Soft_Computing_Ch05_Quiz_Ch05_T05_Rule_Structure_And_Implication_Rules.json',
   './data/banks/05_Soft_Computing_Ch05_Quiz_Ch05_T06_Defuzzification_Methods_And_Case.json',
-  './data/banks/06_Artificial_Intelligence_Ch01_Quiz_Ch01_ModelA_AI_Foundations.json',
-  './data/banks/06_Artificial_Intelligence_Ch01_Quiz_Ch01_ModelB_AI_Foundations.json',
-  './data/banks/06_Artificial_Intelligence_Ch02_Quiz_Ch02_ModelA_Search_and_Learning.json',
-  './data/banks/06_Artificial_Intelligence_Ch02_Quiz_Ch02_ModelB_Search_and_Learning.json',
+  './data/banks/06_Artificial_Intelligence_Ch01_Quiz_Ch01_T01_Definitions_and_Approaches.json',
+  './data/banks/06_Artificial_Intelligence_Ch01_Quiz_Ch01_T02_Turing_Test_and_Chinese_Room.json',
+  './data/banks/06_Artificial_Intelligence_Ch01_Quiz_Ch01_T03_Foundations_and_History.json',
+  './data/banks/06_Artificial_Intelligence_Ch01_Quiz_Ch01_T04_PEAS_and_Rational_Agents.json',
+  './data/banks/06_Artificial_Intelligence_Ch01_Quiz_Ch01_T05_Environment_Properties.json',
+  './data/banks/06_Artificial_Intelligence_Ch01_Quiz_Ch01_T06_Agent_Types.json',
+  './data/banks/06_Artificial_Intelligence_Ch02_Quiz_Ch02_T01_Search_Spaces_and_Problem_Formulation.json',
+  './data/banks/06_Artificial_Intelligence_Ch02_Quiz_Ch02_T02_Classic_Search_Problems.json',
+  './data/banks/06_Artificial_Intelligence_Ch02_Quiz_Ch02_T03_Search_Algorithm_and_Strategy_Features.json',
+  './data/banks/06_Artificial_Intelligence_Ch02_Quiz_Ch02_T04_Breadth_and_Depth_First_Search.json',
+  './data/banks/06_Artificial_Intelligence_Ch02_Quiz_Ch02_T05_Cost_Bounded_and_Bidirectional_Search.json',
+  './data/banks/06_Artificial_Intelligence_Ch02_Quiz_Ch02_T06_Best_First_and_Hill_Climbing.json',
+  './data/banks/06_Artificial_Intelligence_Ch02_Quiz_Ch02_T07_Strategy_Comparison_and_A_Star.json',
+  './data/banks/06_Artificial_Intelligence_Ch03_Quiz_Ch03_T01_Concepts_and_Classification.json',
+  './data/banks/06_Artificial_Intelligence_Ch03_Quiz_Ch03_T02_Local_Search_and_Improvement_Strategies.json',
+  './data/banks/06_Artificial_Intelligence_Ch03_Quiz_Ch03_T03_Simulated_Annealing_and_Threshold_Accepting.json',
+  './data/banks/06_Artificial_Intelligence_Ch03_Quiz_Ch03_T04_Record_to_Record_and_Great_Deluge.json',
+  './data/banks/06_Artificial_Intelligence_Ch03_Quiz_Ch03_T05_Tabu_Search.json',
+  './data/banks/06_Artificial_Intelligence_Ch03_Quiz_Ch03_T06_Iterated_Local_Search.json',
+  './data/banks/06_Artificial_Intelligence_Ch03_Quiz_Ch03_T07_Variable_Neighborhood_Search.json',
+  './data/banks/06_Artificial_Intelligence_Ch03_Quiz_Ch03_T08_Guided_Local_Search_and_Smoothing.json',
+  './data/banks/06_Artificial_Intelligence_Ch03_Quiz_Ch03_T09_Noisy_Algorithm_and_GRASP.json',
   './sounds/completed.mp3',
   './sounds/correct.mp3',
   './sounds/fail.mp3',
