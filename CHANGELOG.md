@@ -5,6 +5,12 @@ versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+- restrict direct Data API execution of the internal PIN rate-limit helpers
+
+### Maintenance
+- remove orphaned test leaderboard entries
+
 ## [1.13.3] — 2026-12-12
 
 ### Changed
