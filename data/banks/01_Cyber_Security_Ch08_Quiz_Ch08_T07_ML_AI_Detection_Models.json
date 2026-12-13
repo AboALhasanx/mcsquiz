@@ -1,0 +1,384 @@
+{
+  "topic": {
+    "ar": "نماذج التصنيف والتجميع والشبكات العصبية للكشف",
+    "en": "Classification, clustering, and neural models for detection"
+  },
+  "quiz_id": "Quiz_Ch08_T07_ML_AI_Detection_Models",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في نموذج التصنيف لكشف البرمجيات الخبيثة، على ماذا يُدرَّب المصنّف؟",
+        "en": "In the classification model for malware detection, what is the classifier trained on?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "حركة غير موسومة بلا أي معلومة عن النتيجة في النموذج للتنبؤ",
+          "en": "Only unlabeled traffic with no outcome information for the method"
+        },
+        {
+          "ar": "بيانات موسومة تُصنّف العينات كبرمجيات خبيثة أو بريئة للفئة",
+          "en": "Labeled data that marks samples as malware or benign in the model"
+        },
+        {
+          "ar": "رموز الألوان المستخدمة في تقارير الأمن لهذه الطريقة كقاعدة",
+          "en": "The colour codes used in security reports for the prediction task"
+        },
+        {
+          "ar": "أسماء كل الموظفين في المؤسسة للمقارنة كإجابة في هذه الحالة",
+          "en": "The names of all employees in the organisation in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classifier_training_data",
+      "explanation": {
+        "ar": "تتعلّم المصنّفات المُشرفة من عينات تسميتها الصحيحة معروفة مسبقاً.",
+        "en": "Supervised classifiers learn from samples whose correct label is already known."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "أي عائلات نماذج تُذكر كمصنّفات للبرمجيات الخبيثة؟",
+        "en": "Which model families are named as malware classifiers?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الجدران النارية والموجهات والمبدلات للتنبؤ عملياً",
+          "en": "Firewalls, routers, and switches in this case for prediction"
+        },
+        {
+          "ar": "النسخ الاحتياطية والأرشيفات وصور الأقراص للمقارنة",
+          "en": "Backups, archives, and disk images in the model for the task"
+        },
+        {
+          "ar": "الطابعات والماسحات ولوحات المفاتيح في هذا الإعداد",
+          "en": "Printers, scanners, and keyboards as an answer for the class"
+        },
+        {
+          "ar": "أشجار القرار ومتجهات الدعم والشبكات العصبية للفئة",
+          "en": "Decision trees, support vector machines, and neural networks"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classifier_examples",
+      "explanation": {
+        "ar": "المصنّفات المذكورة هي أشجار القرار ومتجهات الدعم والشبكات العصبية.",
+        "en": "The named classifiers are decision trees, support vector machines, and neural networks."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في نموذج التصنيف، ماذا يُخرج النموذج المدرّب لعينة جديدة؟",
+        "en": "In the classification model, what does the trained model output for a new sample?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "احتمال أن تكون العينة برنامجاً خبيثاً لهذه الطريقة",
+          "en": "A probability that the sample is malware for the prediction task"
+        },
+        {
+          "ar": "الموقع الفعلي للجهاز المصاب لهذه المهمة في النموذج",
+          "en": "The physical location of the infected device for the stated task"
+        },
+        {
+          "ar": "مبلغ الفدية المحدد الذي سيطلبه المهاجم لهذه المهمة",
+          "en": "The exact ransom amount the attacker will request for the method"
+        },
+        {
+          "ar": "عدد المستخدمين المتصلين بالشبكة عملياً لهذه الحالة",
+          "en": "The number of users connected to the network for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classifier_probability",
+      "explanation": {
+        "ar": "يُنتج المصنّف درجة احتمال تُقارن بحد مختار.",
+        "en": "The classifier produces a probability score which is compared with a chosen threshold."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في نموذج التصنيف، ماذا يتحكم به تعديل الحد؟",
+        "en": "In the classification model, what does adjusting the threshold control?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عدد التوقيعات المخزّنة في قاعدة البيانات لهذه المهمة في النموذج",
+          "en": "The number of signatures stored in the database for the learner in the given model"
+        },
+        {
+          "ar": "لون التنبيه المعروض للمحلل لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "The colour of the alert shown to the analyst in practice in the model for the task"
+        },
+        {
+          "ar": "الموازنة بين اصطياد البرمجيات الحقيقية وتجنّب الإنذارات الخاطئة",
+          "en": "The trade-off between catching true malware and avoiding false alarms in the model"
+        },
+        {
+          "ar": "السرعة الفعلية لوحدة التخزين عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "The physical speed of the storage device for the class in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classifier_threshold_tradeoff",
+      "explanation": {
+        "ar": "خفض الحد يزيد الحساسية لكنه قد يرفع الإنذارات الخاطئة، ورفعه يجعل الكشف أكثر انتقاءً.",
+        "en": "A lower threshold increases detection sensitivity but may raise false alarms; a higher one is more selective."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، لماذا تفيد الأساليب غير المُشرفة مع البرمجيات غير المألوفة؟",
+        "en": "In malware detection, why are unsupervised methods useful for unfamiliar malware?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تعتمد على كتالوج كامل للفيروسات المعروفة عملياً لهذه الحالة",
+          "en": "They rely on a complete catalogue of known viruses in the training stage"
+        },
+        {
+          "ar": "تُجمّع السلوك الطبيعي دون حاجة إلى تسميات للبرمجيات الخبيثة",
+          "en": "They group normal behaviour without requiring malware labels in practice"
+        },
+        {
+          "ar": "تتطلب تسمية كل عينة من قبل إنسان أولاً لهذه الحالة للمقارنة",
+          "en": "They require every sample to be labelled by a human first for the method"
+        },
+        {
+          "ar": "لا تعمل إلا عندما لا تُجمع أي بيانات إطلاقاً في هذا الإعداد",
+          "en": "They only work when no data has ever been collected for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "unsupervised_unknown",
+      "explanation": {
+        "ar": "يبني التجميع وغيره نموذجاً للسلوك الطبيعي من بيانات غير موسومة.",
+        "en": "Clustering and similar techniques build a model of normal behaviour from unlabeled data."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في الكشف غير المُشرف، ماذا يفعل تجميع المتوسطات وخلط غاوس؟",
+        "en": "In unsupervised detection, what do k-means and Gaussian mixture models do?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تُسنِد تسمية برنامج خبيث لكل نقطة بيانات تلقائياً عملياً",
+          "en": "Assign a malware label to every data point automatically for the stated task"
+        },
+        {
+          "ar": "تحذف كل نقاط البيانات المتقاربة في النموذج للتنبؤ عملياً",
+          "en": "Delete all data points that are close to one another for the prediction task"
+        },
+        {
+          "ar": "تُلغي الحاجة إلى مراقبة أي مقاييس نظام في النموذج للتنبؤ",
+          "en": "Replace the need to observe any system metrics for prediction for the method"
+        },
+        {
+          "ar": "تجمع السجلات المتشابهة في Clusters تصف السلوك المعتاد",
+          "en": "Group typical behaviour into clusters that represent normality for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "normal_clustering",
+      "explanation": {
+        "ar": "تمثّل الـ Clusters أنماط السلوك الطبيعي، وقد تشير النقاط البعيدة عنها إلى سلوك غير معتاد.",
+        "en": "These algorithms form clusters of normal behaviour; points outside them can be treated as anomalies."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في الكشف القائم على التجميع، ماذا يُقاس للملاحظة الجديدة؟",
+        "en": "In clustering-based detection, what is measured for a new observation?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المسافة بينها وبين أقرب Centroid في النموذج",
+          "en": "Its distance to the nearest cluster centre for the stated task"
+        },
+        {
+          "ar": "سعر الترخيص المستخدم على الجهاز لهذه المهمة",
+          "en": "The price of the licence used by the device in the given model"
+        },
+        {
+          "ar": "عدد الملفات داخل مجلد مخصّص لكل Cluster",
+          "en": "The number of files stored in the cluster folder for the class"
+        },
+        {
+          "ar": "عمر أقدم حساب مستخدم لهذه المهمة في النموذج",
+          "en": "The age of the oldest user account in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "distance_to_center",
+      "explanation": {
+        "ar": "البُعد الكبير عن أقرب مركز يعني أن النقطة لا تناسب المجموعات الطبيعية المتعلَّمة.",
+        "en": "A large distance from the nearest centre means the point does not fit the learned normal groups."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في كشف الشذوذ باستخدام Clustering، نقارن المسافة إلى أقرب Centroid بعتبة ثابتة. متى نعدّ النقطة شاذة؟",
+        "en": "In a clustering detector that compares distance to the nearest centroid with a fixed threshold, when is a point anomalous?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عندما تكون مطابقة تماماً لتوقيع مخزّن لهذه الطريقة",
+          "en": "When it is exactly identical to a stored signature in the model for the task"
+        },
+        {
+          "ar": "عندما يغلق المستخدم التطبيق لهذه المهمة في النموذج",
+          "en": "When the user closes the application as an answer for the class in this case"
+        },
+        {
+          "ar": "عندما تتجاوز المسافة إلى أقرب Centroid العتبة المحدّدة",
+          "en": "When its distance from the nearest centre exceeds the threshold in the model"
+        },
+        {
+          "ar": "عندما ينخفض عدد الـ Clusters المتاحة إلى الصفر",
+          "en": "When the number of clusters is reduced to zero for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "distance_threshold",
+      "explanation": {
+        "ar": "يحدد حد البُعد أي الملاحظات بعيدة جداً عن الطبيعي المتعلَّم.",
+        "en": "The distance threshold decides which observations are too far from learned normality."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، لماذا تفيد الشبكات العصبية؟",
+        "en": "In malware detection, why are neural networks useful?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لا تحتاج أي أمثلة تدريب إطلاقاً للمقارنة كإجابة",
+          "en": "They never need any training examples for the method in this setting"
+        },
+        {
+          "ar": "تستطيع التقاط أنماط معقدة في بيانات تدريب كبيرة",
+          "en": "They can capture complex patterns in large training data in practice"
+        },
+        {
+          "ar": "تقارن الملفات بمطابقة نصية تامة فقط لهذه المهمة",
+          "en": "They only compare files using exact text matches for the stated task"
+        },
+        {
+          "ar": "تعمل حصرياً على المستندات المطبوعة لهذه الطريقة",
+          "en": "They work exclusively on printed documents in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "neural_complex_patterns",
+      "explanation": {
+        "ar": "تمثّل نماذج التعلم العميق علاقات معقدة بين الخصائص قد تفوتها القواعد البسيطة.",
+        "en": "Deep learning models represent complicated relationships between features that simpler rules may miss."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في كشف البرمجيات بالشبكات العصبية، ماذا يُقلّل التدريب؟",
+        "en": "In neural malware detection, what does training minimise?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الحجم الفعلي لملفات الإدخال في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "The physical size of the input files for the prediction task in practice"
+        },
+        {
+          "ar": "عدد محللي الأمن الموظفين لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "The number of security analysts employed in this setting for the learner"
+        },
+        {
+          "ar": "المدة بين تحديثين لتوقيعات مضاد الفيروسات لهذه الطريقة كقاعدة",
+          "en": "The time between two antivirus signature updates for the prediction task"
+        },
+        {
+          "ar": "فقدان الإنتروبيا المتقاطعة بين التسميات المتنبأ بها والحقيقية",
+          "en": "The cross-entropy loss between predicted and actual labels for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "cross_entropy_loss",
+      "explanation": {
+        "ar": "تقليل الفقدان يعلّم الشبكة إعطاء تنبؤات أقرب للتسمية الصحيحة: خبيث أو بريء.",
+        "en": "Minimising the loss teaches the network to give predictions closer to the correct malware or benign label."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "بعد تدريب أداة كشف عصبية، كيف تتعامل مع ملف جديد؟",
+        "en": "After a neural detector has been trained, how does it handle a new file?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تتنبأ باحتمال الضرر استناداً إلى التمييز المتعلَّم للفئة",
+          "en": "It predicts a probability of malware from the learned distinction in the model"
+        },
+        {
+          "ar": "تحذف الملف دون أي تنبؤ في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "It deletes a scanned file without any prediction for prediction for the method"
+        },
+        {
+          "ar": "تطلب من مستخدم آخر اتخاذ القرار يدوياً كل مرة في النموذج",
+          "en": "It asks another user to decide manually every time in this case for prediction"
+        },
+        {
+          "ar": "تخزّن الملف كتوقيع معروف فوراً لهذه الطريقة كقاعدة للفئة",
+          "en": "It stores a scanned file as a known signature immediately for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "trained_network_use",
+      "explanation": {
+        "ar": "التدريب يؤسّس التمييز، وبعده يطبّق النموذج ذلك على ملفات لم يرها من قبل.",
+        "en": "Training establishes the distinction; afterwards the model applies it to previously unseen files."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. هدى لفتة مجيد",
+    "en": "Asst. Prof. Dr. Huda Lafta Majeed"
+  },
+  "subject_id": "01_Cyber_Security",
+  "updated_at": "2026-12-13T21:32:46Z",
+  "subject_title": "أمن المعلومات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

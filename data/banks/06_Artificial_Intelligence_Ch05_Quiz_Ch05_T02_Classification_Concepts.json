@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "مفاهيم التصنيف ومهامه",
+    "en": "Classification concepts and tasks"
+  },
+  "quiz_id": "Quiz_Ch05_T02_Classification_Concepts",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في التصنيف، ماذا يُسنَد إلى سجل جديد؟",
+        "en": "In classification, what is assigned to a new record?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "قيمة عشوائية في النموذج",
+          "en": "A random value in this comparison"
+        },
+        {
+          "ar": "فئة معدة سلفاً للمقارنة",
+          "en": "A predefined class for prediction"
+        },
+        {
+          "ar": "مسار تخزين لهذه الطريقة",
+          "en": "A storage path in this comparison"
+        },
+        {
+          "ar": "خاصية جديدة لهذه المهمة",
+          "en": "A new feature for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_output",
+      "explanation": {
+        "ar": "يُسنِد Classification السجل الجديد إلى فئة من فئات معدة سلفاً. أما القيم العشوائية والمسارات والخصائص الجديدة فليست إسناد فئة.",
+        "en": "Classification assigns a new record to one of a set of predefined classes. Random values, paths and new features are not class assignments."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في التصنيف، على ماذا يُدرَّب النموذج؟",
+        "en": "In classification, what is the model trained on?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "بيانات خام غير موسومة للفئة",
+          "en": "Unlabeled raw data for the stated task"
+        },
+        {
+          "ar": "بيانات وصف ملفات فقط كإجابة",
+          "en": "File metadata only for the stated task"
+        },
+        {
+          "ar": "عينات عشوائية في هذه الحالة",
+          "en": "Random samples for the prediction task"
+        },
+        {
+          "ar": "بيانات موسومة سابقاً كإجابة",
+          "en": "Previously labeled data for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_training",
+      "explanation": {
+        "ar": "يتعلم المصنف من سجلات موسومة سابقاً ثم يُسنِد فئة لبيانات جديدة. والبيانات غير الموسومة والبيانات الوصفية والعينات العشوائية لا توفر الفئة.",
+        "en": "A classifier learns from previously labeled records and then assigns a class to new data. Unlabeled data, metadata and random samples do not supply the class."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في التصنيف، ماذا يُسمى مجموع كل السجلات؟",
+        "en": "In classification, what is the collection of all records called?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "مجموعة من السجلات للمقارنة",
+          "en": "A collection of records in the model"
+        },
+        {
+          "ar": "سجل واحد في النموذج للتنبؤ",
+          "en": "One single record in this comparison"
+        },
+        {
+          "ar": "تسمية فئة واحدة في النموذج",
+          "en": "One class label for the model output"
+        },
+        {
+          "ar": "تشغيل خوارزمية واحدة للفئة",
+          "en": "One algorithm run in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "dataset_def",
+      "explanation": {
+        "ar": "مجموعة البيانات هي مجموعة من السجلات. أما المثيل فهو سجل واحد، والتسمية فئة واحدة، والتشغيل تنفيذ خوارزمية.",
+        "en": "A dataset is a collection of data records. An instance is one record, a label is one category and a run is an execution of an algorithm."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في التصنيف، ما المثيل؟",
+        "en": "In classification, what is an instance?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "المجموعة كاملة في النموذج",
+          "en": "The whole collection in the model"
+        },
+        {
+          "ar": "اسم الفئة للمقارنة كإجابة",
+          "en": "A class name for the model output"
+        },
+        {
+          "ar": "سجل فردي واحد لهذه المهمة",
+          "en": "One individual record in practice"
+        },
+        {
+          "ar": "حد التقسيم في هذا الإعداد",
+          "en": "A split threshold in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "instance_def",
+      "explanation": {
+        "ar": "المثيل هو سجل فردي واحد في مجموعة البيانات. أما المجموعة كاملة فهي مجموعة البيانات، وأسماء الفئات وحدود التقسيم ليست سجلات.",
+        "en": "An instance is one individual record in a dataset. The whole collection is the dataset, and class names or thresholds are not records."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في التصنيف، ماذا يُسمى وصف سجل واحد؟",
+        "en": "In classification, what is an attribute of one record called?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الفئة المتنبأ بها لهذه المهمة",
+          "en": "The predicted class for the stated task"
+        },
+        {
+          "ar": "صفة من صفات السجل لهذه المهمة",
+          "en": "An attribute of a record for prediction"
+        },
+        {
+          "ar": "مجموعة البيانات كلها للمقارنة",
+          "en": "The whole dataset as a plausible answer"
+        },
+        {
+          "ar": "النتيجة النهائية لهذه الطريقة",
+          "en": "The final score for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "feature_def",
+      "explanation": {
+        "ar": "الخاصية هي صفة تصف المثيل. أما الفئة المتنبأ بها فهي الناتج، ومجموعة البيانات أو النتيجة النهائية ليست صفة.",
+        "en": "A feature is an attribute that describes an instance. The predicted class is the output, and the dataset or final score is not an attribute."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في التصنيف، ما تسمية الفئة؟",
+        "en": "In classification, what is a class label?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "خاصية إدخال لهذه المهمة",
+          "en": "An input attribute in this comparison"
+        },
+        {
+          "ar": "ملف مخزن في هذا الإعداد",
+          "en": "A stored file for the prediction task"
+        },
+        {
+          "ar": "قيمة مسافة لهذه الطريقة",
+          "en": "A distance value for the model output"
+        },
+        {
+          "ar": "الفئة المراد التنبؤ بها",
+          "en": "The category to predict for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "class_label_def",
+      "explanation": {
+        "ar": "تسمية الفئة هي الفئة التي يتنبأ بها النموذج. أما خصائص الإدخال والملفات المخزنة وقيم المسافة فليست الفئة الهدف.",
+        "en": "The class label is the category the model predicts. Input attributes, stored files and distance values are not the target category."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في التصنيف، أي بيانات تُستخدم لتعليم الخوارزمية؟",
+        "en": "In classification, which data are used to teach the algorithm?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تعليم الخوارزمية في النموذج",
+          "en": "Teaching the algorithm for prediction"
+        },
+        {
+          "ar": "التقييم النهائي لهذه المهمة",
+          "en": "Final evaluation for the model output"
+        },
+        {
+          "ar": "تخزين الناتج في هذا الإعداد",
+          "en": "Storing the output in this comparison"
+        },
+        {
+          "ar": "حذف الخصائص للمقارنة كإجابة",
+          "en": "Deleting the features in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "training_data_role",
+      "explanation": {
+        "ar": "تُستخدم بيانات التدريب لتعليم الخوارزمية، أما بيانات الاختبار فتقيم النموذج النهائي. والتخزين والحذف ليسا دور بيانات التدريب.",
+        "en": "Training data teaches the algorithm, while test data evaluates the finished model. Storage and deletion are not the role of training data."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في التصنيف، أي بيانات تُقيِّم النموذج النهائي؟",
+        "en": "In classification, which data evaluate the finished model?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تعليم الخوارزمية في النموذج",
+          "en": "Teaching the algorithm in this comparison"
+        },
+        {
+          "ar": "إنشاء التسميات لهذه الطريقة",
+          "en": "Creating labels for the task as an answer"
+        },
+        {
+          "ar": "تقييم النموذج النهائي للفئة",
+          "en": "Evaluating the final model for prediction"
+        },
+        {
+          "ar": "ترتيب السجلات في هذه الحالة",
+          "en": "Sorting the records as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "test_data_role",
+      "explanation": {
+        "ar": "تُستخدم بيانات الاختبار لتقييم النموذج النهائي بعد التدريب. أما التعليم وإنشاء التسميات والترتيب فأخرى مراحل أو أفعال.",
+        "en": "Test data evaluates the final model after training. Teaching, label creation and sorting belong to other stages or actions."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في المقارنة بين التصنيف والانحدار، ماذا يُنتج التصنيف؟",
+        "en": "In classification versus regression, what does classification produce?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "أهداف عددية للمقارنة",
+          "en": "Numeric targets in this setting"
+        },
+        {
+          "ar": "فئات للمقارنة كإجابة",
+          "en": "Categories for the model output"
+        },
+        {
+          "ar": "خصائص خام في النموذج",
+          "en": "Raw features in this comparison"
+        },
+        {
+          "ar": "مجموعات فارغة كإجابة",
+          "en": "Empty sets for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_vs_regression",
+      "explanation": {
+        "ar": "في Classification نتوقّع فئة مثل النجاح أو الرسوب، وفي Regression نتوقّع قيمة عددية مثل الدرجة. الخصائص الخام مدخلات، والمجموعة الفارغة لا تمثّل أيًا من الناتجين هنا.",
+        "en": "Classification produces categories; regression produces numerical targets. Raw features are inputs and empty sets are not a model output."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في المقارنة بين التصنيف والتجميع، أيهما يستخدم بيانات موسومة؟",
+        "en": "In classification versus clustering, which one uses labeled data?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "التجميع في هذه الحالة",
+          "en": "Clustering in this setting"
+        },
+        {
+          "ar": "كلاهما بالتساوي للفئة",
+          "en": "Both equally for the class"
+        },
+        {
+          "ar": "لا أحد في هذا الإعداد",
+          "en": "Neither in this comparison"
+        },
+        {
+          "ar": "التصنيف في هذه الحالة",
+          "en": "Classification in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "classification_vs_clustering",
+      "explanation": {
+        "ar": "Classification مُشرف ويستخدم بيانات موسومة، أما التجميع فغير مُشرف ويستخدم بيانات غير موسومة. هما لا يتساويان في هذه النقطة.",
+        "en": "Classification is supervised and uses labeled data; clustering is unsupervised and uses unlabeled data. They are not equal in this respect."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "يصنّف نموذج المرضى تصنيفًا ثنائيًا بحسب وجود مرض محدّد. أيّ زوج من الفئات يناسب المهمة؟",
+        "en": "A binary classifier assesses whether a patient has a particular disease. Which pair of labels fits the task?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "مريض وغير مريض للفئة",
+          "en": "Disease and no disease in practice"
+        },
+        {
+          "ar": "حار وبارد في النموذج",
+          "en": "Hot and cold as a plausible answer"
+        },
+        {
+          "ar": "تدريب واختبار كإجابة",
+          "en": "Train and test for the stated task"
+        },
+        {
+          "ar": "نعم ربما لهذه المهمة",
+          "en": "Yes and maybe for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "disease_classes",
+      "explanation": {
+        "ar": "الفئتان في المثال هما مريض وغير مريض. أما كلمات الحرارة وأسماء المراحل والإجابة غير المؤكدة فليست الفئتين.",
+        "en": "The example classes are disease and no disease. Temperature words, workflow names and an uncertain answer are not the two classes."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في التصنيف، أي عائلات من الخوارزميات مذكورة؟",
+        "en": "In classification, which families of algorithms are named?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تجميع وقواعد ومسارات وطوابير للمقارنة",
+          "en": "Clusters, rules, routes, queues in this setting"
+        },
+        {
+          "ar": "مكافآت وسياسات وحالات وأفعال للمقارنة",
+          "en": "Rewards, policies, states, actions in the model"
+        },
+        {
+          "ar": "أشجار وبايز وجيران ومتجهات في النموذج",
+          "en": "Trees, Bayes, neighbors, vectors for prediction"
+        },
+        {
+          "ar": "رموز وجداول ومخابئ وسجلات لهذه المهمة",
+          "en": "Tokens, tables, caches, logs in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "algorithm_families",
+      "explanation": {
+        "ar": "العائلات المذكورة هي أشجار القرار وNaive Bayes وأقرب الجيران ومتجهات الدعم. أما القوائم الأخرى فتخص التجميع أو Reinforcement Learning أو التخزين.",
+        "en": "The named families are decision trees, naive Bayes, nearest neighbors and support vectors. The other lists belong to clustering, reinforcement learning or storage."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

@@ -74,6 +74,49 @@ def run():
               'hidden' not in (page.locator('#live-feedback-box').get_attribute('class') or ''))
         check('a wrong answer opens the explanation automatically',
               page.locator('#live-expl-toggle').get_attribute('aria-expanded') == 'true')
+        explanation = page.locator('#live-explanation-text')
+        arabic = explanation.inner_text()
+        check('auto is the default explanation mode',
+              page.evaluate('window.__portal.S.explanationLang') == 'auto')
+        page.click('#lang-toggle-session')
+        check('the default follows the English question',
+              explanation.get_attribute('dir') == 'ltr' and explanation.inner_text() != arabic)
+        page.click('#lang-toggle-session')
+        check('the default returns to Arabic with the question',
+              explanation.inner_text() == arabic and explanation.get_attribute('dir') == 'rtl')
+        # fixed Arabic: the question may be English, the explanation stays Arabic
+        page.click('#btn-menu-session')
+        page.check('input[name="explanation-lang"][value="ar"]')
+        page.click('#btn-close-menu')
+        page.click('#lang-toggle-session')
+        check('fixed Arabic keeps the explanation Arabic in English mode',
+              explanation.inner_text() == arabic and explanation.get_attribute('dir') == 'rtl')
+        stem = page.locator('#question-text').inner_text()
+        page.click('#btn-menu-session')
+        page.check('input[name="explanation-lang"][value="en"]')
+        page.click('#btn-close-menu')
+        check('English explanation changes in place without changing the pick or question',
+              explanation.is_visible() and explanation.get_attribute('dir') == 'ltr'
+              and explanation.inner_text() != arabic and page.locator('#question-text').inner_text() == stem
+              and page.evaluate('window.__portal.S.session.picks[0]') == wrong)
+        page.click('#lang-toggle-session')
+        check('Arabic questions retain selected English explanations',
+              explanation.get_attribute('lang') == 'en' and explanation.is_visible())
+        # auto mode: the explanation follows the question, driven by the same toggle
+        page.click('#btn-menu-session')
+        page.check('input[name="explanation-lang"][value="auto"]')
+        page.click('#btn-close-menu')
+        check('auto mode shows Arabic for an Arabic question',
+              explanation.get_attribute('dir') == 'rtl' and explanation.inner_text() == arabic)
+        page.click('#lang-toggle-session')
+        check('auto mode follows the question into English',
+              explanation.get_attribute('dir') == 'ltr')
+        page.click('#lang-toggle-session')
+        check('auto mode returns to Arabic with the question',
+              explanation.get_attribute('dir') == 'rtl' and explanation.inner_text() == arabic)
+        page.click('#btn-menu-session')
+        page.check('input[name="explanation-lang"][value="en"]')
+        page.click('#btn-close-menu')
         page.locator('#live-expl-toggle').click()
         page.wait_for_timeout(200)
         check('the explanation can be collapsed on demand',
@@ -136,6 +179,8 @@ def run():
         page.wait_for_timeout(200)
         check('explanation opens with the arrow',
               cards.first.locator('.expl-body').is_visible())
+        check('review uses the independent language preference',
+              cards.first.locator('.expl-body').get_attribute('dir') == 'ltr')
         check('every card can save the question',
               page.locator('.review-card .review-save-btn').count() == total)
         check('correct answer is always shown',
@@ -148,6 +193,21 @@ def run():
             check('saving from review works',
                   'is-saved' in (page.locator('.review-save-btn').first.get_attribute('class') or ''))
 
+        save = cards.first.locator('.review-save-btn')
+        if save.get_attribute('aria-pressed') != 'true':
+            save.click()
+        page.wait_for_selector('.review-save-btn.is-saved')
+        page.evaluate("location.hash = '#/saved'")
+        saved = page.locator('.saved-expl-body').first
+        saved.wait_for(state='attached')
+        check('saved snapshot uses the preferred language', saved.get_attribute('dir') == 'ltr')
+        page.reload()
+        saved.wait_for(state='attached')
+        check('explanation preference survives reload', saved.get_attribute('lang') == 'en')
+        page.click('#btn-menu-catalog')
+        page.check('input[name="explanation-lang"][value="ar"]')
+        page.click('#btn-close-menu')
+        check('saved explanation switches back without reloading', saved.get_attribute('dir') == 'rtl')
         check('no runtime errors', not errors, errors[:2])
     finally:
         browser.close()

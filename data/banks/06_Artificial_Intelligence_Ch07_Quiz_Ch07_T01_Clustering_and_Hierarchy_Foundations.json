@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "أساسيات التجميع والتسلسل الهرمي",
+    "en": "Clustering and hierarchy foundations"
+  },
+  "quiz_id": "Quiz_Ch07_T01_Clustering_and_Hierarchy_Foundations",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في الذكاء الاصطناعي، أي نوع من مهام التعلم هو التجميع؟",
+        "en": "In artificial intelligence, what kind of learning task is clustering?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تسمية مُشرفة لهذه الحالة",
+          "en": "Supervised labelling for prediction"
+        },
+        {
+          "ar": "تجميع غير مُشرف للمقارنة",
+          "en": "Unsupervised grouping for the class"
+        },
+        {
+          "ar": "تحكم بالتعزيز في النموذج",
+          "en": "Reinforcement control for the class"
+        },
+        {
+          "ar": "ترجمة قواعد لهذه الطريقة",
+          "en": "Rule translation in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "clustering_task_kind",
+      "explanation": {
+        "ar": "يعمل التجميع على بيانات بلا تسميات ويجمع النقاط المتشابهة. أما التنبؤ المُشرف والتحكم وترجمة القواعد فمهام مختلفة.",
+        "en": "Clustering works on data without labels and groups similar points together. Labelled prediction, control and rule translation are different tasks."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في التجميع، ما الذي يستلمه الخوارزم قبل التجميع؟",
+        "en": "In clustering, what does the algorithm receive before grouping?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "نقاطاً مع إجابات كقاعدة",
+          "en": "Points with answers for the learner"
+        },
+        {
+          "ar": "أسماء فئات فقط للمقارنة",
+          "en": "Only class names in the given model"
+        },
+        {
+          "ar": "درجات اختبار فقط كقاعدة",
+          "en": "Only test scores in the given model"
+        },
+        {
+          "ar": "نقاطاً بلا تسميات للفئة",
+          "en": "Points without labels for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "unlabeled_input",
+      "explanation": {
+        "ar": "المدخل مجموعة نقاط بيانات بلا تسميات فئية معطاة. أما الإجابات المعروفة وأسماء الفئات ودرجات الاختبار فتخص العمل المُشرف.",
+        "en": "The input is a set of data points with no supplied category labels. Known answers, class names and test scores belong to supervised work."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في Hierarchical Clustering، ماذا يمثّل Cluster عند مستوى محدّد من الشجرة؟",
+        "en": "In a clustering hierarchy, what does a cluster represent at a given level?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "مجموعة نقاط متشابهة في النموذج",
+          "en": "A group of similar points for the stated task"
+        },
+        {
+          "ar": "خاصية بيانات واحدة لهذه الحالة",
+          "en": "A single data attribute in the training stage"
+        },
+        {
+          "ar": "عمود تسميات عملياً لهذه الحالة",
+          "en": "A label column for the method in this setting"
+        },
+        {
+          "ar": "صف في مصفوفة المسافات للمقارنة",
+          "en": "A distance matrix row for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "cluster_definition",
+      "explanation": {
+        "ar": "الـ Cluster مجموعة من نقاط البيانات تتشابه وفق معيار محدّد. لا يُقصد به خاصية أو عمود تسميات أو صف في مصفوفة المسافات.",
+        "en": "A cluster is a group formed from points that are similar to one another. It is not one feature, one label column or one matrix row."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في التجميع، كيف يجب أن ترتبط النقاط داخل مجموعة واحدة؟",
+        "en": "In clustering, how should points inside one group relate to each other?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "ينبغي أن تكون نسخاً مطابقة للفئة",
+          "en": "They should be identical copies for the task"
+        },
+        {
+          "ar": "ينبغي أن تكون أبعد ما تكون للفئة",
+          "en": "They should be farthest apart for prediction"
+        },
+        {
+          "ar": "ينبغي أن تكون متشابهة في النموذج",
+          "en": "They should be similar in the training stage"
+        },
+        {
+          "ar": "ينبغي أن تبدّل تسمياتها للمقارنة",
+          "en": "They should change labels in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "same_cluster_similarity",
+      "explanation": {
+        "ar": "الهدف أن تتشابه نقاط الـ Cluster نفسه، دون اشتراط تطابقها في جميع الخصائص.",
+        "en": "Points in the same cluster should be similar, not necessarily identical. Being far apart or swapping labels contradicts the grouping goal."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في التجميع، ما الذي يجب أن يتحقق بين مجموعتين مختلفتين؟",
+        "en": "In clustering, what should hold between two different groups?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يجب أن تتطابق نقاطهما تماماً لهذه الحالة",
+          "en": "Their points should match exactly in practice"
+        },
+        {
+          "ar": "يجب أن تختلف نقاطهما لهذه الطريقة كقاعدة",
+          "en": "Their points should differ in the given model"
+        },
+        {
+          "ar": "يجب أن تشتركا في تسمية في النموذج للتنبؤ",
+          "en": "They must share a label in the training stage"
+        },
+        {
+          "ar": "يجب أن تكونا متساويتين في الحجم للمقارنة",
+          "en": "They must have equal size for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "different_cluster_difference",
+      "explanation": {
+        "ar": "نسعى إلى أن تكون النقاط في Clusters مختلفة أقل تشابهًا من النقاط داخل المجموعة الواحدة، ولا نشترط تساوي الأحجام.",
+        "en": "Points in different clusters should be different from each other. Exact matching, a shared label and equal size are not required."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في التجميع، أي كمية تُستخدم غالباً للحكم على التشابه؟",
+        "en": "In clustering, which quantity is usually used to judge similarity?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عدد الـ Clusters في البيانات",
+          "en": "The number of clusters in the given model"
+        },
+        {
+          "ar": "لون الشجرة التجميعية كقاعدة",
+          "en": "The dendrogram colour for the stated task"
+        },
+        {
+          "ar": "قطر المصفوفة في هذا الإعداد",
+          "en": "The matrix diagonal in the training stage"
+        },
+        {
+          "ar": "المسافة بين النقاط للمقارنة",
+          "en": "The distance between points for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "similarity_by_distance",
+      "explanation": {
+        "ar": "تشير المسافة الأصغر عادةً إلى تشابه أكبر، بينما لا يصف عدد الـ Clusters مدى تشابه نقطتين.",
+        "en": "Smaller distance normally means greater similarity. Cluster count, drawing colour and the matrix diagonal do not measure similarity between two points."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في التجميع، كيف يتغير التشابه كلما زادت المسافة؟",
+        "en": "In clustering, how does similarity change as distance grows?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يقل كإجابة في هذه الحالة",
+          "en": "It decreases for the model output"
+        },
+        {
+          "ar": "يزداد عملياً لهذه الحالة",
+          "en": "It increases for the model output"
+        },
+        {
+          "ar": "يبقى ثابتاً لهذه الطريقة",
+          "en": "It stays fixed in the given model"
+        },
+        {
+          "ar": "يتحول إلى تسمية للمقارنة",
+          "en": "It becomes a label for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "distance_direction",
+      "explanation": {
+        "ar": "كلما زادت المسافة قلّ التشابه بين النقطتين. أما الزيادة أو الثبات أو التحول إلى تسمية فليست سلوكاً صحيحاً.",
+        "en": "The larger the distance, the less similar the points are. Similarity does not grow, stay fixed or turn into a label as distance increases."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في Hierarchical Clustering، لماذا لا يلزم تحديد عدد الـ Clusters مسبقًا؟",
+        "en": "In hierarchical clustering, what removes the need to pick k beforehand?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تثبيت قيمة مسافة واحدة للمقارنة",
+          "en": "Fixing one distance value in the training stage"
+        },
+        {
+          "ar": "حذف مصفوفة المسافات لهذه الحالة",
+          "en": "Deleting the distance matrix in the given model"
+        },
+        {
+          "ar": "بناء تسلسل هرمي لكل الـ Clusters",
+          "en": "Building a full cluster hierarchy for the class"
+        },
+        {
+          "ar": "تسمية كل نقطة أولاً لهذه الحالة",
+          "en": "Labelling every point first for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "why_hierarchical_no_k",
+      "explanation": {
+        "ar": "يحتوي التسلسل الهرمي على تجميعات على مستويات كثيرة، فيمكن اختيار العدد النهائي لاحقاً. أما مسافة واحدة أو مصفوفة محذوفة أو تسميات سابقة فلا توفر هذه الحرية.",
+        "en": "A hierarchy contains groupings at many levels, so the final count can be chosen later. A single distance, a missing matrix or prior labels cannot provide that freedom."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في أدنى مستوى من التسلسل الهرمي للتجميع، كم نقطة في كل مجموعة؟",
+        "en": "At the lowest level of a clustering hierarchy, how many points are in each group?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "كل النقاط في مجموعة واحدة في النموذج",
+          "en": "Every point in one group for the class"
+        },
+        {
+          "ar": "نقطة واحدة في كل مجموعة لهذه الطريقة",
+          "en": "One point per group in the given model"
+        },
+        {
+          "ar": "نصف النقاط للتنبؤ عملياً لهذه الحالة",
+          "en": "Half of the points for the stated task"
+        },
+        {
+          "ar": "لا نقاط إطلاقاً كإجابة في هذه الحالة",
+          "en": "No points at all in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "lowest_hierarchy_level",
+      "explanation": {
+        "ar": "في أسفل الشجرة تمثّل كل نقطة Cluster مستقلًا. وعند اكتمال الدمج يضمّ المستوى الأعلى جميع النقاط.",
+        "en": "The bottom level starts with each point as its own cluster. The single all-points group occurs at the top, not the bottom."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في أعلى مستوى من التسلسل الهرمي للتجميع، ماذا تحتوي المجموعة النهائية؟",
+        "en": "At the top level of a clustering hierarchy, what does the final group contain?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "نقطة واحدة فقط كقاعدة",
+          "en": "One point only in the given model"
+        },
+        {
+          "ar": "أقرب زوج فقط للمقارنة",
+          "en": "The closest pair only in practice"
+        },
+        {
+          "ar": "غياب أيّ Cluster هنا",
+          "en": "No clusters in the training stage"
+        },
+        {
+          "ar": "كل النقاط معاً كقاعدة",
+          "en": "All points together for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "highest_hierarchy_level",
+      "explanation": {
+        "ar": "عند اكتمال التسلسل الهرمي يجمع الجذر كل النقاط في Cluster واحد. تظهر النقاط المفردة في الطرف الآخر من الشجرة.",
+        "en": "The top of the hierarchy is one cluster containing every point. A singleton or closest pair appears lower down, and the top is never empty."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في التسلسل الهرمي للتجميع، ما الذي يتغير بين مستويين متجاورين؟",
+        "en": "In a clustering hierarchy, what changes between two neighbouring levels?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "دمج واحد أو فصل واحد للمقارنة",
+          "en": "One merge or one split for the model output"
+        },
+        {
+          "ar": "تُمحى كل المسافات لهذه الحالة",
+          "en": "All distances are erased in the given model"
+        },
+        {
+          "ar": "تُعاد تسمية كل التسميات للفئة",
+          "en": "Every label is renamed for the model output"
+        },
+        {
+          "ar": "يتضاعف عدد النقاط لهذه الحالة",
+          "en": "The number of points doubles for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "between_levels_change",
+      "explanation": {
+        "ar": "يختلف كل مستوى عن الذي يليه بدمج واحد أو فصل واحد. أما المسافات والتسميات وعدد النقاط فلا تُمحى ولا تُعاد ولا تتضاعف.",
+        "en": "Each level differs from the next by a single merge or a single split. Distances, labels and point counts are not erased, renamed or doubled."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "ما الاتجاهان الرئيسيان لبناء التسلسل في Hierarchical Clustering؟",
+        "en": "Which two construction directions can build a cluster hierarchy?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "من اليسار لليمين والعكس لهذه المهمة في النموذج",
+          "en": "Left-right and right-left in practice"
+        },
+        {
+          "ar": "عشوائي ومرتب في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Random and sorted for the stated task"
+        },
+        {
+          "ar": "من الأسفل للأعلى ومن الأعلى للأسفل لهذه الحالة",
+          "en": "Bottom-up and top-down for prediction"
+        },
+        {
+          "ar": "مُشرف ومُختبر للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Supervised and tested for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "two_hierarchy_directions",
+      "explanation": {
+        "ar": "تبنى التسلسلات إما تجميعياً من النقاط المفردة إلى الأعلى، أو تقسيمياً من المجموعة الكاملة إلى الأسفل. أما الأزواج الأخرى فليست اتجاهات بناء.",
+        "en": "Hierarchies are built either agglomeratively from single points upward or divisively from the full set downward. The other pairs are not construction directions."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:50Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

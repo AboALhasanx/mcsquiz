@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "إجراء K-Means والتقارب",
+    "en": "K-Means procedure and convergence"
+  },
+  "quiz_id": "Quiz_Ch06_T03_KMeans_Procedure_and_Convergence",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في إجراء K-Means، ماذا يُفعل في خطوة التحضير؟",
+        "en": "In the K-Means procedure, what is done in the prepare step?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "إضافة التسميات والترتيب للفئة",
+          "en": "Add labels and sort for the stated task"
+        },
+        {
+          "ar": "تحجيم الخصائص واختيار k للفئة",
+          "en": "Scale features and choose k in practice"
+        },
+        {
+          "ar": "حذف كل المراكز في هذا الإعداد",
+          "en": "Delete every centre for the stated task"
+        },
+        {
+          "ar": "مضاعفة البيانات للتنبؤ عملياً",
+          "en": "Double the dataset for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "prepare_step",
+      "explanation": {
+        "ar": "نحدّد عدد الـ Clusters بقيمة k، ونستخدم Feature Scaling حتى لا تهيمن خاصية على المسافة لمجرد أن قيمها أكبر عدديًا.",
+        "en": "Preparation scales features so none dominates and fixes k. Labels, sorting, deleting centres and doubling data are not preparation here."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "كيف يمكن اختيار الـ Centroids الأولية في K-Means قبل الإسناد الأول؟",
+        "en": "How can K-Means choose its initial centroids before the first assignment?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "من تسميات الـ Clusters النهائية",
+          "en": "By reading final cluster labels"
+        },
+        {
+          "ar": "بفرز نتائج الإسناد النهائية",
+          "en": "By sorting final assignments"
+        },
+        {
+          "ar": "بحذف جميع القيم المتطرفة",
+          "en": "By removing all extreme values"
+        },
+        {
+          "ar": "عشوائيًا أو عبر K-Means++",
+          "en": "Randomly or using K-Means++"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "initialize_step",
+      "explanation": {
+        "ar": "نختار المراكز الأولية عشوائيًا أو باستخدام K-Means++. لا تتوفر نتائج الإسناد النهائية بعد، وحذف القيم المتطرفة وحده لا يحدّد المراكز.",
+        "en": "Initial centroids can be sampled randomly or selected using K-Means++. Final assignments are not available yet, and removing outliers alone does not choose the centres."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في حلقة K-Means، أي قرار يُتخذ لكل نقطة على حدة قبل تحريك أي مركز؟",
+        "en": "In the K-Means loop, what decision is made separately for each point before any centre moves?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تنضم كل نقطة إلى أقرب مركز عملياً",
+          "en": "Each point joins its nearest centroid in practice"
+        },
+        {
+          "ar": "ينضم كل مركز إلى نقطة لهذه المهمة",
+          "en": "Each centroid joins a point as a plausible answer"
+        },
+        {
+          "ar": "يُختار k مجدداً في النموذج للتنبؤ",
+          "en": "k is chosen again in this setting for the learner"
+        },
+        {
+          "ar": "يتوقف التشغيل لهذه الطريقة كقاعدة",
+          "en": "The run stops for the prediction task in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "assign_step",
+      "explanation": {
+        "ar": "تُحسب المسافات إلى كل المراكز وتنضم كل نقطة إلى الأقرب. والمراكز لا تنضم إلى النقاط و k يبقى ثابتاً.",
+        "en": "Distances to all centroids are computed and each point joins the nearest one. Centres do not join points and k is fixed."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في حلقة K-Means، ما الذي يحل محل المركز بعد تجميع نقاطه؟",
+        "en": "In the K-Means loop, what replaces a centre after its points have been collected?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تتحرك كل نقطة إلى مركز في النموذج",
+          "en": "Each point moves to a centre in this setting"
+        },
+        {
+          "ar": "تُنشأ التسميات عملياً لهذه الحالة",
+          "en": "Labels are created for the task as an answer"
+        },
+        {
+          "ar": "يتحرك كل مركز إلى متوسطه للمقارنة",
+          "en": "Each centroid moves to its mean in this case"
+        },
+        {
+          "ar": "يزداد k للتنبؤ عملياً لهذه الحالة",
+          "en": "k is increased for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "update_step",
+      "explanation": {
+        "ar": "يُستبدل Centroid بمتوسط النقاط المسندة إليه. أما النقاط فلا تتحرك، والتسميات لا تُنشأ، و k لا يتغير.",
+        "en": "A centroid is replaced by the mean of its assigned points. Points do not move, labels are not created and k is unchanged."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في K-Means، ما الإجراء الممكن عند ظهور Cluster فارغ مع الحفاظ على قيمة k؟",
+        "en": "In the K-Means procedure, what is done with an empty cluster?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يبقى فارغاً دائماً للفئة",
+          "en": "It stays empty forever in practice"
+        },
+        {
+          "ar": "تُعاد بذرته كقاعدة للفئة",
+          "en": "It is re-seeded in this comparison"
+        },
+        {
+          "ar": "يُوسم عملياً لهذه الحالة",
+          "en": "It is labeled for the model output"
+        },
+        {
+          "ar": "يُدمج مع k للتنبؤ عملياً",
+          "en": "It is merged with k for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "empty_cluster",
+      "explanation": {
+        "ar": "يمكن اختيار نقطة جديدة لتهيئة Centroid بديل ثم إعادة الإسناد. يختلف التعامل مع الـ Cluster الفارغ بحسب التنفيذ.",
+        "en": "An empty cluster is re-seeded so the run can continue. It is not left empty, labelled, or merged with k."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "ما الخطوتان اللتان تتكرّران في الحلقة الرئيسية لخوارزمية K-Means؟",
+        "en": "Which two steps repeat in the main K-Means loop?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "التحضير ثم التسمية",
+          "en": "Prepare, then label"
+        },
+        {
+          "ar": "الترتيب ثم التقليم",
+          "en": "Sort, then prune"
+        },
+        {
+          "ar": "التصويت ثم التخزين",
+          "en": "Vote, then store"
+        },
+        {
+          "ar": "الإسناد ثم التحديث",
+          "en": "Assign, then update"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "repeat_pair",
+      "explanation": {
+        "ar": "في كل دورة من K-Means نُسنِد كل نقطة إلى أقرب Centroid ثم نحدّث Centroid كل Cluster غير فارغ بحساب متوسط كل إحداثي لنقاطه. تسبق التهيئة هذه الحلقة.",
+        "en": "K-Means assigns each point to the nearest centroid and then updates each nonempty cluster's centroid to the mean of its assigned points. Preparation and initialization precede this loop."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في إجراء K-Means، متى يتوقف التكرار؟",
+        "en": "In the K-Means procedure, when does the loop stop?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عند ثبات إسنادات جميع النقاط",
+          "en": "No point changes cluster for the class"
+        },
+        {
+          "ar": "تُضاف تسمية عملياً لهذه الحالة",
+          "en": "A label is added as a plausible answer"
+        },
+        {
+          "ar": "يصبح k صفراً في النموذج للتنبؤ",
+          "en": "k becomes zero for the prediction task"
+        },
+        {
+          "ar": "تصل نقطة جديدة للمقارنة كإجابة",
+          "en": "A new point arrives in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "stop_no_change",
+      "explanation": {
+        "ar": "عند ثبات الإسناد تبقى كل نقطة في الـ Cluster نفسه بين جولتين متتاليتين، فيمكن إيقاف K-Means.",
+        "en": "The run stops when assignments no longer change. Adding labels, setting k to zero and new points are not the stop rule."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في تجميع K-Means، ما شرط التوقف المتعلق بحركة المراكز؟",
+        "en": "In K-Means clustering, what stop condition concerns centroid movement?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "حركة أكبر من حد كبير للفئة",
+          "en": "Movement above a large limit for prediction"
+        },
+        {
+          "ar": "عدم حساب أي مسافة للمقارنة",
+          "en": "No distance is computed for the stated task"
+        },
+        {
+          "ar": "حركة أصغر من حد ضئيل للفئة",
+          "en": "Movement below a tiny threshold in practice"
+        },
+        {
+          "ar": "اختفاء كل المراكز للمقارنة",
+          "en": "All centres disappear as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "stop_small_move",
+      "explanation": {
+        "ar": "قد يتوقف التشغيل حين تتحرك المراكز أقل من حد ضئيل. أما الحركة الكبيرة أو غياب المسافات أو اختفاء المراكز فليست الشرط.",
+        "en": "A run may stop when centroids move less than a tiny amount. Large movement, no distances or vanished centres are not that condition."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في K-Means، ما القيد الذي يضمن انتهاء التشغيل حتى إذا لم تستقر إسنادات النقاط؟",
+        "en": "In K-Means, what limit ensures termination even if assignments have not stabilized?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "حد أدنى للتسميات في النموذج",
+          "en": "A minimum label count in this case"
+        },
+        {
+          "ar": "حد أقصى لعدد الأدوار عملياً",
+          "en": "A maximum round limit in this case"
+        },
+        {
+          "ar": "سقف لحجم الملف كقاعدة للفئة",
+          "en": "A file size cap in this comparison"
+        },
+        {
+          "ar": "بذرة عشوائية في هذا الإعداد",
+          "en": "A random seed for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "stop_round_limit",
+      "explanation": {
+        "ar": "يمكن أن ينهي الحد الأقصى لعدد الأدوار التكرار. أما عدد التسميات وحجم الملف والبذرة فليست حد الأدوار.",
+        "en": "A maximum number of rounds can end the loop. Label counts, file size and a seed are not the round limit."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في تجميع K-Means، هل الانتهاء مضمون؟",
+        "en": "In K-Means clustering, is termination guaranteed?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لا، قد يستمر بلا نهاية للمقارنة",
+          "en": "No, it can run forever for the stated task"
+        },
+        {
+          "ar": "فقط مع التسميات للمقارنة كإجابة",
+          "en": "Only with labels for the task as an answer"
+        },
+        {
+          "ar": "فقط للبيانات الصغيرة في النموذج",
+          "en": "Only for tiny data for the prediction task"
+        },
+        {
+          "ar": "نعم، عدد التقسيمات منتهٍ عملياً",
+          "en": "Yes, the split count is finite in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "always_stops",
+      "explanation": {
+        "ar": "كل خطوة تحسّن الملاءمة أو تُبقيها وعدد التقسيمات منتهٍ، لذلك ينتهي التكرار. أما التسميات وحجم البيانات فليست السبب.",
+        "en": "Each step improves or preserves the fit and there are finitely many splits, so the loop ends. Labels and data size are not the reason."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في تجميع K-Means، هل نهاية التشغيل تضمن أفضل إجابة؟",
+        "en": "In K-Means clustering, does termination guarantee the best answer?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لا، قد يتوقف مبكراً في النموذج",
+          "en": "No, it may stop early in this setting"
+        },
+        {
+          "ar": "نعم، دائماً عملياً لهذه الحالة",
+          "en": "Yes, always for the task as an answer"
+        },
+        {
+          "ar": "فقط مع خصائص كثيرة لهذه المهمة",
+          "en": "Only with many features for the class"
+        },
+        {
+          "ar": "فقط بعد الترتيب في هذا الإعداد",
+          "en": "Only after sorting in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "no_optimum_guarantee",
+      "explanation": {
+        "ar": "قد ينتهي التكرار عند حد أدنى محلي، فالنتيجة ليست مضمونة كالأفضل مطلقاً. عدد الخصائص والترتيب لا يوفران هذا الضمان.",
+        "en": "The loop can end at a local minimum, so the result is not guaranteed globally best. Feature count and sorting do not provide that guarantee."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في تجميع K-Means، ماذا يحدث للملاءمة عبر التكرارات؟",
+        "en": "In K-Means clustering, what happens to fit across iterations?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تتدهور دائماً كقاعدة للفئة",
+          "en": "It always worsens for the model output"
+        },
+        {
+          "ar": "تصبح عشوائية للتنبؤ عملياً",
+          "en": "It becomes random for the model output"
+        },
+        {
+          "ar": "تتحسن أو تبقى كما هي للفئة",
+          "en": "It improves or stays equal in practice"
+        },
+        {
+          "ar": "تُعاد كل جولة كقاعدة للفئة",
+          "en": "It is reset each round in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "fit_direction",
+      "explanation": {
+        "ar": "لا يمكن أن تتدهور الملاءمة من تكرار إلى آخر. ليست عشوائية ولا تُعاد في كل جولة.",
+        "en": "Fit cannot get worse from one iteration to the next. It is not random and is not reset each round."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

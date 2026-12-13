@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "أساسيات شجرة القرار C4.5",
+    "en": "C4.5 decision tree foundations"
+  },
+  "quiz_id": "Quiz_Ch05_T05_C45_Foundations",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في أشجار C4.5، من طوّر الخوارزمية؟",
+        "en": "In C4.5 decision trees, who developed the algorithm?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "جون ماكارثي لهذه المهمة",
+          "en": "John McCarthy for the class"
+        },
+        {
+          "ar": "روس كوينلان لهذه المهمة",
+          "en": "Ross Quinlan for prediction"
+        },
+        {
+          "ar": "آلان تورنغ لهذه الطريقة",
+          "en": "Alan Turing in this setting"
+        },
+        {
+          "ar": "جيفري هينتون في النموذج",
+          "en": "Geoffrey Hinton in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "c45_author",
+      "explanation": {
+        "ar": "طوّر روس كوينلان خوارزمية C4.5 كتحسين لـ ID3. أما الأسماء الأخرى فترتبط بإسهامات مختلفة في الحوسبة والذكاء الاصطناعي.",
+        "en": "C4.5 was developed by Ross Quinlan as an improvement of ID3. The other names are associated with different contributions to computing and AI."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في أشجار C4.5، أي معيار يختار التقسيم؟",
+        "en": "In C4.5 decision trees, which criterion selects the split?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كسب المعلومات فقط للفئة",
+          "en": "Plain information gain in practice"
+        },
+        {
+          "ar": "المسافة الإقليدية للفئة",
+          "en": "Euclidean distance in this setting"
+        },
+        {
+          "ar": "تصويت الأغلبية للمقارنة",
+          "en": "Majority vote for the model output"
+        },
+        {
+          "ar": "نسبة الكسب لهذه الطريقة",
+          "en": "Gain ratio for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "c45_criterion",
+      "explanation": {
+        "ar": "تستخدم C4.5 معيار Gain Ratio لتعديل Information Gain بحسب توزيع السجلات بين الفروع. أما ID3 فتعتمد الكسب وحده، ولا نختار التقسيم هنا بالمسافة أو التصويت.",
+        "en": "C4.5 selects attributes by gain ratio, which adjusts information gain. Plain gain is the ID3 criterion, while distance and voting are not tree split criteria here."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في أشجار القرار، كيف يقلل C4.5 التحيز الموجود في ID3؟",
+        "en": "In decision trees, how does C4.5 reduce the bias found in ID3?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "بتطبيع الكسب لهذه الطريقة",
+          "en": "By normalizing gain for prediction"
+        },
+        {
+          "ar": "بزيادة الفئات لهذه المهمة",
+          "en": "By adding more classes in practice"
+        },
+        {
+          "ar": "بحذف كل التسميات للمقارنة",
+          "en": "By removing all labels in practice"
+        },
+        {
+          "ar": "بترتيب السجلات في النموذج",
+          "en": "By sorting the records in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "c45_vs_id3_bias",
+      "explanation": {
+        "ar": "تُحسب Gain Ratio بقسمة Information Gain على Split Information بشرط أن يكون المقام موجبًا، فتقلل تفضيل الخصائص كثيرة القيم. أما الفئات والتسميات والترتيب فليست هذا التصحيح.",
+        "en": "Gain ratio normalizes information gain by split information, reducing preference for many-valued attributes. Classes, labels and sorting are not that correction."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في أشجار C4.5، ماذا تقيس معلومات التقسيم؟",
+        "en": "In C4.5 decision trees, what does split information measure?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "نقاء الفئة فقط لهذه الطريقة كقاعدة",
+          "en": "Class purity alone as a plausible answer"
+        },
+        {
+          "ar": "المسافة بين السجلات في هذا الإعداد",
+          "en": "Distance between records in this setting"
+        },
+        {
+          "ar": "توزيع السجلات على المجموعات كإجابة",
+          "en": "Distribution across subsets in the model"
+        },
+        {
+          "ar": "عدد الأوراق لهذه المهمة في النموذج",
+          "en": "Number of leaves for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "split_info_def",
+      "explanation": {
+        "ar": "يقيس Split Information كيف تتوزّع السجلات بين الفروع الناتجة عن التقسيم، بصرف النظر عن فئاتها. لذلك لا يقيس نقاء الفئات أو المسافات أو عدد أوراق الشجرة.",
+        "en": "Split information measures how records are distributed among the resulting subsets. It is not class purity, distance or a count of leaves."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في أشجار C4.5، أي معلومات لا تستخدمها معلومات التقسيم؟",
+        "en": "In C4.5 decision trees, which information is not used by split information?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "أحجام المجموعات في النموذج",
+          "en": "Subset sizes in this setting"
+        },
+        {
+          "ar": "تسميات الفئات لهذه الطريقة",
+          "en": "Class labels in this setting"
+        },
+        {
+          "ar": "قيم الخاصية في هذا الإعداد",
+          "en": "Attribute values in practice"
+        },
+        {
+          "ar": "إجمالي السجلات لهذه المهمة",
+          "en": "Record totals for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "split_info_ignores",
+      "explanation": {
+        "ar": "تعتمد قيمة Split Information على أحجام المجموعات لا على تسميات الفئات. أما القيم والإجمالي فداخل وصف التقسيم، والمتجاهل هو التسميات.",
+        "en": "Split information depends on subset sizes, not class labels. Values and totals are still involved in the split description, so labels are the ignored part."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في أشجار C4.5، أي تحيز تعالجه نسبة الكسب؟",
+        "en": "In C4.5 decision trees, what bias does gain ratio address?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "التحيز نحو قلة السجلات في النموذج",
+          "en": "Bias toward few records in the model"
+        },
+        {
+          "ar": "التحيز نحو طول الأسماء في النموذج",
+          "en": "Bias toward long names for the class"
+        },
+        {
+          "ar": "التحيز نحو الملفات المرتبة كإجابة",
+          "en": "Bias toward sorted files in practice"
+        },
+        {
+          "ar": "التحيز نحو كثرة القيم لهذه المهمة",
+          "en": "Bias toward many values in the model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "gain_ratio_bias",
+      "explanation": {
+        "ar": "تعاقب قيمة Gain Ratio الخصائص كثيرة القيم المختلفة. لا تعالج قلة السجلات أو طول الأسماء أو ترتيب الملفات.",
+        "en": "Gain ratio penalizes attributes with many distinct values. It does not correct for few records, long names or file ordering."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في أشجار C4.5، أي خصائص يمكن اعتبارها بعد حساب متوسط الكسب؟",
+        "en": "In C4.5 decision trees, which attributes may be considered after computing average gain?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "التي كسبها لا يقل عن المتوسط للمقارنة",
+          "en": "Those with at least average gain in practice"
+        },
+        {
+          "ar": "الخاصية الأولى فقط عملياً لهذه الحالة",
+          "en": "Only the first attribute for the stated task"
+        },
+        {
+          "ar": "كل الخصائص بلا فحص عملياً لهذه الحالة",
+          "en": "All attributes without checks for prediction"
+        },
+        {
+          "ar": "خصائص القيم المفقودة فقط لهذه الطريقة",
+          "en": "Only missing-value attributes for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "c45_average_condition",
+      "explanation": {
+        "ar": "تُبقي C4.5 الخصائص التي تبلغ قيمة Information Gain لها المتوسط أو تتجاوزه. بعد ذلك تقارن قيم Gain Ratio بين الخصائص المؤهلة فقط.",
+        "en": "C4.5 considers attributes whose information gain is at least the average; others are filtered out before comparing gain ratios."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في أشجار C4.5، أي خصائص تُستبعد؟",
+        "en": "In C4.5 decision trees, which attributes are excluded?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "التي سجلها واحد للمقارنة",
+          "en": "Those with one record for the prediction task"
+        },
+        {
+          "ar": "التي أسماؤها طويلة للفئة",
+          "en": "Those with long names for the prediction task"
+        },
+        {
+          "ar": "التي معلومات تقسيمها صفر",
+          "en": "Those with zero split information in practice"
+        },
+        {
+          "ar": "التي تسمياتها فئات للفئة",
+          "en": "Those with class labels as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "c45_zero_split",
+      "explanation": {
+        "ar": "إذا كانت قيمة Split Information صفرًا، تصبح قسمة الكسب عليها غير معرّفة، فلا يمكن حساب Gain Ratio. هذا هو سبب الاستبعاد، وليس عدد السجلات أو طول اسم الخاصية أو أسماء الفئات.",
+        "en": "Attributes with zero split information are excluded because the ratio would be undefined. Record count, name length and labels are not the exclusion rule."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في أشجار C4.5، كيف تُعالج الخصائص المستمرة؟",
+        "en": "In C4.5 decision trees, how are continuous attributes handled?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "بحذف القيم لهذه المهمة",
+          "en": "By deleting the values in this comparison"
+        },
+        {
+          "ar": "باختيار حد تقسيم للفئة",
+          "en": "By choosing a split threshold in practice"
+        },
+        {
+          "ar": "بتغيير اسم الفئة للفئة",
+          "en": "By renaming the class for the stated task"
+        },
+        {
+          "ar": "بدمج كل السجلات كإجابة",
+          "en": "By merging all records in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "c45_continuous",
+      "explanation": {
+        "ar": "يقيم C4.5 حدوداً مرشحة بين القيم المرتبة لتقسيم الخاصية العددية. أما حذف القيم وتغيير اسم الفئة ودمج السجلات فليست معالجة صحيحة.",
+        "en": "C4.5 evaluates candidate thresholds between sorted values to split a numeric attribute. Deleting values, renaming classes and merging records are not valid handling."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في أشجار C4.5، ماذا تستطيع الخوارزمية التعامل معه ولا يستطيعه ID3 الأصلي؟",
+        "en": "In C4.5 decision trees, what can the algorithm handle that original ID3 cannot?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تسميات الفئات لهذه المهمة",
+          "en": "Class labels for the prediction task"
+        },
+        {
+          "ar": "سجلات التدريب لهذه المهمة",
+          "en": "Training records for the stated task"
+        },
+        {
+          "ar": "أوراق الشجرة لهذه الطريقة",
+          "en": "Tree leaves in practice in the model"
+        },
+        {
+          "ar": "القيم المفقودة في النموذج",
+          "en": "Missing values as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "c45_missing",
+      "explanation": {
+        "ar": "يتعامل C4.5 مع القيم المفقودة والخصائص المستمرة بخلاف ID3 الأصلي. أما التسميات وسجلات التدريب والأوراق فمشتركة بينهما.",
+        "en": "C4.5 handles missing values and continuous attributes, unlike original ID3. Labels, training records and leaves are common to both."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في أشجار C4.5، ماذا يُستخدم التقليم؟",
+        "en": "In C4.5 decision trees, what is pruning used for?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تقليل فرط التخصيص للفئة",
+          "en": "Reducing overfitting for the class"
+        },
+        {
+          "ar": "زيادة عدد الأوراق للفئة",
+          "en": "Increasing leaf count in the model"
+        },
+        {
+          "ar": "إنشاء التسميات للمقارنة",
+          "en": "Creating labels in this comparison"
+        },
+        {
+          "ar": "ترتيب القيم لهذه المهمة",
+          "en": "Sorting values for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "c45_pruning",
+      "explanation": {
+        "ar": "يزيل التقليم أجزاء من الشجرة تخص الضجيج، فيقلل Overfitting. لا يضيف أوراقاً ولا ينشئ تسميات ولا يرتب القيم.",
+        "en": "Pruning removes parts of the tree that fit noise, reducing overfitting. It does not add leaves, create labels or sort values."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في أشجار C4.5، كيف تقارن تكلفة الحساب مع ID3؟",
+        "en": "In C4.5 decision trees, how does the computation compare with ID3?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "مماثلة تماماً للمقارنة",
+          "en": "Exactly the same in practice"
+        },
+        {
+          "ar": "أقل تكلفة بكثير كإجابة",
+          "en": "Much cheaper in this setting"
+        },
+        {
+          "ar": "أعلى تكلفة لهذه المهمة",
+          "en": "More expensive for the class"
+        },
+        {
+          "ar": "غير قابلة للحساب للفئة",
+          "en": "Not computable for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "c45_cost",
+      "explanation": {
+        "ar": "يضيف C4.5 حسابات معلومات التقسيم ونسبة الكسب، لذلك تكلفته أعلى من ID3. ليست مماثلة ولا أقل، وهي قابلة للحساب.",
+        "en": "C4.5 adds split-information and gain-ratio calculations, so it costs more than ID3. It is neither identical nor cheaper, and it is computable."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

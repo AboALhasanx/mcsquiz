@@ -37,7 +37,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_nb_supervised",
       "explanation": {
-        "ar": "مستخدمة للتصنيف",
+        "ar": "يُستخدم Naive Bayes للتصنيف؛ إذ يقارن احتمالات الفئات في ضوء خصائص السجل الجديد، ثم يتنبأ بالفئة الأرجح.",
         "en": "Naive Bayes is a supervised machine learning algorithm used for classification. It predicts the class of a new record by calculating the probability that the record belongs to each possible class."
       }
     },
@@ -70,7 +70,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_nb_output",
       "explanation": {
-        "ar": "ينتمي إلى كل فئة ممكنة",
+        "ar": "يقدّر Naive Bayes احتمال انتماء السجل الجديد إلى كل فئة ممكنة بعد ملاحظة خصائصه. تتيح مقارنة هذه الاحتمالات اختيار الفئة الأرجح.",
         "en": "Naive Bayes is a supervised machine learning algorithm used for classification. It predicts the class of a new record by calculating the probability that the record belongs to each possible class."
       }
     },
@@ -136,7 +136,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_nb_posterior",
       "explanation": {
-        "ar": "احتمال الفئة C عند معرفة السمات X",
+        "ar": "يمثّل Posterior احتمال الفئة C بعد معرفة الخصائص X. وهو يختلف عن احتمال الفئة قبل ملاحظة الخصائص.",
         "en": "P(C | X): Posterior probability — probability of class C given attributes X."
       }
     },
@@ -169,7 +169,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_nb_likelihood",
       "explanation": {
-        "ar": "احتمال ملاحظة X عندما تكون الفئة C",
+        "ar": "يمثّل Likelihood احتمال ملاحظة الخصائص X إذا كانت الفئة C معلومة. عكس اتجاه الشرط يعطينا احتمال الفئة عند معرفة الخصائص، وهو مقدار مختلف.",
         "en": "P(X | C): Likelihood — probability of observing X when the class is C."
       }
     },
@@ -235,7 +235,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_nb_evidence",
       "explanation": {
-        "ar": "الاحتمال الكلي لملاحظة X",
+        "ar": "يمثّل Evidence الاحتمال الكلي لملاحظة الخصائص X عبر جميع الفئات. لذلك يظهر المقام نفسه عند حساب احتمال كل فئة للسجل نفسه.",
         "en": "P(X): Evidence — overall probability of observing X."
       }
     },
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_nb_naive",
       "explanation": {
-        "ar": "مستقلة شرطياً عند معرفة الفئة",
+        "ar": "يفترض Naive Bayes استقلال الخصائص بعضها عن بعض عند معرفة الفئة. هذا استقلال شرطي، ولا يعني أن الخصائص مستقلة في البيانات كلها.",
         "en": "It is called naive because it assumes input attributes are conditionally independent when the class is known."
       }
     },
@@ -301,7 +301,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_nb_product",
       "explanation": {
-        "ar": "حاصل ضرب",
+        "ar": "يسمح الاستقلال الشرطي بحساب احتمال اجتماع قيم الخصائص داخل الفئة بضرب احتمالات القيم المنفردة عند معرفة تلك الفئة، لا بجمعها.",
         "en": "Under the conditional independence assumption, the likelihood is calculated as a product:"
       }
     },
@@ -334,7 +334,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_nb_evidence_compare",
       "explanation": {
-        "ar": "متساوٍ لكل فئة مرشحة",
+        "ar": "عند مقارنة الفئات لسجل واحد يكون احتمال ملاحظة خصائصه مقامًا مشتركًا موجبًا. القسمة على القيمة نفسها لا تغيّر ترتيب الدرجات، فيمكن حذفها عند المقارنة.",
         "en": "The evidence P(X) is the same for each candidate class, so it can be omitted when comparing class scores."
       }
     },
@@ -367,7 +367,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_nb_predict",
       "explanation": {
-        "ar": "الفئة ذات الدرجة الأعلى",
+        "ar": "يختار Naive Bayes الفئة ذات الدرجة الأعلى، لأن تطبيع الدرجات بقسمتها على مجموعها الموجب يحافظ على ترتيبها.",
         "en": "15. Predict the class with the highest score."
       }
     }
@@ -377,7 +377,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-10-27T22:03:42Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

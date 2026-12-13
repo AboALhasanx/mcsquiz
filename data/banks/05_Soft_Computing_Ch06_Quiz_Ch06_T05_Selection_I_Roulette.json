@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "الانتقاء الأول: اللياقة والقياسي وعجلة الروليت",
+    "en": "Selection I: fitness, canonical, and roulette wheel"
+  },
+  "quiz_id": "Quiz_Ch06_T05_Selection_I_Roulette",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ماذا يفعل الانتقاء في الخوارزمية الجينية؟",
+        "en": "What does selection do in a genetic algorithm?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يقرر عدد الأجيال التي ستُشغَّل في النموذج",
+          "en": "It decides how many generations to run for the task as an answer"
+        },
+        {
+          "ar": "ينسخ الأفراد الأكثر لياقة إلى حوض التزاوج",
+          "en": "It copies fitter individuals into the mating pool for prediction"
+        },
+        {
+          "ar": "يغيّر بتات الكروموسوم عشوائياً في النموذج",
+          "en": "It changes the bits of a chromosome at random in the given model"
+        },
+        {
+          "ar": "يفكّك النمط الوراثي إلى مظهر كقاعدة للفئة",
+          "en": "It decodes the genotype into a phenotype for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_selection_purpose",
+      "explanation": {
+        "ar": "يفضّل الانتقاء الأفراد ذوي القيم الأعلى لمقياس Fitness عند تكوين حوض التزاوج. أما الاختيار العشوائي المنتظم فيتجاهل تفاوت الجودة.",
+        "en": "Selection builds the mating pool by favouring fit parents; random choice would ignore fitness."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "لهدف يُراد تصغيره، كيف تُشتق اللياقة عادةً؟",
+        "en": "For a minimization objective, how is fitness commonly derived?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كالكلفة نفسها في النموذج للتنبؤ",
+          "en": "As the cost itself for the learner in the given model"
+        },
+        {
+          "ar": "كعدد البتات في الكروموسوم للفئة",
+          "en": "As the number of bits in the chromosome for the class"
+        },
+        {
+          "ar": "كنقيض حجم المجتمع للتنبؤ عملياً",
+          "en": "As the negative of the population size for prediction"
+        },
+        {
+          "ar": "كمقلوب الكلفة في النموذج للتنبؤ",
+          "en": "As the reciprocal of the cost for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_fitness_minimization",
+      "explanation": {
+        "ar": "عند التصغير ينبغي أن تقابل الكلفة الأقل قيمة Fitness أعلى، لذلك يمكن استخدام مقلوب الكلفة إذا كانت موجبة.",
+        "en": "A smaller cost should give higher fitness, so one over cost is used for minimization."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في الانتقاء القياسي، كم نسخة من الفرد يُتوقع أن تُنتج؟",
+        "en": "In canonical selection, how many copies of an individual are expected?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عدد يتناسب مع لياقته مقسومة على متوسط المجتمع لهذه الطريقة كقاعدة",
+          "en": "A number proportional to its fitness divided by the population average in this case"
+        },
+        {
+          "ar": "نسخة واحدة بالضبط لكل فرد في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "Exactly one copy for every individual for the model output in this learning setting"
+        },
+        {
+          "ar": "نسخة واحدة للفرد الأفضل فقط في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Only one copy for the single best individual in the model for the task as an answer"
+        },
+        {
+          "ar": "عدد يحدده معدل التبخر للفئة في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "A number set by the evaporation rate for this particular task as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_canonical_selection",
+      "explanation": {
+        "ar": "نقسم قيمة Fitness للفرد على متوسطها في المجتمع. إذا كانت النسبة 1.6 فالعدد المتوقع لنسخ هذا الفرد هو 1.6 نسخة.",
+        "en": "The expected count is the ratio of individual fitness to average fitness, so a ratio of one point six means about one point six copies."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في انتقاء عجلة الروليت، ما احتمال اختيار الفرد؟",
+        "en": "In roulette-wheel selection, what is the selection probability of an individual?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "واحد مقسوماً على حجم المجتمع للمقارنة كإجابة",
+          "en": "One divided by the population size for the prediction task in practice"
+        },
+        {
+          "ar": "المجموع التراكمي لكل قيم اللياقة لهذه الحالة",
+          "en": "The cumulative sum of all fitness values for prediction for the method"
+        },
+        {
+          "ar": "لياقته مقسومة على مجموع لياقات المجتمع للفئة",
+          "en": "Its fitness divided by the total fitness of the population in practice"
+        },
+        {
+          "ar": "رتبته مقسومة على عدد الأفراد للمقارنة كإجابة",
+          "en": "Its rank divided by the number of individuals for this particular task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_roulette_probability",
+      "explanation": {
+        "ar": "تتناسب حصة كل فرد في عجلة الاختيار مع قيمة Fitness له، ومجموع الحصص يساوي واحدًا.",
+        "en": "Each slice of the wheel is proportional to fitness, and the slices together sum to one."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في انتقاء عجلة الروليت، كيف يُختار الفرد من عدد عشوائي r؟",
+        "en": "In roulette-wheel selection, how is an individual chosen from a random number r?"
+      },
+      "bloom": "Apply",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الفرد الأقرب إلى متوسط اللياقة في هذا الإعداد",
+          "en": "The individual closest to the average fitness for this particular task"
+        },
+        {
+          "ar": "أول فرد يصل احتماله التراكمي إلى r أو يتجاوزه",
+          "en": "The first individual whose cumulative probability reaches or exceeds r"
+        },
+        {
+          "ar": "الفرد الأعلى لياقة بغض النظر عن r لهذه الحالة",
+          "en": "The individual with the largest fitness regardless of r for prediction"
+        },
+        {
+          "ar": "الفرد الأول في القائمة دائماً للمقارنة كإجابة",
+          "en": "Always the first individual in the list for the method in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_roulette_cumulative",
+      "explanation": {
+        "ar": "تُبنى الاحتمالات التراكمية بالترتيب، ثم يحدد r الفترة التي يقع فيها.",
+        "en": "Cumulative probabilities are built in order, then r selects the interval it falls into."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "هل يمكن اختيار الفرد أكثر من مرة في انتقاء عجلة الروليت؟",
+        "en": "Can an individual be selected more than once in roulette-wheel selection?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لا، لكل فرد مقعد واحد في الحوض لهذه الحالة للمقارنة",
+          "en": "No, each individual may enter the pool only once for this particular task"
+        },
+        {
+          "ar": "فقط إذا كانت لياقته تساوي المتوسط في النموذج للتنبؤ",
+          "en": "Only if its fitness equals the average for the learner in the given model"
+        },
+        {
+          "ar": "فقط إذا كان المجتمع أقل من عشرة أفراد للتنبؤ عملياً",
+          "en": "Only when the population has fewer than ten members in the training stage"
+        },
+        {
+          "ar": "نعم، تُدار العجلة مرة لكل مقعد في حوض التزاوج للفئة",
+          "en": "Yes, the wheel is spun once for each place in the mating pool in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_roulette_repeat",
+      "explanation": {
+        "ar": "تسمح الدورات المتكررة للفرد الأليق بالفوز عدة مرات، مما يسرّع التقارب.",
+        "en": "Repeated spins allow a fit individual to win several times, which speeds convergence."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "ما الذي يفسد في انتقاء الروليت حين يكون فرد أليق بكثير من البقية؟",
+        "en": "What goes wrong in roulette selection when one individual is far fitter than the rest?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يملأ معظم حوض التزاوج فينهار التنوع ويحصل تقارب مبكر للمقارنة",
+          "en": "It fills most of the mating pool, collapsing diversity and causing premature convergence in practice"
+        },
+        {
+          "ar": "يُرفض دائماً لأن احتماله مرتفع جداً للتنبؤ عملياً لهذه الحالة",
+          "en": "It is always rejected because its probability is too high in this case for prediction for the method"
+        },
+        {
+          "ar": "لم تعد الاحتمالات التراكمية تجمع إلى واحد لهذه الطريقة كقاعدة",
+          "en": "The cumulative probabilities no longer add to one in this setting for the learner in the given model"
+        },
+        {
+          "ar": "يتحول الخوارزم تلقائياً إلى انتقاء الرتبة لهذه الطريقة كقاعدة",
+          "en": "The algorithm switches automatically to rank selection for the model output in this learning setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_super_individual",
+      "explanation": {
+        "ar": "الفرد المتفوق يأخذ معظم النسخ، فتختفي الجينات الضعيفة ويستقر البحث مبكراً على أمثل محلي.",
+        "en": "A super individual takes most copies, so weak genes vanish and the search settles early on a local optimum."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي مشكلة تنشأ حين تكون قيم اللياقة متقاربة جداً؟",
+        "en": "What problem arises when all fitness values are nearly equal?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تتوقف الطفرة عن العمل تماماً للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Mutation stops working entirely in this learning setting for the prediction task in practice"
+        },
+        {
+          "ar": "يتضاعف حجم المجتمع تلقائياً في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "The population size automatically doubles in this setting for the learner in the given model"
+        },
+        {
+          "ar": "يعطي الانتقاء نسخة واحدة للجميع فلا يوجه البحث في هذا الإعداد",
+          "en": "Selection gives about one copy to everyone and cannot guide the search in the training stage"
+        },
+        {
+          "ar": "تصبح عجلة الروليت باطلة لأن الاحتمالات تتجاوز واحد في النموذج",
+          "en": "The roulette wheel becomes invalid because probabilities exceed one for this particular task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_fitness_too_close",
+      "explanation": {
+        "ar": "عندما تكون الفروق ضئيلة يصبح الانتقاء عشوائياً في الواقع ويركد البحث.",
+        "en": "When differences are tiny, selection is effectively random and the search stagnates."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في اختيار عجلة الروليت، كيف يمكن ألّا يُختار فرد في عدد محدود من السحوبات رغم أن عدد اختياراته المتوقع موجب؟",
+        "en": "In roulette-wheel selection, how can an individual with positive expected count be missed in a finite set of spins?"
+      },
+      "bloom": "Apply",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الأعداد المتوقعة دائماً صحيحة عملياً لهذه الحالة",
+          "en": "Expected counts are always integers in practice in this case for prediction for the method"
+        },
+        {
+          "ar": "لم تقع أي سحبة عشوائية في فترته خلال تلك الدورات",
+          "en": "No random draw lands in its interval on that particular set of spins in the training stage"
+        },
+        {
+          "ar": "تم تقريب احتماله إلى صفر في الجدول للتنبؤ عملياً",
+          "en": "Its probability was rounded to zero in the table for the class in this case for prediction"
+        },
+        {
+          "ar": "أُزيل من المجتمع قبل الدوران لهذه الطريقة كقاعدة",
+          "en": "It was removed from the population before spinning as an answer for the class in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_expected_vs_tally",
+      "explanation": {
+        "ar": "العدد المتوقع متوسط بعيد المدى، ومجموعة محدودة من السحوبات قد تتجاوز فترة ما تماماً.",
+        "en": "Expected count is a long-run average; a finite set of spins can miss an interval entirely."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "لماذا يقلل انتقاء الرتبة مشكلة الفرد المتفوق؟",
+        "en": "Why does rank-based selection reduce the super-individual problem?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يعطي كل فرد احتمالاً متطابقاً في هذا الإعداد",
+          "en": "It gives every individual an identical probability for the model output"
+        },
+        {
+          "ar": "يزيل أفضل فرد من المجتمع لهذه الطريقة كقاعدة",
+          "en": "It removes the best individual from the population for the model output"
+        },
+        {
+          "ar": "يستبدل الروليت بانتقاء البطولة للتنبؤ عملياً",
+          "en": "It replaces roulette with tournament selection for this particular task"
+        },
+        {
+          "ar": "يستخدم ترتيب اللياقة فقط لا حجم الفروق للفئة",
+          "en": "It uses only the order of fitness, not the size of the gaps in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_rank_motivation",
+      "explanation": {
+        "ar": "يستبدل الانتقاء بالرتبة الفروق الكبيرة في Fitness بفروق ثابتة بين الرتب المتتالية، فيحدّ من هيمنة أفضل فرد على عدد النسخ.",
+        "en": "Ranking compresses a dominant fitness gap into a fixed rank gap, so the best gets fewer copies."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T21:32:48Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

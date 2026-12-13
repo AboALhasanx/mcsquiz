@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "دورة واحدة لخوارزمية النحل باليد",
+    "en": "One artificial bee colony cycle by hand"
+  },
+  "quiz_id": "Quiz_Ch04_T07_ABC_Worked_Example",
+  "has_math": true,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في ABC نريد تصغير مربّع المسافة الإقليدية من النقطة (x₁,x₂) إلى الأصل. ما صيغة دالة الكلفة؟",
+        "en": "In ABC, the objective is squared Euclidean distance from (x₁,x₂) to the origin. What form does the cost take?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "ضرب أثرَي فيرومون عند المصدر",
+          "en": "A product of two pheromone trails , by greedy choice"
+        },
+        {
+          "ar": "مجموع مربّعي إحداثيين بالنحلة",
+          "en": "A sum of two squared coordinates , by greedy choice"
+        },
+        {
+          "ar": "طول مسار عبر مدن عند المصدر",
+          "en": "The length of a route through cities , in the cycle"
+        },
+        {
+          "ar": "عدد جيران مصدر بالنحلة بالرقصة",
+          "en": "The number of neighbours of a source , in the cycle"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_function",
+      "explanation": {
+        "ar": "يُصغَّر في المثال دالة تربيعية بسيطة بإحداثيين، والصلاحية واحد على واحد مضافاً إليه الكلفة. أما مسارات الفيرومون وعدد الجيران فنماذج أخرى.",
+        "en": "The example minimizes a simple quadratic function in two coordinates, with fitness set to one over one plus the cost. Pheromone routes and neighbour counts belong to other models."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في ABC يُولَّد كل إحداثي وفق x = −5 + 10r حيث r عدد حقيقي بين 0 و1. أيّ وصف يطابق مجال الإحداثي؟",
+        "en": "In ABC each coordinate is generated as x = −5 + 10r for real r between 0 and 1. Which description fits the bounds?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "القيم الموجبة فقط مسموحة عند المصدر",
+          "en": "Only positive values are allowed , by greedy choice"
+        },
+        {
+          "ar": "القيم الصحيحة فقط مسموحة عند المصدر",
+          "en": "Only integer values are allowed , by greedy choice"
+        },
+        {
+          "ar": "لا حدود مفروضة إطلاقاً بالنحلة بالرقصة",
+          "en": "No bounds are imposed at all , in the hive , by the bee"
+        },
+        {
+          "ar": "الفترة نفسها على جانبي الصفر بالنحلة",
+          "en": "The same interval on both sides of zero , by the bee"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_bounds",
+      "explanation": {
+        "ar": "كل إحداثي يُسحب من فترة متناظرة حول الصفر، وكذلك بديل المستكشف يُسحب داخل تلك الحدود. أما الفضاء الموجب أو الصحيح أو غير المحدود فليس الإعداد.",
+        "en": "Each coordinate is drawn from a symmetric interval around zero, and the scout replacement is also drawn inside those bounds. Positive-only, integer-only and unbounded spaces are not the setup."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في ABC تُقبل النقلة إذا تحقّق $f_{\\rm new}<f_{\\rm old}$. التكاليف القديمة 5 و10 و13 والجديدة بالترتيب 13.25 و2.96 و16.96. كم نقلة تُقبل؟",
+        "en": "ABC accepts a move if $f_{\\rm new}<f_{\\rm old}$. Old costs are 5, 10 and 13; proposed costs are 13.25, 2.96 and 16.96 respectively. How many moves pass?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "مصدر واحد من المصادر الثلاثة",
+          "en": "Only one of the three sources"
+        },
+        {
+          "ar": "المصادر الثلاثة كلها للمستكشف",
+          "en": "All three of the sources"
+        },
+        {
+          "ar": "لا شيء من المصادر عند المصدر",
+          "en": "None of the sources , by the bee"
+        },
+        {
+          "ar": "مصدران من الثلاثة عند المصدر",
+          "en": "Two of the three sources"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_employed_success",
+      "explanation": {
+        "ar": "جار واحد فقط يحسّن مصدره، والاثنان الآخران مرفوضان بالانتقاء الجشع. أما نجاح الكل أو فشل الكل أو نجاح اثنين فيغيّر عدّادات المحاولات المذكورة.",
+        "en": "Only one neighbour improves its source; the other two are rejected by greedy selection. Success for all, failure for all, or two successes would change the reported trial counters."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في ABC، ما أثر تقييم جار واحد ورفضه على عدد تقييمات الدالة وعدّاد المحاولات الفاشلة للمصدر؟",
+        "en": "In ABC, how does rejecting one evaluated neighbour affect the evaluation count and the food source's failure counter?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تقييمان وتصفير العدّاد",
+          "en": "Two evaluations and a reset counter , by the bee"
+        },
+        {
+          "ar": "لا تقييم إطلاقاً للمستكشف",
+          "en": "No evaluation at all , in the hive , in the cycle"
+        },
+        {
+          "ar": "تقييم واحد وزيادة محاولة",
+          "en": "One evaluation and one added trial , in the hive"
+        },
+        {
+          "ar": "فقدان المصدر كاملاً بالنحلة",
+          "en": "The loss of the whole source , by greedy choice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_failure_cost",
+      "explanation": {
+        "ar": "النقلة الفاشلة تحتاج تقييماً واحداً لصلاحية الجار، ثم يبقى الحل القديم ويزداد عدّاد المحاولات. لا يُصفّر العدّاد، ولا يضيع المصدر إلا بعد تجاوز الحد.",
+        "en": "A failed move needs one fitness evaluation of the neighbour, then the old solution stays and its trial counter rises by one. That counter is not reset, and that source is not lost until the limit is exceeded."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في ABC لتصغير الكلفة، اقترحت نحلة جارًا تكلفته 2.96 لمصدر تكلفته 10. لماذا يُقبل الجار بالاختيار الجشع؟",
+        "en": "An ABC minimization step proposes a neighbour costing 2.96 for a source costing 10. Why does greedy selection accept it?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدّاد محاولاته سالب عند المصدر",
+          "en": "Its trial counter became negative"
+        },
+        {
+          "ar": "كلفته أصبحت أقل بعد النقلة بالنحلة",
+          "en": "Its cost is lower after the move"
+        },
+        {
+          "ar": "اختاره متفرج أولاً بالنحلة بالرقصة",
+          "en": "It was chosen by an onlooker first"
+        },
+        {
+          "ar": "إحداثياته بقيت كما هي عند المصدر",
+          "en": "Its coordinates stayed unchanged"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_greedy_choice",
+      "explanation": {
+        "ar": "الانتقاء الجشع يقبل الجار لأن كلفته أقل من كلفة المصدر القديم. العدّاد لا يصير سالباً، والمتفرجون يعملون لاحقاً، وتغيّر الإحداثي شرط.",
+        "en": "Greedy selection accepts that neighbour because its cost is lower than the old source cost. The counter cannot go negative, onlookers act later, and a changed coordinate is required."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في ABC، تتناسب احتمالات اختيار مصادر الغذاء مع اللياقة. أيّ مصدر يُتوقّع أن يجذب أكبر عدد من النحل المراقب؟",
+        "en": "In ABC with fitness-proportional selection, which food source attracts the most onlookers in expectation?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "المصدر الأكبر مسافة",
+          "en": "That source with the largest distance"
+        },
+        {
+          "ar": "المصدر الأكثر محاولات",
+          "en": "That source with the most trials"
+        },
+        {
+          "ar": "المصدر الأصغر متجهتاً",
+          "en": "That source with the smallest vector"
+        },
+        {
+          "ar": "المصدر الأعلى صلاحية",
+          "en": "That source with the highest fitness"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_probability",
+      "explanation": {
+        "ar": "احتمالات المتفرجين متناسبة مع الصلاحية، فالمصدر الأفضل تكيفاً ينال أكبر فترة روليت. أما المسافة وعدّاد المحاولات وحجم المتجه فلا تحدد الفترة.",
+        "en": "Onlooker probabilities are proportional to fitness, so the best-adapted source wins the largest roulette interval. Distance, trial counts and vector size do not set that interval."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في ABC، وقعت سحبتان مستقلتان لنحلتين مراقبتين ضمن فترة المصدر الأعلى لياقة على عجلة الروليت. أين تبحثان؟",
+        "en": "In ABC, two independent onlooker draws fall in the roulette interval of the fittest source. Where do they search?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "كلاهما يبحث حول أفضل مصدر بالنحلة",
+          "en": "Both search around the same best source , in the hive"
+        },
+        {
+          "ar": "يُلغى السحب الثاني تماماً بالنحلة",
+          "en": "The second draw is discarded entirely , near a source"
+        },
+        {
+          "ar": "يُهجر المصدر فوراً عند المصدر",
+          "en": "That source is immediately abandoned , in the colony"
+        },
+        {
+          "ar": "يجب أن ينتقلا إلى مصادر مختلفة",
+          "en": "They must move to different sources , in the colony"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_two_onlookers",
+      "explanation": {
+        "ar": "سحوبات الروليت مستقلة، فقد يختار متفرجون مصدراً غنياً واحداً ويبحث كل منهم حوله. لا يُلغى سحب، ولا يُهجر مصدر، ولا قاعدة تفرض الاختلاف.",
+        "en": "Roulette draws are independent, so several onlookers can choose the same rich source and all search around it. Draws are not discarded, no source is abandoned, and no distinctness rule exists."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في تنفيذ متسلسل لخوارزمية ABC يحدّث المصادر فورًا، لماذا تستخدم النحلة المراقبة التالية موضعًا حسّنته نحلة سابقة؟",
+        "en": "In sequential ABC with immediate updates, why does a later onlooker use a position improved by an earlier one?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "طور المتفرجين يعمل قبل كل التحديثات",
+          "en": "The onlooker phase runs before all updates"
+        },
+        {
+          "ar": "عدّادات المحاولات مشتركة بين المصادر",
+          "en": "Trial counters are shared by all sources"
+        },
+        {
+          "ar": "النحلة السابقة استبدلت ذلك المصدر",
+          "en": "The earlier bee already replaced that source"
+        },
+        {
+          "ar": "طور المستكشفين يعيد كتابة كل موضع",
+          "en": "The scout phase rewrites every position , by the bee"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_updated_position",
+      "explanation": {
+        "ar": "الانتقاء الجشع يحدّث المصدر فوراً، فيعمل المتفرج اللاحق بالقيمة الحالية. المتفرجون لا يعملون جميعاً قبل التحديثات، والعدّادات لكل مصدر على حدة، والمستكشفون يعملون على المصادر النافدة فقط.",
+        "en": "Greedy selection updates that source immediately, so a later bee works with the current value. Those onlookers do not all run before updates, counters are per source, and scouts act only on exhausted sources."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في ABC عدّادات المحاولات الفاشلة هي 1 و0 و4، وحدّ التخلي 3. أيّ وصف يحدّد المصدر الذي تستبدله النحلة المستكشفة؟",
+        "en": "In ABC the failure counters are 1, 0 and 4 and the abandonment limit is 3. Which description identifies the food source replaced by the scout?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الذي صلاحيته الأصغر عند المصدر",
+          "en": "The one with the smallest fitness"
+        },
+        {
+          "ar": "الذي يتجاوز عدّاده الحد بالنحلة",
+          "en": "The one whose counter exceeds the limit"
+        },
+        {
+          "ar": "الذي اختاره المتفرج الأول بالنحلة",
+          "en": "The one chosen by the first onlooker"
+        },
+        {
+          "ar": "الذي متجهه الأكبر عند المصدر",
+          "en": "The one with the largest vector , by the bee"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_scout_trigger",
+      "explanation": {
+        "ar": "المستكشف يعمل على المصدر الذي عدّاده أكبر من حد النفاد، لا على الأضعف صلاحية فقط. واختيار المتفرج وحجم المتجه لا علاقة لهما بالنفاد.",
+        "en": "The scout acts on a source whose trial count is greater than the abandonment limit, not merely the worst fitness. Onlooker choice and vector size are unrelated to abandonment."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في ABC، كيف تحدّد النحلة المستكشفة موضع مصدر جديد بعد التخلّي عن مصدر قديم ضمن مجال بحث محدود؟",
+        "en": "In standard ABC with bounded coordinates, how does the scout generate a replacement for an abandoned source?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "من متوسط المصادر الأخرى في الخلية عند المصدر",
+          "en": "From the average of the other sources , by the bee"
+        },
+        {
+          "ar": "من أفضل مصدر بعد آخر دورة في الخلية عند المصدر",
+          "en": "From the best source after the last cycle"
+        },
+        {
+          "ar": "من عدّادات المستعمرة في الخلية عند المصدر",
+          "en": "From the trial counters of the colony , by the bee"
+        },
+        {
+          "ar": "من سحوبات عشوائية داخل الفترة المسموحة بالنحلة",
+          "en": "From random draws inside the allowed interval"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_scout_position",
+      "explanation": {
+        "ar": "المصدر الجديد يُسحب عشوائياً بين الحدين الأدنى والأعلى، ويُصفّر عدّاد محاولاته. أما المتوسط أو نسخ الأفضل أو العدّادات فلا تُستخدم لتحديد موضع المستكشف.",
+        "en": "A new source is drawn uniformly between the lower and upper bounds, and its trial counter is set to zero. Averages, copying the best and counters are not used to place the scout."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في ABC لتصغير الكلفة، بدأت المصادر بتكاليف 5 و10 و13 وانتهت الدورة بتكاليف 4.25 و2.21 و13. كيف تغيّرت أفضل قيمة؟",
+        "en": "In ABC minimization the costs start at 5, 10 and 13 and end the cycle at 4.25, 2.21 and 13. How has the best value changed?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يتحسن مقارنةً بأفضل قيمة ابتدائية بالنحلة",
+          "en": "It improves on the best starting value"
+        },
+        {
+          "ar": "يصبح صفراً بالضبط في الخلية عند المصدر",
+          "en": "It becomes exactly zero , in the colony"
+        },
+        {
+          "ar": "يساوي متوسط القيم الابتدائية عند المصدر",
+          "en": "It equals the average starting value"
+        },
+        {
+          "ar": "يُعاد ضبطه إلى أسوأ مصدر بالنحلة للمستكشف",
+          "en": "It is reset to the worst source , by the bee"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_best_cycle",
+      "explanation": {
+        "ar": "الدورة تُخفض أفضل كلفة إلى ما دون أفضل قيمة ابتدائية. لا تصل إلى الصفر تلقائياً، وليست متوسطاً، وأفضل قيمة المحفوظة لا تُستبدل بالأسوأ.",
+        "en": "The cycle lowers the best cost below the best initial cost. It does not reach zero automatically, is not an average, and the memorized best is never replaced by the worst."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في ABC تستبدل النحلة المستكشفة مصدرًا راكدًا بموضع عشوائي جديد. أيّ عملية في الخوارزميات الجينية تشبه هذا الدور؟",
+        "en": "In ABC a scout replaces a stagnant source with a new random position. Which genetic algorithm operation plays a similar role?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الانتقاء الذي يحتفظ بالأفضل",
+          "en": "Selection keeping the best only , in the colony , by the bee"
+        },
+        {
+          "ar": "التهجين الذي يدمج أبوين بالنحلة",
+          "en": "Crossover combining two parents , in the colony , by the bee"
+        },
+        {
+          "ar": "الطفرة التي تُدخل مادة جديدة",
+          "en": "Mutation introducing new material , by greedy choice"
+        },
+        {
+          "ar": "تحجيم الصلاحية للاحتمالات",
+          "en": "Fitness scaling of probabilities , in the colony"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_ex_scout_analogy",
+      "explanation": {
+        "ar": "المستكشفون يُدخلون مادة جديدة إلى البحث، كما تفعل الطفرة في الخوارزمية الجينية. أما الانتقاء والتهجين وتحجيم الصلاحية فعمليات وراثية مختلفة.",
+        "en": "Scouts bring new material into the search, much like mutation in a genetic algorithm. Selection, crossover and fitness scaling are different genetic operations."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

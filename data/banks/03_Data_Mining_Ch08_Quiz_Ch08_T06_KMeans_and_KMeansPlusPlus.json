@@ -18,7 +18,7 @@
       "answer": 0,
       "options": [
         {
-          "ar": "تقسيم إلى K عناقيد",
+          "ar": "تقسيم إلى k Clusters",
           "en": "partitioning into K clusters"
         },
         {
@@ -37,14 +37,14 @@
       "bank_kind": "practice",
       "concept_id": "c8_kmn_type",
       "explanation": {
-        "ar": "K-Means خوارزمية تقسيمية إلى K عناقيد.",
+        "ar": "تقسّم K-Means البيانات إلى عدد محدّد من الـ Clusters يساوي k.",
         "en": "K-Means is a partitioning algorithm into K clusters."
       }
     },
     {
       "id": "q2",
       "stem": {
-        "ar": "يُمثَّل كل عنقود K-Means بماذا؟",
+        "ar": "في K-Means، ما الذي يمثّل كل Cluster؟",
         "en": "Each K-Means cluster is represented by what?"
       },
       "bloom": "Remember",
@@ -70,7 +70,7 @@
       "bank_kind": "practice",
       "concept_id": "c8_kmn_centroid",
       "explanation": {
-        "ar": "يُمثَّل كل عنقود بمركزه، وهو متوسط عناصره.",
+        "ar": "يمثّل Centroid كل Cluster، ونحسبه بأخذ متوسط كل إحداثي على حدة لجميع النقاط المسندة إليه.",
         "en": "Each cluster is represented by its centroid, which is the mean of its objects."
       }
     },
@@ -88,7 +88,7 @@
           "en": "a known class label"
         },
         {
-          "ar": "الكل إلى عنقود واحد",
+          "ar": "في Cluster واحد",
           "en": "all to a single cluster"
         },
         {
@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "c8_kmn_step3",
       "explanation": {
-        "ar": "يُسنَد كل عنصر إلى أقرب مركز، وهذا يشكّل العناقيد.",
+        "ar": "نقارن المسافات إلى جميع الـ Centroids، ثم نسند النقطة إلى الـ Cluster الذي يمثّله أقرب Centroid.",
         "en": "Each object is assigned to the nearest centroid, which forms the clusters."
       }
     },
@@ -136,7 +136,7 @@
       "bank_kind": "practice",
       "concept_id": "c8_kmn_step4",
       "explanation": {
-        "ar": "يُعاد حساب كل مركز كمتوسط العناصر الموجودة الآن في عنقوده.",
+        "ar": "بعد الإسناد نحدّث Centroid لكل Cluster غير فارغ بحساب متوسط كل إحداثي للنقاط المسندة إليه.",
         "en": "Each centroid is recomputed as the mean of the objects now in its cluster."
       }
     },
@@ -169,7 +169,7 @@
       "bank_kind": "practice",
       "concept_id": "c8_kmn_ex_c1",
       "explanation": {
-        "ar": "أقرب مركز يضع 2,4 معاً و10,12 معاً.",
+        "ar": "عند اختيار أقرب Centroid تنتمي النقطتان 2 و4 إلى Cluster واحد، وتنتمي 10 و12 إلى Cluster آخر.",
         "en": "Nearest centroid puts 2,4 together and 10,12 together."
       }
     },
@@ -202,7 +202,7 @@
       "bank_kind": "practice",
       "concept_id": "c8_kmn_lim1",
       "explanation": {
-        "ar": "يجب اختيار K مسبقاً، وK الخاطئ يعطي عناقيد مضللة.",
+        "ar": "نحدّد k قبل تشغيل K-Means، وقد يؤدي اختيار قيمة غير مناسبة إلى Clusters لا تعبّر عن بنية البيانات.",
         "en": "K must be selected in advance, and a wrong K gives misleading clusters."
       }
     },
@@ -278,7 +278,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-11-04T11:33:19Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

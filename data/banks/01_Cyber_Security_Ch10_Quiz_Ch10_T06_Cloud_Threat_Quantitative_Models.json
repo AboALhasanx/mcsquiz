@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "النماذج الكمية لخطر السحابة والتسريب والداخليين والانتشار",
+    "en": "Quantitative cloud risk, breach, insider, and propagation models"
+  },
+  "quiz_id": "Quiz_Ch10_T06_Cloud_Threat_Quantitative_Models",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في نموذج سطح الخطر السحابي، أي عوامل ثلاثة تُضرب؟",
+        "en": "In the cloud risk-surface model, which three factors are multiplied?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدد الطابعات وعدد الموظفين ومساحة المكتب كإجابة",
+          "en": "Printer count, staff count, and office area for the stated task"
+        },
+        {
+          "ar": "التعرّض وقابلية الثغرة وقابلية الاستغلال كإجابة",
+          "en": "Exposure, vulnerability, and exploitability for the stated task"
+        },
+        {
+          "ar": "سعر التخزين وعلامة الخادم وطول العقد في النموذج",
+          "en": "Storage price, server brand, and contract length for the method"
+        },
+        {
+          "ar": "لون التشفير وحجم الشعار وعدد الصفحات في النموذج",
+          "en": "Encryption colour, logo size, and page count in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "cloud_risk_surface_factors",
+      "explanation": {
+        "ar": "تكون البيئة السحابية خطرة حين تكون معرّضة ومعرضة للثغرات وسهلة الاستغلال معاً.",
+        "en": "A cloud environment is risky when it is exposed, vulnerable, and easy to exploit at once."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في نموذج الخطر السحابي الضربي، ماذا يحدث عند انعدام أحد العوامل؟",
+        "en": "In the multiplicative cloud risk model, what happens when one factor falls to zero?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يُضاعف العاملان المتبقيان الخطر تلقائياً لهذه الحالة",
+          "en": "The remaining factors double the risk automatically in the given model"
+        },
+        {
+          "ar": "يصبح مؤشر الخطر سالباً للمقارنة كإجابة في هذه الحالة",
+          "en": "The risk index becomes negative in the model for the task as an answer"
+        },
+        {
+          "ar": "يُوقف النموذج هذا العامل ويستمر كما هو في هذه الحالة",
+          "en": "The model stops using that factor and continues unchanged as an answer"
+        },
+        {
+          "ar": "ينخفض مؤشر الخطر التراكمي إلى صفر أيضاً لهذه الطريقة",
+          "en": "The cumulative risk index also falls to zero for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "risk_surface_zero_factor",
+      "explanation": {
+        "ar": "الضرب لا يتجاوز أصغر عوامله، لذا إزالة أي عنصر تُزيل الخطر.",
+        "en": "A product is only as large as its smallest factor, so removing any one element removes the risk."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في نمذجة التسريب السحابي، أي شرطين يُغذّيان احتمال وقوعه؟",
+        "en": "In cloud breach modelling, which two conditions feed the probability of a breach?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "معدل خطأ الإعداد واحتمال وصول الداخلي للفئة",
+          "en": "Configuration error rate and insider access likelihood in practice"
+        },
+        {
+          "ar": "حرارة غرفة الخوادم ودقة الشاشة لهذه الطريقة",
+          "en": "Server room temperature and monitor resolution for the stated task"
+        },
+        {
+          "ar": "طول اسم الملف وعدد المجلدات للمقارنة كإجابة",
+          "en": "File name length and number of folders in this case for prediction"
+        },
+        {
+          "ar": "إيجار المكتب وجدول غداء الموظفين في النموذج",
+          "en": "Office rent and employee lunch schedule for the class in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "breach_probability_model",
+      "explanation": {
+        "ar": "يدمج النموذج سوء الإعداد التقني بخطر الوصول البشري في احتمال واحد.",
+        "en": "The model combines technical misconfiguration with human access risk into one probability."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في صيغة احتمال التسريب السحابي، لماذا تُضرب مكمّلتا المعدلين؟",
+        "en": "In the cloud breach probability formula, why are the complements of both rates multiplied?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "لإضافة وزن إضافي لمعدل الداخلي فقط لهذه الحالة",
+          "en": "To add extra weight to the insider rate only for the prediction task in practice"
+        },
+        {
+          "ar": "لضمان أن تكون النتيجة دائماً فوق واحد للمقارنة",
+          "en": "To guarantee that the result is always above one in this setting for the learner"
+        },
+        {
+          "ar": "كي لا يُحسب الخطر التقني أو البشري مرتين للفئة",
+          "en": "To keep neither technical nor human risk from being counted twice for the method"
+        },
+        {
+          "ar": "لإزالة خطأ الإعداد من الحساب في النموذج للتنبؤ",
+          "en": "To remove configuration error from the calculation for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "breach_complement_logic",
+      "explanation": {
+        "ar": "ضرب حدّي «لا خطأ» و«لا وصول داخلي» يعطي احتمال ألا يحدث أي منهما، فيكون التسريب مكمّله.",
+        "en": "Multiplying the no-error and no-insider-access terms yields the chance that neither occurs, so the breach is its complement."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في نموذج التهديد الداخلي السحابي، أي كميات ترفع مؤشر التعرّض؟",
+        "en": "In the cloud insider threat model, which quantities raise the exposure index?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدد الطابعات ومخزون الورق في النموذج للتنبؤ عملياً",
+          "en": "The number of printers and the paper supply in the training stage"
+        },
+        {
+          "ar": "كثافة الصلاحيات الإدارية وحساسية البيانات للمقارنة",
+          "en": "Administrative privilege density and data sensitivity in practice"
+        },
+        {
+          "ar": "لون لوحة التحكم وحجم الخط في النموذج للتنبؤ عملياً",
+          "en": "The colour of the dashboard and the font size for the stated task"
+        },
+        {
+          "ar": "المسافة بين مركزي بيانات لهذه الطريقة كقاعدة للفئة",
+          "en": "The distance between two data centres in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "insider_exposure_index",
+      "explanation": {
+        "ar": "زيادة الحسابات المتمتعة بالصلاحيات وبيانات أكثر حساسية تعني تعرّضاً أكبر عند تراجع الثقة.",
+        "en": "More privileged accounts touching more sensitive data mean greater exposure when trust degrades."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في نموذج تعرّض الداخليين، ماذا ينتج عند ارتفاع كثافة الصلاحيات وحساسية البيانات معاً؟",
+        "en": "In the insider exposure model, what follows when both privilege density and data sensitivity rise?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "ينخفض التعرّض لأن البيانات الحساسة تردع الداخليين كإجابة",
+          "en": "Exposure decreases because sensitive data discourages insiders for the method"
+        },
+        {
+          "ar": "يبقى التعرّض ثابتاً بغض النظر عن الكميتين في هذا الإعداد",
+          "en": "Exposure stays constant regardless of either quantity for the prediction task"
+        },
+        {
+          "ar": "يعتمد التعرّض على الحجم الفعلي للتخزين فقط في هذه الحالة",
+          "en": "Exposure depends only on the physical size of the storage for the stated task"
+        },
+        {
+          "ar": "يرتفع التعرّض تناسباً مع الكميتين لهذه المهمة في النموذج",
+          "en": "Exposure increases in proportion to both quantities for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "insider_exposure_growth",
+      "explanation": {
+        "ar": "المؤشر تجميعي لمُدخلاته، لذا أي نمو في أحد الحدود يزيد التعرّض الكلي.",
+        "en": "The index is additive in its inputs, so growth in either term increases the overall exposure."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في نمذجة اختراق الهايبرفايزر السحابي، ماذا تصف دالة الانتشار الأُسّية؟",
+        "en": "In cloud hypervisor compromise modelling, what does the exponential propagation function describe?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "كيف ينتشر الاختراق عبر العقد الافتراضية مع مرور الزمن",
+          "en": "How compromise spreads across virtual nodes as time passes in practice"
+        },
+        {
+          "ar": "كيف تُصنَّع أقراص التخزين فعلياً لهذه الحالة للمقارنة",
+          "en": "How storage disks are physically manufactured for this particular task"
+        },
+        {
+          "ar": "كيف تُختار كلمات المرور عند التسجيل في النموذج للتنبؤ",
+          "en": "How user passwords are chosen during registration for the model output"
+        },
+        {
+          "ar": "كيف تُمدّ كابلات شبكة المكتب في النموذج للتنبؤ عملياً",
+          "en": "How office networks are cabled for the task as an answer for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "hypervisor_propagation_model",
+      "explanation": {
+        "ar": "يعبّر النموذج عن احتمال اختراق تراكمي يتصاعد نحو واحد مع مرور الزمن.",
+        "en": "The model expresses cumulative compromise probability as rising toward one with elapsed time."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في نموذج انتشار الهايبرفايزر، ماذا يدل معدل انتشار أعلى؟",
+        "en": "In the hypervisor propagation model, what does a higher propagation rate indicate?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "نمو أبطأ لاحتمال الاختراق لهذه الطريقة كقاعدة",
+          "en": "Slower growth of compromise probability in the given model"
+        },
+        {
+          "ar": "ضمان العزل بين المستأجرين لهذه الطريقة كقاعدة",
+          "en": "That isolation between tenants is guaranteed for the class"
+        },
+        {
+          "ar": "انتشار جانبي أسرع عبر العقد الافتراضية كإجابة",
+          "en": "Faster lateral spread across virtualised nodes in practice"
+        },
+        {
+          "ar": "استحالة وصول الهجوم إلى أي عقدة أخرى للمقارنة",
+          "en": "That the attack cannot reach any other node for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "propagation_rate_meaning",
+      "explanation": {
+        "ar": "الثابت الأكبر يجعل الحد الأُسّي ينمو أسرع، فيُكبّد النظام خطراً أعم.",
+        "en": "A larger rate constant makes the exponential term grow faster, intensifying systemic risk."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في إدارة التهديدات السحابية، ماذا توفّر النماذج الاحتمالية والأُسّية؟",
+        "en": "In cloud threat management, what do probabilistic and exponential models provide?"
+      },
+      "bloom": "Evaluate",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "ضمان ألا تُهاجَم أي خدمة سحابية أبداً في النموذج",
+          "en": "A guarantee that no cloud service will ever be attacked as an answer"
+        },
+        {
+          "ar": "تقديرات كمية لاحتمال التسريب وديناميكية الانتشار",
+          "en": "Quantitative estimates of breach likelihood and propagation dynamics"
+        },
+        {
+          "ar": "إزالة كل اعتبارات الإعداد لهذه المهمة في النموذج",
+          "en": "The removal of all configuration considerations for the model output"
+        },
+        {
+          "ar": "بديلاً عن إدارة الهوية والوصول في النموذج للتنبؤ",
+          "en": "A replacement for identity and access management for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "predictive_analytics_value",
+      "explanation": {
+        "ar": "تُحوّل هذه النماذج القلق النوعي إلى احتمالات قابلة للقياس تُوجّه الاستثمار الدفاعي.",
+        "en": "Such models turn qualitative worry into measurable likelihoods that can guide defensive investment."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في نموذج الخطر السحابي المركّب، كيف تستخدم الفرق مؤشر الخطر الناتج؟",
+        "en": "In the composite cloud risk model, how should a team use the resulting risk index?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لإيقاف كل الخدمات السحابية فوراً في النموذج للتنبؤ عملياً لهذه الحالة",
+          "en": "To shut down every cloud service immediately as a plausible answer in the training stage"
+        },
+        {
+          "ar": "لتجاهل بيانات الثغرات تماماً كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "To ignore vulnerability data altogether in this learning setting for the prediction task"
+        },
+        {
+          "ar": "لاستبدال كل الموظفين بأدوات آلية في النموذج للتنبؤ عملياً لهذه الحالة",
+          "en": "To replace all staff with automated tools for this particular task as a plausible answer"
+        },
+        {
+          "ar": "لترتيب أولويات المعالجة حيث يكون التعرّض وقابلية الاستغلال أكبر للفئة",
+          "en": "To prioritise remediation where exposure and exploitability are greatest in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "remediation_prioritisation",
+      "explanation": {
+        "ar": "مستوى الخطر النسبي يُظهر حيث يكون لأثر المعالجة أكبر قيمة.",
+        "en": "A relative risk level indicates where remediation effort has the greatest effect."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. هدى لفتة مجيد",
+    "en": "Asst. Prof. Dr. Huda Lafta Majeed"
+  },
+  "subject_id": "01_Cyber_Security",
+  "updated_at": "2026-12-13T16:31:48Z",
+  "subject_title": "أمن المعلومات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

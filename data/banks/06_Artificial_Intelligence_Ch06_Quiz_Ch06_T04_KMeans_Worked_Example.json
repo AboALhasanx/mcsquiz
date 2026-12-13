@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "مثال K-Means محسوب",
+    "en": "K-Means worked example"
+  },
+  "quiz_id": "Quiz_Ch06_T04_KMeans_Worked_Example",
+  "has_math": true,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في K-Means، يضمّ Cluster 1 ثلاث نقاط وCluster 2 خمس نقاط. إذا كان لكل نقطة صف واحد ولا توجد نقاط أخرى، فكم صفًا لدينا؟",
+        "en": "In K-Means every point is assigned once to one of two clusters of sizes 3 and 5. How many data rows are there with one point per row?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدد النقاط: 4",
+          "en": "Point count: 4"
+        },
+        {
+          "ar": "عدد النقاط: 8",
+          "en": "Point count: 8"
+        },
+        {
+          "ar": "عدد النقاط: 6",
+          "en": "Point count: 6"
+        },
+        {
+          "ar": "عدد النقاط: 10",
+          "en": "Point count: 10"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_count",
+      "explanation": {
+        "ar": "كل نقطة لها صف واحد وتنتمي إلى Cluster واحد، لذا يساوي عدد الصفوف 3 + 5 = 8.",
+        "en": "The hand example uses eight two-dimensional points. The other counts do not match that table."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في K-Means بدأنا باثنين من الـ Centroids فقط: (1,1) و(5,7). ما قيمة k؟",
+        "en": "A K-Means run initializes only the centroids (1,1) and (5,7). What is k?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "قيمة k هي 1",
+          "en": "k is 1"
+        },
+        {
+          "ar": "قيمة k هي 3",
+          "en": "k is 3"
+        },
+        {
+          "ar": "قيمة k هي 4",
+          "en": "k is 4"
+        },
+        {
+          "ar": "قيمة k هي 2",
+          "en": "k is 2"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_k",
+      "explanation": {
+        "ar": "تمثّل k عدد الـ Clusters. نبدأ بـ Centroid واحد لكل Cluster، لذا k = 2.",
+        "en": "The example asks for two groups. Other cluster counts are not the k used in that run."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في K-Means نختار أبعد نقطتين لتكونا الـ Centroids الأولية. إذا كانت P1=(1,1) وP2=(1.5,2) وP3=(3.5,3.5) وP4=(5,7)، فما الزوج الأبعد بالمسافة الإقليدية؟",
+        "en": "K-Means candidates are P1=(1,1), P2=(1.5,2), P3=(3.5,3.5), P4=(5,7). Which pair is chosen by farthest-pair Euclidean initialization?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "P1 وP4",
+          "en": "P1 and P4"
+        },
+        {
+          "ar": "P1 وP3",
+          "en": "P1 and P3"
+        },
+        {
+          "ar": "P2 وP4",
+          "en": "P2 and P4"
+        },
+        {
+          "ar": "P3 وP4",
+          "en": "P3 and P4"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "starting_centres",
+      "explanation": {
+        "ar": "أكبر فرق على المحورين معًا يقع بين P1 وP4. مربع المسافة بينهما يساوي 16 + 36 = 52، وهو الأكبر بين الأزواج.",
+        "en": "The chosen starting centres are the first and fourth points. The other pairs are not used as initials."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في K-Means، ما ميزة اختيار (1,1) و(5,7) لتكونا الـ Centroids الأولية بدلًا من (1,1) و(1.5,2)؟",
+        "en": "For K-Means initialization intended to cover distinct regions, why prefer (1,1) and (5,7) over (1,1) and (1.5,2)?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تنتميان إلى فئة واحدة",
+          "en": "They share a class label"
+        },
+        {
+          "ar": "تفصل بينهما مسافة أقل",
+          "en": "Their distance is smaller"
+        },
+        {
+          "ar": "تفصل بينهما مسافة أكبر",
+          "en": "Their distance is larger"
+        },
+        {
+          "ar": "لهما الإحداثيات نفسها",
+          "en": "Their coordinates match"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "start_reason",
+      "explanation": {
+        "ar": "تفصل بين النقطتين الأوليين مسافة أكبر، فتبدأ الـ Centroids من منطقتين مختلفتين. لا يضمن ذلك الحل الأمثل.",
+        "en": "Distant starting centres are a good initial guess. Labels are absent, closeness and equal coordinates do not describe this choice."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في K-Means نختار أقرب Centroid. تبعد P3 عن C1 مسافة 3 وعن C2 مسافة 5. إلى أيّ Cluster تُسنَد؟",
+        "en": "In K-Means the distances to centroids C1 and C2 are 3 and 5 for P3 respectively. Which cluster receives the point?"
+      },
+      "bloom": "Apply",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "إلى Cluster 2",
+          "en": "Cluster two"
+        },
+        {
+          "ar": "إلى Cluster 1",
+          "en": "Cluster one"
+        },
+        {
+          "ar": "تبقى بلا إسناد",
+          "en": "Neither one"
+        },
+        {
+          "ar": "إلى كليهما معًا",
+          "en": "Both at once"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "first_p3",
+      "explanation": {
+        "ar": "المسافة إلى C1 تساوي 3 وإلى C2 تساوي 5. نختار أقرب Centroid، فتُسنَد P3 إلى Cluster 1.",
+        "en": "The first centroid is closer, so the point joins cluster 1."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في K-Means، يضمّ Cluster واحد النقاط (2,1) و(4,5) و(6,3). ما إحداثيات الـ Centroid بعد التحديث؟$$C=\\left(\\frac{\\sum_{i=1}^{n}x_i}{n},\\frac{\\sum_{i=1}^{n}y_i}{n}\\right)$$",
+        "en": "A K-Means cluster contains (2,1), (4,5) and (6,3). What are the updated centroid coordinates?$$C=\\left(\\frac{\\sum_{i=1}^{n}x_i}{n},\\frac{\\sum_{i=1}^{n}y_i}{n}\\right)$$"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "النقطة (3,4)",
+          "en": "Point (3,4)"
+        },
+        {
+          "ar": "النقطة (4,5)",
+          "en": "Point (4,5)"
+        },
+        {
+          "ar": "النقطة (6,3)",
+          "en": "Point (6,3)"
+        },
+        {
+          "ar": "النقطة (4,3)",
+          "en": "Point (4,3)"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "first_centres",
+      "explanation": {
+        "ar": "نحسب متوسط قيم x أولًا:$$\\bar{x}=\\frac{2+4+6}{3}=4$$ثم نحسب متوسط قيم y:$$\\bar{y}=\\frac{1+5+3}{3}=3$$إذن إحداثيات الـ Centroid هي (4,3).",
+        "en": "Average the x coordinates:$$\\bar{x}=\\frac{2+4+6}{3}=4$$Then average the y coordinates:$$\\bar{y}=\\frac{1+5+3}{3}=3$$The updated centroid is (4,3)."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في K-Means، تغيّرت أرقام الـ Clusters للنقاط P1 إلى P8 من 11122221 إلى 11222221. أيّ نقطة انتقلت؟",
+        "en": "In K-Means the cluster IDs for P1 through P8 changed from 11122221 to 11222221, one digit per point. Which point moved?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "النقطة P3",
+          "en": "Point P3"
+        },
+        {
+          "ar": "النقطة P1",
+          "en": "Point P1"
+        },
+        {
+          "ar": "النقطة P6",
+          "en": "Point P6"
+        },
+        {
+          "ar": "النقطة P8",
+          "en": "Point P8"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "switch_point",
+      "explanation": {
+        "ar": "الرقم الثالث وحده تغيّر من 1 إلى 2، أي إن P3 انتقلت من Cluster 1 إلى Cluster 2.",
+        "en": "Only P3 changes side in the second assignment because the moved centres reverse its nearest-centre choice."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في K-Means كانت P3 ضمن Cluster 1. بعد تحديث الـ Centroids أصبحت المسافتان إلى C1 وC2 تساويان 2.475 و1.976 بالترتيب. لماذا تنتقل P3؟",
+        "en": "P3 was in K-Means cluster one. Its updated distances to centroids one and two are 2.475 and 1.976. Why does its assignment change?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تغيّرت فئة النقطة P3",
+          "en": "The class label changed"
+        },
+        {
+          "ar": "حُذفت النقطة من البيانات",
+          "en": "The point was removed"
+        },
+        {
+          "ar": "صار C2 الأقرب إلى P3",
+          "en": "C2 became closer to P3"
+        },
+        {
+          "ar": "ازداد عدد الـ Clusters",
+          "en": "The cluster count rose"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "switch_reason",
+      "explanation": {
+        "ar": "لأن 1.976 أصغر من 2.475، أصبح C2 أقرب Centroid إلى P3، فتنتقل إلى Cluster 2.",
+        "en": "After the update the second centre is closer to P3. Labels, deletion and changing k do not occur in this step."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في K-Means، كانت أرقام الـ Clusters للنقاط الثماني 11222221 في جولتين متتاليتين. لماذا يتحقّق شرط التوقّف القائم على ثبات الإسناد؟",
+        "en": "In K-Means the eight cluster labels read 11222221 in both rounds two and three. Why does the assignment-stability criterion stop the run?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "حُذفت بيانات التدريب",
+          "en": "Training data were deleted"
+        },
+        {
+          "ar": "ثبت إسناد كل النقاط",
+          "en": "All assignments stayed fixed"
+        },
+        {
+          "ar": "تغيّر عدد الـ Clusters",
+          "en": "The cluster count changed"
+        },
+        {
+          "ar": "أُعيدت تهيئة المواضع",
+          "en": "The centroids were reset"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "stop_round",
+      "explanation": {
+        "ar": "بقيت كل نقطة في الـ Cluster نفسه خلال جولتين متتاليتين، فتحقّق شرط ثبات الإسناد.",
+        "en": "The third assignment leaves every point in its previous cluster, which is convergence. Data deletion, changing k and randomising centres are not done."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في K-Means، أرقام الـ Clusters للنقاط من P1 إلى P8 هي 1، 1، 2، 2، 2، 2، 2، 1 بالترتيب. ما نقاط Cluster 1؟",
+        "en": "K-Means assigns P1 through P8 the respective labels 1, 1, 2, 2, 2, 2, 2, 1. Which points form the first cluster?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "P3، P4، P5",
+          "en": "P3, P4, P5"
+        },
+        {
+          "ar": "P4، P5، P6",
+          "en": "P4, P5, P6"
+        },
+        {
+          "ar": "P6، P7، P8",
+          "en": "P6, P7, P8"
+        },
+        {
+          "ar": "P1، P2، P8",
+          "en": "P1, P2, P8"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "kmeans_final_first_group",
+      "explanation": {
+        "ar": "يظهر الرقم 1 في المواضع الأول والثاني والثامن، أي إن Cluster 1 يضمّ P1 وP2 وP8.",
+        "en": "The final first cluster contains the first, second and eighth points. The other triples belong elsewhere."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في K-Means، وزّعنا النقاط P1 إلى P8 على Cluster 1 وCluster 2. إذا ضمّ الأول P1 وP2 وP8 فقط، فما نقاط الثاني؟",
+        "en": "K-Means partitions P1 through P8 into two clusters. The first contains only P1, P2 and P8. Which points form the second?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "P3، P4، P5، P6، P7",
+          "en": "P3, P4, P5, P6, P7"
+        },
+        {
+          "ar": "P1، P2، P3، P5، P8",
+          "en": "P1, P2, P3, P5, P8"
+        },
+        {
+          "ar": "P2، P5، P6، P7، P8",
+          "en": "P2, P5, P6, P7, P8"
+        },
+        {
+          "ar": "P1، P4، P5، P7، P8",
+          "en": "P1, P4, P5, P7, P8"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "final_second_group",
+      "explanation": {
+        "ar": "بعد استبعاد P1 وP2 وP8 من النقاط الثماني، تبقى النقاط من P3 إلى P7 في Cluster 2.",
+        "en": "The second cluster ends with the third through seventh points. P3 moved into it, while P8 stayed in the first group."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في K-Means، تبعد نقطة جديدة عن Centroid الأول مسافة 2 وعن الثاني مسافة 5. إلى أيّ Cluster تنضمّ؟",
+        "en": "In K-Means the distances to centroids C1 and C2 are 2 and 5 for a new point respectively. Which cluster receives the point?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "إلى Cluster 2",
+          "en": "Cluster two"
+        },
+        {
+          "ar": "تبقى بلا إسناد",
+          "en": "No assignment"
+        },
+        {
+          "ar": "إلى Cluster 1",
+          "en": "Cluster one"
+        },
+        {
+          "ar": "إلى Cluster جديد",
+          "en": "A new cluster"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "new_point_group",
+      "explanation": {
+        "ar": "لأن 2 أصغر من 5، فإن الـ Centroid الأول أقرب، لذا تنضمّ النقطة إلى Cluster 1.",
+        "en": "The first centroid is closer, so the point joins cluster 1."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

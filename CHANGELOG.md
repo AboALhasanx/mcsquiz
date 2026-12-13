@@ -5,6 +5,12 @@ versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.14.0] — 2026-12-14
+
+### Changed
+- feat: explanation language preference (Arabic, English, or follow the question) with an independent menu setting; questions and explanations switch separately
+
+
 ## [1.13.5] — 2026-12-13
 
 ### Changed

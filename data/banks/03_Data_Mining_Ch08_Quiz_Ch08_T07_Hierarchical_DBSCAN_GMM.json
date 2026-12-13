@@ -44,7 +44,7 @@
     {
       "id": "q2",
       "stem": {
-        "ar": "التجميع التراكمي هو ماذا؟",
+        "ar": "كيف تبدأ Agglomerative Clustering بناء التسلسل الهرمي؟",
         "en": "Agglomerative clustering is what?"
       },
       "bloom": "Remember",
@@ -55,11 +55,11 @@
           "en": "a data compression method"
         },
         {
-          "ar": "تصاعدي كل عنقود مستقل",
+          "ar": "تصاعدي من نقاط منفردة",
           "en": "bottom-up each own cluster"
         },
         {
-          "ar": "تنازلي الكل عنقود واحد",
+          "ar": "تنازلي من Cluster واحد",
           "en": "top-down all in one cluster"
         },
         {
@@ -77,7 +77,7 @@
     {
       "id": "q3",
       "stem": {
-        "ar": "الرابط الفردي يستخدم أي مسافة؟",
+        "ar": "في Single Linkage، ما المسافة المستخدمة بين مجموعتين عند مقارنة أزواج النقاط من المجموعتين؟",
         "en": "Single linkage uses what distance?"
       },
       "bloom": "Remember",
@@ -88,36 +88,36 @@
           "en": "average of cross distances"
         },
         {
-          "ar": "تباين داخل العنقود",
+          "ar": "التباين داخل Cluster",
           "en": "total within-cluster variance"
         },
         {
-          "ar": "أدنى مسافة بين عنقودين",
+          "ar": "أصغر مسافة بين نقطتين",
           "en": "minimum cross-cluster distance"
         },
         {
-          "ar": "أقصى مسافة بين عنقودين",
+          "ar": "أكبر مسافة بين نقطتين",
           "en": "maximum cross-cluster distance"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c8_alg_link_single",
       "explanation": {
-        "ar": "يستخدم أدنى مسافة بين أي نقطتين من العنقودين.",
+        "ar": "تأخذ Single Linkage أصغر مسافة بين نقطتين، إحداهما من Cluster والأخرى من الثاني.",
         "en": "It uses the minimum distance between any two points of the two clusters."
       }
     },
     {
       "id": "q4",
       "stem": {
-        "ar": "الرابط الكامل يستخدم أي مسافة؟",
+        "ar": "في Complete Linkage، ما المسافة المستخدمة بين مجموعتين عند مقارنة أزواج النقاط من المجموعتين؟",
         "en": "Complete linkage uses what distance?"
       },
       "bloom": "Remember",
       "answer": 3,
       "options": [
         {
-          "ar": "أدنى مسافة بين عنقودين",
+          "ar": "أصغر مسافة بين نقطتين",
           "en": "minimum cross-cluster distance"
         },
         {
@@ -125,18 +125,18 @@
           "en": "average of cross distances"
         },
         {
-          "ar": "تباين داخل العنقود",
+          "ar": "التباين داخل Cluster",
           "en": "total within-cluster variance"
         },
         {
-          "ar": "أقصى مسافة بين عنقودين",
+          "ar": "أكبر مسافة بين نقطتين",
           "en": "maximum cross-cluster distance"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c8_alg_link_complete",
       "explanation": {
-        "ar": "يستخدم أقصى مسافة بين أي نقطتين من العنقودين.",
+        "ar": "تأخذ Complete Linkage أكبر مسافة بين نقطتين، إحداهما من Cluster والأخرى من الثاني.",
         "en": "It uses the maximum distance between any two points of the two clusters."
       }
     },
@@ -261,14 +261,14 @@
           "en": "a simple data compressor"
         },
         {
-          "ar": "احتمال الانتماء للعنقود",
+          "ar": "احتمال عضوية كل Cluster",
           "en": "membership probability"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c8_alg_gmm_soft",
       "explanation": {
-        "ar": "يقدم GMM احتمال الانتماء، فقد ينتمي العنصر جزئياً لعدة عناقيد.",
+        "ar": "يقدّر GMM احتمال انتماء النقطة إلى كل مكوّن، بدل الاكتفاء بإسناد واحد حاسم كما في K-Means.",
         "en": "GMM gives a membership probability, so a point can partly belong to several clusters."
       }
     }
@@ -278,7 +278,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-11-04T11:33:19Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

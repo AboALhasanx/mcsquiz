@@ -1,0 +1,516 @@
+{
+  "topic": {
+    "ar": "معادلات خوارزمية النحل ومعاملاتها ودورة واحدة",
+    "en": "ABC formulas, parameters and one cycle"
+  },
+  "quiz_id": "Quiz_Ch04_T06_ABC_Formulas_and_Cycle",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "كم معامل تحكم لخوارزمية النحل؟",
+        "en": "How many control parameters does ABC have?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "اثنان: مصادر وأقصى دورات عند المصدر",
+          "en": "Two: sources and maximum cycles , by the bee"
+        },
+        {
+          "ar": "ثلاثة: مصادر وحد وأقصى دورات بالنحلة",
+          "en": "Three: sources, limit and maximum cycles"
+        },
+        {
+          "ar": "أربعة: مصادر وحد ودورات وأوزان بالنحلة",
+          "en": "Four: sources, limit, cycles and weights"
+        },
+        {
+          "ar": "خمسة: مصادر وحدود ودورات ومعدلات",
+          "en": "Five: sources, limits, cycles and rates"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_three_params",
+      "explanation": {
+        "ar": "لخوارزمية ABC ثلاثة معاملات تحكم فقط: عدد مصادر الغذاء وحد النفاد والعدد الأقصى للدورات. أما الأوزان والمعدلات والحدود الإضافية فخص خوارزميات أخرى.",
+        "en": "ABC has only three control parameters: the number of food sources, the abandonment limit and the maximum cycle number. Weights, rates and extra limits belong to other algorithms."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في مستعمرة النحل الصناعية، كم إحداثياً يتغيّر في بحث الجوار؟",
+        "en": "In artificial bee colony, how many coordinates change in the neighbour search?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كل إحداثيات المتجه عند المصدر",
+          "en": "Every coordinate of the vector"
+        },
+        {
+          "ar": "إحداثيان ثابتان من المتجه",
+          "en": "Two fixed coordinates of the vector"
+        },
+        {
+          "ar": "لا إحداثي، الصلاحية فقط بالنحلة",
+          "en": "No coordinate, only the fitness"
+        },
+        {
+          "ar": "إحداثي واحد عشوائي من المتجه",
+          "en": "One random coordinate of the vector"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_neighbour_dimension",
+      "explanation": {
+        "ar": "تختار النحلة بُعداً عشوائياً ومصدراً مختلفاً عشوائياً، ويتبدل ذلك الإحداثي فقط. أما تغيير كل الإحداثيات أو اثنين منها أو لا شيء فعمليات مختلفة.",
+        "en": "The bee picks a random dimension and a random different source, and only that coordinate changes. Changing all coordinates, two fixed ones, or none are different operations."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في مستعمرة النحل الصناعية، أي شريك يُستخدم لبناء الجار؟",
+        "en": "In artificial bee colony, which partner is used to build a neighbour?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "مصدر مختلف مختار عشوائياً للمستكشف",
+          "en": "A randomly chosen different source , by the bee"
+        },
+        {
+          "ar": "أفضل مصدر في المستعمرة عند المصدر",
+          "en": "The best source in the whole colony , by the bee"
+        },
+        {
+          "ar": "المصدر صاحب أكبر عدّاد عند المصدر",
+          "en": "That source with the largest trial count"
+        },
+        {
+          "ar": "المصدر نفسه عند نقطة البداية بالنحلة",
+          "en": "The same source at its starting point , by the bee"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_neighbour_partner",
+      "explanation": {
+        "ar": "تستخدم صيغة الجوار مصدراً آخر عشوائياً، وفهرس الشريك مختلف عن فهرس المصدر الحالي. أما أفضل مصدر أو الأكثر محاولة أو نقطة البداية فليس الشريك.",
+        "en": "The neighbour formula uses a random other source, with the partner index different from the current one. The best source, the most-tried source and the starting point are not the partner."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في مستعمرة النحل الصناعية، أي دور للإشارة السالبة في صيغة الجوار؟",
+        "en": "In artificial bee colony, what role does a negative sign play in the neighbour formula?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يتحرك الإحداثي بعيداً عن الشريك",
+          "en": "The coordinate moves away from the partner"
+        },
+        {
+          "ar": "يحتفظ الإحداثي بقيمته السابقة",
+          "en": "The coordinate keeps its previous value"
+        },
+        {
+          "ar": "يتحرك الإحداثي نحو الشريك بالنحلة",
+          "en": "The coordinate moves toward the partner"
+        },
+        {
+          "ar": "يُستبدل الإحداثي بالحد عند المصدر",
+          "en": "The coordinate is replaced by the limit"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_phi_negative",
+      "explanation": {
+        "ar": "العامل السالب يجعل حد الفرق يحرّك الإحداثي نحو مصدر الشريك. أما العامل الموجب فيبعده، وعدم الحركة حالة أخرى، والحد لا علاقة له.",
+        "en": "A negative factor makes the difference term move the coordinate toward the partner source. A positive factor moves it away, no movement is a different case, and the limit is unrelated."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في مستعمرة النحل الصناعية، أي أثر للإشارة الموجبة في تحديث الجوار؟",
+        "en": "In artificial bee colony, what effect has a positive sign in the neighbour update?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يتحرك الإحداثي نحو الشريك بالنحلة",
+          "en": "The coordinate moves toward the partner"
+        },
+        {
+          "ar": "يتحرك الإحداثي بعيداً عن الشريك",
+          "en": "The coordinate moves away from the partner"
+        },
+        {
+          "ar": "يُعلن نفاد المصدر بالنحلة بالرقصة",
+          "en": "That source is declared exhausted , by the bee"
+        },
+        {
+          "ar": "يُصفّر عدّاد المحاولات فوراً",
+          "en": "The trial counter is reset at once , by the bee"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_phi_positive",
+      "explanation": {
+        "ar": "العامل الموجب يدفع الإحداثي بعيداً عن الشريك، أما السالب فيقرّبه. أما النفاد وتصفير العدّاد فيتبعان الفشل والتحسن لا إشارة هذا العامل.",
+        "en": "A positive factor drives the coordinate away from the partner source, while a negative factor pulls it nearer. Exhaustion and counter resets follow failures and improvements, not the sign of this factor."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في مستعمرة النحل الصناعية، لماذا تصبح خطوات الجوار أصغر بمرور الوقت؟",
+        "en": "In artificial bee colony, why do neighbour steps become smaller over time?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لأن قيم الصلاحية تصبح سالبة",
+          "en": "The fitness values become negative"
+        },
+        {
+          "ar": "لأن عدد المتفرجين يزداد بالنحلة",
+          "en": "The number of onlookers increases"
+        },
+        {
+          "ar": "لأن أقصى عدد دورات يرتفع",
+          "en": "The maximum cycle number is raised"
+        },
+        {
+          "ar": "لأن المصادر تقترب من بعضها",
+          "en": "Sources come closer to one another"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_step_shrink",
+      "explanation": {
+        "ar": "حجم الخطوة متناسب مع الفرق بين مصدرين، فيصغر كلما تقاربا. أما إشارة الصلاحية وعدد المتفرجين وحد الدورات فلا تحدد حجم الخطوة.",
+        "en": "The step size is proportional to the difference between two sources, so it shrinks as sources converge. Fitness signs, onlooker counts and the cycle limit do not set the step size."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في مستعمرة النحل الصناعية، ماذا تفعل صيغة الصلاحية في حالة التصغير؟",
+        "en": "In artificial bee colony, what does the fitness formula do for minimization?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تحوّل الكلفة الأصغر إلى صلاحية أكبر",
+          "en": "It turns a smaller cost into a larger fitness , by the bee"
+        },
+        {
+          "ar": "تحوّل الكلفة الأصغر إلى صلاحية أصغر",
+          "en": "It turns a smaller cost into a smaller fitness , by the bee"
+        },
+        {
+          "ar": "تجعل الصلاحية مساوية للكلفة للمستكشف",
+          "en": "It makes fitness equal to the raw cost , by greedy choice"
+        },
+        {
+          "ar": "تزيل إشارة كل مصدر في الخلية للمستكشف",
+          "en": "It removes the sign of every source , by greedy choice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_fitness_min",
+      "explanation": {
+        "ar": "في التصغير تُصاغ الصلاحية بحيث تعطي الكلفة الأصغر صلاحية أكبر، لتصلح وزناً احتمالياً. أما الكلفة الخام أو العلاقة المعكوسة فتفضّل المصادر الرديئة.",
+        "en": "For minimization, fitness is arranged so that a smaller cost gives a larger fitness, allowing it to be used as a probability weight. The raw cost itself, or a reversed relation, would favour bad sources."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي شيء مضمون في قيم صلاحية خوارزمية النحل؟",
+        "en": "What is guaranteed about ABC fitness values?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "دائماً أكبر من واحد عند المصدر",
+          "en": "They are always greater than one"
+        },
+        {
+          "ar": "مجموعها صفر دائماً بالنحلة بالرقصة",
+          "en": "They always sum to zero , in the hive"
+        },
+        {
+          "ar": "دائماً موجبة في الخلية عند المصدر",
+          "en": "They are always positive , by the bee"
+        },
+        {
+          "ar": "تساوي الكلفة دائماً عند المصدر",
+          "en": "They always equal the cost , by the bee"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_fitness_positive",
+      "explanation": {
+        "ar": "الصلاحية دائماً موجبة، وهذا ما يسمح باستخدامها وزناً للروليت. ليست بالضرورة أكبر من واحد، ولا مجموعها صفر، ولا تساوي الكلفة.",
+        "en": "Fitness is always positive, which is what allows it to serve as a roulette weight. It is not necessarily above one, does not sum to zero, and is not identical to the cost."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في مستعمرة النحل الصناعية، كيف تُحصل احتمالات اختيار المتفرجين؟",
+        "en": "In artificial bee colony, how are onlooker selection probabilities obtained?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "كلفة كل مصدر مقسومة على مجموع الكلف بالنحلة",
+          "en": "Each cost divided by the total cost , by greedy choice"
+        },
+        {
+          "ar": "صلاحية كل مصدر مقسومة على مجموع الصلاحيات",
+          "en": "Each fitness over the sum of fitnesses , in the colony"
+        },
+        {
+          "ar": "صلاحية كل مصدر مضروبة في المجموع في الخلية",
+          "en": "Each fitness multiplied by the total fitness , by the bee"
+        },
+        {
+          "ar": "عدّاد كل مصدر مقسوماً على الحد عند المصدر",
+          "en": "Each trial count divided by the limit , by greedy choice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_onlooker_prob",
+      "explanation": {
+        "ar": "المتفرجون يستخدمون روليت أوزانه صلاحيات كل مصدر مقسومة على مجموع الصلاحيات. أما قسمة الكلف فتعكس التفضيل، والضرب أو استخدام عدّاد المحاولات ليسا القاعدة.",
+        "en": "Onlookers use a roulette wheel whose weights are fitness values divided by the sum of all fitness values. Dividing raw costs would reverse the preference, and multiplying or using trial counts is not the rule."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في مستعمرة النحل الصناعية، أي صيغة بديلة يستخدمها كود كارابوغا نفسه؟",
+        "en": "In artificial bee colony, what variant does Karaboga own code use?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الكلفة الخام بلا تحويل في الخلية عند المصدر",
+          "en": "The raw cost with no transformation , by greedy choice"
+        },
+        {
+          "ar": "المسافة إلى أقرب جار في الخلية عند المصدر",
+          "en": "The distance to the nearest neighbour , by greedy choice"
+        },
+        {
+          "ar": "متوسط عدّادات المحاولات في الخلية في الدورة",
+          "en": "The average of all trial counters , in the hive , by the bee"
+        },
+        {
+          "ar": "صلاحية أفضل مصدر مُوزونة بإضافة ثابت صغير",
+          "en": "A weighted best fitness plus a small constant , by the bee"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_karaboga_variant",
+      "explanation": {
+        "ar": "كود كارابوغا يستخدم صيغة تُقاييس الصلاحية بأفضل قيمة وتضيف حداً ثابتاً صغيراً. أما الكلف الخام ومسافات الجوار ومتوسط العدّادات فليست تلك الصيغة.",
+        "en": "Karaboga code uses a variant that scales fitness by the best value and adds a small constant term. Raw costs, nearest-neighbour distances and trial averages are not that variant."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "ما ترتيب الأطوار في دورة واحدة لخوارزمية النحل؟",
+        "en": "What is the order of phases in one ABC cycle?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "العاملات ثم المتفرجون ثم المستكشفون",
+          "en": "Employed bees, onlookers, then scouts"
+        },
+        {
+          "ar": "المستكشفون ثم المتفرجون ثم العاملات",
+          "en": "Scouts, onlookers, then employed bees"
+        },
+        {
+          "ar": "المتفرجون ثم المستكشفون ثم العاملات",
+          "en": "Onlookers, scouts, then employed bees"
+        },
+        {
+          "ar": "العاملات ثم المستكشفون ثم المتفرجون",
+          "en": "Employed bees, scouts, then onlookers"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_cycle_order",
+      "explanation": {
+        "ar": "الدورة تنفذ طور النحل العامل، ثم تحسب الاحتمالات وتنفذ طور المتفرجين، ثم تطبق طور المستكشفين عند الحاجة. أما الترتيبات الأخرى فتغيّر تدفق المعلومات.",
+        "en": "A cycle runs the employed bee phase, then computes probabilities and runs the onlooker phase, then applies the scout phase if needed. The other orders change the flow of information."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في مستعمرة النحل الصناعية، متى يعمل طور المستكشفين؟",
+        "en": "In artificial bee colony, when does the scout phase act?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عندما تتساوى صلاحية كل المصادر بالنحلة",
+          "en": "When every source has the same fitness , by greedy choice"
+        },
+        {
+          "ar": "عند إلغاء طور المتفرجين عند المصدر",
+          "en": "When the onlooker phase is skipped , in the hive , by the bee"
+        },
+        {
+          "ar": "عندما يتجاوز أكبر عدّاد الحد بالنحلة",
+          "en": "When the largest trial counter exceeds the limit , by the bee"
+        },
+        {
+          "ar": "عند حذف أفضل حل في الخلية عند المصدر",
+          "en": "When the best solution is deleted , by the bee , in the cycle"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_scout_condition",
+      "explanation": {
+        "ar": "طور المستكشفين يستبدل مصدراً عندما يتجاوز أكبر عدّاد حد النفاد فقط. أما تساوي الصلاحية أو إلغاء طور أو حذف أفضل حل فليست الشرط.",
+        "en": "The scout phase replaces a source only when the largest trial counter exceeds the abandonment limit. Equal fitness, a skipped phase or deleting the best solution are not the condition."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "في مستعمرة النحل الصناعية، ماذا يضع المستكشف بدلاً من المصدر النافد؟",
+        "en": "In artificial bee colony, what does a scout put in place of an exhausted source?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "نسخة من أفضل مصدر في الخلية عند المصدر",
+          "en": "A copy of the best source , by the bee"
+        },
+        {
+          "ar": "مصدراً عشوائياً جديداً داخل الحدود عند المصدر",
+          "en": "A new random source inside the bounds"
+        },
+        {
+          "ar": "الجار السابق لذلك المصدر في الخلية عند المصدر",
+          "en": "The previous neighbour of that source"
+        },
+        {
+          "ar": "موضعاً فارغاً بلا صلاحية في الخلية عند المصدر",
+          "en": "An empty position with no fitness"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_scout_action",
+      "explanation": {
+        "ar": "يُستبدل المصدر النافد بحل عشوائي جديد بين الحدين الأدنى والأعلى، ويُصفّر عدّاده. أما نسخ الأفضل أو إعادة استخدام جار أو ترك فراغ فليست الخطوة.",
+        "en": "An exhausted source is replaced by a new random solution between the lower and upper bounds, and its trial counter is reset. Copying the best source, reusing a neighbour or leaving a gap are not the step."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "ماذا ينهي تشغيل خوارزمية النحل؟",
+        "en": "What ends an ABC run?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "إيجاد مصدر بكلفة صفرية عند المصدر",
+          "en": "Finding a source with zero cost"
+        },
+        {
+          "ar": "فراغ قائمة المتفرجين عند المصدر",
+          "en": "Emptying the list of onlookers , by the bee"
+        },
+        {
+          "ar": "تساوي كل عدّادات المحاولات بالنحلة",
+          "en": "Making all trial counters equal"
+        },
+        {
+          "ar": "بلوغ العدد الأقصى للدورات بالنحلة",
+          "en": "Reaching the maximum cycle number"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_stop",
+      "explanation": {
+        "ar": "يتكرر العمل حتى بلوغ العدد الأقصى للدورات. أما الكلفة الصفرية أو فراغ قائمة المتفرجين أو تساوي العدّادات فليست شرط التوقف.",
+        "en": "The run repeats cycles until the maximum cycle number is reached. A zero cost, an empty onlooker list and equal counters are not the stopping condition."
+      }
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "ar": "ماذا يُحفظ طوال تشغيل خوارزمية النحل؟",
+        "en": "What is memorized throughout an ABC run?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "أفضل حل وُجد حتى الآن بالنحلة",
+          "en": "The best solution found so far"
+        },
+        {
+          "ar": "أكبر عدّاد محاولات فقط بالنحلة",
+          "en": "The largest trial counter only"
+        },
+        {
+          "ar": "متوسط قيم الصلاحية في الخلية",
+          "en": "The mean of all fitness values"
+        },
+        {
+          "ar": "ترتيب السحوبات العشوائية",
+          "en": "The order of the random draws"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "abc_best",
+      "explanation": {
+        "ar": "تحفظ كل دورة أفضل حل وُجد حتى الآن، فلا يضيع الجواب النهائي عند استبدال مصدر. أما العدّادات والمتوسطات وترتيب السحب فتفاصيل تنفيذية.",
+        "en": "Each cycle memorizes the best solution found so far, so the final answer is not lost when a source is replaced. Counters, averages and draw order are operational details."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

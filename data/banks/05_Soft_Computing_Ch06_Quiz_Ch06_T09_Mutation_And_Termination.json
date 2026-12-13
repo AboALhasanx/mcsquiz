@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "الطفرة والعكس والتوقف",
+    "en": "Mutation, inversion, and termination"
+  },
+  "quiz_id": "Quiz_Ch06_T09_Mutation_And_Termination",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "لماذا يلزم الطفرات حين يعيد العبور تركيب الوالدين؟",
+        "en": "Why is mutation needed when crossover already recombines parents?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تختزل الكروموسوم إلى بت واحد كإجابة في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "It reduces the chromosome to a single bit in this comparison for this particular task"
+        },
+        {
+          "ar": "يمكنها إنتاج جينات لا يملكها أي والد والمساعدة على الإفلات من الأمثل المحلي",
+          "en": "It can create genes that no parent has and help escape a local optimum for prediction"
+        },
+        {
+          "ar": "تلغي الحاجة إلى تقييم اللياقة في النموذج للتنبؤ عملياً لهذه الحالة للمقارنة",
+          "en": "It removes the need to evaluate fitness for the model output in this learning setting"
+        },
+        {
+          "ar": "تضمن أن المجتمع لا يتغير أبداً في هذا الإعداد لهذه المهمة في النموذج للتنبؤ",
+          "en": "It guarantees the population never changes in this case for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_why_mutate",
+      "explanation": {
+        "ar": "العبور يعيد تركيب الجينات الموجودة فقط، أما الطفرة فتُدخل تنوعاً جديداً وتحافظ على التنوع.",
+        "en": "Crossover only recombines existing genes; mutation introduces new variation and maintains diversity."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في خوارزمية جينية ثنائية بطول كروموسوم L، ما الحدود المعطاة لاحتمال الطفرة لكل بت؟",
+        "en": "For a binary GA of chromosome length L, what bounds are given for the per-bit mutation probability?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "بين صفر فاصلة خمسة وواحد للتنبؤ عملياً",
+          "en": "Between zero point five and one for the stated task"
+        },
+        {
+          "ar": "نصف بالضبط عملياً لهذه الحالة للمقارنة",
+          "en": "Exactly one half for the learner in the given model"
+        },
+        {
+          "ar": "بين L واثنين في L لهذه الحالة للمقارنة",
+          "en": "Between L and two L in this setting for the learner"
+        },
+        {
+          "ar": "بين واحد مقسوماً على L وصفر فاصلة واحد",
+          "en": "Between one over L and zero point one for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_mutation_rate",
+      "explanation": {
+        "ar": "يُبقى الاحتمال منخفضاً كي يتغير نحو بت واحد لكل كروموسوم في كل جيل.",
+        "en": "The probability is kept low so that about one bit per chromosome changes per generation."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في الطفرة الثنائية بالقلب، أي بتات تتغير؟",
+        "en": "In binary mutation by flipping, which bits change?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تلك المعطلة بعلامة واحد في سلسلة الطفرة كقاعدة",
+          "en": "Those marked by a one in the mutation chromosome in practice"
+        },
+        {
+          "ar": "أول بت وآخر بت دائماً في النموذج للتنبؤ عملياً",
+          "en": "Always the first and last bits for prediction for the method"
+        },
+        {
+          "ar": "كل البتات التي هي صفر أصلاً عملياً لهذه الحالة",
+          "en": "All bits that are already zero for prediction for the method"
+        },
+        {
+          "ar": "البتات المختارة بانتقاء البطولة فقط في النموذج",
+          "en": "Only bits chosen by tournament selection for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_flipping",
+      "explanation": {
+        "ar": "تُسحب قناع طفرة باحتمال لكل بت، ويُقلب كل بت يحمل واحداً ويُترك الباقي.",
+        "en": "A mutation mask is drawn with probability per bit; each bit marked one is flipped and the rest are untouched."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في طفرة التبديل الثنائية، ماذا يحدث حين يكون البتان المختاران متساويين؟",
+        "en": "In binary interchanging mutation, what happens when the two chosen bits are equal?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يُزال الكروموسوم للمقارنة كإجابة",
+          "en": "The chromosome is discarded for the model output"
+        },
+        {
+          "ar": "يُختار بت ثالث بدلاً منهما للفئة",
+          "en": "A third bit is chosen instead in the given model"
+        },
+        {
+          "ar": "لا يتغير الكروموسوم كقاعدة للفئة",
+          "en": "Nothing changes in the chromosome for prediction"
+        },
+        {
+          "ar": "يُقلب البتان معاً في هذا الإعداد",
+          "en": "Both bits are flipped for the class in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_interchanging",
+      "explanation": {
+        "ar": "تبديل بتين متساويين يترك السلسلة كما هي، والمتغير منها فقط هو الذي يُنتج تغييراً.",
+        "en": "Swapping two equal bits leaves the string identical; only unequal pairs produce a change."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في طفرة العكس الثنائية، ما الذي يتغير؟",
+        "en": "In binary reversing mutation, what changes?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تُقرأ السلسلة كلها بالعكس للتنبؤ عملياً",
+          "en": "The whole chromosome is read backwards for the prediction task"
+        },
+        {
+          "ar": "يُكمَّل البت المجاور لموضع مختار كقاعدة",
+          "en": "The bit next to a chosen position is complemented in this case"
+        },
+        {
+          "ar": "تُزيح كل البتات إلى اليسار كقاعدة للفئة",
+          "en": "Every bit in the chromosome is shifted left in the given model"
+        },
+        {
+          "ar": "يتبادل بتان عشوائياً مكانهما في النموذج",
+          "en": "Two random bits exchange places for the method in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_reversing_binary",
+      "explanation": {
+        "ar": "يُختار موضع عشوائي ويُكمَّل البت المجاور له، وهو تغيير محلي صغير.",
+        "en": "A random position is chosen and the adjacent bit is complemented, a small local change."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في الطفرة الحقيقية متعددة الحدود، ماذا يفعل مؤشر التوزيع الأكبر q؟",
+        "en": "In real-coded polynomial mutation, what does a larger distribution index q do?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يجعل الاضطرابات الكبيرة أكثر احتمالاً في هذا الإعداد",
+          "en": "Makes large perturbations more likely in the given model"
+        },
+        {
+          "ar": "يلغي الحاجة إلى عدد عشوائي للتنبؤ عملياً لهذه الحالة",
+          "en": "Removes the need for a random number for the stated task"
+        },
+        {
+          "ar": "يحدد الاضطراب بنصف بالضبط في هذه الحالة لهذه الطريقة",
+          "en": "Sets the perturbation to exactly one half for prediction"
+        },
+        {
+          "ar": "يجعل الاضطرابات الصغيرة أكثر احتمالاً بكثير للمقارنة",
+          "en": "Makes small perturbations far more likely for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_real_polynomial",
+      "explanation": {
+        "ar": "الـ q الكبير يركّز عامل الاضطراب قرب الصفر فينتج تعديلات محلية دقيقة.",
+        "en": "A large q concentrates the perturbation factor near zero, producing fine local adjustments."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "ماذا تفعل طفرة التبديل بالكروموسوم الترتيبي؟",
+        "en": "What does swap mutation do to an order chromosome?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تبادل الجينين في موقعين عشوائيين وتبقي التبديل صحيحاً كقاعدة",
+          "en": "Exchanges the genes at two random positions and keeps a valid permutation"
+        },
+        {
+          "ar": "تُدخل مدينة جديدة ليست في الجولة عملياً لهذه الحالة للمقارنة",
+          "en": "Inserts a new city not in the tour in the model for the task as an answer"
+        },
+        {
+          "ar": "تحذف مدينة من الجولة في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "Deletes one city from the tour in this case for prediction for the method"
+        },
+        {
+          "ar": "تعكس الكروموسوم بأكمله في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Reverses the entire chromosome in this case for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_order_swap",
+      "explanation": {
+        "ar": "يتبادل موقعان عشوائياً جينيهما، فتظهر كل مدينة مرة واحدة كما كانت.",
+        "en": "Two random positions exchange their genes, so every city still appears exactly once."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "ماذا تفعل عملية العكس بالكروموسوم؟",
+        "en": "What does inversion do to a chromosome?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تستبدل الأسوأ بالأفضل في النموذج للتنبؤ عملياً",
+          "en": "Replaces the worst individual with the best in the training stage"
+        },
+        {
+          "ar": "تزيل الجينات المكررة من السلسلة في هذا الإعداد",
+          "en": "Removes duplicate genes from the string for the task as an answer"
+        },
+        {
+          "ar": "تعكس ترتيب الجينات بين نقطتين عشوائيتين كقاعدة",
+          "en": "Reverses the order of genes between two random points in practice"
+        },
+        {
+          "ar": "تضرب كل جين في عامل عشوائي لهذه الطريقة كقاعدة",
+          "en": "Multiplies each gene by a random factor for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_inversion",
+      "explanation": {
+        "ar": "تعكس العملية المقطع بين نقطتين بترتيب معكوس، وهي مشغّل مستقل لنقل البحث بين الأمثل.",
+        "en": "Inversion rewrites the segment between two points in reverse order and is listed as its own operator to move between optima."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ماذا يعني شرط التوقف بالاستواء؟",
+        "en": "What does the plateau termination condition mean?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يصبح معدل الطفرة صفراً لهذه الحالة للمقارنة",
+          "en": "The mutation rate becomes zero for prediction for the method"
+        },
+        {
+          "ar": "يتوقف أفضل لياقة عن التحسن في أجيال متتالية",
+          "en": "The best fitness stops improving over successive generations"
+        },
+        {
+          "ar": "يصل المجتمع إلى حجم ثابت عملياً لهذه الحالة",
+          "en": "The population reaches a fixed size for this particular task"
+        },
+        {
+          "ar": "يصبح كل الأفراد متطابقين عملياً لهذه الحالة",
+          "en": "Every individual has the same chromosome for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_termination_plateau",
+      "explanation": {
+        "ar": "التوقف عند الاستواء يوفر الأجيال حين يتوقف الأفضل عن التغير، فمع انتظار خمسة عشر جيلاً يقف عند الجيل الأربعين بدل الستين.",
+        "en": "Stopping on a plateau saves generations once the best value no longer changes; with a fifteen-generation wait it stops at generation forty instead of sixty."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "ما قواعد التوقف الست المذكورة للخوارزمية الجينية؟",
+        "en": "Which are the six termination rules listed for a GA?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الطفرة والعبور والانتقاء والعكس والتقييم والترميز لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "Mutation, crossover, selection, inversion, evaluation, and encoding for the prediction task in practice"
+        },
+        {
+          "ar": "الروليت والرتبة والبطولة والنخبوية وبولتزمان والمستقر للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Roulette, rank, tournament, elitism, Boltzmann, and steady-state in the model for the task as an answer"
+        },
+        {
+          "ar": "الثنائي والحقيقي والترتيبي والشجري والتبديل والمصفوفة للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Binary, real, order, tree, permutation, and matrix in the model for the task as an answer for the class"
+        },
+        {
+          "ar": "بلوغ الهدف وحد الأجيال ونفاد الميزانية والاستواء والفحص اليدوي أو مزيج منها في النموذج",
+          "en": "Goal reached, generation limit, budget spent, plateau, manual inspection, or a combination in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_termination_combination",
+      "explanation": {
+        "ar": "قد تتوقف الخوارزمية بأي من هذه الشروط أو مزيج منها، كالاستواء أو حد الأجيال أيهما أولاً.",
+        "en": "A GA may stop on any of these conditions or a combination, such as a plateau or generation limit whichever comes first."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T18:13:43Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

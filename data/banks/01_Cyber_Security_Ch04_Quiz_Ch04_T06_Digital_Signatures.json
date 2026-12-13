@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "sig_nonrepudiation_meaning",
       "explanation": {
-        "ar": "لأن الموقّع وحده يملك المفتاح الخاص، فالتوقيع الصحيح ما يقدر يُنكر بعد ذلك.",
+        "ar": "احتفاظ الموقّع وحده بـ Private Key يتيح نسبة التوقيع الصحيح إليه، وهذا أساس خاصية عدم الإنكار.",
         "en": "Because only the signer holds the private key, a valid signature cannot afterwards be disowned."
       }
     },
@@ -367,7 +367,7 @@
       "bank_kind": "practice",
       "concept_id": "sig_attack_key_theft",
       "explanation": {
-        "ar": "سرقة المفتاح الخاص تتيح للمهاجم تزوير أي توقيع، ولهذا حماية المفتاح هي محور الاهتمام.",
+        "ar": "قد يتيح كشف Private Key تزوير توقيعات تُنسب إلى صاحبه، لذلك تعتمد موثوقية التوقيع على حماية المفتاح.",
         "en": "Private key theft lets an attacker forge any signature, which is why key protection is the central concern."
       }
     },
@@ -433,7 +433,7 @@
       "bank_kind": "practice",
       "concept_id": "sig_attack_sidechannel",
       "explanation": {
-        "ar": "قنوات التوقيت والطاقة الجانبية تقدر تسرّب المفتاح الخاص حتى لو كانت الخوارزمية نفسها سليمة.",
+        "ar": "قد تكشف القنوات الجانبية للتوقيت واستهلاك الطاقة Private Key، حتى عندما تكون الخوارزمية نفسها سليمة.",
         "en": "Timing and power side channels can leak the private key even when the algorithm itself is sound."
       }
     }
@@ -443,7 +443,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

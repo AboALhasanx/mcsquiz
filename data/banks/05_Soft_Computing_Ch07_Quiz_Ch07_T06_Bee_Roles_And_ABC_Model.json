@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "أدوار النحل ونموذج مستعمرة النحل الاصطناعية",
+    "en": "Bee roles and the artificial bee colony model"
+  },
+  "quiz_id": "Quiz_Ch07_T06_Bee_Roles_And_ABC_Model",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "صف سلوك النحل الذي يعمل عند بقعة زهور معروفة ويحضر الرحيق إلى الخلية.",
+        "en": "Describe the behaviour of the bees that work a known flower patch and bring nectar home."
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تحرس مدخل الخلية من كل الغرباء لهذه الحالة للمقارنة كإجابة",
+          "en": "Guards the hive entrance against all outsiders in practice in the model"
+        },
+        {
+          "ar": "تعمل عند مصدر غذاء معروف وتحضر الرحيق وتشاركه بالرقص للفئة",
+          "en": "Works a known food source, brings nectar back, and shares it by dancing"
+        },
+        {
+          "ar": "تنتظر في الخلية وتشاهد الرقص فقط للتنبؤ عملياً لهذه الحالة",
+          "en": "Waits in the hive and watches the dances only in the model for the task"
+        },
+        {
+          "ar": "تبحث في المنطقة عشوائياً دون مصدر معروف عملياً لهذه الحالة",
+          "en": "Searches the area at random without a known source for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_employed_bees",
+      "explanation": {
+        "ar": "تستغل النحل العاملة المصادر المعروفة وتواصل جودتها إلى الخلية.",
+        "en": "Employed bees exploit known sources and communicate their quality to the hive."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "ما دور النحل الذي يبقى في الخلية ويشاهد الرقص قبل اختيار مصدر؟",
+        "en": "What is the role of the bees that stay in the hive and watch the dances before choosing a source?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تطير إلى مصدر عشوائي تماماً في كل مرة في هذا الإعداد",
+          "en": "Flies out to an entirely random source every time in this setting for the learner"
+        },
+        {
+          "ar": "تقرر أي نحلة عاملة تُقال لهذه الحالة للمقارنة كإجابة",
+          "en": "Decides which employed bee is dismissed for the class in this case for prediction"
+        },
+        {
+          "ar": "تخزّن الرحيق بشكل دائم في الخلية لهذه الطريقة كقاعدة",
+          "en": "Stores nectar permanently in the hive as a plausible answer in the training stage"
+        },
+        {
+          "ar": "تشاهد الرقص وتختار مصدراً يزداد احتماله بجودة المصدر",
+          "en": "Watches the dances and chooses a source with probability growing with its quality"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_onlooker_bees",
+      "explanation": {
+        "ar": "المصادر الأغنى تجذب متفرجين أكثر عبر رقص أطول وأنشط.",
+        "en": "Richer sources attract more onlookers through longer, livelier dances."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "متى تتحول النحلة العاملة إلى كاشفة؟",
+        "en": "When does an employed bee become a scout?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "حين يستنفد مصدر غذائها لهذه الطريقة",
+          "en": "When its food source is exhausted for the prediction task"
+        },
+        {
+          "ar": "حين تفوز ببطولة ضد نحل آخر للمقارنة",
+          "en": "When it wins a tournament against other bees in this case"
+        },
+        {
+          "ar": "في بداية كل دورة دون استثناء كإجابة",
+          "en": "At the start of every cycle without exception in practice"
+        },
+        {
+          "ar": "حين ينفد المتفرجون من الخلية كإجابة",
+          "en": "When the hive runs out of onlookers in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_scout_bees",
+      "explanation": {
+        "ar": "النحلة العاملة التي يستنفد مصدرها تصبح كاشفة وتبحث عن مصدر جديد عشوائياً.",
+        "en": "An employed bee whose source is exhausted becomes a scout and searches for a new source at random."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في خوارزمية مستعمرة النحل الاصطناعية، ما يقابل مصدر الغذاء؟",
+        "en": "In the ABC algorithm, what corresponds to a food source?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عدد النحل المتفرج في هذه الحالة",
+          "en": "The number of onlooker bees in this case for prediction"
+        },
+        {
+          "ar": "المسافة بين مدينتين لهذه الحالة",
+          "en": "The distance between two cities for the prediction task"
+        },
+        {
+          "ar": "حل مقترح، متجه من D أعداد للفئة",
+          "en": "A candidate solution, a vector of D numbers in practice"
+        },
+        {
+          "ar": "معدل التبخر لهذه الطريقة كقاعدة",
+          "en": "The evaporation rate for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_food_source_mapping",
+      "explanation": {
+        "ar": "يمثّل مصدر الغذاء متجهًا لحل مرشّح، وتعبّر كمية الرحيق عن قيمة Fitness لهذا الحل.",
+        "en": "A food source is a candidate solution vector and its nectar amount is the fitness of that solution."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في ABC يرمز SN إلى عدد مصادر الغذاء. ما مجموع النحل العامل والمراقب عند تقسيم المستعمرة بالتساوي بينهما؟",
+        "en": "In ABC, SN denotes the number of food sources. What is the combined number of employed and onlooker bees in the standard equal split?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "نصف عدد مصادر الغذاء",
+          "en": "Half the number of sources"
+        },
+        {
+          "ar": "ضعف عدد مصادر الغذاء",
+          "en": "Twice the number of sources"
+        },
+        {
+          "ar": "مثل عدد مصادر الغذاء",
+          "en": "The same number as sources"
+        },
+        {
+          "ar": "ثلاثة أمثال عدد المصادر",
+          "en": "Three times the number of sources"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_colony_size",
+      "explanation": {
+        "ar": "تخصّص ABC نحلة عاملة لكل مصدر غذاء، ويكون عدد النحل المراقب مساويًا لعدد العاملات. لذلك يساوي مجموع المجموعتين SN + SN = 2SN.",
+        "en": "There is one employed bee per food source and an equal number of onlookers. The two groups therefore contain SN + SN = 2SN bees in total."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "أي ثلاثة معاملات تتحكم بخوارزمية مستعمرة النحل الاصطناعية؟",
+        "en": "Which three parameters control the ABC algorithm?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الفيرومون والتبخر ووزن المرغوبية لهذه الحالة",
+          "en": "The pheromone, evaporation, and heuristic weight in this case for prediction"
+        },
+        {
+          "ar": "المجتمع ومعدل الطفرة ومعدل العبور في النموذج",
+          "en": "The population, mutation rate, and crossover rate for the class in this case"
+        },
+        {
+          "ar": "عدد المدن ومصفوفة المسافة وطول الجولة كإجابة",
+          "en": "The number of cities, the distance matrix, and the tour length for the class"
+        },
+        {
+          "ar": "عدد الحلول وحد الإهمال والعدد الأقصى للدورات",
+          "en": "The number of solutions, the abandonment limit, and the maximum cycle number"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_abc_parameters",
+      "explanation": {
+        "ar": "معاملات التحكم الثلاثة في ABC هي عدد الحلول، وحدّ الإهمال، والعدد الأقصى للدورات.",
+        "en": "The three ABC parameters are SN, limit, and maximum cycle number."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في مرحلة النحل العامل، أي إحداثي من الحل يتغير أثناء البحث عن جار؟",
+        "en": "In the employed-bee phase, which coordinate of the solution changes during neighbour search?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "بُعد واحد عشوائي يُسمى j فقط لهذه الطريقة",
+          "en": "Only one randomly chosen dimension j in this comparison"
+        },
+        {
+          "ar": "كل الأبعاد مرة واحدة للفئة في هذا الإعداد",
+          "en": "Every dimension at once in this setting for the learner"
+        },
+        {
+          "ar": "الإحداثي الأول فقط لهذه المهمة في النموذج",
+          "en": "Only the first coordinate for prediction for the method"
+        },
+        {
+          "ar": "الإحداثي ذو القيمة الأكبر فقط لهذه الحالة",
+          "en": "Only the coordinate with the largest value in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_abc_neighbour_formula",
+      "explanation": {
+        "ar": "يغيّر الموضع الجديد الإحداثي j بفرق مقياس إلى حل آخر، ويترك باقي الإحداثيات كما هي.",
+        "en": "The new position changes coordinate j by a scaled difference to another solution, leaving all other coordinates untouched."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي مدى يأخذه العامل العشوائي فاي في صيغة جوار مستعمرة النحل؟",
+        "en": "What range does the random factor phi take in the ABC neighbour formula?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "بين واحد واثنين في النموذج",
+          "en": "Between one and two in practice in the model"
+        },
+        {
+          "ar": "نصف بالضبط دائماً للمقارنة",
+          "en": "Always exactly zero point five for the class"
+        },
+        {
+          "ar": "بين ناقص واحد وواحد كإجابة",
+          "en": "Between minus one and one in this comparison"
+        },
+        {
+          "ar": "بين صفر وواحد فقط للمقارنة",
+          "en": "Between zero and one only in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_phi_range",
+      "explanation": {
+        "ar": "فاي السالب يقرّب الحل من الجار المختار وفاي الموجب يُبعده.",
+        "en": "A negative phi moves the solution toward the chosen neighbour and a positive phi moves it away."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في مستعمرة النحل الاصطناعية، ماذا يحدث حين يكون المرشح الجديد أسوأ من مصدر الغذاء الحالي؟",
+        "en": "In ABC, what happens when a new candidate is worse than the current food source?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يُصفَّر عدّاد المحاولات عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "The trial counter is reset to zero for the model output in this learning setting"
+        },
+        {
+          "ar": "يُحتفظ بالمصدر الحالي ويزداد عدّاد محاولاته بواحد للمقارنة",
+          "en": "The current source is kept and its trial counter is increased by one in practice"
+        },
+        {
+          "ar": "يُبقى المرشح الأسوأ على أي حال لهذه الحالة للمقارنة كإجابة",
+          "en": "The worse candidate is kept anyway for the model output in this learning setting"
+        },
+        {
+          "ar": "يُزال المصدران من المجتمع للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Both sources are removed from the population for the prediction task in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_greedy_selection",
+      "explanation": {
+        "ar": "الانتقاء الجشعي يُبقي الأفضل من الاثنين ولا يُصفّر العدّاد إلا عند حصول تحسن.",
+        "en": "Greedy selection keeps the better of the two and only resets the trial counter when an improvement occurs."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "لهدف تصغير بقية غير سالبة f، كيف تُحسب لياقة مستعمرة النحل؟",
+        "en": "For a minimization objective with non-negative value f, how is ABC fitness computed?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كـ f نفسه للتنبؤ عملياً لهذه الحالة",
+          "en": "As f itself for the class in this case"
+        },
+        {
+          "ar": "كواحد ناقص f لهذه المهمة في النموذج",
+          "en": "As one minus f for the prediction task"
+        },
+        {
+          "ar": "كمربع f لهذه الحالة للمقارنة كإجابة",
+          "en": "As the square of f for the stated task"
+        },
+        {
+          "ar": "كواحد مقسوماً على واحد زائد f للفئة",
+          "en": "As one over one plus f in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_abc_fitness_min",
+      "explanation": {
+        "ar": "للكلفة غير السالبة f نحسب Fitness بقسمة واحد على مجموع واحد وf، فتقابل الكلفة الأصغر قيمة أعلى.",
+        "en": "A smaller cost gives larger fitness, so the recipe one over one plus f is used."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T21:54:25Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

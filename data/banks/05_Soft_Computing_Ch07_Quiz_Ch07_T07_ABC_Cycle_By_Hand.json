@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "دورة واحدة لمستعمرة النحل الاصطناعية خطوة بخطوة",
+    "en": "One artificial bee colony cycle by hand"
+  },
+  "quiz_id": "Quiz_Ch07_T07_ABC_Cycle_By_Hand",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ما الترتيب الصحيح لمراحل دورة واحدة في مستعمرة النحل الاصطناعية؟",
+        "en": "Which is the correct order of phases in one ABC cycle?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "حفظ الأفضل قبل أن يتحرك أي نحلة للمقارنة كإجابة",
+          "en": "Memorize the best before any bee moves for this particular task as a plausible answer"
+        },
+        {
+          "ar": "النحل العامل ثم المتفرج ثم الكاشف ثم حفظ الأفضل",
+          "en": "Employed bees, onlooker bees, scout bees, then memorize the best for the model output"
+        },
+        {
+          "ar": "الكاشف ثم العامل ثم التوقف للفئة في هذا الإعداد",
+          "en": "Scout bees, then employed bees, then stop as a plausible answer in the training stage"
+        },
+        {
+          "ar": "المتفرج أولاً دون مرحلة عامل عملياً لهذه الحالة",
+          "en": "Onlooker bees first, with no employed phase for the class in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_abc_phases_order",
+      "explanation": {
+        "ar": "كل دورة تشغّل مراحل العامل والمتفرج والكاشف ثم تسجّل أفضل حل وُجد حتى الآن.",
+        "en": "Each cycle runs employed, onlooker, and scout phases, then records the best solution found so far."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في مثال الكرة المعمول، المصدر x يساوي واحداً واثنين والجار نصفٌ وناقص واحد والعامل فاي ناقص صفر فاصلة ثمانية في البعد الأول. ما الإحداثي الأول الجديد؟",
+        "en": "In the worked sphere example, a source at one, two uses a neighbour at zero point five, minus one with factor phi negative zero point eight in dimension one. What is the new first coordinate?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "واحد فاصلة أربعة لهذه الحالة",
+          "en": "One point four in this case"
+        },
+        {
+          "ar": "صفر فاصلة اثنين لهذه الطريقة",
+          "en": "Zero point two in this case"
+        },
+        {
+          "ar": "واحد فاصلة ثمانية في النموذج",
+          "en": "One point eight in practice"
+        },
+        {
+          "ar": "صفر فاصلة ستة في هذا الإعداد",
+          "en": "Zero point six in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_abc_employed_example",
+      "explanation": {
+        "ar": "الإحداثي الجديد يساوي واحداً زائد العامل مضروباً في الفرق، فينتج واحد زائد ناقص 0.8 في 0.5 أي 0.6.",
+        "en": "The new coordinate equals one plus the factor times the difference, giving one plus negative zero point eight times zero point five, which is zero point six."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "حين يكون المرشح الجديد في مستعمرة النحل أقل كلفة، ما الشيئان اللذان يحدثان؟",
+        "en": "When a new ABC candidate has lower cost, what two things happen?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تتبنى النحلة الموضع الجديد وتُصفّر عدّاد المحاولات للمقارنة",
+          "en": "The bee adopts the new position and resets its trial counter to zero for the class"
+        },
+        {
+          "ar": "تُبقي النحلة الموضع القديم وتزيد العدّاد عملياً لهذه الحالة",
+          "en": "The bee keeps the old position and increments the counter in practice in the model"
+        },
+        {
+          "ar": "يُهجر المصدر فوراً كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "A food source is abandoned immediately as a plausible answer in the training stage"
+        },
+        {
+          "ar": "تُتخطى مرحلة المتفرج في تلك الدورة في النموذج للتنبؤ عملياً",
+          "en": "The onlooker phase is skipped for that cycle in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_success_means_move",
+      "explanation": {
+        "ar": "الانتقال الناجح يستبدل الحل ويُصفّر عدّاد الفشل، والفاشل يُبقي الحل ويزيده.",
+        "en": "A successful move replaces the solution and resets the failure count; a failed move keeps the solution and increments it."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "كيف تُسند النحلة المتفرجة إلى مصدر غذاء؟",
+        "en": "How is an onlooker bee assigned to a food source?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "باختيار المصدر الأبعد عن الخلية في النموذج",
+          "en": "By choosing the farthest source from the hive for the learner in the given model"
+        },
+        {
+          "ar": "بطولة بين النحل العامل فقط للمقارنة كإجابة",
+          "en": "By a tournament among employed bees only as an answer for the class in this case"
+        },
+        {
+          "ar": "بعجلة روليت على قيم لياقة المصادر للمقارنة",
+          "en": "By a roulette wheel over the fitness values of the sources in the training stage"
+        },
+        {
+          "ar": "باختيار المصدر الأصغر عدّاداً دائماً للفئة",
+          "en": "By picking the food source with the smallest trial counter always for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_onlooker_probability",
+      "explanation": {
+        "ar": "يزداد احتمال اختيار المصدر مع ارتفاع Fitness، لذلك تجذب المصادر الأغنى بالرحيق عددًا أكبر من النحل المراقب.",
+        "en": "The selection probability grows with fitness, so richer sources attract more onlookers."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "أي احتمال بديل للمتفرجين تستخدمه شيفرة كارابوغا؟",
+        "en": "What alternative onlooker probability does Karaboga code use?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "طول الجولة مقسوماً على ثابت الإيداع لهذه الطريقة كقاعدة",
+          "en": "The tour length divided by the deposit constant for the prediction task in practice"
+        },
+        {
+          "ar": "تسعون بالمئة من اللياقة على أقصى لياقة زائد عشرة بالمئة",
+          "en": "Ninety percent of the fitness over the maximum fitness plus ten percent in practice"
+        },
+        {
+          "ar": "اللياقة مقسومة على عدد المصادر فقط للفئة في هذا الإعداد",
+          "en": "Fitness divided by the number of sources only in practice in the model for the task"
+        },
+        {
+          "ar": "واحد مقسوماً على عدّاد المحاولات لهذه المهمة في النموذج",
+          "en": "One over the trial counter for the class in this case for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_karaboga_probability",
+      "explanation": {
+        "ar": "نضرب نسبة Fitness للمصدر إلى أعلى قيمة لها في 0.9 ثم نضيف 0.1، فتظل لكل مصدر فرصة دنيا للاختيار.",
+        "en": "The formula zero point nine times fitness over maximum fitness plus zero point one keeps a minimum chance for every source."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "ماذا يقيس عدّاد المحاولات في مستعمرة النحل الاصطناعية؟",
+        "en": "What does the trial counter measure in ABC?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كم متفرجاً زار المصدر لهذه المهمة في النموذج",
+          "en": "How many onlookers visited the food source in practice in the model"
+        },
+        {
+          "ar": "المسافة من المصدر إلى الخلية للمقارنة كإجابة",
+          "en": "The distance from the food source to the hive in the training stage"
+        },
+        {
+          "ar": "عدد أبعاد الحل لهذه المهمة في النموذج للتنبؤ",
+          "en": "The number of dimensions in the solution for the class in this case"
+        },
+        {
+          "ar": "كم انتقالاً متتالياً فشل في تحسين ذلك المصدر",
+          "en": "How many successive moves failed to improve that source in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_trial_counter_limit",
+      "explanation": {
+        "ar": "المصدر الذي يتجاوز عدّاده الحد يُعد مستنفداً ويستبدله كاشف.",
+        "en": "A source whose counter passes the limit is treated as exhausted and replaced by a scout."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "بالحدود ناقص خمسة إلى خمسة وبقيم عشوائية 0.62 و0.35، أين يحلّ الكاشف؟",
+        "en": "With bounds minus five to five and random values zero point six two and zero point three five, where does a scout land?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عند النقطة 1.2 و ناقص 1.5 للمقارنة كإجابة",
+          "en": "At the point one point two, minus one point five in this comparison"
+        },
+        {
+          "ar": "عند النقطة 0.62 و 0.35 عملياً لهذه الحالة",
+          "en": "At the point zero point six two, zero point three five in this case"
+        },
+        {
+          "ar": "عند النقطة خمسة وخمسة لهذه الطريقة كقاعدة",
+          "en": "At the point five, five as a plausible answer in the training stage"
+        },
+        {
+          "ar": "عند المصدر المهجور الأصلي دون تغيير للفئة",
+          "en": "At the original abandoned source unchanged in practice in the model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_scout_replacement",
+      "explanation": {
+        "ar": "كل إحداثي هو الحد الأدنى زائد القيمة العشوائية مضروبة في المدى، فينتج ناقص خمسة زائد 0.62 في عشرة وناقص خمسة زائد 0.35 في عشرة.",
+        "en": "Each coordinate is lower bound plus the random value times the range, giving minus five plus zero point six two times ten and minus five plus zero point three five times ten."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في خوارزمية مستعمرة النحل الأصلية، كم كاشفاً يظهر في كل دورة؟",
+        "en": "In the original ABC, how many scouts appear per cycle?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "لا كاشف إطلاقاً كإجابة في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "No scouts at all for the prediction task in practice in the model for the task as an answer"
+        },
+        {
+          "ar": "واحد لكل نحلة متفرجة لهذه الحالة للمقارنة كإجابة في هذه الحالة",
+          "en": "One for every onlooker bee as a plausible answer in the training stage for the model output"
+        },
+        {
+          "ar": "واحد على الأكثر، وهو المصدر الأكبر عدّاداً إن تجاوز الحد للفئة",
+          "en": "At most one, the food source with the largest counter if it exceeds the limit for the class"
+        },
+        {
+          "ar": "واحد لكل مصدر غذاء بالضبط في النموذج للتنبؤ عملياً لهذه الحالة",
+          "en": "Exactly one per food source for the stated task in this comparison for this particular task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_scout_one_per_cycle",
+      "explanation": {
+        "ar": "تستبدل ABC في الصيغة الأصلية المصدر صاحب أعلى عدّاد فقط إذا كان عدّاده قد تجاوز الحدّ المحدّد.",
+        "en": "The original ABC replaces only the food source whose trial counter is largest and over the limit."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في دورة مستعمرة النحل المعمولة، كيف كان أفضل حل بعد دورة واحدة مقارنة بالبداية؟",
+        "en": "In the worked ABC cycle, what was the best solution after one cycle compared with the start?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "رُفض واستُبدل بكاشف في النموذج للتنبؤ",
+          "en": "It was discarded and replaced by a scout for the model output in this learning setting"
+        },
+        {
+          "ar": "تحسن من كلفة 1.25 إلى كلفة 0.4 كإجابة",
+          "en": "It improved from a cost of one point two five to a cost of zero point four in practice"
+        },
+        {
+          "ar": "بقي عند 1.25 في النموذج للتنبؤ عملياً",
+          "en": "It stayed at one point two five as an answer for the class in this case for prediction"
+        },
+        {
+          "ar": "صار أسوأ من كل مصادر البداية للمقارنة",
+          "en": "It became worse than every starting source as a plausible answer in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_best_so_far",
+      "explanation": {
+        "ar": "تُذكَّر أفضل قيمة عبر الدورة، فتحسنت من أفضل بداية إلى كلفة أدنى.",
+        "en": "The best-so-far solution was remembered across the cycle, improving from the starting best to a lower cost."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "بأي مشغّل في الخوارزمية الجينية تُقارَن نحلة الكشف؟",
+        "en": "What GA operator is the ABC scout compared to?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الترميز لهذه الحالة",
+          "en": "Encoding for the prediction task"
+        },
+        {
+          "ar": "تقييم اللياقة للفئة",
+          "en": "Fitness evaluation for the class"
+        },
+        {
+          "ar": "النخبوية في النموذج",
+          "en": "Elitism in practice in the model"
+        },
+        {
+          "ar": "الطفرة لهذه الطريقة",
+          "en": "Mutation for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_scout_like_mutation",
+      "explanation": {
+        "ar": "تضيف النحلات الكشّافة حلولًا جديدة إلى البحث، وهو دور يشبه دور الطفرة في Genetic Algorithm.",
+        "en": "Scouts bring new material into the search much as mutation does in a genetic algorithm."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T21:32:48Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

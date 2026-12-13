@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "الطرق الإحصائية وكشف الشذوذ بالدرجة المعيارية",
+    "en": "Statistical methods and Z-score detection"
+  },
+  "quiz_id": "Quiz_Ch10_T03_Statistical_And_ZScore_Methods",
+  "has_math": true,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في كشف الشذوذ الإحصائي، كيف تُحدَّد الملاحظات غير المعتادة؟",
+        "en": "In statistical anomaly detection, how are unusual observations identified?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "بحذف المتوسط من البيانات للمقارنة كإجابة",
+          "en": "By removing the mean from the dataset in this setting for the learner"
+        },
+        {
+          "ar": "بمقارنة الملاحظات بالتوزيع المتوقع للفئة",
+          "en": "By comparing observations with the expected distribution as an answer"
+        },
+        {
+          "ar": "بعدّ التجمعات فقط لهذه المهمة في النموذج",
+          "en": "By counting the number of clusters only for prediction for the method"
+        },
+        {
+          "ar": "بترتيب السجلات حسب تسمياتها لهذه الطريقة",
+          "en": "By sorting records by their labels for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_statistical_idea",
+      "explanation": {
+        "ar": "القيمة البعيدة عمّا يتوقعه التوزيع موضع شك.",
+        "en": "A value far from what the distribution predicts is suspect."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في كشف الشذوذ الإحصائي، ماذا تعبر الدرجة المعيارية؟",
+        "en": "In statistical anomaly detection, what does a Z-score express?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عدد التجمعات التي تحتوي القيمة لهذه الطريقة كقاعدة",
+          "en": "How many clusters contain the value in practice in the model for the task"
+        },
+        {
+          "ar": "احتمال أن تكون القيمة تسمية فئة عملياً لهذه الحالة",
+          "en": "The probability that the value is a class label in the model for the task"
+        },
+        {
+          "ar": "المسافة إلى أقرب جار فقط للتنبؤ عملياً لهذه الحالة",
+          "en": "The distance to the nearest neighbour only for the method in this setting"
+        },
+        {
+          "ar": "كم تبعد القيمة عن المتوسط بوحدات الانحراف المعياري",
+          "en": "How far a value lies from the mean in standard deviations for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_zscore_meaning",
+      "explanation": {
+        "ar": "تُعيّر المسافة باستخدام تشتت البيانات.",
+        "en": "It standardises distance using the spread of the data."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في حساب الدرجة المعيارية، أي كميات تُستخدم؟",
+        "en": "In the Z-score calculation, which quantities are used?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "قيمة البيانات والمتوسط والانحراف المعياري",
+          "en": "The data value, the mean, and the standard deviation"
+        },
+        {
+          "ar": "عدد الصفوف والأعمدة والفئات للتنبؤ عملياً",
+          "en": "The number of rows, columns, and classes in practice"
+        },
+        {
+          "ar": "مركز التجمع ونصف قطره فقط للمقارنة كإجابة",
+          "en": "The cluster centre and its radius only for the class"
+        },
+        {
+          "ar": "أكبر التسميات وأصغرها لهذه الطريقة كقاعدة",
+          "en": "The largest and smallest labels for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_zscore_inputs",
+      "explanation": {
+        "ar": "يُقسَّم الفرق عن المتوسط على الانحراف المعياري.",
+        "en": "The difference from the mean is divided by the standard deviation."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في إرشادات الدرجة المعيارية، أي مدى يُعدّ طبيعياً عادةً؟",
+        "en": "In Z-score guidelines, which range is usually treated as normal?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الدرجات المساوية للمتوسط فقط للتنبؤ عملياً لهذه الحالة",
+          "en": "Only scores exactly equal to the mean for this particular task"
+        },
+        {
+          "ar": "الدرجات السالبة فقط للتنبؤ عملياً لهذه الحالة للمقارنة",
+          "en": "Only negative scores for the class in this case for prediction"
+        },
+        {
+          "ar": "الدرجات الواقعة ضمن انحرافين معياريين من المتوسط للفئة",
+          "en": "Scores within two standard deviations of the mean as an answer"
+        },
+        {
+          "ar": "الدرجات فوق ثلاثة انحرافات معيارية لهذه الطريقة كقاعدة",
+          "en": "Scores above three standard deviations for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_zscore_normal_range",
+      "explanation": {
+        "ar": "الدرجات الصغيرة القيمة تتماشى مع التباين العادي.",
+        "en": "Small absolute scores are consistent with ordinary variation."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في إرشادات الدرجة المعيارية، أي مدى قد يُعدّ غير معتاد؟",
+        "en": "In Z-score guidelines, which range may be considered unusual?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مساوياً للانحراف المعياري نفسه للفئة",
+          "en": "Equal to the standard deviation itself for the learner"
+        },
+        {
+          "ar": "بين انحرافين وثلاثة انحرافات معيارية",
+          "en": "Between two and three standard deviations as an answer"
+        },
+        {
+          "ar": "عند المتوسط بالضبط في النموذج للتنبؤ",
+          "en": "Exactly at the mean for the learner in the given model"
+        },
+        {
+          "ar": "تحت أصغر ملاحظة للفئة في هذا الإعداد",
+          "en": "Below the smallest observation for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_zscore_unusual_range",
+      "explanation": {
+        "ar": "هذا النطاق إرشادي وليس قاعدة كونية.",
+        "en": "This band is a guideline rather than a universal rule."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في إرشادات الدرجة المعيارية، أي حجم انحراف يُعدّ غالباً شذوذاً محتملاً؟",
+        "en": "In Z-score guidelines, which magnitude often suggests a potential anomaly?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "أقل من انحراف معياري واحد للمقارنة كإجابة",
+          "en": "Less than one standard deviation for the method"
+        },
+        {
+          "ar": "انحراف يساوي صفراً بالضبط للمقارنة كإجابة",
+          "en": "Exactly zero deviation for this particular task"
+        },
+        {
+          "ar": "أي قيمة داخل المتوسط للفئة في هذا الإعداد",
+          "en": "Any value inside the mean in the training stage"
+        },
+        {
+          "ar": "ثلاثة انحرافات معيارية أو أكثر عن المتوسط",
+          "en": "Three standard deviations or more from the mean"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_zscore_anomaly_range",
+      "explanation": {
+        "ar": "المسافة المعيارية الكبيرة إشارة فحص شائعة.",
+        "en": "A large standardised distance is a common screening signal."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في كشف الشذوذ، لماذا تُعد حدود الدرجة المعيارية إرشادات فقط؟",
+        "en": "In anomaly detection, why are Z-score cut-offs only guidelines?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لأنها تعمل أفضل مع التوزيعات القريبة من الطبيعي",
+          "en": "They work best for approximately normal distributions in practice"
+        },
+        {
+          "ar": "لأنها صالحة لكل البيانات بلا استثناء في النموذج",
+          "en": "They are valid for every dataset without exception for the method"
+        },
+        {
+          "ar": "لأنها تعتمد على عدد السجلات فقط للمقارنة كإجابة",
+          "en": "They depend only on the number of records for the prediction task"
+        },
+        {
+          "ar": "لأنها تُزيل الحاجة إلى معرفة المجال لهذه المهمة",
+          "en": "They remove the need for domain knowledge for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_zscore_caveat",
+      "explanation": {
+        "ar": "شكل التوزيع والسياق يؤثران في التفسير.",
+        "en": "Distribution shape and context affect the interpretation."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "درجة امتحان 85، والمتوسط 70 والانحراف المعياري 5. باستخدام $z=\\dfrac{x-\\mu}{\\sigma}$، ما قيمة Z-score؟",
+        "en": "An exam score is 85, the mean is 70 and the standard deviation is 5. Using $z=\\dfrac{x-\\mu}{\\sigma}$, what is the z-score?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "القيمة 0.0",
+          "en": "Value 0.0"
+        },
+        {
+          "ar": "القيمة −3.0",
+          "en": "Value −3.0"
+        },
+        {
+          "ar": "القيمة +3.0",
+          "en": "Value +3.0"
+        },
+        {
+          "ar": "القيمة +1.0",
+          "en": "Value +1.0"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_zscore_example",
+      "explanation": {
+        "ar": "نطرح المتوسط من الدرجة ثم نقسم على الانحراف المعياري: $z=\\dfrac{85-70}{5}=3$. أي إن الدرجة أعلى من المتوسط بثلاثة انحرافات معيارية.",
+        "en": "The standardized difference is $z=\\dfrac{85-70}{5}=3$, three standard deviations above the mean."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في كشف الشذوذ القائم على المسافة، ما الافتراض الأساسي؟",
+        "en": "In distance-based anomaly detection, what is the underlying assumption?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "المتوسط هو الشذوذ دائماً لهذه الطريقة كقاعدة",
+          "en": "The mean is always the anomaly in this learning setting for the prediction task"
+        },
+        {
+          "ar": "النقاط الطبيعية قريبة من غيرها والشاذة بعيدة",
+          "en": "Normal points lie near other points while anomalies are far away for the method"
+        },
+        {
+          "ar": "كل النقاط متساوية البعد عن بعضها لهذه المهمة",
+          "en": "All points are equally far from one another for the prediction task in practice"
+        },
+        {
+          "ar": "البيانات الفئوية فقط قابلة للقياس في النموذج",
+          "en": "Only categorical data can be measured for the class in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_distance_idea",
+      "explanation": {
+        "ar": "تصبح مسافة الجوار إشارة الشذوذ حين تقترن النقاط الطبيعية بجيران قريبين.",
+        "en": "Neighbourhood distance becomes the anomaly signal."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في الكشف القائم على المسافة، ماذا تقيس المسافة الإقليدية؟",
+        "en": "In distance-based detection, what does Euclidean distance measure?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عدد التسميات الفئات المشتركة عملياً لهذه الحالة",
+          "en": "The number of shared class labels for this particular task"
+        },
+        {
+          "ar": "تباين خاصية واحدة فقط للتنبؤ عملياً لهذه الحالة",
+          "en": "The variance of one attribute only for the prediction task"
+        },
+        {
+          "ar": "متوسط كل الإحداثيات لهذه الحالة للمقارنة كإجابة",
+          "en": "The average of all coordinates in this case for prediction"
+        },
+        {
+          "ar": "الفصل الخطي المستقيم بين نقطتين بإحداثيات للفئة",
+          "en": "The straight-line separation between two coordinate points"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_euclidean_idea",
+      "explanation": {
+        "ar": "تجمع فروق الإحداثيات في قيمة فصل واحدة.",
+        "en": "It combines coordinate differences into one separation value."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. أحمد شاكر عبد الرضا",
+    "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
+  },
+  "subject_id": "03_Data_Mining",
+  "updated_at": "2026-12-13T21:32:47Z",
+  "subject_title": "تنقيب البيانات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

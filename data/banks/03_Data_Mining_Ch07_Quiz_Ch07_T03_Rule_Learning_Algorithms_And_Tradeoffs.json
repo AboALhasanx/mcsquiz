@@ -37,7 +37,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_direct_rules",
       "explanation": {
-        "ar": "شروطاً تقترن كثيراً",
+        "ar": "يبحث التوليد المباشر عن شروط تتكرر معًا في سجلات فئة معيّنة، ثم يصوغ منها قاعدة للتصنيف دون الحاجة إلى بناء شجرة أولًا.",
         "en": "Some algorithms learn rules directly from training data by identifying conditions that frequently correspond to particular classes."
       }
     },
@@ -70,7 +70,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_tree_to_rule",
       "explanation": {
-        "ar": "قاعدة",
+        "ar": "يتحوّل كل مسار من الجذر إلى ورقة إلى قاعدة IF-THEN واحدة. نجمع اختبارات المسار في جزء الشروط ونضع فئة الورقة في جزء النتيجة.",
         "en": "6. Find a rule that correctly classifies a group of training records."
       }
     },
@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_sequential_covering",
       "explanation": {
-        "ar": "يولد القواعد واحدة في كل مرة",
+        "ar": "تتعلّم طريقة Sequential Covering قاعدة واحدة في كل دورة. ثم تُحذف السجلات المغطّاة أو توضع جانبًا بحسب الخوارزمية قبل تعلّم قاعدة أخرى.",
         "en": "Sequential covering generates rules one at a time:"
       }
     },
@@ -202,7 +202,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_oner",
       "explanation": {
-        "ar": "مصنفاً بسيطاً يستخدم سمة واحدة",
+        "ar": "يقارن OneR بين قواعد تعتمد كلّ منها على خاصية واحدة، ويختار خاصية لبناء المصنّف. لذلك لا يحتاج التنبؤ إلى دمج عدة خصائص.",
         "en": "|OneR|Builds a simple classifier using one attribute.|"
       }
     },
@@ -235,7 +235,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_cn2",
       "explanation": {
-        "ar": "باستخدام البحث الإرشادي",
+        "ar": "تستخدم خوارزمية CN2 بحثًا إرشاديًا لتوجيه استكشاف الشروط المرشحة واختيار قواعد مفيدة، بدل فحص كل تركيب ممكن بلا توجيه.",
         "en": "|CN2|Learns classification rules using heuristic search.|"
       }
     },
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_part",
       "explanation": {
-        "ar": "أشجار قرار جزئية",
+        "ar": "تبني PART شجرة قرار جزئية وتستخرج منها قاعدة، ثم تكرّر العملية. لا تشترط بناء شجرة كاملة قبل استخراج أول قاعدة.",
         "en": "|PART|Generates rules from partial decision trees.|"
       }
     },
@@ -301,7 +301,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_rule_interpretability",
       "explanation": {
-        "ar": "قابلية التفسير",
+        "ar": "تسمح قابلية التفسير بفهم سبب التنبؤ، إذ يمكن قراءة شروط القاعدة ومعرفة كيف أدّت إلى اختيار الفئة.",
         "en": "Interpretability: rules are usually easy to understand."
       }
     },
@@ -334,7 +334,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_rule_transparency",
       "explanation": {
-        "ar": "بعرض القاعدة المنطبقة",
+        "ar": "نوضح التنبؤ بعرض القاعدة التي انطبقت على السجل وبيان القيم التي حققت شروطها. عرض اسم الفئة وحده لا يبيّن سبب اختيارها.",
         "en": "Transparency: a prediction can be explained by showing the matching rule."
       }
     },
@@ -400,7 +400,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_rule_tree_conversion",
       "explanation": {
-        "ar": "ليس من الضروري أن ينشأ من شجرة قرار",
+        "ar": "يمكن استخراج قواعد من Decision Tree، لكن المصنّف القائم على القواعد لا يشترط بناء شجرة، إذ يمكن تعلّم القواعد مباشرةً من البيانات.",
         "en": "A decision tree can be converted into rules, but a rule-based classifier does not have to originate from a decision tree."
       }
     },
@@ -433,7 +433,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_tree_prediction",
       "explanation": {
-        "ar": "اتباع مسار من الجذر إلى الورقة",
+        "ar": "نبدأ من جذر شجرة القرار ونختار عند كل عقدة الفرع الموافق لقيمة الخاصية. عندما نصل إلى ورقة نقرأ الفئة المتوقعة منها.",
         "en": "|Prediction|Evaluate applicable rules|Follow a path from root to leaf|"
       }
     }
@@ -443,7 +443,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-10-27T22:03:42Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "انحدار ريدج ولاسو والشبكة المرنة",
+    "en": "Ridge, lasso, and elastic net regression"
+  },
+  "quiz_id": "Quiz_Ch09_T04_Regularized_Regression",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في انحدار ريدج، أي عقوبة تُضاف إلى الأخطاء التربيعية؟",
+        "en": "In ridge regression, what kind of penalty is added to the squared errors?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عقوبة على قيم الهدف كقاعدة للفئة",
+          "en": "A penalty on the target values in this case for prediction"
+        },
+        {
+          "ar": "عقوبة على مجموع مربعات المعاملات",
+          "en": "A penalty on the sum of squared coefficients for the class"
+        },
+        {
+          "ar": "عقوبة على الحد الثابت فقط كإجابة",
+          "en": "A penalty only on the intercept for the class in this case"
+        },
+        {
+          "ar": "عقوبة على عدد الملاحظات للمقارنة",
+          "en": "A penalty on the number of observations in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_ridge_penalty",
+      "explanation": {
+        "ar": "عقوبة مربعات المعاملات تُسمى العقوبة التربيعية.",
+        "en": "The squared coefficient penalty is called the L2 penalty."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في انحدار ريدج، ماذا يحدث مع زيادة قوة العقوبة؟",
+        "en": "In ridge regression, what happens as the penalty strength increases?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تصبح المعاملات صفراً بالضبط فوراً في النموذج",
+          "en": "Coefficients become exactly zero immediately as an answer"
+        },
+        {
+          "ar": "يُحذف كل متنبئ من النموذج عملياً لهذه الحالة",
+          "en": "Every predictor is deleted from the model in this setting"
+        },
+        {
+          "ar": "يتوقف تقدير الحد الثابت للفئة في هذا الإعداد",
+          "en": "The intercept stops being estimated as a plausible answer"
+        },
+        {
+          "ar": "تنكمش المعاملات بقوة أكبر نحو الصفر للمقارنة",
+          "en": "Coefficients shrink more strongly toward zero in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_ridge_shrinkage",
+      "explanation": {
+        "ar": "ريدج يحتفظ عادةً بكل المتنبئات بدل حذفها.",
+        "en": "Ridge usually retains all predictors rather than removing them."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في انحدار ريدج، لماذا يُفيد مع متنبئات مرتبطة بقوة؟",
+        "en": "In ridge regression, why is it useful with strongly correlated predictors?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يعاقب المعاملات الكبيرة ويُثبّت التقديرات",
+          "en": "It penalises large coefficients and stabilises estimates as an answer"
+        },
+        {
+          "ar": "يحذف أحد المتنبئات المرتبطة دائماً كإجابة",
+          "en": "It deletes one of the correlated predictors always in the given model"
+        },
+        {
+          "ar": "يُلغي الحاجة إلى متغيّر الهدف لهذه المهمة",
+          "en": "It removes the need for a target variable in this case for prediction"
+        },
+        {
+          "ar": "يُحوّل المهمة إلى تصنيف في النموذج للتنبؤ",
+          "en": "It turns the task into classification in this setting for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_ridge_correlated",
+      "explanation": {
+        "ar": "الأعمدة المرتبطة قد تُنتج معاملات كبيرة غير مستقرة.",
+        "en": "Correlated columns can otherwise produce large unstable coefficients."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في انحدار ريدج، لماذا يُعدّ تحجيم المتنبئات مهماً عموماً؟",
+        "en": "In ridge regression, why is scaling predictors generally important?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "التحجيم يُزيل كل الارتباط للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "Scaling removes all correlation as an answer for the class in this case"
+        },
+        {
+          "ar": "التحجيم للخصائص النصية فقط للتنبؤ عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "Scaling is only for text features in practice in the model for the task"
+        },
+        {
+          "ar": "العقوبة تعتمد على أحجام المعاملات، وهي تعتمد على مقياس الخاصية للفئة",
+          "en": "The penalty depends on coefficient sizes, which depend on feature scale"
+        },
+        {
+          "ar": "التحجيم يحوّل الهدف إلى فئة لهذه الطريقة كقاعدة للفئة في هذا الإعداد",
+          "en": "Scaling changes the target into a class in this setting for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_ridge_scaling",
+      "explanation": {
+        "ar": "المقاييس المتقاربة تُبقي العقوبة عادلة بين المتنبئات.",
+        "en": "Comparable scales keep the penalty fair across predictors."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في انحدار لاسو، أي عقوبة تُضاف إلى الأخطاء التربيعية؟",
+        "en": "In lasso regression, what penalty is added to the squared errors?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عقوبة على الحد الثابت فقط للتنبؤ عملياً",
+          "en": "A penalty on the intercept only in this setting for the learner"
+        },
+        {
+          "ar": "عقوبة على مجموع القيم المطلقة للمعاملات",
+          "en": "A penalty on the sum of absolute coefficient values in practice"
+        },
+        {
+          "ar": "عقوبة على مربعات المعاملات فقط للمقارنة",
+          "en": "A penalty on squared coefficient values only in the given model"
+        },
+        {
+          "ar": "عقوبة على عدد الصفوف عملياً لهذه الحالة",
+          "en": "A penalty on the number of rows in this setting for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_lasso_penalty",
+      "explanation": {
+        "ar": "عقوبة القيمة المطلقة تُسمى عقوبة القيم المطلقة.",
+        "en": "The absolute-value penalty is called the L1 penalty."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في انحدار لاسو، كيف يُجري النموذج اختيار الخصائص؟",
+        "en": "In lasso regression, how does the model perform feature selection?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "بحذف أكبر معامل فقط عملياً لهذه الحالة",
+          "en": "By deleting the largest coefficient only in the given model"
+        },
+        {
+          "ar": "بإضافة متنبئات في كل خطوة كقاعدة للفئة",
+          "en": "By adding more predictors at each step for the model output"
+        },
+        {
+          "ar": "بتغيير متغيّر الهدف عملياً لهذه الحالة",
+          "en": "By changing the target variable in this case for prediction"
+        },
+        {
+          "ar": "بإنكماش بعض المعاملات إلى الصفر بالضبط",
+          "en": "By shrinking some coefficients exactly to zero as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_lasso_selection",
+      "explanation": {
+        "ar": "المعامل الصفري يُزيل المتنبئ من النموذج المُعدّل.",
+        "en": "A zero coefficient removes that predictor from the fitted model."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في انحدار لاسو، ما التحذير مع المتنبئات المرتبطة بقوة؟",
+        "en": "In lasso regression, what is a caution with strongly correlated predictors?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "قد يختار أحدها تعسفياً للمقارنة",
+          "en": "It may choose one predictor arbitrarily among them"
+        },
+        {
+          "ar": "يُبقيها جميعاً دون تغيير دائماً",
+          "en": "It always keeps all of them unchanged as an answer"
+        },
+        {
+          "ar": "يحذف الهدف العددي دائماً كإجابة",
+          "en": "It always removes the numerical target in practice"
+        },
+        {
+          "ar": "يُزيل العقوبة تماماً في النموذج",
+          "en": "It makes the penalty disappear for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_lasso_correlated",
+      "explanation": {
+        "ar": "الخصائص المرتبطة تتشارك المعلومة التفسيرية، فيصير الاختيار غير مستقر.",
+        "en": "Correlated features can share explanatory information, so selection is unstable."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في انحدار الشبكة المرنة، أي عقوبات تُدمج؟",
+        "en": "In elastic net regression, which penalties are combined?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "خسارة تصنيف وخسارة انحدار عملياً لهذه الحالة",
+          "en": "A classification loss and a regression loss in the given model"
+        },
+        {
+          "ar": "عقوبة الحد الثابت مرتين للفئة في هذا الإعداد",
+          "en": "Only the intercept penalty twice for prediction for the method"
+        },
+        {
+          "ar": "عقوبة القيمة المطلقة وعقوبة مربعات المعاملات",
+          "en": "The absolute-value penalty and the squared-coefficient penalty"
+        },
+        {
+          "ar": "تحويلان مختلفان للهدف لهذه المهمة في النموذج",
+          "en": "Two different target transformations for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_elasticnet_combination",
+      "explanation": {
+        "ar": "تدمج عقوبتَي لاسو وريدج في هدف واحد.",
+        "en": "It merges the lasso and ridge penalties in one objective."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في الشبكة المرنة، لماذا تُفيد مجموعات المتنبئات المرتبطة؟",
+        "en": "In elastic net, why is it useful for groups of correlated predictors?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لا تتطلب تحجيم الخصائص عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "It requires no feature scaling for the learner in the given model"
+        },
+        {
+          "ar": "تجمع الانكماش واختيار الخصائص للمجموعات المرتبطة للمقارنة",
+          "en": "It combines shrinkage with feature selection for grouped features"
+        },
+        {
+          "ar": "تُزيل كل متنبئ مرتبط معاً دائماً في النموذج للتنبؤ عملياً",
+          "en": "It removes every correlated predictor together always in practice"
+        },
+        {
+          "ar": "تتجنّب ضبط أي معامل في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "It avoids tuning any parameter for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_elasticnet_groups",
+      "explanation": {
+        "ar": "العقوبة المركّبة تتعامل مع المجموعات المرتبطة غالباً أفضل من لاسو وحده.",
+        "en": "The combined penalty often handles correlated groups better than lasso alone."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في الانحدار المُنظَّم، ما الذي يحدّد شدة العقوبة؟",
+        "en": "In regularized regression, what determines how strong the penalty is?"
+      },
+      "bloom": "Evaluate",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عدد تسميات الفئات في البيانات كإجابة",
+          "en": "The number of class labels in the data for the class in this case"
+        },
+        {
+          "ar": "أبجدية أسماء الخصائص للمقارنة كإجابة",
+          "en": "The alphabet of the feature names in this setting for the learner"
+        },
+        {
+          "ar": "الحد الثابت وحده لهذه الطريقة كقاعدة",
+          "en": "The intercept alone for the model output in this learning setting"
+        },
+        {
+          "ar": "معامل شدة العقوبة الذي يختاره الباني",
+          "en": "The penalty strength parameter chosen by the modeller in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_regularization_tuning",
+      "explanation": {
+        "ar": "القيم الأكبر تُشدّد الانكماش، والشبكة المرنة توازن بين العقوبتين.",
+        "en": "Larger values shrink coefficients more; elastic net also balances the two penalties."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. أحمد شاكر عبد الرضا",
+    "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
+  },
+  "subject_id": "03_Data_Mining",
+  "updated_at": "2026-12-13T16:35:42Z",
+  "subject_title": "تنقيب البيانات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

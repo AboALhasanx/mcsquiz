@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "أساسيات كشف الشذوذ",
+    "en": "Anomaly detection foundations"
+  },
+  "quiz_id": "Quiz_Ch10_T01_Anomaly_Detection_Foundations",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في كشف الشذوذ، ما الشذوذ؟",
+        "en": "In anomaly detection, what is an anomaly?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مقياس لمتوسط كل الملاحظات لهذه المهمة في النموذج",
+          "en": "A measure of the average of all observations for this particular task"
+        },
+        {
+          "ar": "كائن بيانات لا يتبع النمط العام لمجموعة البيانات",
+          "en": "A data object that does not follow the general pattern of the dataset"
+        },
+        {
+          "ar": "سجل يطابق كل السجلات الأخرى تماماً للتنبؤ عملياً",
+          "en": "A record that perfectly matches every other record in the given model"
+        },
+        {
+          "ar": "تسمية تُسند بعد تدريب النموذج عملياً لهذه الحالة",
+          "en": "A label assigned after a model is trained in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_anomaly_definition",
+      "explanation": {
+        "ar": "يُسمى الشذوذ أيضاً القيم الشاذة أو الملاحظات غير الطبيعية أو الانحرافات.",
+        "en": "Anomalies are also called outliers, abnormal observations, or deviations."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في كشف الشذوذ، أي مصطلحات تصف الملاحظات غير المعتادة؟",
+        "en": "In anomaly detection, which terms describe unusual observations?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "التجمعات والمراكز والانتماءات عملياً لهذه الحالة",
+          "en": "Clusters, centroids, and memberships for the prediction task"
+        },
+        {
+          "ar": "المتنبئات والأهداف والبواقي للفئة في هذا الإعداد",
+          "en": "Predictors, targets, and residuals in the model for the task"
+        },
+        {
+          "ar": "الفئات والتسميات والاحتمالات لهذه الطريقة كقاعدة",
+          "en": "Classes, labels, and probabilities in the model for the task"
+        },
+        {
+          "ar": "القيم الشاذة والملاحظات غير الطبيعية والانحرافات",
+          "en": "Outliers, abnormal observations, and deviations as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_synonyms",
+      "explanation": {
+        "ar": "كل هذه الأسماء تشير إلى سجلات تنحرف عن النمط السائد.",
+        "en": "These names all point to records that depart from the common pattern."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ما هدف كشف الشذوذ الذي يخص العثور على سجلات نادرة في البيانات؟",
+        "en": "Which goal of anomaly detection concerns finding rare records in a dataset?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تحديد الملاحظات غير المعتادة للفئة",
+          "en": "Identifying unusual observations as an answer"
+        },
+        {
+          "ar": "تكبير عدد التجمعات للمقارنة كإجابة",
+          "en": "Maximising the number of clusters in practice"
+        },
+        {
+          "ar": "إزالة كل خاصية عددية للتنبؤ عملياً",
+          "en": "Removing every numerical feature as an answer"
+        },
+        {
+          "ar": "تسمية كل سجل كطبيعي في هذا الإعداد",
+          "en": "Labelling every record as normal as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_goal_rare_records",
+      "explanation": {
+        "ar": "الهدف الأول هو تمييز الملاحظات التي تبرز عن غيرها.",
+        "en": "The first stated objective is to spot observations that stand apart."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "أي هدف يخص الإبلاغ عن نشاط مشبوه أو غير طبيعي؟",
+        "en": "Which goal concerns flagging suspicious or abnormal activity?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "التنبؤ بقيمة مبيعات مستمرة في النموذج",
+          "en": "Predicting a continuous sales value for the class"
+        },
+        {
+          "ar": "ترتيب السجلات أبجدياً للمقارنة كإجابة",
+          "en": "Sorting records alphabetically in the given model"
+        },
+        {
+          "ar": "كشف السلوك المشبوه عملياً لهذه الحالة",
+          "en": "Detecting suspicious behaviour in the given model"
+        },
+        {
+          "ar": "تجميع العملاء حسب مستوى الإنفاق للفئة",
+          "en": "Grouping customers by spending level as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_goal_suspicious_activity",
+      "explanation": {
+        "ar": "هذا الهدف محوري في مراقبة الاحتيال والاختراق.",
+        "en": "This objective is central in fraud and intrusion monitoring."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "أي هدف لكشف الشذوذ يرتبط بمشاكل جودة البيانات؟",
+        "en": "Which goal of anomaly detection relates to data-quality problems?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "استبدال كل تسمية بفئة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "Replacing every label with a class as an answer for the class"
+        },
+        {
+          "ar": "تحديد الأخطاء المحتملة أو الأحداث غير المتوقعة للمقارنة",
+          "en": "Identifying potential errors or unexpected events in practice"
+        },
+        {
+          "ar": "زيادة سعة التخزين في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Increasing the storage capacity for prediction for the method"
+        },
+        {
+          "ar": "حذف كل السجلات غير المعتادة تلقائياً عملياً لهذه الحالة",
+          "en": "Deleting all unusual records automatically in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_goal_data_errors",
+      "explanation": {
+        "ar": "القيمة الغريبة قد تكون خطأً حقيقياً، لذا تستحق الفحص.",
+        "en": "An odd value may be a genuine error, so it deserves examination."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "أي هدف يربط كشف الشذوذ بقرارات الإدارة؟",
+        "en": "Which objective links anomaly detection to management choices?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "إنتاج مجموعة تدريب موسومة بالكامل كقاعدة",
+          "en": "Producing a fully labelled training set in the given model"
+        },
+        {
+          "ar": "ضمان ألا تُطلق أي تنبيهات في هذا الإعداد",
+          "en": "Guaranteeing that no alerts are raised for the stated task"
+        },
+        {
+          "ar": "إلغاء الحاجة إلى أي تحليل في هذا الإعداد",
+          "en": "Removing the need for any analysis for the prediction task"
+        },
+        {
+          "ar": "دعم اتخاذ القرار وإدارة المخاطر للمقارنة",
+          "en": "Supporting decision-making and risk management in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_goal_decision_support",
+      "explanation": {
+        "ar": "نتائج كشف الشذوذ تُغذّي تقييم المخاطر وتخطيط الاستجابة.",
+        "en": "Findings from anomalies feed risk assessment and response planning."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "مبالغ معاملات بطاقة ائتمان هي 18 و20 و21 و22 و950 دولارًا. ما الوصف الذي يحدّد المعاملة الشاذة من حيث المبلغ؟",
+        "en": "Card payments are 18, 20, 21, 22 and 950 dollars. Which description identifies the unusual payment by amount?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المبلغ الأعلى بكثير من المبالغ العادية الأخرى للفئة",
+          "en": "The amount far above the other ordinary amounts"
+        },
+        {
+          "ar": "أصغر مبلغ عادي لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "The smallest ordinary amount in the given model"
+        },
+        {
+          "ar": "كل مبلغ بالتساوي للتنبؤ عملياً لهذه الحالة للمقارنة",
+          "en": "Each amount equally in this case for prediction"
+        },
+        {
+          "ar": "متوسط المبالغ العادية لهذه المهمة في النموذج للتنبؤ",
+          "en": "The average of the ordinary amounts in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_transaction_outlier",
+      "explanation": {
+        "ar": "إحدى المعاملات أكبر بكثير من بقية المجموعة.",
+        "en": "One transaction is dramatically larger than the rest of the cluster."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في كشف الشذوذ، لماذا يجب التحقق من المعاملة غير المعتادة قبل الحكم عليها؟",
+        "en": "In anomaly detection, why should an unusual transaction be investigated before being judged?"
+      },
+      "bloom": "Evaluate",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تُحذف السجلات غير المعتادة دائماً للتنبؤ عملياً",
+          "en": "Unusual records are always deleted as an answer for the class"
+        },
+        {
+          "ar": "النموذج لا يُنتج إنذارات خاطئة أبداً في النموذج",
+          "en": "The model never produces false alarms for the prediction task"
+        },
+        {
+          "ar": "السجل غير المعتاد ليس بالضرورة احتيالياً كقاعدة",
+          "en": "An unusual record is not necessarily fraudulent for the class"
+        },
+        {
+          "ar": "كل سجل غير معتاد احتيال مؤكد عملياً لهذه الحالة",
+          "en": "Every unusual record is proven fraud for this particular task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_not_always_fraud",
+      "explanation": {
+        "ar": "الانحراف يُشير إلى الحاجة للمراجعة، لا إلى اتهام نهائي.",
+        "en": "A deviation signals a need for review, not a final accusation."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في كشف الشذوذ، ما المرجع للحكم على ملاحظة؟",
+        "en": "In anomaly detection, what is used as the reference for judging an observation?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدد الخصائص فقط لهذه الطريقة كقاعدة",
+          "en": "The number of attributes only in the training stage"
+        },
+        {
+          "ar": "النمط العام للسلوك الطبيعي للمقارنة",
+          "en": "The general pattern of normal behaviour in practice"
+        },
+        {
+          "ar": "سجل واحد مختار عشوائياً لهذه المهمة",
+          "en": "A single randomly chosen record for the stated task"
+        },
+        {
+          "ar": "أكبر قيمة في البيانات للتنبؤ عملياً",
+          "en": "The largest value in the dataset in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_reference_normal",
+      "explanation": {
+        "ar": "يكون الكائن شاذاً بالنسبة إلى سلوك بقية البيانات.",
+        "en": "An object is anomalous relative to the behaviour of the rest."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في كشف الشذوذ، أي أنماط يهدف المهمة إلى اكتشافها؟",
+        "en": "In anomaly detection, what kind of patterns does the task aim to discover?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "أنماط مطابقة لكل سجل سابق في هذا الإعداد",
+          "en": "Patterns identical to every previous record for the class"
+        },
+        {
+          "ar": "أنماط ذات المتوسط الأعلى فقط لهذه المهمة",
+          "en": "Only patterns with the highest average in the given model"
+        },
+        {
+          "ar": "أنماط مستخدمة للتصنيف فقط في هذا الإعداد",
+          "en": "Only patterns used for classification for the stated task"
+        },
+        {
+          "ar": "أنماط تختلف عن السلوك الطبيعي في النموذج",
+          "en": "Patterns that differ from normal behaviour for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d10_patterns_sought",
+      "explanation": {
+        "ar": "اكتشاف الانحراف لا التكرار هو ما يحرك المهمة.",
+        "en": "Discovery of deviation, not repetition, drives the task."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. أحمد شاكر عبد الرضا",
+    "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
+  },
+  "subject_id": "03_Data_Mining",
+  "updated_at": "2026-12-13T21:32:47Z",
+  "subject_title": "تنقيب البيانات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

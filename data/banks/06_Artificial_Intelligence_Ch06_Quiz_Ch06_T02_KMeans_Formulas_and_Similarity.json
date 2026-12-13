@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "معادلات K-Means والتشابه",
+    "en": "K-Means formulas and similarity"
+  },
+  "quiz_id": "Quiz_Ch06_T02_KMeans_Formulas_and_Similarity",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في تجميع K-Means، أي ثلاث عمليات تُصاغ رياضياً؟",
+        "en": "In K-Means clustering, which three operations are formalised?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مسبق واحتمال ودليل عملياً",
+          "en": "Prior, likelihood, evidence in this case"
+        },
+        {
+          "ar": "مسافة وإسناد وتحديث للفئة",
+          "en": "Distance, assignment, update in practice"
+        },
+        {
+          "ar": "تقسيم وتقليم وتمليس للفئة",
+          "en": "Split, prune, smooth for the stated task"
+        },
+        {
+          "ar": "تصويت وترجيح وتخزين للفئة",
+          "en": "Vote, weight, store for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "three_operations",
+      "explanation": {
+        "ar": "يصيغ K-Means المسافة والإسناد وتحديث Centroid. أما المسبقات والتقليم والتصويت فتخص طرقاً أخرى.",
+        "en": "K-Means formalises distance, assignment and centroid update. Priors, pruning and voting belong to other methods."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في تجميع K-Means، ماذا تحسب معادلة المسافة؟",
+        "en": "In K-Means clustering, what does the distance formula compute?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عدد مركزين في النموذج",
+          "en": "Two centroid counts for the class"
+        },
+        {
+          "ar": "نتيجة تسمية فئة للفئة",
+          "en": "Class label score in this setting"
+        },
+        {
+          "ar": "طول اسم الـ Cluster",
+          "en": "Cluster name length for the class"
+        },
+        {
+          "ar": "الفجوة بين نقطة ومركز",
+          "en": "Point to centroid gap in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "distance_compute",
+      "explanation": {
+        "ar": "تقيس المسافة بُعد نقطة عن Centroid. أما الأعداد ونتيجة التسمية وطول الاسم فليست فجوات هندسية.",
+        "en": "Distance measures how far a point is from a centroid. Counts, label scores and name lengths are not geometric gaps."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في تجميع K-Means، ما نتيجة مثال المسافة المستقيمة؟",
+        "en": "In K-Means clustering, what is the straight-line distance example result?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "خمس وحدات عملياً",
+          "en": "Five units in this case"
+        },
+        {
+          "ar": "ثلاث وحدات للفئة",
+          "en": "Three units in practice"
+        },
+        {
+          "ar": "سبع وحدات عملياً",
+          "en": "Seven units in practice"
+        },
+        {
+          "ar": "تسع وحدات عملياً",
+          "en": "Nine units in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "euclidean_example",
+      "explanation": {
+        "ar": "المسافة المحسوبة بين النقطة والمركز في المثال خمس وحدات. أما القيم الأخرى فلا تطابق المثال.",
+        "en": "The worked distance between the given point and centre is five units. The other values do not match that example."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في K-Means، كيف نختار الـ Centroid الذي تُسنَد إليه النقطة بعد حساب المسافات؟",
+        "en": "In K-Means clustering, which centre receives a point after distances to all centres are compared?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "إلى المركز الأول عملياً",
+          "en": "To the first centroid for the class"
+        },
+        {
+          "ar": "إلى أكبر Cluster حجمًا",
+          "en": "To the largest cluster in this case"
+        },
+        {
+          "ar": "إلى المركز الأقرب للفئة",
+          "en": "To the nearest centroid in practice"
+        },
+        {
+          "ar": "إلى Cluster عشوائي",
+          "en": "To a random cluster in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "assignment_rule",
+      "explanation": {
+        "ar": "تنضم النقطة إلى أقرب Centroid. أما الاختيار الأول أو الأكبر أو العشوائي فليس قاعدة الإسناد.",
+        "en": "A point joins the centroid with the smallest distance. First, largest or random choices are not the assignment rule."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في تجميع K-Means، ما المقبول حين يتساوى مركزان في القرب؟",
+        "en": "In K-Means clustering, what is acceptable when two centroids are equally near?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لا إسناد إطلاقاً لهذه المهمة",
+          "en": "No assignment at all for prediction"
+        },
+        {
+          "ar": "أي قاعدة ثابتة للتنبؤ عملياً",
+          "en": "Any fixed rule for the model output"
+        },
+        {
+          "ar": "إعادة تشغيل عشوائية للمقارنة",
+          "en": "A random restart in this comparison"
+        },
+        {
+          "ar": "مضاعفة k لهذه الطريقة كقاعدة",
+          "en": "Doubling k in this learning setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "tie_rule",
+      "explanation": {
+        "ar": "عند تساوي المسافات تُقبل أي قاعدة ثابتة. أما ترك الإسناد أو إعادة التشغيل عشوائياً أو تغيير k فليست قاعدة التعادل.",
+        "en": "With equal distances any consistent tie rule is fine. Skipping assignment, restarting randomly and changing k are not the tie rule."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في تجميع K-Means، كيف يُحدَّث المركز؟",
+        "en": "In K-Means clustering, how is a centroid updated?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "متوسط كل النقاط في النموذج",
+          "en": "Mean of all points for the stated task"
+        },
+        {
+          "ar": "أقرب نقطة فقط كقاعدة للفئة",
+          "en": "Nearest point only for the stated task"
+        },
+        {
+          "ar": "أبعد نقطة فقط كقاعدة للفئة",
+          "en": "Farthest point only in this comparison"
+        },
+        {
+          "ar": "متوسط النقاط المسندة للفئة",
+          "en": "Mean of assigned points for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "update_rule",
+      "explanation": {
+        "ar": "يتحرك كل Centroid إلى متوسط النقاط المسندة إليه. أما المتوسط العام أو نقطة واحدة متطرفة فليسا التحديث.",
+        "en": "Each centroid moves to the mean of the points assigned to it. The global mean or a single extreme point is not the update."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في تجميع K-Means، كيف يُؤخذ المتوسط؟",
+        "en": "In K-Means clustering, how is the mean taken?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لكل خاصية على حدة عملياً",
+          "en": "Separately for each feature in this case"
+        },
+        {
+          "ar": "للخاصية الأولى فقط للفئة",
+          "en": "Only for the first feature for the class"
+        },
+        {
+          "ar": "بعد ترتيب التسميات للفئة",
+          "en": "After sorting labels for the stated task"
+        },
+        {
+          "ar": "قبل أي إسناد لهذه المهمة",
+          "en": "Before any assignment in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "update_per_feature",
+      "explanation": {
+        "ar": "يُحسب المتوسط لكل خاصية على حدة. أما تجاهل الخصائص الأخرى أو ترتيب التسميات أو التحديث قبل الإسناد فليست القاعدة.",
+        "en": "The average is computed feature by feature. Ignoring other features, sorting labels or updating before assignment are not the rule."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في تجميع K-Means، ماذا يهدف الإسناد والتحديث؟",
+        "en": "In K-Means clustering, what do assignment and update aim to do?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تدهور الملاءمة دائماً في النموذج",
+          "en": "Always worsen the fit in this comparison"
+        },
+        {
+          "ar": "إضافة تسميات جديدة للتنبؤ عملياً",
+          "en": "Add new labels for the task as an answer"
+        },
+        {
+          "ar": "تحسين الملاءمة أو إبقاؤها عملياً",
+          "en": "Improve the fit or leave it in this case"
+        },
+        {
+          "ar": "إزالة كل المراكز للمقارنة كإجابة",
+          "en": "Remove all centres as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "fit_effect",
+      "explanation": {
+        "ar": "كل خطوة قد تحسّن الملاءمة أو تُبقيها، ولهذا ينتهي التكرار. أما تدهورها أو إضافة التسميات أو حذف المراكز فليس الهدف.",
+        "en": "Each step can improve the fit or leave it unchanged, which is why the loop terminates. Worsening it, adding labels or deleting centres are not the aim."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في تجميع K-Means، أي نوع من المسافة يُستخدم؟",
+        "en": "In K-Means clustering, what kind of distance is used?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مقارنة تسميات عملياً لهذه الحالة",
+          "en": "A label comparison in this case"
+        },
+        {
+          "ar": "المسافة المستقيمة المعتادة للفئة",
+          "en": "Ordinary straight-line distance"
+        },
+        {
+          "ar": "فرق الرتب لهذه المهمة في النموذج",
+          "en": "A rank difference for the class"
+        },
+        {
+          "ar": "عدّ الكلمات للفئة في هذا الإعداد",
+          "en": "A word count in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "distance_basis",
+      "explanation": {
+        "ar": "يستخدم K-Means عادة المسافة الإقليدية المستقيمة. أما التسميات والرتب وعدّ الكلمات فليست مقياس تشابهه.",
+        "en": "K-Means normally uses Euclidean straight-line distance. Labels, ranks and word counts are not its similarity measure."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في تجميع K-Means، لماذا قد لا يطابق المركز سجلاً حقيقياً؟",
+        "en": "In K-Means clustering, why may a centre not match a real record?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لأن التسميات مخفية عملياً",
+          "en": "Because labels are hidden in this case"
+        },
+        {
+          "ar": "لأن k عشوائي كقاعدة للفئة",
+          "en": "Because k is random in this comparison"
+        },
+        {
+          "ar": "لأن النقاط مرتبة للمقارنة",
+          "en": "Because points are sorted in this case"
+        },
+        {
+          "ar": "لأنه متوسط في هذا الإعداد",
+          "en": "Because it is an average for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "imaginary_centre",
+      "explanation": {
+        "ar": "قد يقع Centroid بين نقاط البيانات لأننا نحسبه بأخذ متوسط إحداثياتها. لا يعود ذلك إلى إخفاء التسميات أو اختيار k عشوائيًا أو ترتيب السجلات.",
+        "en": "An average can fall between records. Hidden labels, a random k or sorting do not create that effect."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في تجميع K-Means، ماذا يعدّ k؟",
+        "en": "In K-Means clustering, what does k count?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عدد الـ Clusters المطلوب",
+          "en": "The number of clusters in practice"
+        },
+        {
+          "ar": "عدد الخصائص كقاعدة للفئة",
+          "en": "The number of features in practice"
+        },
+        {
+          "ar": "عدد التشغيلات في النموذج",
+          "en": "The number of runs in this setting"
+        },
+        {
+          "ar": "عدد النقاط الشاذة عملياً",
+          "en": "The number of outliers in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "k_meaning",
+      "explanation": {
+        "ar": "في K-Means تحدّد k عدد الـ Clusters، ولا تعبّر عن عدد الخصائص أو مرات التشغيل.",
+        "en": "k is the requested number of clusters. Features, runs and outliers are counted by other quantities, not by k."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في تجميع K-Means، أي مسافات يفضّلها هدفه؟",
+        "en": "In K-Means clustering, which distances does its objective favour?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "مسافات الشبكة العادية للفئة",
+          "en": "Plain grid distances in this case"
+        },
+        {
+          "ar": "مسافات الرتب في هذا الإعداد",
+          "en": "Rank distances in this comparison"
+        },
+        {
+          "ar": "المسافات المربعة في النموذج",
+          "en": "Squared distances in this setting"
+        },
+        {
+          "ar": "تطابقات التسميات في النموذج",
+          "en": "Label matches for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "objective_distance",
+      "explanation": {
+        "ar": "يعمل هدف K-Means بالمسافات المربعة، فتنال النقاط البعيدة وزناً أكبر. أما مسافات الشبكة والرتب وتطابق التسميات فليست هذا الهدف.",
+        "en": "The K-Means objective works with squared distances, so far points weigh more. Grid distances, ranks and label matches are not that objective."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

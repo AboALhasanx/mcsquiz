@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "نموذج نظرية الألعاب لكشف البرمجيات المتكيّفة",
+    "en": "A game-theory model for adaptive malware detection"
+  },
+  "quiz_id": "Quiz_Ch07_T07_Game_Theory_Detection_Model",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في نموذج نظرية الألعاب لكشف البرمجيات الخبيثة، أي طرفين يتفاعلان؟",
+        "en": "In the game-theory model of malware detection, which two players interact?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مطوّر برمجيات وزبون يشتري ترخيصاً في النموذج للتنبؤ عملياً",
+          "en": "A software vendor and a customer buying a licence for the learner in the given model"
+        },
+        {
+          "ar": "مهاجم ينشر برمجيات تتهرب من الكشف ومدافع يحاول كشفها للفئة",
+          "en": "An attacker deploying evasive malware and a defender trying to detect it in practice"
+        },
+        {
+          "ar": "كابل شبكة وموجّه لاسلكي عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "A network cable and a wireless router for this particular task as a plausible answer"
+        },
+        {
+          "ar": "خادم قاعدة بيانات وأرشيف نسخه الاحتياطية في النموذج للتنبؤ",
+          "en": "A database server and its backup archive as a plausible answer in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "game_players",
+      "explanation": {
+        "ar": "يعتبر النموذج المهاجم هو الطرف الساعي للتهرب والمدافع هو الطرف الساعي للكشف.",
+        "en": "The model treats the attacker as the player seeking evasion and the defender as the player seeking detection."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في نموذج الكشف بنظرية الألعاب، أي استراتيجيات متاحة للمهاجم؟",
+        "en": "When malware detection is framed as a game, which moves can the attacking side choose?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تثبيت الترقيعات وتحديث توقيعات مضاد الفيروسات لهذه الطريقة كقاعدة",
+          "en": "Installing patches and updating antivirus signatures in this comparison"
+        },
+        {
+          "ar": "تجزئة الشبكة وعزل نقاط النهاية عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "Segmenting the network and isolating endpoints in this learning setting"
+        },
+        {
+          "ar": "أرشفة السجلات وجدولة النسخ الاحتياطية الروتينية في النموذج للتنبؤ",
+          "en": "Archiving logs and scheduling routine backups in the model for the task"
+        },
+        {
+          "ar": "تغيير سلوك البرنامج الخبيث واستخدام أساليب خالية من الملفات للفئة",
+          "en": "Changing malware behaviour and using fileless techniques for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "attacker_strategy_set",
+      "explanation": {
+        "ar": "يختار المهاجمون استراتيجيات تهرب مثل تغيير السلوك أو تجنّب الملفات، بينما يختار المدافعون استراتيجيات الكشف.",
+        "en": "Attackers choose evasion strategies such as altering behaviour or avoiding files, while defenders choose detection strategies."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في نموذج الكشف بنظرية الألعاب، أي استراتيجيات متاحة للمدافع؟",
+        "en": "In the game-theory detection model, which defensive measures can the security side deploy?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "نشر كشف معتمد على السلوك وتحديث قواعد التوقيعات في النموذج",
+          "en": "Deploying behaviour-based detection and updating signature databases"
+        },
+        {
+          "ar": "كتابة برمجيات خبيثة جديدة وتحديد مبالغ الفدية لهذه الطريقة",
+          "en": "Writing new malware and choosing ransom amounts for the model output"
+        },
+        {
+          "ar": "فصل كل المستخدمين عن الشبكة بشكل دائم كإجابة في هذه الحالة",
+          "en": "Disconnecting every user from the network permanently for the method"
+        },
+        {
+          "ar": "حذف كل أثر للنشاط المشبوه للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Deleting all evidence of suspicious activity for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "defender_strategy_set",
+      "explanation": {
+        "ar": "من استراتيجيات المدافع مراقبة السلوك وتحديث التوقيعات، وكلتاهما تهدف إلى الإمساك بالبرنامج الخبيث.",
+        "en": "Defender strategies include behaviour monitoring and signature updates, both aimed at catching the malware."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في نموذج الكشف بنظرية الألعاب، ماذا يمثل مصفوفة العوائد؟",
+        "en": "In the game-theory detection model, what does the payoff matrix represent?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "قائمة قطع العتاد المثبّتة في كل نقطة نهاية عملياً لهذه الحالة",
+          "en": "The list of hardware parts installed on each endpoint in practice"
+        },
+        {
+          "ar": "العدد المحدد للملفات المشفّرة أثناء الهجوم عملياً لهذه الحالة",
+          "en": "The exact number of files encrypted during an attack for the task"
+        },
+        {
+          "ar": "النتائج لكل اقتران بين استراتيجية المهاجم واستراتيجية المدافع",
+          "en": "The outcomes for each pairing of attacker and defender strategies"
+        },
+        {
+          "ar": "السعر الذي يفرضه مزوّد خدمة الابتزاز في النموذج للتنبؤ عملياً",
+          "en": "The price charged by a ransomware service provider for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "payoff_matrix_role",
+      "explanation": {
+        "ar": "تُقابل مصفوفة العوائد بين كل تركيبة من الاستراتيجيات والنتيجة التي تحصل عليها كل جهة.",
+        "en": "The payoff matrix maps every combination of strategies to the result for both sides."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في نموذج الكشف بنظرية الألعاب، متى يحصل المهاجم على عائد مرتفع؟",
+        "en": "In the game-theory detection model, when does the attacker receive a high reward?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عندما يكتشف المدافع الهجوم في مرحلته الأولى للمقارنة",
+          "en": "When the defender detects the attack at the earliest stage in this comparison"
+        },
+        {
+          "ar": "عندما ينجح البرنامج الخبيث، مثلاً عبر اختراق أو فدية",
+          "en": "When malware succeeds, for example through a breach or ransom in this setting"
+        },
+        {
+          "ar": "عندما يحدّث فريق الأمن كل قواعد التوقيعات في النموذج",
+          "en": "When the security team updates every signature database in the training stage"
+        },
+        {
+          "ar": "عندما لا تختار أي جهة استراتيجية لهذه الطريقة كقاعدة",
+          "en": "When no strategy is chosen by either side for the prediction task in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "attacker_reward",
+      "explanation": {
+        "ar": "الهجوم الناجح يمنح المهاجم عائداً مرتفعاً مثل بيانات مسروقة أو دفع فدية.",
+        "en": "A successful attack gives the attacker a high reward, such as stolen data or ransom payment."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في نموذج الكشف بنظرية الألعاب، ما الذي يسعى المدافع لتعظيمه؟",
+        "en": "In the game-theory detection model, what does the defender try to maximise?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عدد الأجهزة التي يمكن للمهاجم الوصول إليها لهذه الطريقة",
+          "en": "The number of devices the attacker can reach in this comparison"
+        },
+        {
+          "ar": "المدة التي يبقى فيها البرنامج الخبيث مخفياً لهذه الحالة",
+          "en": "The time the malware stays hidden in the network for the method"
+        },
+        {
+          "ar": "مبلغ الفدية الذي يدفعه كل ضحية في النموذج للتنبؤ عملياً",
+          "en": "The ransom amount paid by each victim in the model for the task"
+        },
+        {
+          "ar": "كمية البرمجيات الخبيثة التي تُكتشف وتُمنع للتنبؤ عملياً",
+          "en": "The amount of malware detected and prevented in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "defender_objective_game",
+      "explanation": {
+        "ar": "يسعى المدافع إلى كشف أكبر قدر من البرمجيات الخبيثة وبالتالي منع الضرر.",
+        "en": "The defender seeks to detect as much malware as possible and so prevent damage."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في نموذج الكشف بنظرية الألعاب، على أي شيء يعتمد احتمال الكشف؟",
+        "en": "In the game-theory detection model, what does detection probability depend on?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "استراتيجية المدافع ومدى فعالية تلك الاستراتيجية للمقارنة",
+          "en": "The defender strategy and how effective that strategy is for the task"
+        },
+        {
+          "ar": "ألوان الأيقونات في لوحة الأمن في هذه الحالة لهذه الطريقة",
+          "en": "The colour of the icons on the security dashboard for the stated task"
+        },
+        {
+          "ar": "عدد الملفات المخزّنة على جهاز المهاجم عملياً لهذه الحالة",
+          "en": "The number of files stored on the attacker device for the stated task"
+        },
+        {
+          "ar": "علامة كابل الشبكة المستخدم في المكتب لهذه الطريقة كقاعدة",
+          "en": "The brand of network cable used in the office for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "detection_probability_basis",
+      "explanation": {
+        "ar": "يرتبط احتمال الكشف بالاستراتيجية التي يختارها المدافع ومدى فعاليتها ضد الهجوم.",
+        "en": "Detection probability is tied to the defender’s chosen strategy and its effectiveness against the attack."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في نموذج الكشف بنظرية الألعاب، ماذا يحدث للتهرب عندما تتحسن استراتيجية الدفاع؟",
+        "en": "In the game-theory detection model, what happens to evasion when the defence strategy improves?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يصبح التهرب مؤكداً بغض النظر عن الاستراتيجية للمقارنة",
+          "en": "Evasion becomes certain no matter which strategy is chosen for the prediction task"
+        },
+        {
+          "ar": "لا توجد صلة بين فعالية الدفاع والتهرب للمقارنة كإجابة",
+          "en": "Defence effectiveness has no connection with evasion for prediction for the method"
+        },
+        {
+          "ar": "يصبح التهرب الناجح أقل احتمالاً بارتفاع فعالية الدفاع",
+          "en": "Successful evasion becomes less likely as defence effectiveness rises for the task"
+        },
+        {
+          "ar": "يتوقف المهاجم عن استخدام أي استراتيجية في هذا الإعداد",
+          "en": "The attacker stops using any strategy at all in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "evasion_vs_defence",
+      "explanation": {
+        "ar": "الدفاع الأفضل يرفع الكشف ويقلّل فرصة تهرب البرنامج الخبيث منه.",
+        "en": "Better defence raises detection and reduces the chance that the malware evades it."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في نموذج الكشف بنظرية الألعاب، ما الذي يُطرح من مكافأة الكشف في العائد المتوقع؟",
+        "en": "In the game-theory detection model, what is subtracted from the detection reward in expected payoff?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدد موظفي الأمن لدى المؤسسة في النموذج للتنبؤ",
+          "en": "The number of security staff employed by the organisation in practice"
+        },
+        {
+          "ar": "تكلفة تشغيل استراتيجية الدفاع المختارة عملياً",
+          "en": "The cost of running the chosen defence strategy in the training stage"
+        },
+        {
+          "ar": "السعة التخزينية الكاملة للشبكة في هذا الإعداد",
+          "en": "The total storage capacity of the network in this case for prediction"
+        },
+        {
+          "ar": "قيمة الفدية مقابل الملفات المشفّرة في النموذج",
+          "en": "The ransom value of the encrypted files for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "expected_payoff_cost",
+      "explanation": {
+        "ar": "العائد المتوقع يوازن بين مكافأة الكشف وتكلفة تشغيل الدفاع.",
+        "en": "Expected payoff weighs the reward of detection against the cost of running the defence."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في نموذج الكشف بنظرية الألعاب، لماذا يجب على المدافعين الاستمرار في التكيّف؟",
+        "en": "In the game-theory detection model, why must defenders keep adapting over time?"
+      },
+      "bloom": "Evaluate",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "بمجرد نشر الدفاع لا يمكن أن يصبح قديماً لهذه الحالة للمقارنة كإجابة في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "Once a defence is deployed it can never become outdated for the class in this case for prediction"
+        },
+        {
+          "ar": "يتوقف المهاجم عن كل نشاط من تلقاء نفسه للتنبؤ عملياً لهذه الحالة للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "The attacker eventually stops all activity without any action for the prediction task in practice"
+        },
+        {
+          "ar": "مصفوفات العوائد تُغني عن أي قرارات لاحقة في هذه الحالة لهذه الطريقة كقاعدة للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Payoff matrices remove the need for further decisions as a plausible answer in the training stage"
+        },
+        {
+          "ar": "يغيّر المهاجمون استراتيجياتهم، لذا يجب أن تتطور أدوات مثل الذكاء الاصطناعي والمراقبة اللحظية في هذا الإعداد",
+          "en": "Attackers shift strategies, so tools such as AI and real-time monitoring must evolve for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "continuous_adaptation",
+      "explanation": {
+        "ar": "التفاعل ديناميكي؛ فمع تغيّر تكتيكات المهاجمين يحتاج المدافعون إلى أدوات متكيّفة وتحديث مستمر.",
+        "en": "The interaction is dynamic: as attackers change tactics, defenders need adaptive tools and continuous updates."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. هدى لفتة مجيد",
+    "en": "Asst. Prof. Dr. Huda Lafta Majeed"
+  },
+  "subject_id": "01_Cyber_Security",
+  "updated_at": "2026-12-13T16:31:47Z",
+  "subject_title": "أمن المعلومات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

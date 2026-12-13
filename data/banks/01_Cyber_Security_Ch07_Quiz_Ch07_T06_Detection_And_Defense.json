@@ -1,0 +1,384 @@
+{
+  "topic": {
+    "ar": "آليات كشف البرمجيات الخبيثة والدفاع ضدها",
+    "en": "Malware detection and defence mechanisms"
+  },
+  "quiz_id": "Quiz_Ch07_T06_Detection_And_Defense",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، لماذا يفيد الكشف المعتمد على السلوك ضد البرمجيات الجديدة أو المعدّلة؟",
+        "en": "In malware detection, why is behaviour-based detection useful against new or modified malware?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لا يتعرّف إلا على التهديدات التي شوهدت سابقاً وصُنّفت في النموذج",
+          "en": "It only recognises threats that were seen before and catalogued in the training stage"
+        },
+        {
+          "ar": "يراقب الأفعال المشبوهة بدلاً من مطابقة أنماط شيفرة معروفة عملياً",
+          "en": "It watches for suspicious actions instead of matching known code patterns in practice"
+        },
+        {
+          "ar": "يتحقق من سعر الجهاز قبل السماح بأي فعل للتنبؤ عملياً لهذه الحالة",
+          "en": "It checks the price of the device before allowing any action in this learning setting"
+        },
+        {
+          "ar": "ينتظر حتى يُكمل البرنامج الخبيث كل ضرره في النموذج للتنبؤ عملياً",
+          "en": "It waits until the malware has finished all its damage for the method in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "behavior_vs_signature",
+      "explanation": {
+        "ar": "مطابقة التوقيع تفوت الشيفرة غير المألوفة، أما مراقبة الأفعال مثل حركة الشبكة أو الوصول للملفات فتلتقط البرنامج غير المعروف.",
+        "en": "Signature matching misses unfamiliar code; watching actions such as unusual traffic or file access catches unfamiliar malware."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في الكشف المعتمد على السلوك، أي نشاط يُوحي بوجود برنامج ابتزاز؟",
+        "en": "In behaviour-based detection, which activity most strongly suggests ransomware?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تنظيف قرص مجدول يعمل في الساعة نفسها كل أسبوع في هذا الإعداد",
+          "en": "A scheduled disk cleanup that runs at the same hour each week for the task"
+        },
+        {
+          "ar": "تغيير المستخدم لخلفية سطح المكتب إلى صورة جديدة لهذه الطريقة",
+          "en": "A user changing the desktop background to a new picture in this comparison"
+        },
+        {
+          "ar": "استقبال طابعة لملف روتيني من جهاز معروف كإجابة في هذه الحالة",
+          "en": "A printer receiving a routine document from a known device in this setting"
+        },
+        {
+          "ar": "أنماط غير معتادة لتشفير الملفات يمكن إيقافها في منتصف الطريق",
+          "en": "Unusual patterns of file encryption that can be blocked midway in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ransomware_behavior_signal",
+      "explanation": {
+        "ar": "مراقبة تشفير الملفات غير المعتاد تسمح للمدافعين بإيقاف الابتزاز قبل اكتمال عملية التشفير.",
+        "en": "Monitoring abnormal file encryption lets defenders block ransomware before the encryption process completes."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في كشف التهديدات، ماذا تضيف نماذج تعلم الآلة إلى العمليات الأمنية؟",
+        "en": "In threat detection, what do machine-learning models add to security operations?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تحلّل كميات كبيرة من البيانات وتتعلّم الشبكة الطبيعية وتُعلّم الشذوذ للفئة",
+          "en": "They analyse large data volumes, learn normal traffic, and flag anomalies in practice"
+        },
+        {
+          "ar": "تستبدل كل أدوات الأمن بقائمة ثابتة واحدة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "They replace every other security tool with a single fixed list in the training stage"
+        },
+        {
+          "ar": "تضمن ألا يكون أي شذوذ إنذاراً خاطئاً في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "They guarantee that no anomaly will ever be a false alert in this case for prediction"
+        },
+        {
+          "ar": "تحذف السجلات المشبوهة قبل أن يفحصها أحد عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "They delete suspicious records before anyone can inspect them for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ml_detection_contribution",
+      "explanation": {
+        "ar": "النماذج المتعلّمة تتكيّف مع التهديدات الجديدة وتحسّن دقة الكشف برصد الانحراف عن الأنماط المتعلَّمة.",
+        "en": "Learning models adapt to new threats and improve detection accuracy by spotting departures from learned patterns."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في المراقبة المدفوعة بالذكاء الاصطناعي، أي ملاحظة يُرجَّح أن تُعلَّم كشذوذ؟",
+        "en": "In AI-driven monitoring, which observation is most likely to be flagged as an anomaly?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تسجيل دخول في الساعة المعتادة من الجهاز المعتاد للفئة",
+          "en": "A login at the usual hour from the usual device in this learning setting"
+        },
+        {
+          "ar": "نسخة احتياطية روتينية تُكمل في موعدها تماماً للمقارنة",
+          "en": "A routine backup completing exactly as scheduled for the prediction task"
+        },
+        {
+          "ar": "حركة شبكة تنحرف بشدة عن النمط الطبيعي المتعلَّم للفئة",
+          "en": "Traffic that departs sharply from the learned normal pattern in practice"
+        },
+        {
+          "ar": "طابعة تُبلّغ عن مستويات حبر طبيعية كل صباح في النموذج",
+          "en": "A printer reporting normal toner levels each morning for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "detection_anomaly_example",
+      "explanation": {
+        "ar": "الانحراف الحاد عن حركة الشبكة المعتادة قد يدل على إصابة أو محاولة نقل بيانات إلى خارج الشبكة.",
+        "en": "A sharp departure from typical traffic may indicate infection or an attempt to move data out of the network."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في حماية الأطراف، ماذا يضيف الكشف والاستجابة على نقاط النهاية؟",
+        "en": "In endpoint protection, what does endpoint detection and response add?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "وعد بأن الأجهزة لن تحتاج تحديثات برمجية أبداً لهذه الحالة",
+          "en": "A promise that endpoints will never need software updates in the training stage"
+        },
+        {
+          "ar": "مراقبة لحظية وعزل للأجهزة المصابة وبيانات مفصلة للاستجابة",
+          "en": "Real-time monitoring, isolation of infected devices, and detailed response data"
+        },
+        {
+          "ar": "قائمة ثابتة بصور الخلفية المسموح بها كإجابة في هذه الحالة",
+          "en": "A fixed list of allowed desktop background images for prediction for the method"
+        },
+        {
+          "ar": "حذف تلقائي لكل السجلات لتوفير مساحة التخزين للتنبؤ عملياً",
+          "en": "Automatic deletion of all logs to save storage space as an answer for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "edr_capability",
+      "explanation": {
+        "ar": "يراقب نظام الكشف والاستجابة الأطراف باستمرار، ويعزل الأجهزة المشبوهة، ويوفر للفرق التفاصيل اللازمة للاستجابة السريعة.",
+        "en": "EDR watches endpoints continuously, isolates suspicious devices, and gives teams the detail needed for a quick response."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "عندما تُظهر نقطة نهاية علامات هجوم خالٍ من الملفات، ما الاستجابة المناسبة من نظام الكشف؟",
+        "en": "When an endpoint shows signs of a fileless attack, what is the appropriate EDR response?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تجاهل التنبيه لأنه لم يُحفظ أي ملف تنفيذي للفئة",
+          "en": "Ignore the alert because no executable file was saved for prediction for the method"
+        },
+        {
+          "ar": "إعادة تشغيل الجهاز دون أي إجراء آخر لهذه الحالة",
+          "en": "Restart the device and take no further action in practice in the model for the task"
+        },
+        {
+          "ar": "انتظار المهاجم حتى ينتهي قبل التحقيق في النموذج",
+          "en": "Wait for the attacker to finish before investigating for the method in this setting"
+        },
+        {
+          "ar": "تنبيه الفريق وعزل الجهاز وبدء احتواء آلي عملياً",
+          "en": "Alert the team, quarantine the device, and start automated containment for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "edr_fileless_response",
+      "explanation": {
+        "ar": "يمكن لنظام الكشف رصد النشاط المشبوه دون توقيع ملف، ثم تنبيه الموظفين وعزل نقطة النهاية تلقائياً.",
+        "en": "EDR can detect suspicious activity without a file signature, then alert staff and quarantine the endpoint automatically."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في الدفاع السيبراني التعاوني، ما قيمة مشاركة معلومات التهديدات؟",
+        "en": "In collaborative cyber defence, what is the value of sharing threat intelligence?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تتعرّف المؤسسات على السلالات والأساليب الجديدة أسرع عملياً",
+          "en": "Organisations learn about emerging strains and attack methods sooner for the task"
+        },
+        {
+          "ar": "تتوقف كل مؤسسة عن مراقبة شبكتها تماماً لهذه الطريقة كقاعدة",
+          "en": "Every organisation stops monitoring its own network entirely for the model output"
+        },
+        {
+          "ar": "يحصل المهاجمون على ضمان الوصول إلى كل تقرير مشترك للمقارنة",
+          "en": "Attackers gain guaranteed access to every shared report in the model for the task"
+        },
+        {
+          "ar": "تصبح توقيعات البرمجيات المعروفة عديمة الفائدة دائماً للفئة",
+          "en": "Known malware signatures become permanently useless for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "threat_sharing_value",
+      "explanation": {
+        "ar": "مشاركة معلومات الهجمات النشطة وممارسات الدفاع تساعد المؤسسات على الاستعداد قبل انتشار الهجوم على نطاق واسع.",
+        "en": "Shared intelligence about active attacks and defence practices helps organisations prepare before an attack spreads widely."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "عند الإبلاغ عن ثغرة مكتشفة حديثاً بين المؤسسات، ما الفائدة الأساسية؟",
+        "en": "When a newly discovered flaw is reported across organisations, what is the main benefit?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تصبح الثغرة مستحيلة الإصلاح إلى الأبد لهذه المهمة في النموذج",
+          "en": "The flaw becomes permanently impossible to fix for prediction for the method"
+        },
+        {
+          "ar": "تُعاد كل الأجهزة المصابة إلى حالة نظيفة تلقائياً لهذه الحالة",
+          "en": "Every infected device is automatically restored to clean state for the class"
+        },
+        {
+          "ar": "يمكن للآخرين ترقيع أنظمتهم قبل وقوع هجوم واسع في هذا الإعداد",
+          "en": "Others can patch their systems before a widespread attack occurs in practice"
+        },
+        {
+          "ar": "لم تعد توقيعات مضاد الفيروسات مطلوبة في أي مكان لهذه الطريقة",
+          "en": "Antivirus signatures are no longer needed anywhere in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "new_flaw_sharing",
+      "explanation": {
+        "ar": "المشاركة المبكرة لمعلومات ثغرات اليوم صفر تسمح للمؤسسات الأخرى بتطبيق الإصلاح قبل الاستغلال الجماعي.",
+        "en": "Early sharing of zero-day information allows other organisations to apply fixes ahead of mass exploitation."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في الدفاع عن الشبكة، ماذا يفعل نظاما كشف التسلل ومنعه؟",
+        "en": "In network defence, what do intrusion detection and prevention systems do?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يستبدلان كل أجهزة الأطراف بحاسوب مركزي واحد في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "Replace all endpoint devices with a single central computer for the stated task"
+        },
+        {
+          "ar": "يراقبان حركة الشبكة بحثاً عن أنماط أو توقيعات غير معتادة ويمنعان النشاط الضار للفئة",
+          "en": "Monitor traffic for unusual patterns or signatures and block malicious activity"
+        },
+        {
+          "ar": "يُشفّران كل ملف مخزن مرتين يومياً للمقارنة كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Encrypt every stored file twice each day in the model for the task as an answer"
+        },
+        {
+          "ar": "يحذفان كل الحركة الصادرة بغض النظر عن محتواها في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Delete all outgoing traffic regardless of its content in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ids_ips_role",
+      "explanation": {
+        "ar": "تراقب هذه الأنظمة حركة الشبكة وتكتشف التوقيعات المعروفة أو الأنماط غير المعتادة وتمنع النشاط الضار.",
+        "en": "These systems watch network traffic, detect known signatures or unusual patterns, and block malicious activity."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في الأمن السيبراني ضد البرمجيات الخبيثة، ما الهدف الأساسي من الدفاع؟",
+        "en": "In cybersecurity against malware, what is the primary goal of defence?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "جعل كل جهاز يعمل أسرع من سرعته المصنّفة كإجابة في هذه الحالة",
+          "en": "Making every device run faster than its rated speed in practice in the model for the task"
+        },
+        {
+          "ar": "جمع أكبر قدر من بيانات المستخدمين للتحليل عملياً لهذه الحالة",
+          "en": "Collecting as much user data as possible for analysis for the prediction task in practice"
+        },
+        {
+          "ar": "إزالة كل كابلات الشبكة من المؤسسة في هذه الحالة لهذه الطريقة",
+          "en": "Removing all network cables from the organisation as an answer for the class in this case"
+        },
+        {
+          "ar": "حماية الأنظمة والشبكات والبيانات من الوصول غير المصرح والضرر",
+          "en": "Protecting systems, networks, and data from unauthorised access and damage for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "defence_primary_goal",
+      "explanation": {
+        "ar": "يهدف الأمن السيبراني إلى حماية الأنظمة والشبكات والبيانات من الوصول غير المصرح والتعطيل والضرر.",
+        "en": "Cybersecurity aims to protect systems, networks, and data from unauthorized access, disruption, and damage."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في الاستجابة لحوادث البرمجيات الخبيثة، لماذا تهم المراقبة اللحظية وخطة الاستجابة؟",
+        "en": "In malware incident response, why do real-time monitoring and a response plan matter?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تُطلقان عزلاً سريعاً واستعادة تُقلّل الضرر لهذه الطريقة",
+          "en": "They trigger quick isolation and recovery, reducing the damage caused for the task"
+        },
+        {
+          "ar": "تجعلان الأجهزة المصابة موثوقة من جديد في النموذج للتنبؤ",
+          "en": "They make the infected devices recognised as trusted again for the prediction task"
+        },
+        {
+          "ar": "تسمحان باستمرار الهجوم دون ملاحظة لمدة أطول لهذه الحالة",
+          "en": "They allow the attack to continue unnoticed for longer in this case for prediction"
+        },
+        {
+          "ar": "تُلغيان الحاجة إلى التحقيق في الحادث إطلاقاً في النموذج",
+          "en": "They remove the need to investigate the incident at all as an answer for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "incident_response_value",
+      "explanation": {
+        "ar": "المراقبة المستمرة تُطلق تنبيهات مبكرة، والخطة المُعدّة تعزل الأنظمة وتستعيد البيانات بسرعة.",
+        "en": "Continuous monitoring raises alerts early, and a prepared response plan isolates systems and recovers data quickly."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. هدى لفتة مجيد",
+    "en": "Asst. Prof. Dr. Huda Lafta Majeed"
+  },
+  "subject_id": "01_Cyber_Security",
+  "updated_at": "2026-12-13T16:31:47Z",
+  "subject_title": "أمن المعلومات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

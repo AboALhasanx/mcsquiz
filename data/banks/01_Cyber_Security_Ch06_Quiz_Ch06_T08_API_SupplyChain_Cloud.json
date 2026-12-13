@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_api_governance",
       "explanation": {
-        "ar": "حكامة الـAPI تجمع التحقّق من المخطط والمصادقة القوية وتحديد المعدّل، والبوّابات تضيف كشف الشذوذ.",
+        "ar": "تجمع حوكمة API بين التحقق من المخطط والمصادقة القوية وتحديد المعدل، وتضيف البوابات Anomaly Detection.",
         "en": "API governance combines schema validation, strong authentication and rate limiting, with gateways adding anomaly detection."
       }
     },
@@ -136,7 +136,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_api_rate_limiting",
       "explanation": {
-        "ar": "يحدّ شكثر يقدر متصل مصادَق عليه يستهلك، وهذا يعالج الاستنطاق والسحب اللي ما يكشفه طلب واحد.",
+        "ar": "يضع تحديد المعدّل حدًا لاستهلاك كل عميل حتى بعد المصادقة. ويعالج بذلك الاستهلاك المفرط الذي لا يتضح من فحص طلب واحد.",
         "en": "It caps how much an authenticated caller can consume, which addresses enumeration and scraping that no single request reveals."
       }
     },
@@ -202,7 +202,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_sc_vetting",
       "explanation": {
-        "ar": "التدقيق يقرّر شنو يُسمح له يدخل، وتحليل التركيب يكشف اللي دخل فعلاً، والتثبيت يمنعه يتغيّر تحتك.",
+        "ar": "تحدّد المراجعة التبعيات المسموح بها، ويكشف تحليل المكوّنات التبعيات الموجودة فعلًا، ويساعد تثبيت الإصدارات على منع تغيّرها دون قصد.",
         "en": "Vetting decides what may enter, composition analysis reveals what already did, and pinning stops it changing underneath you."
       }
     },
@@ -235,7 +235,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_sc_pinning",
       "explanation": {
-        "ar": "المدى المفتوح يخلي الحلّال يختار شي جديد وقت البناء، وهذا بالضبط الفراغ اللي يستغله تشويش التبعيات.",
+        "ar": "قد يسمح نطاق الإصدارات المفتوح باختيار إصدار مختلف أثناء البناء. لذلك يقلّل تثبيت الإصدارات من عدم اليقين بشأن التبعيات المستخدمة.",
         "en": "A range specifier lets the resolver choose something new at build time, which is exactly the gap dependency confusion exploits."
       }
     },
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_sc_sbom",
       "explanation": {
-        "ar": "لمّا تُكشف مكتبة واسعة الاستخدام كضعيفة، الجرد هو اللي يقولك إنك متعرّض خلال دقائق أو أسابيع.",
+        "ar": "عند الإعلان عن ثغرة في مكتبة شائعة، يتيح جرد المكوّنات تحديد التطبيقات المتأثرة سريعًا بدل البحث يدويًا في كل مشروع.",
         "en": "When a widely used library is disclosed as vulnerable, the inventory is what tells you whether you are exposed within minutes or weeks."
       }
     },
@@ -301,7 +301,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_cn_container_misconfig",
       "explanation": {
-        "ar": "الصورة عادةً سليمة؛ الغلط بإعدادها وبالصلاحيات اللي انمنحتها لمّا اشتغلت.",
+        "ar": "قد تكون صورة الحاوية سليمة بينما ينشأ الخطر من إعدادات التشغيل أو الصلاحيات الممنوحة لها. لذا لا يكفي فحص الصورة وحدها.",
         "en": "The image is usually fine; what is wrong is how it was configured and what it was granted when it ran."
       }
     },
@@ -323,7 +323,7 @@
           "en": "Exposure of the Kubernetes control API."
         },
         {
-          "ar": "بطء جدولة الـpods عبر العنقود.",
+          "ar": "بطء جدولة الـ Pods عبر الـ Cluster.",
           "en": "Slow scheduling of pods across the cluster."
         },
         {
@@ -334,7 +334,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_cn_orchestration",
       "explanation": {
-        "ar": "واجهة تحكّم مكشوفة تعطي المهاجم سلطة على مستوى العنقود، وهذا أبعد بكثير من أي عيب تطبيق منفرد.",
+        "ar": "تمنح واجهة التحكّم المكشوفة صلاحيات قد تمتد إلى Kubernetes Cluster بأكمله، فيتجاوز أثرها تطبيقًا واحدًا.",
         "en": "An exposed control plane API hands the attacker cluster-level power, which is far beyond any single application flaw."
       }
     },
@@ -348,7 +348,7 @@
       "answer": 2,
       "options": [
         {
-          "ar": "إساءة جدولة وحدات العمل داخل العنقود.",
+          "ar": "سوء جدولة مهام العمل داخل الـ Cluster.",
           "en": "Pod scheduling abuse."
         },
         {
@@ -367,7 +367,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_cn_event_injection",
       "explanation": {
-        "ar": "الدوال تُشغَّل بأحداث، فحمولة حدث مُصمَّمة تصير ناقل الحقن اللي يكون جسم الطلب بمكان ثاني.",
+        "ar": "تعمل الدوال استجابةً لأحداث، ولذلك تُعدّ بيانات الحدث مدخلات تتطلب التحقق مثلما يتطلب جسم الطلب التحقق في تطبيقات الويب.",
         "en": "Functions are triggered by events, so a crafted event payload becomes the injection vector that a request body would be elsewhere."
       }
     },
@@ -410,7 +410,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

@@ -1,0 +1,549 @@
+{
+  "topic": {
+    "ar": "أساسيات مستعمرة النمل وسلوك النمل الحقيقي",
+    "en": "Ant colony foundations and real-ant behaviour"
+  },
+  "quiz_id": "Quiz_Ch04_T02_ACO_Foundations_and_Real_Ants",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "أي سلوك تحاكيه خوارزمية مستعمرة النمل؟",
+        "en": "What behaviour does ACO imitate?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "النحل يشارك مصادر غنية",
+          "en": "Bees sharing rich food sources"
+        },
+        {
+          "ar": "النمل يطلب طريقاً قصيراً",
+          "en": "Ants seeking a short food route"
+        },
+        {
+          "ar": "الطيور تتبع السرب بالنملة",
+          "en": "Birds following a flock , by the ant"
+        },
+        {
+          "ar": "معدن يبرد من حرارة بالنملة",
+          "en": "Metal cooling from high heat"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_inspiration",
+      "explanation": {
+        "ar": "تحاكي خوارزمية ACO طريقة النمل الحقيقي في إيجاد أقصر طريق بين العش ومصدر الغذاء. أما النحل فيخص خوارزمية ABC، والطيور خوارزمية PSO، والتبريد Simulated Annealing.",
+        "en": "ACO imitates the way real ants find the shortest path between their nest and a food source. Bees belong to ABC, birds to particle swarm optimization, and cooling to simulated annealing."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "من قدّم خوارزمية مستعمرة النمل باسم نظام النمل؟",
+        "en": "Who introduced ACO as the Ant System?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "ديرفيش كارابوغا في الرسم",
+          "en": "Dervis Karaboga , in the tour"
+        },
+        {
+          "ar": "جيمس كينيدي عند التحديث",
+          "en": "James Kennedy , at the update"
+        },
+        {
+          "ar": "راسل إيبرهارت على الحافة",
+          "en": "Russell Eberhart , by the ant"
+        },
+        {
+          "ar": "ماركو دوريغو عند التحديث",
+          "en": "Marco Dorigo , for the colony"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_author",
+      "explanation": {
+        "ar": "قدّم ماركو دوريغو الطريقة عام 1992 باسم نظام النمل. أما كارابوغا فاقترح خوارزمية ABC، وقدم كينيدي وإيبرهارت PSO.",
+        "en": "Marco Dorigo introduced the method in 1992 as the Ant System. Karaboga proposed ABC, while Kennedy and Eberhart introduced particle swarm optimization."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ما أول مسألة طُبّق عليها نظام النمل Ant System؟",
+        "en": "Which problem was the first application of Ant System?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "مسألة البائع المتجوّل",
+          "en": "Travelling salesman problem"
+        },
+        {
+          "ar": "نمذجة الانحدار الخطي",
+          "en": "Linear regression modelling"
+        },
+        {
+          "ar": "تجميع سجلات غير موسومة",
+          "en": "Clustering unlabelled records"
+        },
+        {
+          "ar": "تدريب نموذج بالتدرّج",
+          "en": "Gradient-based model training"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_first_application",
+      "explanation": {
+        "ar": "طُبّق Ant System أولًا على مسألة البائع المتجوّل، إذ تبني كل نملة جولة بين المدن. لا تتطلب هذه المسألة ملاءمة نموذج Regression أو تجميع السجلات أو تدريب نموذج بالتدرّج.",
+        "en": "Ant System was first applied to the Travelling Salesman Problem. Each ant constructs a tour through the cities, rather than fitting a regression model, clustering records or following a gradient."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "أي شكل يتخذه حل خوارزمية النمل؟",
+        "en": "What form does an ACO solution take?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "متجه من أعداد حقيقية عند التحديث على الحافة",
+          "en": "A vector of real numbers , for the colony"
+        },
+        {
+          "ar": "نقطة بإحداثيات ثابتة عند التحديث على الحافة",
+          "en": "One point with fixed coordinates , by the ant"
+        },
+        {
+          "ar": "مسار في رسم يُبنى تدريجياً في الرسم بالنملة",
+          "en": "A graph path built stepwise , at the update"
+        },
+        {
+          "ar": "شجرة من فروع عشوائية عند التحديث على الحافة",
+          "en": "A tree from random splits , for the colony"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_solution_shape",
+      "explanation": {
+        "ar": "كل نملة صناعية تبني الحل مدينة بعد مدينة، فالتمثيل الطبيعي هو مسار في رسم بياني. أما متجهات الأعداد فتناسب خوارزمية ABC وPSO لا خوارزمية ACO.",
+        "en": "Each artificial ant builds a solution city by city, so the natural representation is a path in a graph. Vectors of numbers fit ABC and PSO, not ACO."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "لأي المسائل تناسب خوارزمية النمل؟",
+        "en": "For which problems is ACO a natural fit?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "ضبط الدوال المستمرة بالنملة",
+          "en": "Continuous function tuning , for the colony"
+        },
+        {
+          "ar": "التوجيه والجدولة المتقطعة",
+          "en": "Discrete routing and scheduling , by the ant"
+        },
+        {
+          "ar": "ملاحظة خط على المشاهدات",
+          "en": "Fitting a line to observations , in the tour"
+        },
+        {
+          "ar": "تجميع متجهات بلا تسمية",
+          "en": "Grouping unlabelled vectors , for the colony"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_natural_fit",
+      "explanation": {
+        "ar": "بناء المسار خطوة بخطوة يجعل خوارزمية ACO مناسبة للمسائل المتقطعة مثل البائع المتجوّل والتوجيه والجدولة. أما التحسين المستمر فهو مجال خوارزمية ABC وPSO.",
+        "en": "Building a path step by step makes ACO a natural fit for discrete problems such as the travelling salesman problem, routing and scheduling. Continuous optimization is the fit of ABC and PSO."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في تحسين مستعمرة النمل، كيف يبدأ النمل على الجسر المزدوج؟",
+        "en": "In ant colony optimization, how do ants start on the double bridge?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يسلكون الفرع القصير جميعاً بالنملة",
+          "en": "They all take the short branch"
+        },
+        {
+          "ar": "ينتظرون قرار قائد عند التحديث",
+          "en": "They wait for a leader choice , by the ant"
+        },
+        {
+          "ar": "يتجنبون الفرعين معاً على الحافة",
+          "en": "They avoid both branches , by the ant"
+        },
+        {
+          "ar": "يتقسمون بالتساوي تقريباً بالنملة",
+          "en": "They split about evenly , in the tour"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bridge_initial_split",
+      "explanation": {
+        "ar": "في البداية لا يوجد فيرومون على أي فرع، فيتقسم النمل بنسبة متساوية تقريباً. أما تفضيل الفرع القصير فيظهر بعد عودة النمل الأول وتوسيمه للفرع.",
+        "en": "At first there is no pheromone on either branch, so ants split about fifty-fifty. The preference for the short branch appears only after the first ants return and mark it."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في تحسين مستعمرة النمل، لماذا يُوسَّم الفرع القصير أكثر؟",
+        "en": "In ant colony optimization, why is the short branch marked more often?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يعودون عليه أسرع عند التحديث",
+          "en": "They return on it sooner , for the colony"
+        },
+        {
+          "ar": "يعرفون طوله بالفطرة في الرسم",
+          "en": "They know its length by birth , by the ant"
+        },
+        {
+          "ar": "الفرع الطويل بلا أثر بالنملة",
+          "en": "The long branch has no trail , by the ant"
+        },
+        {
+          "ar": "ريح أقوى تدفعهم عند التحديث",
+          "en": "A stronger wind pushes them , in the tour"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bridge_short_marked",
+      "explanation": {
+        "ar": "النمل على الفرع القصير يصل إلى الغذاء ويعود أولاً، فيُوسَّم ذلك الفرع أسرع وأكثر. النمل لا يعرف الأطوال سلفاً، والفرعان كلاهما يستقبلان فيروموناً في البداية.",
+        "en": "Ants on the short branch reach the food and return first, so that branch is marked sooner and more often. The ants do not know the lengths in advance, and both branches receive pheromone initially."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في تحسين مستعمرة النمل، ما الذي يجعل الأثر القصير أقوى أكثر؟",
+        "en": "In ant colony optimization, what makes the short trail grow even stronger?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "التبخر يقوّي الأثر على الأثر على الحافة",
+          "en": "Evaporation strengthens the trail"
+        },
+        {
+          "ar": "قاعدة تمنع الفروع الطويلة عند التحديث",
+          "en": "A rule bans long branches , by the ant"
+        },
+        {
+          "ar": "الأثر الأقوى يجتذب نملاً أكثر في الرسم",
+          "en": "A stronger trail attracts more ants"
+        },
+        {
+          "ar": "اختيار عشوائي بلا أثر على الأثر بالنملة",
+          "en": "Random choice ignores trails , by the ant"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bridge_positive",
+      "explanation": {
+        "ar": "النمل الجديد يفضّل الفرع ذا الفيرومون الأكثر، فيزداد الفرع القصير قوة، وهذه تغذية راجعة إيجابية. أما التبخر فيُضعف الآثار، ولا منعُ الفروع الطويلة ولا العشوائية العمياء يفسّر النمو.",
+        "en": "New ants prefer the branch with more pheromone, so the short branch gains even more: this is positive feedback. Evaporation weakens trails, and neither a ban on long branches nor blind random choice explains the growth."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في تحسين مستعمرة النمل، لماذا يبهت الأثر على الفرع الطويل؟",
+        "en": "In ant colony optimization, why does the trail on the long branch fade?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "النمل يمحوه قصداً عند التحديث",
+          "en": "Ants erase it on purpose , for the colony"
+        },
+        {
+          "ar": "زيارات أقل مع تبخر عند التحديث",
+          "en": "Fewer visits and evaporation , in the tour"
+        },
+        {
+          "ar": "مستكشفون يبدلون أثره على الأثر",
+          "en": "Scouts replace its trail , for the colony"
+        },
+        {
+          "ar": "لم يستقبل أثراً أبداً في الرسم",
+          "en": "It never received a trail , for the colony"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bridge_negative",
+      "explanation": {
+        "ar": "الفيرومون يتبخر، والفرع الطويل يُزار أقل، فيبهت أثره. النمل لا يمحوه قصداً، المستكشفون فكرة من مستعمرة النحل لا من تجربة الجسر.",
+        "en": "Pheromone evaporates, and the long branch is visited less, so its trail fades. Ants do not erase it deliberately, and scouts are a bee-colony idea, not part of the bridge experiment."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في تحسين مستعمرة النمل، أي قول صحيح عن النمل عند تقارب المستعمرة؟",
+        "en": "In ant colony optimization, what is true about the ants when the colony converges?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كل نمل قاس الفرعين",
+          "en": "Every ant measured both branches"
+        },
+        {
+          "ar": "نملة اختارت على الأثر",
+          "en": "One ant chose for the colony"
+        },
+        {
+          "ar": "توقف النمل عن الأثر",
+          "en": "Ants stopped leaving trails"
+        },
+        {
+          "ar": "لم يقارن نمل الطولين",
+          "en": "No ant compared the two lengths"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bridge_no_comparison",
+      "explanation": {
+        "ar": "تتقارب المستعمرة إلى المسار القصير مع أن أي نملة لم تقارن الطولين. المسار القصير نتيجة جماعية لاتباع الأثر محلياً، لا لقياس أو قرار فردي.",
+        "en": "The colony converges on the short path although no single ant ever compared the two lengths. The short route is a group result of local trail-following, not of an individual measurement or decision."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في مسألة البائع المتجوّل، ماذا تبني كل نملة اصطناعية خلال دورة من ACO؟",
+        "en": "In the travelling salesman problem, what does one artificial ant construct during an ACO iteration?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "جولة كاملة بين المدن",
+          "en": "A complete tour through all cities"
+        },
+        {
+          "ar": "حافة واحدة يختارها قائد",
+          "en": "A single edge selected by a leader"
+        },
+        {
+          "ar": "جدول فيرومون مشترك",
+          "en": "A shared table of pheromone levels"
+        },
+        {
+          "ar": "زوج مدن مختار عشوائيًا",
+          "en": "A randomly selected pair of cities"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_artificial_ant",
+      "explanation": {
+        "ar": "تبني النملة جولة مرشّحة كاملة مدينة بعد أخرى. حافة واحدة أو زوج من المدن لا يمثّل جولة كاملة، وجدول الفيرومون معلومات مشتركة بين النمل.",
+        "en": "An artificial ant builds a complete candidate tour city by city. A single edge or city pair is only part of a tour, and the pheromone table is shared information."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في تحسين مستعمرة النمل، ماذا يقيس طول الجولة؟",
+        "en": "In ant colony optimization, what does the length of a tour measure?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عدد النمل في المستعمرة",
+          "en": "The number of ants in the colony"
+        },
+        {
+          "ar": "الأثر المتروك على حافة",
+          "en": "The trail left on one edge , by the ant"
+        },
+        {
+          "ar": "الكلفة الكلية لجولة",
+          "en": "The total cost of one tour , by the ant"
+        },
+        {
+          "ar": "المسافة بين مدينتين",
+          "en": "The distance between two cities , by the ant"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_tour_length",
+      "explanation": {
+        "ar": "للجولة التي تبنيها النملة طول كلي هو كلفتها، وهذه الكلفة تحدد الإيداع على كل حافة من حوافها. ليست عدد المستعمرة ولا قيمة حافة ولا مسافة مفردة.",
+        "en": "The tour built by ant k has a total length, which is its cost. That cost determines the deposit on each of its edges; it is not a colony count, an edge value, or a single distance."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "ما الفيرومون في خوارزمية النمل؟",
+        "en": "What is pheromone in an ACO algorithm?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "المسافة بين المدن",
+          "en": "The distance between cities , in the tour"
+        },
+        {
+          "ar": "قيمة مخزّنة على حافة",
+          "en": "A stored value on an edge , at the update"
+        },
+        {
+          "ar": "قائمة المدن المزارة",
+          "en": "The list of visited cities , on the trail"
+        },
+        {
+          "ar": "عدد النمل عند التحديث",
+          "en": "The number of ants per round , by the ant"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_pheromone",
+      "explanation": {
+        "ar": "الفيرومون رقم مخزّن على الحافة، وهو ذاكرة المستعمرة عن جودة تلك الحافة. أما المسافة فهي الإرشاد، والمدن الزائرة تشكّل قائمة المنع، وعدد النمل معامل منفصل.",
+        "en": "Pheromone is a number stored on an edge, and it is the colony memory of how good that edge has been. Distance is the heuristic, visited cities form the tabu list, and the ant count is a separate parameter."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "في تحسين مستعمرة النمل، ماذا يصف الإرشاد محلياً؟",
+        "en": "In ant colony optimization, what does the heuristic value describe locally?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عمر الأثر المتروك عند التحديث",
+          "en": "How old the trail has become"
+        },
+        {
+          "ar": "عدد مدن الجولة في الرسم بالنملة",
+          "en": "How many cities the tour has"
+        },
+        {
+          "ar": "عدد النمل على الأثر عند التحديث",
+          "en": "How many ants use the edge , by the ant"
+        },
+        {
+          "ar": "مدى قرب المدينة التالية بالنملة",
+          "en": "How close the next city looks"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_heuristic",
+      "explanation": {
+        "ar": "الإرشاد هو ما تراه النملة محلياً، وعادةً مقلوب المسافة، فتبدو المدن الأقرب أكثر جاذبية. أما عمر الأثر وحجم الجولة وعدد النمل فليست معلومة مسافة محلية.",
+        "en": "The heuristic is what the ant can see locally, usually the reciprocal of the distance, so nearer cities look more attractive. Trail age, tour size and ant counts are not local distance information."
+      }
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "ar": "في تحسين مستعمرة النمل، لماذا تحتفظ النملة بقائمة منع؟",
+        "en": "In ant colony optimization, why does an ant keep a tabu list?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لتجنّب زيارة مدينة مرتين بالنملة",
+          "en": "To avoid visiting a city twice"
+        },
+        {
+          "ar": "لتخزين أفضل جولة في الرسم بالنملة",
+          "en": "To store the colony best tour"
+        },
+        {
+          "ar": "لتحديد وقت التوقف عند التحديث",
+          "en": "To decide when to stop the run"
+        },
+        {
+          "ar": "لتسجيل معدل التبخر عند التحديث",
+          "en": "To record the evaporation rate"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_tabu",
+      "explanation": {
+        "ar": "قائمة المنع تحمل المدن التي زارتها النملة، فتكون الجولة الناتجة صحيحة. أما أفضل جولة وقاعدة التوقف ومعدل التبخر فتعالج في أماكن أخرى من الخوارزمية.",
+        "en": "The tabu list holds the cities an ant has already visited, so each constructed tour is valid. The best tour, the stopping rule and the evaporation rate are handled elsewhere in the algorithm."
+      }
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "ar": "ماذا يحدث في تكرار واحد لخوارزمية النمل؟",
+        "en": "What happens in one ACO iteration?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "نملة تبني وتحدّث فوراً بالنملة",
+          "en": "One ant builds and updates at once"
+        },
+        {
+          "ar": "يُحدَّث الأثر قبل البناء",
+          "en": "Trails update before any tour , by the ant"
+        },
+        {
+          "ar": "كل النمل يبني ثم تحديث واحد",
+          "en": "All ants build tours, then one update"
+        },
+        {
+          "ar": "النمل يتوقف قبل التقييم بالنملة",
+          "en": "All ants stop before evaluation"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_iteration",
+      "explanation": {
+        "ar": "التكرار الواحد هو أن تبني كل النمل جولاتها ثم يحدث تحديث فيرومون واحد. أما التحديث لكل نملة، أو قبل البناء، أو إلغاء التقييم، فهي تغيير للخوارزمية.",
+        "en": "An iteration consists of all ants building their tours and then one pheromone update. Updating per ant, updating before construction, or skipping evaluation would change the algorithm."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

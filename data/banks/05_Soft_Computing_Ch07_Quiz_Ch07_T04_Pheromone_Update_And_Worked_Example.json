@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "تحديث الفيرومون ومثال عملي على مستعمرة النمل",
+    "en": "Pheromone update and a worked ACO example"
+  },
+  "quiz_id": "Quiz_Ch07_T04_Pheromone_Update_And_Worked_Example",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في تكرار واحد لتحسين مستعمرة النمل، ما ترتيب الخطوات الرئيسية؟",
+        "en": "In one ACO iteration, in what order do the main steps occur?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "اختيار أفضل جولة قبل أن يبني أي نمل حلاً في هذه الحالة لهذه الطريقة",
+          "en": "Select the best tour before any ant constructs a solution for the class in this case"
+        },
+        {
+          "ar": "بناء الحلول ثم أفعال المساعد الاختيارية ثم تحديث الفيرومون للمقارنة",
+          "en": "Construct solutions, run optional daemon actions, then update pheromones in practice"
+        },
+        {
+          "ar": "تحديث الفيرومون ثم بناء الحلول ثم التوقف في هذه الحالة لهذه الطريقة",
+          "en": "Update pheromones, then construct solutions, then stop for prediction for the method"
+        },
+        {
+          "ar": "التبخر فقط دون إيداع من النمل في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Evaporate only, with no deposits from ants for the class in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_update_order",
+      "explanation": {
+        "ar": "تبني كل نملة حلاً كاملاً أولاً، ثم يُحدَّث الفيرومون مرة واحدة من الجميع.",
+        "en": "Every ant first builds a complete solution, then pheromone is updated once from all of them."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "ما أفعال المساعد في هيكل تحسين مستعمرة النمل؟",
+        "en": "What are daemon actions in the ACO metaheuristic?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الاختيار العشوائي الذي تقوم به كل نملة لهذه الحالة للمقارنة كإجابة في هذه الحالة",
+          "en": "The random choice made by each individual ant for this particular task as a plausible answer in the training stage"
+        },
+        {
+          "ar": "التبخر المطبق على كل حافة من كل نملة للفئة في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "The evaporation applied to every edge by every ant for the stated task in this comparison for this particular task"
+        },
+        {
+          "ar": "تهيئة مصفوفة المسافة فقط للتنبؤ عملياً لهذه الحالة للمقارنة كإجابة في هذه الحالة",
+          "en": "The initialization of the distance matrix only in the training stage for the model output in this learning setting"
+        },
+        {
+          "ar": "أفعال مركزية مثل البحث المحلي على أفضل الجولات أو فيرومون إضافي لأفضل جولة للفئة",
+          "en": "Centralized actions such as local search on the best tours or extra pheromone for the best-so-far tour in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_daemon_actions",
+      "explanation": {
+        "ar": "أفعال المساعد ما لا تستطيع نملة واحدة فعله، مثل تطبيق تحسين المسار على أفضل الجولات.",
+        "en": "Daemon actions are things a single ant cannot do, such as applying two-opt to the best tours."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في مثال المدن الأربع، تحصل الحواف الظاهرة في الجولتين معاً على أكبر إيداع كلي. لماذا؟",
+        "en": "In the four-city example, edges that appear on both tours receive the largest total deposit. Why?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لأن النملتين تضعان عليهما فتُجمع مساهماتهما للفئة",
+          "en": "Both ants deposit on them, so their contributions add in this case"
+        },
+        {
+          "ar": "لأنها أقصر حواف الرسم بحكم التعريف في هذا الإعداد",
+          "en": "They are the shortest edges in the graph by definition in practice"
+        },
+        {
+          "ar": "لأن المساعد يختارها بغض النظر عن النمل في النموذج",
+          "en": "They are chosen by the daemon regardless of the ants for the class"
+        },
+        {
+          "ar": "لأن التبخر يُطبق عليها فقط لهذه المهمة في النموذج",
+          "en": "Evaporation is applied only to those edges for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_deposit_shared_edges",
+      "explanation": {
+        "ar": "كل نملة تضع على الحواف التي استخدمتها، فالحافة المستخدمة من الاثنين تجمع إيداعين.",
+        "en": "Each ant deposits on the edges it used, so an edge used by both accumulates two deposits."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في المثال المعمول بربع التبخر نصف، تبدأ حافة مشتركة بفيرومون واحد وتتلقى إيداع الجولتين. ما قيمتها الجديدة؟",
+        "en": "In the worked example with evaporation rate one half, a shared edge starts at pheromone one and receives deposits from both tours. What is its new value?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "مجموع الإيداعين فقط لهذه الحالة",
+          "en": "Just the sum of the two deposits for the prediction task"
+        },
+        {
+          "ar": "واحد ناقص مجموع الإيداعين للفئة",
+          "en": "One minus the sum of the two deposits in this comparison"
+        },
+        {
+          "ar": "نصف زائد مجموع الإيداعين كإجابة",
+          "en": "One half plus the sum of the two deposits for prediction"
+        },
+        {
+          "ar": "واحد زائد مجموع الإيداعين للفئة",
+          "en": "One plus the sum of the two deposits for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_evaporation_effect_worked",
+      "explanation": {
+        "ar": "يُقسّم التبخر القيمة القديمة إلى نصفها أولاً، ثم تُضاف الإيداعات الجديدة من النملتين.",
+        "en": "Evaporation first halves the old value, then the new deposits from both ants are added."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في ACO تبدأ كل الحواف بفيرومون مقداره 1، وتُضاف إيداعات بين 0.01 و0.03 دون تبخّر. لماذا تتقارب القيم بعد دورة واحدة؟",
+        "en": "In ACO all edges start with pheromone 1 and receive deposits between 0.01 and 0.03 without evaporation. Why are the resulting values close after one update?"
+      },
+      "bloom": "Apply",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يُطبَّع الفيرومون إلى قيمة واحدة عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "Pheromone is normalised to a single value as an answer for the class in this case for prediction"
+        },
+        {
+          "ar": "كل الحواف تحتفظ بقيمتها الابتدائية واحد ويُضاف إيداع صغير فقط للفئة",
+          "en": "All edges keep their initial value of one and only small deposits are added for the model output"
+        },
+        {
+          "ar": "تُصفَّر الإيداعات عند غياب التبخر في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Deposits are set to zero when there is no evaporation in the training stage for the model output"
+        },
+        {
+          "ar": "تُزال أقصر حافة من الرسم للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "The shortest edge is removed from the graph in the model for the task as an answer for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_no_evaporation_range",
+      "explanation": {
+        "ar": "بدون تبخر تهيمن القيمة الابتدائية واحد، فتكاد الإيداعات الصغيرة لا تُميّز الحواف.",
+        "en": "Without evaporation the initial value one dominates, so the small new deposits barely differentiate the edges."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في مثال المدن الأربع، تختار نملة عند المدينة C بين D و B و A. لماذا تهيمن D؟",
+        "en": "In the four-city example, an ant at city C chooses among D, B, and A. Why does D dominate?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لأن لها أكبر عدد من النمل المخصص لهذه الطريقة",
+          "en": "It has the largest number of ants assigned to it in practice in the model"
+        },
+        {
+          "ar": "لأن زارتها النمل السابقة أكثر للمقارنة كإجابة",
+          "en": "It was visited most often by previous ants for the method in this setting"
+        },
+        {
+          "ar": "لأن قيمة فيرومونها الأصغر لهذه الطريقة كقاعدة",
+          "en": "It has the smallest pheromone value in practice in the model for the task"
+        },
+        {
+          "ar": "لأنها الأقرب فمرغوبيتها بمقلوب المسافة الأكبر",
+          "en": "It is nearest, so its inverse-distance heuristic is largest for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_near_city_dominates",
+      "explanation": {
+        "ar": "مع تساوي الفيرومون الابتدائي تجعل مرغوبية مقلوب المسافة المدينة الأقرب الأرجح.",
+        "en": "With equal starting pheromone, the inverse-distance heuristic makes the nearest city most probable."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في ACO تتساوى جاذبية المسارين من A إلى B وD في البداية. سلكت نملتان الحافة AB وسلكت واحدة فقط AD، بإيداعات متساوية وتبخّر موحّد. لماذا يرجح اختيار B على D بعد التحديث؟",
+        "en": "In ACO, AB and AD initially have equal trails and heuristic values. Two ants traverse AB and only one traverses AD, with equal deposits per traversal and uniform evaporation. Why does B become more likely than D from A?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لأن الحافة إلى B اكتسبت فيروموناً أكثر من حافة D لوقوعها في الجولتين للفئة",
+          "en": "The edge to B gained more pheromone than the edge to D because it lay on both tours for the model output"
+        },
+        {
+          "ar": "أصبحت B أقرب إلى C بعد التحديث للفئة في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "City B became closer to C after the update for prediction for the method in this setting for the learner"
+        },
+        {
+          "ar": "جُعلت المسافة إلى D صفراً عملياً لهذه الحالة للمقارنة كإجابة في هذه الحالة",
+          "en": "The heuristic distance to D was set to zero in this learning setting for the prediction task in practice"
+        },
+        {
+          "ar": "أُجبرت النملة على اختيار B بفعل مساعد في النموذج للتنبؤ عملياً لهذه الحالة",
+          "en": "The ant was forced to choose B by a daemon action as an answer for the class in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_after_update_shift",
+      "explanation": {
+        "ar": "تلقّت الحافة AB إيداعين والحافة AD إيداعًا واحدًا. ومع تساوي الجاذبية الابتدائية والتبخّر، يصبح أثر الفيرومون على AB أقوى.",
+        "en": "AB receives two deposits and AD one. With equal initial attractiveness and evaporation, the stronger trail favours B."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "ما القيمة النموذجية لعدد النمل m بالنسبة لعدد المدن n؟",
+        "en": "What is the typical value for the number of ants m relative to the number of cities n?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "اثنان في مربع n للمقارنة",
+          "en": "Two times n squared for the class"
+        },
+        {
+          "ar": "عُشر n في النموذج للتنبؤ",
+          "en": "One tenth of n in this comparison"
+        },
+        {
+          "ar": "نحو n عملياً لهذه الحالة",
+          "en": "About n in the model for the task"
+        },
+        {
+          "ar": "واحد بالضبط لهذه الطريقة",
+          "en": "Exactly one in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_aco_ants_count",
+      "explanation": {
+        "ar": "في الإعدادات النموذجية لخوارزمية ACO يقارب m عدد المدن، وتساوي ألفا واحدًا، وتتراوح بيتا من اثنين إلى خمسة، ورو من 0.1 إلى 0.5.",
+        "en": "Typical ACO settings put m at about the number of cities, with alpha one, beta two to five, and rho zero point one to zero point five."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "كيف يُضبط مستوى الفيرومون الابتدائي عادةً في تحسين مستعمرة النمل؟",
+        "en": "How is the initial pheromone level usually set in ACO?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مساوياً لمربع عدد المدن لهذه المهمة في النموذج",
+          "en": "Equal to the number of cities squared in the training stage for the model output"
+        },
+        {
+          "ar": "كعدد النمل مقسوماً على طول جولة أقرب جار للفئة",
+          "en": "As the number of ants divided by the nearest-neighbour tour length for the class"
+        },
+        {
+          "ar": "صفراً بالضبط دائماً في هذه الحالة لهذه الطريقة",
+          "en": "Always exactly zero in this learning setting for the prediction task in practice"
+        },
+        {
+          "ar": "مساوياً لمعدل التبخر للتنبؤ عملياً لهذه الحالة",
+          "en": "Equal to the evaporation rate in this setting for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_aco_initial_pheromone",
+      "explanation": {
+        "ar": "التهيئة الشائعة هي m مقسوماً على طول جولة أقرب جار، فيكون المقياس مرتبطاً بجولة معقولة.",
+        "en": "A common initialization is m over the nearest-neighbour tour length, giving a scale related to a reasonable tour."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "أي فئة مسائل يناسبها تحسين مستعمرة النمل بطبيعته؟",
+        "en": "Which class of problems is ACO naturally suited to?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "المسائل ذات الهدف الملساء القابلة للاشتقاق فقط في هذه الحالة",
+          "en": "Problems with a smooth differentiable objective only in the training stage"
+        },
+        {
+          "ar": "المسائل التي تتطلب بيانات تدريب مُسمّاة للفئة في هذا الإعداد",
+          "en": "Problems that require labelled training data for prediction for the method"
+        },
+        {
+          "ar": "المسائل ذات المتغير الصحيح الواحد في هذه الحالة لهذه الطريقة",
+          "en": "Problems with a single integer variable for the learner in the given model"
+        },
+        {
+          "ar": "المسائل التي يمكن صياغتها كإيجاد مسار جيد في رسم بياني للفئة",
+          "en": "Problems that can be written as finding a good path in a graph in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_aco_applications",
+      "explanation": {
+        "ar": "تناسب ACO مسائل الرسوم البيانية والتوجيه، مثل البائع المتجوّل وتوجيه المركبات والشبكات.",
+        "en": "ACO fits graph and routing problems such as travelling salesman, vehicle routing, and network routing."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T21:32:48Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

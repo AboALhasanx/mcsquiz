@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "handshake_step3_rsa",
       "explanation": {
-        "ar": "بالمصافحة RSA القديمة يشفّر العميل مفتاح الجلسة بالمفتاح العام للسيرفر، فما يقدر يستعيده إلا السيرفر.",
+        "ar": "في مصافحة RSA القديمة يستخدم العميل مفتاح Public Key الخاص بالخادم لتشفير السرّ الأولي الذي تُشتق منه مفاتيح الجلسة. لا يستعيد السرّ إلا من يملك المفتاح الخاص المقابل.",
         "en": "In the legacy RSA handshake the client encrypts the session key with the server's public key, so only the server can recover it."
       }
     },
@@ -202,7 +202,7 @@
       "bank_kind": "practice",
       "concept_id": "tls_pki_role",
       "explanation": {
-        "ar": "الشهادات، المدعومة بالـ PKI، هي اللي تخلي العميل يثق إنه يتكلّم مع السيرفر الحقيقي مو مع منتحل.",
+        "ar": "يتيح التحقق من الشهادة عبر PKI للعميل التأكد من هوية الخادم المقصود وتمييزه عن خادم ينتحل هويته.",
         "en": "Certificates, backed by PKI, are what let the client trust that it is talking to the real server and not to an impostor."
       }
     },
@@ -235,7 +235,7 @@
       "bank_kind": "practice",
       "concept_id": "email_pgp_vs_smime",
       "explanation": {
-        "ar": "المعياران للبريد الآمن يختلفان بمصدر الثقة: PGP يستخدم موديل شبكة الثقة اللي يوقّع الناس فيها مفاتيح بعضهم، و S/MIME يعتمد على PKI ويرتكز على جهات إصدار رسمية.",
+        "ar": "يختلف المعياران في مصدر الثقة. يستخدم PGP شبكة ثقة يوقّع فيها المستخدمون مفاتيح بعضهم، بينما يعتمد S/MIME على PKI وجهات إصدار موثوقة.",
         "en": "The two secure-email standards differ in where trust comes from: PGP uses a web-of-trust model in which people sign each other's keys, while S/MIME is PKI-based and rests on formal certificate authorities."
       }
     },
@@ -400,7 +400,7 @@
       "bank_kind": "practice",
       "concept_id": "bitcoin_overflow",
       "explanation": {
-        "ar": "ثغرة overflow سنة 2010 سمحت بإنشاء مليارات العملات بسبب نقص فحوصات الأعداد الصحيحة — خلل بروتوكولي مو تشفيري — وهالشي يبيّن إن سلامة البروتوكول مهمة بقدر المكوّنات الأولية نفسها.",
+        "ar": "أتاح قصور التحقق من الأعداد الصحيحة عام 2010 إنشاء مليارات الوحدات النقدية بسبب تجاوز السعة. كان الخلل في البروتوكول لا في التشفير، وهو ما يبيّن أهمية سلامة البروتوكول نفسه.",
         "en": "The 2010 overflow bug let billions of coins be created through missing integer checks — a protocol flaw, not a cryptographic one — showing that protocol integrity is as important as the primitives themselves."
       }
     }
@@ -410,7 +410,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "أساسيات تعلم الآلة",
+    "en": "Machine learning foundations"
+  },
+  "quiz_id": "Quiz_Ch05_T01_Machine_Learning_Foundations",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في تعلم الآلة، ماذا يتعلم النموذج من البيانات؟",
+        "en": "In machine learning, what does a model learn from data?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "قواعد مكتوبة يدوياً للفئة",
+          "en": "Fixed handwritten rules for the class"
+        },
+        {
+          "ar": "أنماطاً للتنبؤ في النموذج",
+          "en": "Patterns for prediction for the class"
+        },
+        {
+          "ar": "صيغة التخزين لهذه الطريقة",
+          "en": "The storage format in this comparison"
+        },
+        {
+          "ar": "تسميات عشوائية في النموذج",
+          "en": "Random labels for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ml_definition",
+      "explanation": {
+        "ar": "يتعلم النموذج أنماطاً تعينه على التنبؤ ببيانات جديدة. أما القواعد المكتوبة وصيغة التخزين والتسميات العشوائية فليست تعلماً من أمثلة.",
+        "en": "A model learns patterns that support prediction on new data. Handwritten rules, file format and random labels do not describe learning from examples."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في تعلم الآلة، ماذا يفعل النموذج المدرب مع بيانات جديدة؟",
+        "en": "In machine learning, what does a trained model do with new data?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يخزن البيانات كما هي كإجابة",
+          "en": "Stores data unchanged in practice"
+        },
+        {
+          "ar": "يحذف الحالات السابقة كإجابة",
+          "en": "Deletes earlier cases in practice"
+        },
+        {
+          "ar": "يعيد كتابة مدخلاته للمقارنة",
+          "en": "Rewrites its input for prediction"
+        },
+        {
+          "ar": "يتنبأ أو يقرر في هذه الحالة",
+          "en": "Predicts or decides for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ml_output",
+      "explanation": {
+        "ar": "الهدف من التدريب هو العمل على بيانات لم تُروَ بالتنبؤ أو القرار. أما التخزين والحذف وإعادة الكتابة فليست السلوك المتعلم.",
+        "en": "The purpose of training is to act on unseen data by predicting a result or making a decision. Storage, deletion and rewriting are not the learned behaviour."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في التعلم المُشرف، ماذا تحتوي بيانات التدريب؟",
+        "en": "In supervised learning, what does the training data contain?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تسميات أو أهداف معروفة كإجابة",
+          "en": "Known labels or targets for prediction"
+        },
+        {
+          "ar": "سجلات غير موسومة فقط للمقارنة",
+          "en": "Only unlabeled records in this setting"
+        },
+        {
+          "ar": "صيغ إدخال فقط للمقارنة كإجابة",
+          "en": "Only input formats for the stated task"
+        },
+        {
+          "ar": "عينات عشوائية فقط لهذه المهمة",
+          "en": "Only random samples in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "supervised_data",
+      "explanation": {
+        "ar": "في Supervised Learning يقترن كل مثال تدريبي بإجابة معروفة، مثل اسم الفئة أو القيمة المطلوب توقّعها. لا يوفّر تنسيق الملف أو الاختيار العشوائي هذه الإجابة، ولا تتضمنها السجلات غير الموسومة.",
+        "en": "Supervised training pairs inputs with the correct answer, called a label or target value. Unlabeled records, formats and randomness do not supply that answer."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في التعلم المُشرف، ماذا يتنبأ التصنيف؟",
+        "en": "In supervised learning, what does classification predict?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "كمية عددية لهذه المهمة",
+          "en": "A numeric amount for the class"
+        },
+        {
+          "ar": "حجم ملف في هذا الإعداد",
+          "en": "A file size in this comparison"
+        },
+        {
+          "ar": "فئة عملياً لهذه الحالة",
+          "en": "A category for the stated task"
+        },
+        {
+          "ar": "ترتيب تخزين في النموذج",
+          "en": "A storage order for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "supervised_classification",
+      "explanation": {
+        "ar": "يُسنِد Classification السجل إلى فئة من فئات معينة. أما الكمية العددية فهي لمهمة Regression، وحجم الملف وترتيب التخزين ليسا مهمة تنبؤ.",
+        "en": "Classification assigns a record to one of a set of categories. Numeric amounts belong to regression, and file size or storage order is not a prediction task."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في التعلم المُشرف، ماذا يتنبأ الانحدار؟",
+        "en": "In supervised learning, what does regression predict?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "فئة ثابتة لهذه الطريقة",
+          "en": "A fixed category for the class"
+        },
+        {
+          "ar": "قيمة عددية لهذه المهمة",
+          "en": "A numerical value in the model"
+        },
+        {
+          "ar": "تسمية عشوائية للمقارنة",
+          "en": "A random label in this setting"
+        },
+        {
+          "ar": "اسم ملف في هذا الإعداد",
+          "en": "A file name in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "supervised_regression",
+      "explanation": {
+        "ar": "يتنبأ Regression بقيمة هدف عددية. أما الفئات فناتج Classification، والتسميات وأسماء الملفات ليست تنبؤات عددية.",
+        "en": "Regression predicts a numerical target value. Categories are the output of classification, and labels or file names are not numeric predictions."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في التعلم غير المُشرف، أي نوع من البيانات يُستخدم؟",
+        "en": "In unsupervised learning, what kind of data is used?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "بيانات بقيم هدف في هذه الحالة",
+          "en": "Data with target values in practice"
+        },
+        {
+          "ar": "بيانات بمفاتيح إجابة للمقارنة",
+          "en": "Data with answer keys for the class"
+        },
+        {
+          "ar": "بيانات بفئات ثابتة في النموذج",
+          "en": "Data with fixed classes in practice"
+        },
+        {
+          "ar": "بيانات غير موسومة لهذه المهمة",
+          "en": "Unlabeled data for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "unsupervised_data",
+      "explanation": {
+        "ar": "في Unsupervised Learning يبحث النموذج عن أنماط في بيانات بلا تسميات. أمّا إذا استُخدمت الإجابات المعروفة لتدريب النموذج على التنبؤ بها، فهذه مهمة تعلّم بإشراف.",
+        "en": "Unsupervised learning works with unlabeled records and searches for structure in them. Target values, answer keys and fixed classes make the task supervised."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في التعلم غير المُشرف، ماذا يفعل التجميع؟",
+        "en": "In unsupervised learning, what does clustering do?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يجمع السجلات المتشابهة كإجابة",
+          "en": "Groups similar records for the stated task"
+        },
+        {
+          "ar": "يُسنِد تسميات معروفة للمقارنة",
+          "en": "Assigns known labels as a plausible answer"
+        },
+        {
+          "ar": "يتنبأ برقم عملياً لهذه الحالة",
+          "en": "Predicts a number in practice in the model"
+        },
+        {
+          "ar": "يرتب حسب اسم الملف في النموذج",
+          "en": "Sorts by file name for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "clustering_def",
+      "explanation": {
+        "ar": "يجمع التجميع السجلات المتشابهة دون تسميات معدة سلفاً. أما إسناد التسميات والتنبأ بالأرقام وترتيب الأسماء فمهام أخرى.",
+        "en": "Clustering groups similar records without using predefined labels. Assigning known labels, predicting numbers and sorting names are different tasks."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في التعلم المعزز، ماذا يستقبل الوكيل من البيئة؟",
+        "en": "In reinforcement learning, what does an agent receive from the environment?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "مفاتيح إجابة ثابتة",
+          "en": "Fixed answer keys in practice"
+        },
+        {
+          "ar": "سجلات موسومة للفئة",
+          "en": "Labeled records for the class"
+        },
+        {
+          "ar": "مكافآت لهذه المهمة",
+          "en": "Rewards as a plausible answer"
+        },
+        {
+          "ar": "أسماء ملفات كإجابة",
+          "en": "File names in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "reinforcement_signal",
+      "explanation": {
+        "ar": "في Reinforcement Learning يتفاعل الوكيل مع البيئة ويتلقى مكافآت تبيّن أثر أفعاله. هذه المكافآت هي إشارة التعلّم، وليست مفاتيح إجابة أو تسميات جاهزة أو أسماء ملفات.",
+        "en": "The agent acts in an environment and receives rewards as feedback. Answer keys, labeled records and file names belong to other learning settings."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في التعلم المعزز، ماذا يسعى الوكيل لتعظيمه؟",
+        "en": "In reinforcement learning, what does the agent try to maximize?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "سعة التخزين كإجابة",
+          "en": "Storage capacity for the class"
+        },
+        {
+          "ar": "المكافأة المتراكمة",
+          "en": "Accumulated reward in practice"
+        },
+        {
+          "ar": "عدد التسميات للفئة",
+          "en": "Label count in this comparison"
+        },
+        {
+          "ar": "طول الملف للمقارنة",
+          "en": "File length in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "reinforcement_goal",
+      "explanation": {
+        "ar": "في Reinforcement Learning يسعى الوكيل إلى أكبر مكافأة متراكمة عبر تفاعلاته. أما سعة التخزين وعدد التسميات وطول الملف فليست أهدافاً للتعلم المعزز.",
+        "en": "The agent seeks the largest accumulated reward over its interactions. Storage, label counts and file length are not objectives of reinforcement learning."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في تعلم الآلة، أي الأنواع الرئيسية الثلاثة معترف بها؟",
+        "en": "In machine learning, which three main types are recognized?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تصنيف وانحدار وتجميع لهذه الطريقة",
+          "en": "Classification, regression, clustering in the model"
+        },
+        {
+          "ar": "تدريب وتحقق واختبار في هذه الحالة",
+          "en": "Training, validation, testing as a plausible answer"
+        },
+        {
+          "ar": "استرجاع وترتيب وتصفية لهذه المهمة",
+          "en": "Retrieval, ranking, filtering as a plausible answer"
+        },
+        {
+          "ar": "مُشرف وغير مُشرف ومعزز في النموذج",
+          "en": "Supervised, unsupervised, reinforcement in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ml_main_types",
+      "explanation": {
+        "ar": "الأنواع الرئيسية هي التعلم المُشرف وغير المُشرف وReinforcement Learning. أما Classification وRegression فمهمتان مُشرفتان، والزوجان الآخران نشاطات سير عمل أو استرجاع.",
+        "en": "The three main types are supervised, unsupervised and reinforcement learning. Classification and regression are supervised tasks, and the other pairs are workflow or retrieval activities."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في تعلم الآلة، ما الذي يفرق التعلم المُشرف عن غير المُشرف؟",
+        "en": "In machine learning, what separates supervised from unsupervised learning?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "وجود التسميات للمقارنة",
+          "en": "Presence of labels in practice"
+        },
+        {
+          "ar": "استخدام الحاسوب كإجابة",
+          "en": "Use of a computer in the model"
+        },
+        {
+          "ar": "حجم الذاكرة في النموذج",
+          "en": "Amount of memory for the class"
+        },
+        {
+          "ar": "ترتيب السجلات للمقارنة",
+          "en": "Order of records for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "label_presence",
+      "explanation": {
+        "ar": "يستخدم Supervised Learning أمثلة ذات أهداف معروفة، بينما يستخدم Unsupervised Learning بيانات غير موسومة. أما الحاسوب والذاكرة وترتيب السجلات فمشتركة بينهما.",
+        "en": "Supervised learning uses labeled targets while unsupervised learning uses unlabeled data. Computing, memory and record order are common to both."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في التعلم المُشرف، ماذا يتنبأ مرشح البريد العشوائي لرسالة جديدة؟",
+        "en": "In supervised learning, what does a spam filter predict for a new email?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "مسار تخزينها كإجابة",
+          "en": "Its storage path for the class"
+        },
+        {
+          "ar": "عمر كاتبها للمقارنة",
+          "en": "Its author age in this setting"
+        },
+        {
+          "ar": "ما إذا كانت عشوائية",
+          "en": "Whether it is spam in practice"
+        },
+        {
+          "ar": "صيغة ملفها للمقارنة",
+          "en": "Its file format for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "spam_prediction",
+      "explanation": {
+        "ar": "يستخدم المرشح رسائل مُصنفة سابقاً للتنبؤ بفئة الرسالة الجديدة. أما مسار التخزين وعمر الكاتب وصيغة الملف فليست الفئة الهدف.",
+        "en": "The filter uses previously classified emails to predict the class of a new message. Storage path, author age and file format are not the target class."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

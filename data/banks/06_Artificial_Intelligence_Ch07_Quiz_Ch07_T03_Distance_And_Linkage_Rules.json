@@ -1,0 +1,483 @@
+{
+  "topic": {
+    "ar": "قواعد المسافة والوصل",
+    "en": "Distance and linkage rules"
+  },
+  "quiz_id": "Quiz_Ch07_T03_Distance_And_Linkage_Rules",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في التجميع الهرمي، ما العمليات التي تتكون منها المسافة الإقليدية؟",
+        "en": "In hierarchical clustering, what operations make up Euclidean distance?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عد، ترتيب، تسمية، توقف للمقارنة كإجابة",
+          "en": "Count, sort, label, stop for prediction"
+        },
+        {
+          "ar": "طرح، تربيع، جمع، جذر في النموذج للتنبؤ",
+          "en": "Subtract, square, add, root in practice"
+        },
+        {
+          "ar": "دمج، فصل، إعادة تسمية، قطع لهذه الحالة",
+          "en": "Merge, split, rename, cut for the class"
+        },
+        {
+          "ar": "أخذ عينة، خلط، تصويت، حفظ لهذه الطريقة",
+          "en": "Sample, shuffle, vote, save in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "euclidean_steps",
+      "explanation": {
+        "ar": "تطرح الإحداثيات وتُربع الفروق وتُجمع المربعات ثم يُؤخذ الجذر. أما العد والدمج وأخذ العينة والتصويت فليست حساباً إقليدياً.",
+        "en": "Coordinates are subtracted, differences squared, squares added and the root taken. Counting, merging, sampling and voting are not the Euclidean computation."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في المسافة الإقليدية بين نقطتين، ماذا يُفعل بالإحداثيات أولاً؟",
+        "en": "In Euclidean distance between two points, what is done to the coordinates first?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تُرتب كقاعدة",
+          "en": "They are sorted for the learner"
+        },
+        {
+          "ar": "تُدمج كقاعدة",
+          "en": "They are merged for the learner"
+        },
+        {
+          "ar": "تُسمّى للفئة",
+          "en": "They are labelled for the class"
+        },
+        {
+          "ar": "تُطرح كقاعدة",
+          "en": "They are subtracted in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "euclidean_first_step",
+      "explanation": {
+        "ar": "الخطوة الأولى طرح الإحداثيات المتناظرة للحصول على الفروق. أما الترتيب والدمج والتسمية فلا تنتج فروقاً.",
+        "en": "The first step is subtracting matching coordinates to obtain differences. Sorting, merging and labelling do not produce those differences."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في المسافة الإقليدية، ما الذي يلي تربيع فروق الإحداثيات؟",
+        "en": "In Euclidean distance, what follows after squaring the coordinate differences?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تُجمع المربعات في النموذج",
+          "en": "The squares are added for the stated task"
+        },
+        {
+          "ar": "تُعاد تسمية النقاط كقاعدة",
+          "en": "The points are relabelled for the learner"
+        },
+        {
+          "ar": "تُقطع المصفوفة في النموذج",
+          "en": "The matrix is cut for the prediction task"
+        },
+        {
+          "ar": "تقسيم Cluster إلى جزأين",
+          "en": "The cluster is split for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "euclidean_after_squares",
+      "explanation": {
+        "ar": "بعد التربيع تُجمع المربعات ثم يُؤخذ الجذر. أما إعادة التسمية والقطع والفصل فليست خطوات حسابية في المسافة.",
+        "en": "After squaring, the squares are summed and then the square root is taken. Relabelling, cutting and splitting are not arithmetic steps in the distance."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "كيف تقيس Single Linkage المسافة بين مجموعتين من النقاط؟",
+        "en": "In agglomerative clustering, how does single linkage measure the distance between two clusters?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "بأبعد زوج من النقاط كقاعدة",
+          "en": "By the farthest pair of points in practice"
+        },
+        {
+          "ar": "بمتوسط كل الأزواج للمقارنة",
+          "en": "By all pair averages in the training stage"
+        },
+        {
+          "ar": "بأقرب زوج من النقاط كقاعدة",
+          "en": "By the closest pair of points for the task"
+        },
+        {
+          "ar": "بأسماء الـ Clusters فقط",
+          "en": "By the cluster names in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_linkage_rule",
+      "explanation": {
+        "ar": "نأخذ أصغر مسافة بين نقطتين، واحدة من كل Cluster. أمّا أكبر مسافة ومتوسط المسافات فيخصّان قاعدتين مختلفتين.",
+        "en": "Single linkage takes the minimum point-to-point distance between the clusters. Maximum and average distances belong to other linkage rules."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "كيف تقيس Complete Linkage المسافة بين مجموعتين من النقاط؟",
+        "en": "In agglomerative clustering, how does complete linkage measure cluster distance?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "بأقرب زوج من النقاط في النموذج",
+          "en": "By the closest pair of points for the class"
+        },
+        {
+          "ar": "بأبعد زوج من النقاط في النموذج",
+          "en": "By the farthest pair of points for the task"
+        },
+        {
+          "ar": "بمتوسط كل الأزواج لهذه الطريقة",
+          "en": "By the mean of all pairs in the given model"
+        },
+        {
+          "ar": "بالنقطة الأولى فقط لهذه الحالة",
+          "en": "By the first point only for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_linkage_rule",
+      "explanation": {
+        "ar": "نأخذ أكبر مسافة بين نقطتين، واحدة من كل Cluster. أمّا أقرب زوج فيخصّ Single Linkage.",
+        "en": "Complete linkage takes the maximum point-to-point distance. The closest pair, the mean and a single chosen point are different rules."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "كيف تحسب Average Linkage المسافة بين مجموعتين من النقاط؟",
+        "en": "In agglomerative clustering, what does average linkage use as the cluster distance?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "أصغر مسافة زوج متقاطع لهذه الحالة",
+          "en": "The smallest cross-pair distance in the given model"
+        },
+        {
+          "ar": "أكبر مسافة زوج متقاطع لهذه الحالة",
+          "en": "The largest cross-pair distance for the stated task"
+        },
+        {
+          "ar": "عدد أسماء الـ Clusters المختلفة",
+          "en": "The number of cluster names for the prediction task"
+        },
+        {
+          "ar": "متوسط كل مسافات الأزواج المتقاطعة",
+          "en": "The mean of all cross-pair distances for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "average_linkage_rule",
+      "explanation": {
+        "ar": "نحسب جميع المسافات بين نقطة من المجموعة الأولى ونقطة من الثانية ثم نقسم مجموعها على عدد الأزواج.",
+        "en": "Average linkage sums every distance between a point of one cluster and a point of the other, then divides by the number of such pairs. Extremes are used by other rules."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في Average Linkage، على أيّ عدد نقسم مجموع المسافات بين أزواج النقاط من مجموعتين مختلفتين؟",
+        "en": "In average linkage, what is the divisor when distances between two clusters are summed?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "حاصل ضرب عددَي نقاط المجموعتين",
+          "en": "The product of the two cluster sizes for the class"
+        },
+        {
+          "ar": "عدد نقاط المجموعة الأكبر حجمًا",
+          "en": "The size of the larger cluster for the stated task"
+        },
+        {
+          "ar": "عدد نقاط المجموعة الأصغر حجمًا",
+          "en": "The size of the smaller cluster in the given model"
+        },
+        {
+          "ar": "العدد الكلي للتسميات للمقارنة",
+          "en": "The total number of labels for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "average_linkage_denominator",
+      "explanation": {
+        "ar": "لكل نقطة من Cluster A زوج مع كل نقطة من Cluster B، لذلك يساوي عدد الأزواج حاصل ضرب عددَي النقاط في المجموعتين.",
+        "en": "Every cross pair is counted, so the divisor is the number of points in the first cluster times the number in the second. One cluster size or label count is not enough."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في التجميع التجميعي، أي مسافة تُحسب مباشرة بين نقطتي بيانات؟",
+        "en": "In agglomerative clustering, which distance is computed directly between two data points?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "مسافة الوصل المفرد للمقارنة كإجابة",
+          "en": "Single linkage distance for the class"
+        },
+        {
+          "ar": "مسافة الوصل الكامل للمقارنة كإجابة",
+          "en": "Complete linkage distance in practice"
+        },
+        {
+          "ar": "المسافة الإقليدية بين نقطتين للفئة",
+          "en": "Euclidean point distance for the task"
+        },
+        {
+          "ar": "مسافة الوصل المتوسط في هذا الإعداد",
+          "en": "Average linkage distance for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "point_to_point_distance",
+      "explanation": {
+        "ar": "تُحسب Euclidean Distance بين نقطتين، بينما تحدّد Linkage طريقة اشتقاق مسافة بين مجموعتين من مسافات النقاط.",
+        "en": "The point-to-point gap is the Euclidean distance. Linkage measures are defined later for distances between whole clusters."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في التجميع التجميعي، أي نوعين من المسافة يحتاج إليهما الأسلوب؟",
+        "en": "In agglomerative clustering, which two kinds of distance are needed?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "من تسمية إلى تسمية ومن لون إلى لون للمقارنة",
+          "en": "Label-to-label and colour-to-colour for the class"
+        },
+        {
+          "ar": "مسافة بين نقطتين ومسافة بين مجموعتين من النقاط",
+          "en": "Point-to-point and cluster-to-cluster in practice"
+        },
+        {
+          "ar": "من صف إلى صف ومن صفحة إلى صفحة لهذه الطريقة",
+          "en": "Row-to-row and page-to-page in the training stage"
+        },
+        {
+          "ar": "من قطع إلى قطع ومن شجرة إلى شجرة في النموذج",
+          "en": "Cut-to-cut and tree-to-tree in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "two_distance_types",
+      "explanation": {
+        "ar": "نحتاج إلى مقياس للمسافة بين النقاط وقاعدة Linkage للمسافة بين الـ Clusters.",
+        "en": "The method needs a distance between individual points and a rule for distance between clusters. Labels, colours, pages and cuts are not distance kinds."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في Single Linkage، بعد دمج A وB، ما المسافة التي نحتفظ بها من المجموعة الجديدة إلى C؟",
+        "en": "In bottom-up clustering, which old gap does the closest-pair rule pass to the new cluster?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "أكبر مسافة سابقة للفئة",
+          "en": "The largest old distance for the task"
+        },
+        {
+          "ar": "متوسط المسافات السابقة",
+          "en": "The mean old distance for the learner"
+        },
+        {
+          "ar": "أول مسافة سابقة كقاعدة",
+          "en": "The first old distance for prediction"
+        },
+        {
+          "ar": "أصغر مسافة سابقة للفئة",
+          "en": "The smallest old distance in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "update_single",
+      "explanation": {
+        "ar": "نأخذ الأصغر من المسافتين من A إلى C ومن B إلى C، ونكرّر ذلك لكل Cluster متبقٍ.",
+        "en": "For the new cluster, single linkage takes the minimum of the old distances to each remaining cluster. Maximum, mean and first values are not its update rule."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في التجميع التصاعدي، أي فجوة سابقة تبقى مع قاعدة أبعد زوج؟",
+        "en": "In bottom-up clustering, which earlier gap survives under the farthest-pair rule?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "أكبر مسافة سابقة للفئة",
+          "en": "The largest old distance for the task"
+        },
+        {
+          "ar": "أصغر مسافة سابقة للفئة",
+          "en": "The smallest old distance in practice"
+        },
+        {
+          "ar": "متوسط المسافات السابقة",
+          "en": "The mean old distance for the learner"
+        },
+        {
+          "ar": "آخر مسافة سابقة كقاعدة",
+          "en": "The last old distance for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "update_complete",
+      "explanation": {
+        "ar": "في Complete Linkage نستخدم أكبر المسافتين السابقتين لتحديث مسافة الـ Cluster الجديد إلى كل مجموعة أخرى.",
+        "en": "For the new cluster, complete linkage takes the maximum of the old distances. Minimum, mean and last values belong to other choices."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في التجميع التصاعدي، أي قيمة تخصصها قاعدة متوسط كل الأزواج بعد الضم؟",
+        "en": "In bottom-up clustering, what value does the all-pairs averaging rule assign after a join?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "أصغرها كقاعدة",
+          "en": "Their minimum for the learner"
+        },
+        {
+          "ar": "أكبرها كقاعدة",
+          "en": "Their maximum for the learner"
+        },
+        {
+          "ar": "متوسطها للفئة",
+          "en": "Their mean in the given model"
+        },
+        {
+          "ar": "قيمتها الأولى",
+          "en": "Their first value in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "update_average",
+      "explanation": {
+        "ar": "في Average Linkage نحسب متوسط مسافات كل الأزواج المتقاطعة. عند استخدام متوسطات سابقة نزنها بعدد النقاط في كل Cluster قبل الدمج.",
+        "en": "Average linkage updates the new cluster distance with the mean of the earlier pair distances. Minimum, maximum and first values are not used here."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "في التجميع التجميعي، أي زوج يُدمج بعد تحديث مصفوفة المسافات؟",
+        "en": "In agglomerative clustering, which pair is merged after the distance matrix is updated?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "أبعد مجموعتين وفق المسافات",
+          "en": "The farthest pair of current clusters in practice"
+        },
+        {
+          "ar": "أقرب مجموعتين وفق المسافات",
+          "en": "The closest pair of current clusters for the task"
+        },
+        {
+          "ar": "أول زوج في الجدول في النموذج",
+          "en": "The first pair in the table in the training stage"
+        },
+        {
+          "ar": "مجموعتين بالاختيار العشوائي",
+          "en": "A random pair of clusters for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "closest_after_update",
+      "explanation": {
+        "ar": "نختار أصغر مسافة بين أيّ مجموعتين مختلفتين في المصفوفة الحالية، ثم ندمجهما في Cluster واحد.",
+        "en": "Each step joins the two closest current clusters. Farthest pairs, table order and randomness do not select the merge."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "في التجميع التجميعي، أي جزء من الحساب يتحكم فيه قانون الوصل؟",
+        "en": "In agglomerative clustering, what part of the calculation does the linkage rule control?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كم نقطة تُولَّد عملياً لهذه الحالة للمقارنة",
+          "en": "How many points are generated for this particular task"
+        },
+        {
+          "ar": "كيف يُلوَّن الرسم الشجري عملياً لهذه الحالة",
+          "en": "How the dendrogram is coloured for the prediction task"
+        },
+        {
+          "ar": "كيف تُكتب التسميات في النموذج للتنبؤ عملياً",
+          "en": "How labels are spelled in this setting for the learner"
+        },
+        {
+          "ar": "كيفية حساب المسافات إلى الـ Cluster الجديد",
+          "en": "How distances to a new cluster are formed for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "linkage_changes_merge_height",
+      "explanation": {
+        "ar": "يحدد الوصل ما إذا كانت المسافة الجديدة هي الأصغر أو الأكبر أو المتوسط. لا يولّد نقاطاً ولا يلوّن الشجرة ولا يكتب تسميات.",
+        "en": "Linkage decides whether the new distance is the minimum, maximum or mean of the old ones. It does not create points, colour the tree or spell labels."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:50Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "مقارنة الخوارزمية الجينية ومستعمرة النمل ومستعمرة النحل",
+    "en": "Comparing genetic algorithms, ACO, and ABC"
+  },
+  "quiz_id": "Quiz_Ch07_T09_Algorithm_Comparison",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "كيف يختلف الحل المقترح بين الخوارزمية الجينية ومستعمرة النمل ومستعمرة النحل؟",
+        "en": "How does a candidate solution differ between GA, ACO, and ABC?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مصفوفة فيرومون في الثلاثة لهذه المهمة في النموذج للتنبؤ",
+          "en": "A pheromone matrix in all three as an answer for the class in this case for prediction"
+        },
+        {
+          "ar": "كروموسوم أو مساراً يُبنى مدينة بمدينة أو موقع مصدر غذاء",
+          "en": "A chromosome, a path built city by city, or the position of a food source in this case"
+        },
+        {
+          "ar": "متجهاً حقيقياً دائماً في الثلاثة لهذه المهمة في النموذج",
+          "en": "Always a real-valued vector in all three for the model output in this learning setting"
+        },
+        {
+          "ar": "سلسلة ثنائية دائماً في الثلاثة في النموذج للتنبؤ عملياً",
+          "en": "Always a binary string in all three in this setting for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_ga_vs_aco_vs_abc_solution",
+      "explanation": {
+        "ar": "تمثّل الخوارزمية الجينية الحل بكروموسوم، وتبني ACO مسارًا تدريجيًا، وتخزّن ABC موضع مصدر غذاء.",
+        "en": "GA uses a chromosome, ACO builds a path incrementally, and ABC stores the position of a food source."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "أين تُخزَّن ذاكرة المستعمرة في الخوارزمية الجينية ومستعمرة النمل ومستعمرة النحل على التوالي؟",
+        "en": "Where is colony memory stored in GA, ACO, and ABC respectively?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "مصفوفة الفيرومون في الثلاثة لهذه الحالة للمقارنة كإجابة في هذه الحالة",
+          "en": "The pheromone matrix in all three as an answer for the class in this case for prediction"
+        },
+        {
+          "ar": "عدّادات المحاولات في الثلاثة كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "The trial counters in all three for the class in this case for prediction for the method"
+        },
+        {
+          "ar": "معدل الطفرة في الثلاثة كإجابة في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "The mutation rate in all three in the given model for the stated task in this comparison"
+        },
+        {
+          "ar": "المجتمع ومصفوفة الفيرومون ومصادر الغذاء مع عدّادات المحاولات للمقارنة",
+          "en": "The population, the pheromone matrix, and food sources with trial counters for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_memory_three",
+      "explanation": {
+        "ar": "لكل طريقة بنية ذاكرة مختلفة: المجتمع أو الفيرومون أو مصادر الغذاء مع العدّادات.",
+        "en": "Each method keeps a different memory structure: population, pheromone, or food sources plus counters."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "كيف يفلت كل من الخوارزمية الجينية ومستعمرة النمل ومستعمرة النحل من الأمثل المحلي؟",
+        "en": "How does each of GA, ACO, and ABC escape a local optimum?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الطفرة والتبخر والعشوائية ونحل الكشف للمقارنة",
+          "en": "Mutation, evaporation and randomness, and scout bees in this case"
+        },
+        {
+          "ar": "النخبوية والاختيار الجشعي وذاكرة الأفضل للفئة",
+          "en": "Elitism, greedy choice, and best-so-far memory in this comparison"
+        },
+        {
+          "ar": "العبور والبحث المحلي وحدود الفيرومون للمقارنة",
+          "en": "Crossover, local search, and pheromone bounds for the stated task"
+        },
+        {
+          "ar": "الترتيب والبطولات وعجلات الروليت لهذه الطريقة",
+          "en": "Ranking, tournaments, and roulette wheels for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_escape_local",
+      "explanation": {
+        "ar": "تستخدم الخوارزمية الجينية الطفرة، وتجمع ACO بين تبخّر الفيرومون والاختيار العشوائي، وترسل ABC نحلات كشّافة لاستكشاف مناطق جديدة.",
+        "en": "GA mutates, ACO evaporates and randomises, and ABC sends out scouts to explore new regions."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "لأي نوع من المسائل يُعد تحسين مستعمرة النمل الأنسب بطبيعته؟",
+        "en": "For which kind of problem is ant-colony optimization the natural fit?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "المسائل ذات الأهداف القابلة للاشتقاق في النموذج",
+          "en": "Problems with differentiable objectives in this case"
+        },
+        {
+          "ar": "المسائل ذات المتغير الثنائي الواحد لهذه الطريقة",
+          "en": "Problems with a single binary variable for the class"
+        },
+        {
+          "ar": "مسائل الرسوم والتوجيه للتنبؤ عملياً لهذه الحالة",
+          "en": "Graph and routing problems in the model for the task"
+        },
+        {
+          "ar": "التحسين المستمر فقط لهذه الحالة للمقارنة كإجابة",
+          "en": "Continuous optimisation only for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_natural_fit",
+      "explanation": {
+        "ar": "تناسب ACO مسائل الرسوم البيانية، مثل البائع المتجوّل وتوجيه المركبات والشبكات.",
+        "en": "ACO fits graph problems such as travelling salesman, vehicle routing, and network routing."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "أي عائلة تحسين تناسب خوارزمية النحل أكثر من غيرها؟",
+        "en": "Which optimization family does the bee algorithm suit best?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مطابقة السلاسل فقط لهذه الحالة",
+          "en": "Only string matching for prediction"
+        },
+        {
+          "ar": "التحسين المستمر في هذا الإعداد",
+          "en": "Continuous optimisation in practice"
+        },
+        {
+          "ar": "تلوين الرسوم فقط في هذه الحالة",
+          "en": "Only graph colouring for prediction"
+        },
+        {
+          "ar": "الجدولة الصحيحة فقط في النموذج",
+          "en": "Only integer scheduling in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_abc_natural_fit",
+      "explanation": {
+        "ar": "تغيّر ABC بُعدًا واحدًا في جوار مصدر الغذاء لتوليد حل قريب، لذلك تناسب في صورتها الأصلية التحسين المستمر.",
+        "en": "ABC uses one-dimensional moves near a source and is naturally suited to continuous optimization."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "ماذا تعني طريقتا تحسين مستعمرة النمل ومستعمرة النحل الاصطناعية؟",
+        "en": "What do the abbreviations ACO and ABC stand for?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "معامل عبور تكيفي ومتوسط كلفة النحلة للمقارنة كإجابة",
+          "en": "Adaptive crossover operator and average bee cost in this case"
+        },
+        {
+          "ar": "مشغل مستعمرة النمل وعبور النحل الاصطناعي في النموذج",
+          "en": "Ant colony operator and artificial bee crossover in this case"
+        },
+        {
+          "ar": "التجميع الآلي والتصنيف الثنائي للفئة في هذا الإعداد",
+          "en": "Automated clustering and binary classification for prediction"
+        },
+        {
+          "ar": "تحسين مستعمرة النمل ومستعمرة النحل الاصطناعية للفئة",
+          "en": "Ant colony optimization and artificial bee colony in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_acronyms",
+      "explanation": {
+        "ar": "يشير ACO إلى تحسين مستعمرة النمل، بينما يشير ABC إلى مستعمرة النحل الاصطناعية.",
+        "en": "ACO is ant colony optimization and ABC is artificial bee colony."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "ماذا يمثل الجمع بين مستعمرة النحل والفيرومون؟",
+        "en": "What does PABC stand for in terms of its combination?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "مستعمرة نحل بالفيرومون تدمج بحث النحل بذاكرة النمل في النموذج",
+          "en": "ABC with pheromone, combining bee search with ant memory"
+        },
+        {
+          "ar": "خوارزمية جينية صرفة مع نحل عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "A pure genetic algorithm with bees in the training stage"
+        },
+        {
+          "ar": "مستعمرة نمل دون فيرومون في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "ACO without any pheromone for the method in this setting"
+        },
+        {
+          "ar": "مستعمرة نحل بترميز ثنائي في النموذج للتنبؤ عملياً لهذه الحالة",
+          "en": "ABC with binary encoding in this setting for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_pabc_combines",
+      "explanation": {
+        "ar": "يضيف الجمع بين النحل والفيرومون فيرومون مستعمرة النمل إلى خوارزمية النحل كي تُعلّم الجولات المهجورة البحث.",
+        "en": "PABC adds ant-colony pheromone to the bee algorithm so abandoned tours still inform the search."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي اقتران يطابق آلية مشاركة المعلومة اللازمة بخوارزميتها؟",
+        "en": "Which pairing correctly matches an information-sharing mechanism to its algorithm?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الفيرومون مع الخوارزمية الجينية والطفرة مع مستعمرة النحل عملياً لهذه الحالة",
+          "en": "Pheromone with genetic algorithms, and mutation with bee colony for the prediction task in practice"
+        },
+        {
+          "ar": "البطولة مع مستعمرة النمل والعبور مع مستعمرة النحل للتنبؤ عملياً لهذه الحالة",
+          "en": "Tournament with ant colony, and crossover with bee colony for the class in this case for prediction"
+        },
+        {
+          "ar": "التغيّر المُستحث بالبيئة مع مستعمرة النمل والرقص الاهتزازي مع مستعمرة النحل",
+          "en": "Stigmergy with ant colony optimization, and waggle dance with artificial bee colony in this setting"
+        },
+        {
+          "ar": "الرقص مع مستعمرة النمل والتغيّر مع مستعمرة النحل في هذه الحالة لهذه الطريقة",
+          "en": "Waggle dance with ant colony optimization, and stigmergy with bee colony for the class in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_stigmergy_vs_dance",
+      "explanation": {
+        "ar": "يتواصل النمل غير مباشرة عبر فيرومون البيئة، والنحل مباشرة عبر الرقص داخل الخلية.",
+        "en": "Ants communicate indirectly through environmental pheromone; bees communicate directly through dancing in the hive."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ما الذي يترتب على غياب القائد في السرب؟",
+        "en": "What follows from the absence of a leader in a swarm?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يجب إعطاء كل عامل تعليماً فريداً في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "Each agent must be given a unique instruction in the model for the task"
+        },
+        {
+          "ar": "يتبع كل عامل القواعد المحلية نفسها ويظهر النمط العام تلقائياً في النموذج",
+          "en": "Every agent follows the same local rules and the global pattern emerges"
+        },
+        {
+          "ar": "لا يستطيع أي عامل التواصل مع آخر في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "No agent can communicate with any other in this setting for the learner"
+        },
+        {
+          "ar": "لا تحل المستعمرة إلا مسألة واحدة ثابتة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "The colony can only solve one fixed problem in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_swarm_no_leader",
+      "explanation": {
+        "ar": "التنظيم الذاتي ينشأ من تطبيق عوامل كثيرة قواعد محلية بسيطة بلا تحكم مركزي.",
+        "en": "Self-organization arises from many agents applying simple local rules without central control."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "ما الذي تشترك فيه الخوارزمية الجينية ومستعمرة النمل ومستعمرة النحل كطرق بحث؟",
+        "en": "What do GA, ACO, and ABC have in common as search methods?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "جميعها تتطلب هدفاً قابلاً للاشتقاق عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "All require a differentiable objective for prediction for the method"
+        },
+        {
+          "ar": "جميعها تستخدم مصفوفة فيرومون كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "All use a pheromone matrix for the class in this case for prediction"
+        },
+        {
+          "ar": "جميعها تستخدم انتقاء البطولة كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "All use tournament selection as an answer for the class in this case"
+        },
+        {
+          "ar": "جميعها تُحسّن مجتمعاً من الحلول المقترحة عبر تكرارات كثيرة في النموذج",
+          "en": "All improve a population of candidate solutions over many iterations"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_three_method_goal",
+      "explanation": {
+        "ar": "هذه طرق تطورية وسربية تُحسّن تدريجياً مجموعة من الحلول المقترحة.",
+        "en": "These are evolutionary and swarm methods that iteratively improve a set of candidate solutions."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T21:32:48Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "أساسيات ذكاء السرب",
+    "en": "Swarm intelligence foundations"
+  },
+  "quiz_id": "Quiz_Ch04_T01_Swarm_Intelligence_Foundations",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ما ذكاء السرب؟",
+        "en": "What is swarm intelligence?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عامل خبير يعمل منفرداً",
+          "en": "One expert agent working alone , in flight"
+        },
+        {
+          "ar": "عوامل بسيطة تعمل معاً",
+          "en": "Many simple agents acting together"
+        },
+        {
+          "ar": "قائد واحد يصدر الخطة",
+          "en": "A single leader issuing every plan"
+        },
+        {
+          "ar": "حركات عشوائية بلا قاعدة",
+          "en": "Random moves without any shared rule"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_definition",
+      "explanation": {
+        "ar": "ذكاء السرب هو السلوك الجماعي لعديد من العوامل البسيطة التي تتفاعل محلياً فيما بينها ومع بيئتها. لا يرى عامل واحد المشكلة كاملة، ولا يوجد عامل يقود المجموعة.",
+        "en": "Swarm intelligence is the collective behaviour of many simple agents that interact locally with one another and with their environment. No single agent sees the whole problem, and no agent leads the group."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في ذكاء السرب، أي قول صحيح عن التحكم داخل السرب؟",
+        "en": "In swarm intelligence, what is true about control inside a swarm?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عامل واحد يوزّع المهام على الحافة",
+          "en": "One agent assigns every task"
+        },
+        {
+          "ar": "قائد يراجع القرارات أثناء الطيران",
+          "en": "A leader checks each decision"
+        },
+        {
+          "ar": "كل عامل يتبع خطة خاصة عند التحديث",
+          "en": "Each agent follows a private plan"
+        },
+        {
+          "ar": "لا عامل يوجّه بقية العوامل للجزيء",
+          "en": "No agent directs the other agents"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_no_leader",
+      "explanation": {
+        "ar": "لا يوجد قائد ولا خطة شاملة، فكل العوامل تتبع القواعد البسيطة نفسها. أما توزيع المهام أو مراجعة القرارات أو الخطط المنفصلة فهو نظام مركزي لا سرب.",
+        "en": "There is no leader and no global plan: all agents follow the same simple rules. A leader assigning tasks, reviewing decisions, or issuing separate plans would be a centralized system, not a swarm."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في ذكاء السرب، كم جزءاً من المشكلة يرى العامل الواحد؟",
+        "en": "In swarm intelligence, how much of the problem does one agent see?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الجيران والمنطقة القريبة",
+          "en": "Neighbours and the nearby area"
+        },
+        {
+          "ar": "كامل المساحة بتفصيل للجزيء",
+          "en": "The whole space in full detail"
+        },
+        {
+          "ar": "الإجابة النهائية فقط للجزيء",
+          "en": "Only the final answer of a run"
+        },
+        {
+          "ar": "خريطة كاملة من البداية",
+          "en": "A full map supplied at the start"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_local_view",
+      "explanation": {
+        "ar": "العامل يحسّ بجيرانه أو بالجزء الصغير من البيئة المحيطة به فقط. أما المعرفة الشاملة أو النتيجة النهائية أو الخريطة الكاملة المعطاة سلفاً فهي خارج مبدأ التفاعل المحلي.",
+        "en": "An agent senses only its neighbours or the small part of the environment around it. Global knowledge, the final result, or a full map given in advance are all outside the local-interaction principle."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في ذكاء السرب، ماذا يفعل التغذية الراجعة الإيجابية في السرب؟",
+        "en": "In swarm intelligence, what does positive feedback do in a swarm?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تُمحى الاكتشافات القديمة عند التحديث",
+          "en": "Old findings are erased at once"
+        },
+        {
+          "ar": "يحصل عامل على كل السلطة أثناء الحركة",
+          "en": "One agent gains all the power , in flight"
+        },
+        {
+          "ar": "الاكتشافات الجيدة تجتذب عوامل للجزيء",
+          "en": "Good findings recruit more agents"
+        },
+        {
+          "ar": "تُمنع الحركات العشوائية أثناء الحركة",
+          "en": "Random moves are fully forbidden"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_positive_feedback",
+      "explanation": {
+        "ar": "التغذية الراجعة الإيجابية تعني أن الحلول الجيدة تجتذب عوامل أكثر: فيرومون أكثر، أو رقصات أنشط، أو جزيئات تُشدّ نحوها. أما محو الآثار فتغذية سلبية، والمركزية ومنع العشوائية ليست تغذية راجعة.",
+        "en": "Positive feedback means that good solutions attract more agents: more pheromone, more lively dances, or more particles pulled toward them. Erasing traces is negative feedback, and neither centralization nor banning randomness is feedback."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في ذكاء السرب، ماذا تمنع التغذية الراجعة السلبية؟",
+        "en": "In swarm intelligence, what does negative feedback prevent?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يمنع تبادل المعلومات",
+          "en": "It blocks all shared information"
+        },
+        {
+          "ar": "يمنع تثبيت إجابة مبكرة",
+          "en": "It prevents an early fixed answer"
+        },
+        {
+          "ar": "يمنع الوصول إلى حل للجزيء",
+          "en": "It stops any solution being found"
+        },
+        {
+          "ar": "يزيل كل حركة عشوائية",
+          "en": "It removes every random move"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_negative_feedback",
+      "explanation": {
+        "ar": "النسيان والتبخر والنفاد والحركات العشوائية تغذية سلبية، تمنع المجموعة من الاستقرار على أول إجابة معقولة. هي لا تمنع التبادل ولا الحلول، بل إن العشوائية جزء منها.",
+        "en": "Forgetting, evaporation, exhaustion and random moves are negative feedback: they stop the group from settling on the first reasonable answer. They do not block communication or solutions, and randomness is part of them."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في ذكاء السرب، أي سلوك يحسّن الحلول الجيدة الموجودة؟",
+        "en": "In swarm intelligence, which behaviour refines the good solutions already found?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "استكشاف مناطق غير مجربة عند التحديث",
+          "en": "Search regions never tried , in flight"
+        },
+        {
+          "ar": "إزالة كل عامل ضعيف على الأثر بالنملة",
+          "en": "Remove every weak group member"
+        },
+        {
+          "ar": "التوقف عند أول حل على الأثر في الرسم",
+          "en": "Stop at the first solution , in flight"
+        },
+        {
+          "ar": "تحسين الحلول الجيدة الموجودة للجزيء",
+          "en": "Improve the good solutions found"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_exploitation",
+      "explanation": {
+        "ar": "الاستغلال تحسين ما هو جيد أصلاً، أما الاستكشاف فهو النظر في أماكن جديدة. وإزالة العوامل أو التوقف المبكر ليسا التوازن بين الاثنين.",
+        "en": "Exploitation improves what is already good, while exploration looks in new places. Removing agents and stopping early are not the balance between the two."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في ذكاء السرب، ماذا يعني الاستكشاف في السرب؟",
+        "en": "In swarm intelligence, what does exploration mean in a swarm?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "النظر في مناطق لم تُجرّب",
+          "en": "Look in regions not yet tried"
+        },
+        {
+          "ar": "تحسين حل معروف جيد للجزيء",
+          "en": "Refine one known good solution"
+        },
+        {
+          "ar": "حذف أضعف الحلول على الأثر",
+          "en": "Delete the weakest candidate"
+        },
+        {
+          "ar": "تكرار النقلة بلا تغيير",
+          "en": "Repeat the same move unchanged"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_exploration",
+      "explanation": {
+        "ar": "الاستكشاف يرسل العوامل للبحث في مناطق جديدة، فيبقي البحث من التقارب المبكر. أما تحسين حل معروف فهو الاستغلال، والحذف أو تكرار النقلة ليس استكشافاً.",
+        "en": "Exploration sends agents to look in new regions, keeping the search from converging too early. Refining a known solution is exploitation, and deleting or repeating moves are not exploration."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في ذكاء السرب، ماذا يعني اللامركزية؟",
+        "en": "In swarm intelligence, what does decentralization mean?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عامل يخطط كل نقلة على الأثر بالنملة",
+          "en": "One agent plans every move , in flight"
+        },
+        {
+          "ar": "مشرف يوافق على القرار أثناء الحركة",
+          "en": "A supervisor approves decisions , in flight"
+        },
+        {
+          "ar": "كل العوامل تتبع قواعد بسيطة للجزيء",
+          "en": "All agents follow simple rules , in flight"
+        },
+        {
+          "ar": "لكل عامل هدف خاص على الأثر في الرسم",
+          "en": "Each agent gets a private target"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_decentralization",
+      "explanation": {
+        "ar": "اللامركزية تعني ألا يتحكم عامل بالآخرين ولا توجد خطة شاملة، بل يتبع الجميع القواعد البسيطة نفسها. أما تخطيط النقلات أو اعتماد القرارات أو توزيع الأهداف فترتيبات مركزية.",
+        "en": "Decentralization means no agent controls the others and no global plan exists; everyone follows the same simple rules. Planning moves, approving decisions, or assigning private targets are centralized arrangements."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في ذكاء السرب، من أين يأتي النظام على مستوى المجموعة؟",
+        "en": "In swarm intelligence, where does group order come from?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "خطة كُتبت قبل التشغيل أثناء الطيران",
+          "en": "A plan written before the run"
+        },
+        {
+          "ar": "نظام المجموعة من أعمال محلية للجزيء",
+          "en": "Group order from many local acts"
+        },
+        {
+          "ar": "عامل يوجّه كل العوامل أثناء الطيران",
+          "en": "An agent directing all others"
+        },
+        {
+          "ar": "إجابة مخزّنة سلفاً على الأثر بالنملة",
+          "en": "An answer stored in advance , in flight"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_self_organization",
+      "explanation": {
+        "ar": "التنظيم الذاتي يعني أن النظام على مستوى المجموعة، كمسار قصير أو مصدر غذاء مزدحم، ينشأ من كثير من الأعمال المحلية. لا يفرضه تخطيط أو موجّه أو إجابة مخزّنة.",
+        "en": "Self-organization means that order at the group level, such as a short trail or a crowded food source, emerges from many local actions. It is not imposed by a plan, a director, or a stored answer."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في ذكاء السرب، كيف تواصل الاستتبابية المعلومات؟",
+        "en": "In swarm intelligence, how does stigmergy communicate information?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "برسالة تُرسل إلى قائد أثناء الطيران",
+          "en": "By a message sent to a leader"
+        },
+        {
+          "ar": "عبر خطة مكتوبة مشتركة أثناء الطيران",
+          "en": "Through a shared written plan"
+        },
+        {
+          "ar": "بتصويت في كل خطوة على الأثر في الرسم",
+          "en": "By a vote at every step , in flight"
+        },
+        {
+          "ar": "عبر تغييرات في البيئة المحيطة للجزيء",
+          "en": "Through changes in the environment"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_stigmergy",
+      "explanation": {
+        "ar": "الاستتبابية تواصل غير مباشر عبر البيئة، فالنمل يغيّر الأرض بالفيرومون ويستجيب نمل آخر لهذا التغيير. أما الرسائل والخطط والتصويت فتواصل مباشر أو مركزي.",
+        "en": "Stigmergy is indirect communication through the environment: ants change the ground with pheromone and other ants react to that change. Messages, plans and votes are direct or centralized communication."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في ذكاء السرب، كيف يُصاغ هدف البحث عندما تقيس دالة الكلفة مقدار الخسارة؟",
+        "en": "In swarm intelligence, what is the search objective when the cost function measures loss?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "نجد حلاً يخفض الكلفة",
+          "en": "Find a solution that lowers cost"
+        },
+        {
+          "ar": "نجد كلفة تخفض الحل للجزيء",
+          "en": "Find a cost that lowers solution"
+        },
+        {
+          "ar": "نجد عاملاً يخفض القائد",
+          "en": "Find an agent that lowers leader"
+        },
+        {
+          "ar": "نجد قاعدة تخفض السرب",
+          "en": "Find a rule that lowers swarm"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_problem_form",
+      "explanation": {
+        "ar": "تُكتب مسألة التحسين بإيجاد الحل الذي يجعل الكلفة صغيرة قدر الإمكان، أو الجودة كبيرة قدر الإمكان. أما الصيغ الأخرى فتقلب دور الحل والكلفة أو تخترع أشياء لا علاقة لها.",
+        "en": "An optimization problem is written as finding the solution that makes a cost as small as possible, or a quality as large as possible. The other wordings reverse the roles of solution and cost or invent unrelated objects."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في ذكاء السرب، لماذا يجد السرب كله حلولاً جيدة؟",
+        "en": "In swarm intelligence, why does the whole group find good solutions?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "كل عامل يحل المهمة كاملة",
+          "en": "Each agent solves the whole task"
+        },
+        {
+          "ar": "قائد يقارن كل المرشحين للجزيء",
+          "en": "A leader compares every candidate"
+        },
+        {
+          "ar": "العوامل تتشارك وتفضّل الجيد",
+          "en": "Agents share and favour good areas"
+        },
+        {
+          "ar": "كل عامل يخفي اكتشافه بالنملة",
+          "en": "Each agent hides its findings , in flight"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swarm_convergence",
+      "explanation": {
+        "ar": "العوامل تستكشف المساحة وتتشارك ما تجده وتتركّز تدريجياً حول أفضل المناطق. لا عامل يحل المشكلة كاملة، ولا قائد يقارن كل شيء، وإخفاء الاكتشافات يزيل الإشارة المشتركة.",
+        "en": "Agents explore the space, share what they find, and gradually concentrate around the best regions. No agent solves the full problem, no leader compares everything, and hiding findings would remove the shared signal."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

@@ -10,6 +10,7 @@
   var currentResults = [];
   var debounceTimer = null;
   var eventsWired = false;
+  var renderExplanation;
 
   function el(id) {
     return document.getElementById(id);
@@ -33,7 +34,31 @@
     return esc;
   }
 
-  function render(index, banks, startPracticeFn) {
+  // Mark text only, never the HTML of a formula or an isolation boundary.
+  function markExplanation(body, tokens) {
+    var parts = tokens.filter(t => t.length >= 2).map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!parts.length) return;
+    var pattern = new RegExp('(' + parts.join('|') + ')', 'gi');
+    var walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    var nodes = [];
+    while (walker.nextNode()) {
+      if (!walker.currentNode.parentElement.closest('.math-inline')) nodes.push(walker.currentNode);
+    }
+    nodes.forEach(function (node) {
+      var pieces = node.data.split(pattern);
+      if (pieces.length < 2) return;
+      node.replaceWith(...pieces.map(function (part, i) {
+        if (!(i % 2)) return part;
+        var mark = document.createElement('mark');
+        mark.className = 'search-mark';
+        mark.textContent = part;
+        return mark;
+      }));
+    });
+  }
+
+  function render(index, banks, startPracticeFn, explanationRenderer) {
+    renderExplanation = explanationRenderer;
     if (!global.PortalSearch) return;
     var PS = global.PortalSearch;
 
@@ -180,7 +205,7 @@
                      (typeof qItem.explanation === 'string' ? qItem.explanation : '');
       var explHtml = explText ? ('<div class="search-card-expl">' +
         '<div class="search-expl-head"><i data-lucide="lightbulb"></i> الشرح</div>' +
-        '<div class="search-expl-body">' + highlightMatches(explText, queryTokens) + '</div>' +
+        '<div class="search-expl-body">' + (renderExplanation ? '' : highlightMatches(explText, queryTokens)) + '</div>' +
         '</div>') : '';
 
       html += '<div class="search-result-card" data-card-idx="' + idx + '">' +
@@ -203,6 +228,12 @@
     });
 
     list.innerHTML = html;
+    if (renderExplanation) {
+      list.querySelectorAll('.search-expl-body').forEach(function (body) {
+        var i = Number(body.closest('.search-result-card').dataset.cardIdx);
+        renderExplanation(body, results[i].q, node => markExplanation(node, queryTokens));
+      });
+    }
 
     if (global.lucide && global.lucide.createIcons) {
       global.lucide.createIcons();

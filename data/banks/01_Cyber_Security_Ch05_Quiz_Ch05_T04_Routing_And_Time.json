@@ -37,7 +37,7 @@
       "bank_kind": "practice",
       "concept_id": "bgp_design_trust",
       "explanation": {
-        "ar": "BGP يتبادل السياسات بين الأنظمة المستقلة ويحمل ثقة ضمنية بخصائص المسار اللي يستلمها.",
+        "ar": "يتبادل BGP معلومات التوجيه بين الأنظمة المستقلة وفق سياساتها، ويعتمد في صورته الأساسية على الثقة بخصائص المسار الواردة.",
         "en": "BGP exchanges policy between autonomous systems and carries implicit trust in the path attributes it receives."
       }
     },
@@ -136,7 +136,7 @@
       "bank_kind": "practice",
       "concept_id": "rpki_binds",
       "explanation": {
-        "ar": "RPKI بنية تحتية هرمية للمفاتيح العامة تربط البادئات وأرقام AS بالشهادات، وهذا اللي يمكّن التحقّق من الأصل.",
+        "ar": "تربط RPKI بادئات IP وأرقام الأنظمة المستقلة AS بشهادات ضمن بنية هرمية للمفاتيح العامة، مما يتيح التحقق من صلاحية إعلان البادئة.",
         "en": "RPKI is a hierarchical public-key infrastructure that binds prefixes and AS numbers to certificates, which is what makes origin validation possible."
       }
     },
@@ -202,7 +202,7 @@
       "bank_kind": "practice",
       "concept_id": "origin_validation_states",
       "explanation": {
-        "ar": "RFC 6811 يعرّف الحالات الثلاث، وحالة المجهول موجودة لأن مو كل بادئة مغطّاة بـ ROA لحد الآن.",
+        "ar": "يعرّف RFC 6811 ثلاث حالات للتحقق. تظهر الحالة غير المعروفة عندما لا يوجد تفويض ROA يغطي البادئة المعنية.",
         "en": "RFC 6811 defines the three states, and the unknown case exists because not every prefix is covered by a ROA yet."
       }
     },
@@ -334,7 +334,7 @@
       "bank_kind": "practice",
       "concept_id": "rpki_vs_bgpsec",
       "explanation": {
-        "ar": "بـ RPKI فقط، المهاجم ما يقدر يسرق الأصل بس يظل يقدر يتلاعب بالمسار، و BGPsec هو اللي يسد هذي الثغرة.",
+        "ar": "يقتصر التحقق من الأصل باستخدام RPKI على صلاحية إعلان البادئة، ولا يثبت صحة المسار كاملًا. لهذا تؤدي BGPsec دورًا مكمّلًا.",
         "en": "With only RPKI an attacker cannot steal the origin, but can still manipulate the path, and BGPsec is what closes that gap."
       }
     },
@@ -367,7 +367,7 @@
       "bank_kind": "practice",
       "concept_id": "ntp_three_dependencies",
       "explanation": {
-        "ar": "NTP يشكّل الأساس لترتيب السجلات ودورة حياة تذاكر Kerberos والتحقّق من صلاحية شهادات TLS، فالوقت تبعية أمنية مو رفاهية.",
+        "ar": "تعتمد دقة ترتيب السجلات وصلاحية تذاكر Kerberos وشهادات TLS على ضبط الوقت. لذلك تؤدي مزامنة الوقت عبر NTP دورًا أمنيًا.",
         "en": "NTP underpins log ordering, Kerberos ticket lifecycles and TLS certificate validation, so time is a security dependency and not a convenience."
       }
     },
@@ -466,7 +466,7 @@
       "bank_kind": "practice",
       "concept_id": "ntp_rate_limit_effect",
       "explanation": {
-        "ar": "المُنعكس هو الطرف اللي يقرّر شكثر يشتغل، فتحديد معدّل خدمته يقلّل مساهمته بالهجوم مباشرة.",
+        "ar": "تحديد معدّل الخدمة لدى الطرف العاكس يحدّ من حجم الردود التي يصدرها، فيقلّل مساهمته في حركة المرور الضارة.",
         "en": "The reflector is the party that decides how much work it does, so capping its service rate directly shrinks its contribution to the attack."
       }
     },
@@ -509,7 +509,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

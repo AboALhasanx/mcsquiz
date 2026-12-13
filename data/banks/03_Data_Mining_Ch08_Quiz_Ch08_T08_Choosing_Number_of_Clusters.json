@@ -4,14 +4,14 @@
     "en": "Choosing the Number of Clusters"
   },
   "quiz_id": "Quiz_Ch08_T08_Choosing_Number_of_Clusters",
-  "has_math": false,
+  "has_math": true,
   "semester": 1,
   "bank_kind": "practice",
   "questions": [
     {
       "id": "q1",
       "stem": {
-        "ar": "طريقة المرفق تشغّل K-Means لغرض ماذا؟",
+        "ar": "كيف نطبّق Elbow Method لاختيار k في K-Means؟",
         "en": "The Elbow Method runs K-Means for what?"
       },
       "bloom": "Remember",
@@ -44,40 +44,40 @@
     {
       "id": "q2",
       "stem": {
-        "ar": "ما الذي يقيسه WCSS؟",
+        "ar": "في K-Means، أيّ كمية يقيسها WCSS بالنسبة إلى نقاط كل Cluster والـ Centroid الخاص به؟",
         "en": "WCSS measures what?"
       },
       "bloom": "Remember",
       "answer": 1,
       "options": [
         {
-          "ar": "تسمية فئة معروفة فقط",
-          "en": "a known class label here"
+          "ar": "تسميات الفئات المعروفة",
+          "en": "a known class label"
         },
         {
-          "ar": "مربع المسافة للمراكز",
+          "ar": "مجموع مربّعات المسافات",
           "en": "sum of squared distances"
         },
         {
-          "ar": "عدد نقاط الضجيج هنا",
+          "ar": "عدد النقاط الشاذة فقط",
           "en": "the count of noise points"
         },
         {
-          "ar": "عدد الميزات الكلية",
+          "ar": "عدد الخصائص المستخدمة",
           "en": "the number of features"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c8_k_wcss",
       "explanation": {
-        "ar": "يقيس مربع المسافة من كل نقطة إلى مركز عنقودها.",
-        "en": "It measures the squared distance from each point to its cluster centroid."
+        "ar": "يجمع WCSS مربّعات المسافات من كل نقطة إلى الـ Centroid الخاص بها، فيقيس التشتّت داخل الـ Clusters.",
+        "en": "WCSS sums the squared distances from each point to its assigned centroid."
       }
     },
     {
       "id": "q3",
       "stem": {
-        "ar": "نقطة المرفق هي حيث يتباطأ ماذا؟",
+        "ar": "في Elbow Method، ما الذي يتباطأ عند نقطة الانعطاف مع زيادة k؟",
         "en": "The elbow point is where what slows?"
       },
       "bloom": "Understand",
@@ -103,47 +103,47 @@
       "bank_kind": "practice",
       "concept_id": "c8_k_elbow_mean",
       "explanation": {
-        "ar": "هي النقطة حيث يتوقف إضافة العناقيد عن خفض WCSS بحدّة.",
+        "ar": "عند نقطة الانعطاف يصبح الانخفاض الإضافي في WCSS محدودًا عند زيادة عدد الـ Clusters.",
         "en": "It is the point where adding clusters stops sharply reducing WCSS."
       }
     },
     {
       "id": "q4",
       "stem": {
-        "ar": "ما الذي يقيسه مقياس الظلال؟",
+        "ar": "عند تقييم Clustering، ما الذي يقارنه Silhouette Score لكل نقطة؟",
         "en": "The Silhouette Score measures what?"
       },
       "bloom": "Remember",
       "answer": 3,
       "options": [
         {
-          "ar": "عدد نقاط الضجيج هنا",
-          "en": "the count of noise points"
+          "ar": "عدد نقاط الضجيج ونسبتها",
+          "en": "Noise counts and proportions"
         },
         {
-          "ar": "عدد الميزات الكلية",
-          "en": "the number of features"
+          "ar": "عدد الخصائص وعدد السجلات",
+          "en": "Feature and record counts"
         },
         {
-          "ar": "تسمية فئة معروفة فقط",
-          "en": "a known class label here"
+          "ar": "تسمية الفئة ورقم السجل",
+          "en": "Class labels and record IDs"
         },
         {
-          "ar": "ملاءمة مقابل أقرب آخر",
-          "en": "cluster fit versus nearest"
+          "ar": "ملاءمة الإسناد بأقرب بديل",
+          "en": "Cluster fit versus nearest"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c8_k_sil_def",
       "explanation": {
-        "ar": "يقيس مدى ملاءمة كل عنصر لعنقوده مقابل أقرب عنقود آخر.",
+        "ar": "يقارن Silhouette مدى قرب النقطة من أعضاء الـ Cluster الخاص بها بمدى قربها من أقرب Cluster آخر في المتوسط.",
         "en": "It measures how well each object fits its cluster versus the nearest other cluster."
       }
     },
     {
       "id": "q5",
       "stem": {
-        "ar": "ماذا تخبرك قيمة ظلال قريبة من +1؟",
+        "ar": "ماذا تعني قيمة Silhouette قريبة من ‎+1 لنقطة بيانات؟",
         "en": "What does a silhouette value close to +1 tell you?"
       },
       "bloom": "Understand",
@@ -155,7 +155,7 @@
         },
         {
           "ar": "العنصر ضجيج واضح تماماً",
-          "en": "object is clear noise here"
+          "en": "object is clear noise"
         },
         {
           "ar": "تسمية معروفة مسبقاً",
@@ -163,20 +163,20 @@
         },
         {
           "ar": "العنصر ميزاته قليلة",
-          "en": "object has few features now"
+          "en": "object has few features"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c8_k_sil_pos",
       "explanation": {
-        "ar": "قرب +1 يعني أن العنصر يلائم عنقوده أفضل بكثير من التالي.",
+        "ar": "تشير قيمة Silhouette القريبة من ‎+1 إلى أن النقطة أقرب بكثير إلى أعضاء الـ Cluster الخاص بها من نقاط أقرب بديل.",
         "en": "Near +1 means the object fits its own cluster much better than the next one."
       }
     },
     {
       "id": "q6",
       "stem": {
-        "ar": "ماذا تعني قيمة ظلال قريبة من 0؟",
+        "ar": "ماذا تعني قيمة Silhouette قريبة من الصفر لنقطة بيانات؟",
         "en": "What does a silhouette value close to 0 mean?"
       },
       "bloom": "Understand",
@@ -192,7 +192,7 @@
         },
         {
           "ar": "العنصر ضجيج واضح تماماً",
-          "en": "object is clear noise here"
+          "en": "object is clear noise"
         },
         {
           "ar": "تسمية معروفة مسبقاً",
@@ -202,14 +202,14 @@
       "bank_kind": "practice",
       "concept_id": "c8_k_sil_zero",
       "explanation": {
-        "ar": "حول 0 يعني أن العنصر يقع قرب حد بين عنقودين.",
+        "ar": "عندما يقترب Silhouette من الصفر، يتقارب متوسط بُعد النقطة عن مجموعتها ومتوسط بُعدها عن أقرب Cluster آخر.",
         "en": "Around 0 means the object sits near a boundary between two clusters."
       }
     },
     {
       "id": "q7",
       "stem": {
-        "ar": "ماذا تشير إليه قيمة ظلال سالبة؟",
+        "ar": "ما دلالة قيمة Silhouette السالبة لنقطة بيانات؟",
         "en": "What does a negative silhouette value suggest?"
       },
       "bloom": "Understand",
@@ -217,48 +217,48 @@
       "options": [
         {
           "ar": "تسمية معروفة مسبقاً",
-          "en": "a known class label only"
+          "en": "A preassigned class label"
         },
         {
           "ar": "العنصر ميزاته قليلة",
-          "en": "object has few features now"
+          "en": "Too few input features"
         },
         {
-          "ar": "العنصر في عنقود خاطئ",
-          "en": "object may be wrong cluster"
+          "ar": "احتمال خطأ الإسناد",
+          "en": "A possible misassignment"
         },
         {
           "ar": "العنصر ضجيج واضح تماماً",
-          "en": "object is clear noise here"
+          "en": "A definite noise point"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c8_k_sil_neg",
       "explanation": {
-        "ar": "دون 0 يشير إلى أن العنصر قد ينتمي لعنقود مختلف عن المسند.",
+        "ar": "تشير القيمة السالبة إلى أن النقطة أقرب في المتوسط إلى Cluster آخر من المجموعة التي أُسندت إليها.",
         "en": "Below 0 suggests the object may belong to a different cluster than assigned."
       }
     },
     {
       "id": "q8",
       "stem": {
-        "ar": "ما معادلة الظلال s(i)؟",
-        "en": "What is the Silhouette formula s(i)?"
+        "ar": "في Silhouette، تمثّل a متوسط المسافة إلى بقية نقاط المجموعة نفسها وb أقل متوسط مسافة إلى مجموعة أخرى. ما قانون s(i) إذا كانت a وb موجبتين؟",
+        "en": "For Silhouette, a is the mean distance to other members of the assigned cluster and b the lowest mean distance to another cluster. For positive a and b, what is s(i)?"
       },
       "bloom": "Remember",
       "answer": 3,
       "options": [
         {
+          "ar": "(a-b) / max(a,b)",
+          "en": "(a-b) / max(a,b)"
+        },
+        {
+          "ar": "(b-a) / (a+b)",
+          "en": "(b-a) / (a+b)"
+        },
+        {
           "ar": "(a-b) / min(a,b)",
           "en": "(a-b) / min(a,b)"
-        },
-        {
-          "ar": "a زائد b بالكامل",
-          "en": "a plus b all over"
-        },
-        {
-          "ar": "max(a,b) لوحده",
-          "en": "max(a,b) alone"
         },
         {
           "ar": "(b-a) / max(a,b)",
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "c8_k_sil_form",
       "explanation": {
-        "ar": "s(i) = (b-a) / max(a,b)، حيث a متوسط عنقوده وb متوسط أقرب عنقود.",
+        "ar": "نحسب Silhouette بالعلاقة $s(i)=(b-a)/\\max(a,b)$ عندما يكون المقام موجبًا. تمثّل a متوسط المسافة إلى بقية نقاط الـ Cluster نفسه، وb أصغر متوسط مسافة إلى نقاط أيّ Cluster آخر.",
         "en": "s(i) = (b-a) / max(a,b), where a is the own-cluster mean and b the nearest mean."
       }
     }
@@ -278,7 +278,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-11-04T11:33:19Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

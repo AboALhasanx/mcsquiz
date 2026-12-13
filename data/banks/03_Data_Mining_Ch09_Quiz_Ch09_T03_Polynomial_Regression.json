@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "الانحدار متعدد الحدود والعلاقات المنحنية",
+    "en": "Polynomial regression and curved relationships"
+  },
+  "quiz_id": "Quiz_Ch09_T03_Polynomial_Regression",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في الانحدار، لماذا يُستخدم الانحدار متعدد الحدود؟",
+        "en": "In regression, why is polynomial regression used?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لضمان تطابق تام مع بيانات جديدة للتنبؤ عملياً",
+          "en": "To guarantee a perfect fit on new data in practice in the model"
+        },
+        {
+          "ar": "لتمثيل علاقة منحنية بين المتنبئ والهدف كإجابة",
+          "en": "To represent a curved relationship between predictor and target"
+        },
+        {
+          "ar": "لتحويل الهدف العددي إلى فئة في النموذج للتنبؤ",
+          "en": "To convert a numerical target into a class for the model output"
+        },
+        {
+          "ar": "لإزالة كل المتنبئات من النموذج في هذا الإعداد",
+          "en": "To remove all predictors from the model for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_polynomial_purpose",
+      "explanation": {
+        "ar": "أسس المتنبئ تسمح للمنحنى المُعدّل بالانحناء.",
+        "en": "Powers of the predictor let the fitted curve bend."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في الانحدار متعدد الحدود، أي حدود تُضاف إلى النموذج؟",
+        "en": "In polynomial regression, which terms are added to the model?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تسميات فئات إضافية فقط للتنبؤ عملياً",
+          "en": "Only additional class labels for the stated task"
+        },
+        {
+          "ar": "قيم ضجيج عشوائية فقط للمقارنة كإجابة",
+          "en": "Only random noise values for the prediction task"
+        },
+        {
+          "ar": "متوسط الهدف مكرراً فقط للتنبؤ عملياً",
+          "en": "Only the target mean repeated in the given model"
+        },
+        {
+          "ar": "أسس للمتنبئ مثل مربعه أو مكعبه للفئة",
+          "en": "Powers of a predictor such as its square or cube"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_polynomial_terms",
+      "explanation": {
+        "ar": "الأسس الأعلى تُشكّل الانحناء بينما تبقى المعاملات خطية.",
+        "en": "Higher powers create the curved shape while coefficients stay linear."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في الانحدار متعدد الحدود، لماذا يمكن للانحدار الخطي ملاءمة النموذج؟",
+        "en": "In polynomial regression, why can linear regression still fit the model?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لأن النموذج غير خطي بالمدخلات لكنه خطي بالمعاملات للفئة",
+          "en": "Because the model is nonlinear in inputs but linear in coefficients as an answer"
+        },
+        {
+          "ar": "لأن الهدف يصبح فئوياً في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Because the target becomes categorical for the class in this case for prediction"
+        },
+        {
+          "ar": "لأن الأسس تُمحى قبل الملاءمة في هذا الإعداد لهذه المهمة",
+          "en": "Because the powers are erased before fitting for the prediction task in practice"
+        },
+        {
+          "ar": "لأنه لا حاجة للتقدير عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "Because no estimation is required for the method in this setting for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_linear_in_coefficients",
+      "explanation": {
+        "ar": "قيم المتنبئ المُحوَّلة تُعامل كأعمدة إدخال عادية.",
+        "en": "Transformed predictor values are treated as ordinary input columns."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في نموذج انحدار للراتب على سنوات الخبرة، ما أثر إضافة مربّع سنوات الخبرة بمعامل غير صفري؟",
+        "en": "In a regression of salary on years of experience, what does a nonzero quadratic experience term change?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يتحول النموذج إلى مصنّف في هذا الإعداد لهذه المهمة",
+          "en": "The model turns into a classifier for the learner in the given model"
+        },
+        {
+          "ar": "يصبح الحد الثابت غير ذي أثر لهذه المهمة في النموذج",
+          "en": "The intercept becomes irrelevant for the prediction task in practice"
+        },
+        {
+          "ar": "معدل زيادة الراتب يتغيّر مع نمو الخبرة لهذه المهمة",
+          "en": "The rate of salary increase changes as experience grows as an answer"
+        },
+        {
+          "ar": "يصبح الراتب ثابتاً لكل مستويات الخبرة كقاعدة للفئة",
+          "en": "The salary becomes constant for all experience levels for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_squared_term_effect",
+      "explanation": {
+        "ar": "الحد التربيعي يسمح بتغيّر ميل المنحنى المُعدّل.",
+        "en": "A quadratic term lets the slope of the fitted curve vary."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في الانحدار متعدد الحدود، ما خطر استخدام أسس عالية جداً؟",
+        "en": "In polynomial regression, what is the risk of using very high degrees?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تصبح المعاملات صفراً بالضبط للفئة في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "The coefficients become exactly zero in the given model for the stated task in this comparison"
+        },
+        {
+          "ar": "قد يُفرط النموذج في الملاءمة ويتصرّف بغير واقعية خارج البيانات الملاحظة",
+          "en": "The model can overfit and behave unrealistically outside observed data for the prediction task"
+        },
+        {
+          "ar": "يصبح النموذج بسيطاً جداً دائماً كقاعدة للفئة في هذا الإعداد لهذه المهمة",
+          "en": "The model always becomes too simple in this case for prediction for the method in this setting"
+        },
+        {
+          "ar": "يتوقف الهدف عن كونه عددياً في هذا الإعداد لهذه المهمة في النموذج للتنبؤ",
+          "en": "The target stops being numerical for the prediction task in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_polynomial_overfit",
+      "explanation": {
+        "ar": "يجب موازنة المرونة مع التعميم على حالات جديدة.",
+        "en": "Flexibility must be balanced against generalisation to new cases."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في الانحدار متعدد الحدود، لماذا قد تكون التنبؤات بعيدة عن المدى الملاحظ غير موثوقة؟",
+        "en": "In polynomial regression, why can predictions far beyond the observed range be unreliable?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "النموذج بلا معاملات للتنبؤ عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "The model has no coefficients as a plausible answer in the training stage"
+        },
+        {
+          "ar": "قيم الهدف هناك سالبة دائماً في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "The target values are always negative there for prediction for the method"
+        },
+        {
+          "ar": "تصبح بيانات التدريب أكبر لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "The training data become larger for the class in this case for prediction"
+        },
+        {
+          "ar": "المنحنى المُعدّل مدعوم فقط بمدى البيانات الملاحظة لهذه المهمة",
+          "en": "The fitted curve is only supported by the observed data range in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_polynomial_extrapolation",
+      "explanation": {
+        "ar": "المنحنيات عالية الأسس قد تنحرف بشدة حيث لا توجد أمثلة تدريب.",
+        "en": "High-degree curves can turn sharply where no training examples exist."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في الانحدار متعدد الحدود، ماذا يحدث للتفسير المباشر للمعاملات؟",
+        "en": "In polynomial regression, what happens to direct interpretation of coefficients?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يصبح أقل مباشرة من نموذج الخط المستقيم البسيط",
+          "en": "It becomes less direct than in a simple straight-line model as an answer"
+        },
+        {
+          "ar": "يصبح مباشراً تماماً لهذه الطريقة كقاعدة للفئة",
+          "en": "It becomes perfectly straightforward for the prediction task in practice"
+        },
+        {
+          "ar": "يُستبدل باحتمالات فئات لهذه المهمة في النموذج",
+          "en": "It is replaced by class probabilities for the learner in the given model"
+        },
+        {
+          "ar": "يحتاج إزالة المتنبئ لهذه الطريقة كقاعدة للفئة",
+          "en": "It requires removing the predictor in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_polynomial_interpretation",
+      "explanation": {
+        "ar": "المعامل يصف حداً، لا ميلاً ثابتاً على المدى كله.",
+        "en": "A coefficient now describes a term, not a constant slope over the whole range."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في الانحدار الخطي، كيف يمكن تمثيل نمط منحني؟",
+        "en": "In linear regression, how can a curved pattern still be modelled?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "بتحويل الهدف إلى تسمية في هذا الإعداد",
+          "en": "By converting the target into a label for the class in this case"
+        },
+        {
+          "ar": "بزيادة حجم العيّنة فقط في هذا الإعداد",
+          "en": "By increasing only the sample size for prediction for the method"
+        },
+        {
+          "ar": "بإضافة حدود مُحوَّلة مبنية من المتنبئ",
+          "en": "By adding transformed terms built from the predictor in practice"
+        },
+        {
+          "ar": "بحذف المتنبئ تماماً في النموذج للتنبؤ",
+          "en": "By deleting the predictor entirely for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_transformed_features",
+      "explanation": {
+        "ar": "الخطية مطلوبة في المعاملات، لا في كل متنبئ خام.",
+        "en": "Linearity is required in coefficients, not in every raw predictor."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في اختيار نموذج الانحدار، أي دليل يُقترح إضافات متعددة الحدود؟",
+        "en": "In regression model selection, what evidence suggests polynomial features?"
+      },
+      "bloom": "Evaluate",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "ملاحظة واحدة فقط لهذه الطريقة كقاعدة",
+          "en": "A single observation only for the learner in the given model"
+        },
+        {
+          "ar": "علاقة منحنية ناعمة ظاهرة في البيانات",
+          "en": "A smooth curved relationship visible in the data in practice"
+        },
+        {
+          "ar": "هدف تام الثبات بلا تباين لهذه المهمة",
+          "en": "A perfectly flat target with no variation in the given model"
+        },
+        {
+          "ar": "هدف عبارة عن تسمية فئة للتنبؤ عملياً",
+          "en": "A target that is a class label for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_curved_evidence",
+      "explanation": {
+        "ar": "تُؤخذ الحدود المتعددة في الاعتبار حين ينحني النمط بسلاسة.",
+        "en": "Polynomial terms are considered when the pattern bends smoothly."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في بناء نموذج انحدار متعدد الحدود، ماذا يُقارن قبل اختيار الأسس؟",
+        "en": "In building a polynomial regression model, what should be compared before choosing the degree?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "خطأ التدريب للنموذج الأعقد فقط لهذه الطريقة كقاعدة للفئة",
+          "en": "Only the training error of the most complex model for the stated task"
+        },
+        {
+          "ar": "عدد الخصائص في البيانات الخام في هذا الإعداد لهذه المهمة",
+          "en": "The number of features in the raw data for the method in this setting"
+        },
+        {
+          "ar": "لون المنحنى المرسوم لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "The colour of the plotted curve in practice in the model for the task"
+        },
+        {
+          "ar": "النماذج المرشحة على التقسيم نفسه بمقاييس مناسبة للمقارنة",
+          "en": "Candidate models on the same split with suitable metrics as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_polynomial_workflow",
+      "explanation": {
+        "ar": "التقسيم المشترك يجعل المقارنة عادلة بين الأسس.",
+        "en": "A common split makes the comparison fair across degrees."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. أحمد شاكر عبد الرضا",
+    "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
+  },
+  "subject_id": "03_Data_Mining",
+  "updated_at": "2026-12-13T21:32:47Z",
+  "subject_title": "تنقيب البيانات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

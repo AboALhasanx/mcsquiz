@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "الانتقاء الثاني: الرتبة والبطولة والنخبوية",
+    "en": "Selection II: rank, tournament, and elitism"
+  },
+  "quiz_id": "Quiz_Ch06_T06_Selection_II_Schemes",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في انتقاء الرتبة، أي فرد يحصل على الرتبة الأولى؟",
+        "en": "In rank-based selection, which individual receives rank one?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الأول في القائمة الأصلية",
+          "en": "The first individual in the original list for the model output"
+        },
+        {
+          "ar": "الأسوأ في النموذج للتنبؤ",
+          "en": "The worst individual for the class in this case for prediction"
+        },
+        {
+          "ar": "الأفضل في النموذج للتنبؤ",
+          "en": "The best individual in this case for prediction for the method"
+        },
+        {
+          "ar": "الأقرب إلى المتوسط للفئة",
+          "en": "The individual closest to the average for this particular task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_rank_rule",
+      "explanation": {
+        "ar": "نرتّب الأفراد تصاعديًا بحسب Fitness، فيأخذ الأسوأ الرتبة الأولى والأفضل الرتبة N. ثم نطبّق عجلة الاختيار على الرتب.",
+        "en": "Individuals are sorted by ascending fitness, the worst gets rank one and the best gets rank N, then a wheel is spun on ranks."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "كيف تُعامل قيم اللياقة المتساوية في انتقاء الرتبة؟",
+        "en": "How are equal fitness values treated in rank-based selection?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تُعطى كلها الرتبة الأولى في النموذج",
+          "en": "They are all given rank one in the training stage"
+        },
+        {
+          "ar": "الأخير منها يُرتب دائماً أعلى للفئة",
+          "en": "The later one is always ranked higher in practice"
+        },
+        {
+          "ar": "تُزال من حوض التزاوج في هذا الإعداد",
+          "en": "They are removed from the mating pool in practice"
+        },
+        {
+          "ar": "يتقاسمون الرتبة نفسها للتنبؤ عملياً",
+          "en": "They share the same rank for this particular task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_rank_ties",
+      "explanation": {
+        "ar": "تحصل الأفراد المتساوية في قيمة Fitness على الرتبة نفسها، لضمان معاملة المتعادلين بالطريقة ذاتها.",
+        "en": "Equal fitness values share a rank, which keeps the treatment of tied individuals symmetric."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "كيف يختار انتقاء البطولة والداً واحداً؟",
+        "en": "How does tournament selection choose one parent?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يختارعدداً صغيراً عشوائياً وينسخ الأليق بينهم للمقارنة",
+          "en": "Pick a few individuals at random and copy the fittest of them in this case"
+        },
+        {
+          "ar": "يرتب المجتمع كله وينسخ الأعلى في النموذج للتنبؤ عملياً",
+          "en": "Sort the whole population and copy the top one in this case for prediction"
+        },
+        {
+          "ar": "يدير عجلة على كل قيم اللياقة للتنبؤ عملياً لهذه الحالة",
+          "en": "Spin a wheel over all fitness values in practice in the model for the task"
+        },
+        {
+          "ar": "يستبدل الأسوأ بواحد عشوائي عملياً لهذه الحالة للمقارنة",
+          "en": "Replace the worst individual by a random one for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_tournament_steps",
+      "explanation": {
+        "ar": "نختار مجموعة صغيرة ويفوز الفرد ذو أعلى قيمة Fitness فيها، وتُحسم التعادلات بالقرعة.",
+        "en": "A small group of N sub u individuals is drawn and the highest-fitness member wins; ties are broken by a coin toss."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "لماذا انتقاء البطولة أسرع من الروليت وانتقاء الرتبة؟",
+        "en": "Why is tournament selection faster than roulette and rank selection?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يتجاهل لياقة كل متنافس في هذا الإعداد",
+          "en": "It ignores the fitness of every competitor for prediction"
+        },
+        {
+          "ar": "يستخدم جدولاً تراكمياً مُعدّاً مسبقاً",
+          "en": "It uses a precomputed cumulative table in the given model"
+        },
+        {
+          "ar": "لا يحتاج مجموع لياقة ولا فرزاً كاملاً",
+          "en": "It needs no fitness sums and no full sorting in this case"
+        },
+        {
+          "ar": "يعمل مرة واحدة فقط في كل جيل للمقارنة",
+          "en": "It runs only once per generation for this particular task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_tournament_speed",
+      "explanation": {
+        "ar": "كل بطولة تقارن عدداً صغيراً فقط، فلا حاجة إلى مجاميع أو فرز شامل.",
+        "en": "Each tournament compares only a few competitors, so no global sums or sorts are required."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "ماذا يفعل الانتقاء المستقر الحالة بحوض التزاوج؟",
+        "en": "What does steady-state selection do to the mating pool?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يدير عجلة روليت على الرتب في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Spins a roulette wheel on the ranks in practice in the model for the task"
+        },
+        {
+          "ar": "ينسخ الأليق القلائل ويزيل الأسوأ القلائل بشكل متكرر لهذه الحالة",
+          "en": "Copies the fittest few and removes the worst few repeatedly for the class"
+        },
+        {
+          "ar": "ينسخ المجتمع كاملاً إلى الحوض في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Copies the entire population into the pool for the method in this setting"
+        },
+        {
+          "ar": "يحتفظ بالفرد الأفضل فقط في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "Keeps only the single best individual for the prediction task in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_steady_state_selection",
+      "explanation": {
+        "ar": "يختار عدداً صغيراً من الأفضل ويزيل عدداً مماثلاً من الأسوأ، ويكرر حتى يمتلئ الحوض.",
+        "en": "It chooses a small number of best individuals, removes the same number of worst ones, and repeats until the pool is full."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "كيف تؤثر درجة الحرارة T على انتقاء بولتزمان؟",
+        "en": "How does temperature T affect Boltzmann selection?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الحرارة العالية تختار الأفضل فقط للفئة في هذا الإعداد لهذه المهمة",
+          "en": "A high T selects only the best individual in the given model for the stated task in this comparison"
+        },
+        {
+          "ar": "T لا تؤثر على الاحتمالات كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "T has no effect on the selection probabilities in the model for the task as an answer for the class"
+        },
+        {
+          "ar": "T تُساوي دائماً حجم المجتمع في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "T is always set equal to the population size as an answer for the class in this case for prediction"
+        },
+        {
+          "ar": "الحرارة العالية تُسطّح الاحتمالات وخفضها يزيد تفضيل الأفضل كقاعدة",
+          "en": "A high T flattens the probabilities; lowering T sharpens preference for the best in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_boltzmann",
+      "explanation": {
+        "ar": "يخفض انتقاء بولتزمان درجة الحرارة T تدريجيًا كما في Simulated Annealing، فيشجّع الاستكشاف أولًا ثم يركّز على استغلال الحلول الجيدة.",
+        "en": "Boltzmann selection lowers T over the run, so it explores early and exploits late, like simulated annealing."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "أي ضمان يضيفه النخبوية إلى الخوارزمية الجينية؟",
+        "en": "What guarantee does elitism add to a genetic algorithm?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "أفضل لياقة وُجدت حتى الآن لا يمكن أن تتدهور",
+          "en": "The best fitness found so far can never get worse in practice"
+        },
+        {
+          "ar": "تنوع المجتمع يزداد دائماً في النموذج للتنبؤ",
+          "en": "The population diversity always increases for the stated task"
+        },
+        {
+          "ar": "يُوجد الأمثل العالمي دائماً للمقارنة كإجابة",
+          "en": "The global optimum is always found for the class in this case"
+        },
+        {
+          "ar": "لم تعد الطفرة ضرورية لهذه المهمة في النموذج",
+          "en": "Mutation is no longer necessary for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_elitism",
+      "explanation": {
+        "ar": "تُنسخ الأفراد النخبة مباشرة إلى الجيل التالي، فتظل أفضل قيمة حتى الآن غير متناقصة.",
+        "en": "Elite individuals are copied directly into the next generation, so the best-so-far value is monotone non-decreasing."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "ماذا يقيس فجوة الجيل؟",
+        "en": "What does the generation gap measure?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الفرق بين قيمتي لياقة كقاعدة للفئة",
+          "en": "The difference between two fitness values for the learner"
+        },
+        {
+          "ar": "عدد الأجيال حتى التقارب في النموذج",
+          "en": "The number of generations until convergence for the class"
+        },
+        {
+          "ar": "نسبة المجتمع المُستبدل في جيل واحد",
+          "en": "The fraction of the population replaced in one generation"
+        },
+        {
+          "ar": "عدد البتات التي تتحول كقاعدة للفئة",
+          "en": "The number of bits that mutate for the class in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_generation_gap",
+      "explanation": {
+        "ar": "في الخوارزمية المستقرة يُستبدل فردان فقط فالفجوة تقترب من الصفر، ومعظم الخطط الأخرى تستبدل المجتمع كله تقريباً.",
+        "en": "For a steady-state GA only two individuals are replaced, so the gap is near zero; most other schemes replace nearly everyone."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ماذا يحدث للتنوع والتقارب حين يكون ضغط الانتقاء عالياً؟",
+        "en": "What happens to diversity and convergence when selection pressure is high?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يتضاعف حجم المجتمع للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "The population doubles in size for the class in this case for prediction"
+        },
+        {
+          "ar": "ينخفض التنوع ويكون التقارب سريعاً لكنه غالباً مبكر في النموذج",
+          "en": "Diversity falls and convergence is fast but often premature in this case"
+        },
+        {
+          "ar": "يرتفع التنوع ويتبطأ التقارب في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Diversity rises and convergence slows for the learner in the given model"
+        },
+        {
+          "ar": "يبقى التنوع ثابتاً ويتوقف التقارب عملياً لهذه الحالة للمقارنة",
+          "en": "Diversity stays unchanged and convergence stops for this particular task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_high_pressure",
+      "explanation": {
+        "ar": "الضغط العالي يستغل الحلول الجيدة الحالية فيفقد التنوع ويخاطر بتوقف مبكر دون الأمثل.",
+        "en": "High pressure exploits current good solutions, losing diversity and risking an early sub-optimal stop."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "ماذا يحدث حين يكون ضغط الانتقاء منخفضاً جداً؟",
+        "en": "What happens when selection pressure is too low?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "ينهار التنوع فوراً للمقارنة كإجابة",
+          "en": "Diversity collapses immediately for the learner in the given model"
+        },
+        {
+          "ar": "يفقد أفضل فرد دائماً للتنبؤ عملياً",
+          "en": "The best individual is always lost in this setting for the learner"
+        },
+        {
+          "ar": "تُعطَّل الطفرة لهذه الطريقة كقاعدة",
+          "en": "Mutation is disabled for the model output in this learning setting"
+        },
+        {
+          "ar": "قد يركد البحث ويصبح التقارب بطيئاً",
+          "en": "The search can stagnate and convergence becomes slow for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_low_pressure",
+      "explanation": {
+        "ar": "الضغط المنخفض يستكشف فضاءً أوسع لكنه يوجه البحث بشكل ضعيف، فيمكن أن يركد.",
+        "en": "Low pressure explores more of the space but gives the search too little direction, so it can stagnate."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T21:32:48Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

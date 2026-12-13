@@ -37,7 +37,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_rule_form",
       "explanation": {
-        "ar": "إذا تحقق الشرط فالفئة",
+        "ar": "يستخدم المصنّف قواعد IF-THEN تربط شروطًا بفئة متوقعة. يحدّد الجزء الأول متى تنطبق القاعدة، ويحدّد الثاني الفئة التي تتنبأ بها.",
         "en": "A rule-based classifier represents classification knowledge in the form: IF condition THEN class."
       }
     },
@@ -70,7 +70,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_antecedent",
       "explanation": {
-        "ar": "المقدّمة",
+        "ar": "تُسمّى مجموعة الشروط التي تأتي بعد IF باسم Antecedent. نختبر هذه الشروط أولًا، أما الفئة المتوقعة فتأتي بعد THEN.",
         "en": "Here, Age < 30 AND Income = High is the antecedent, and LoanStatus = Approved is the consequent."
       }
     },
@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_consequent",
       "explanation": {
-        "ar": "النتيجة",
+        "ar": "تظهر الفئة المتوقعة بعد THEN في الجزء المسمّى Consequent. أما Antecedent فيحدّد شروط انطباق القاعدة ولا يحدّد النتيجة وحده.",
         "en": "Here, Age < 30 AND Income = High is the antecedent, and LoanStatus = Approved is the consequent."
       }
     },
@@ -136,7 +136,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_and_logic",
       "explanation": {
-        "ar": "يجب أن يكون الشرطان صحيحين",
+        "ar": "عند الربط بـ AND يجب أن يتحقق الشرطان معًا. إذا تحقّق أحدهما فقط فلا تنطبق القاعدة، بخلاف الربط بـ OR.",
         "en": "The AND operator means both conditions must be true for the rule to apply. An OR operator means at least one of its connected conditions must be true."
       }
     },
@@ -169,7 +169,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_or_logic",
       "explanation": {
-        "ar": "شرط واحد على الأقل",
+        "ar": "يكفي أن يتحقق شرط واحد على الأقل عند الربط بـ OR. وتظل القاعدة منطبقة إذا تحققت جميع الشروط.",
         "en": "The AND operator means both conditions must be true for the rule to apply. An OR operator means at least one of its connected conditions must be true."
       }
     },
@@ -235,7 +235,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_rule_generation",
       "explanation": {
-        "ar": "قواعد IF-THEN",
+        "ar": "يتعلّم المصنّف من أمثلة التدريب قواعد IF-THEN تربط خصائص السجل بفئته، ثم يطبّقها على السجلات الجديدة.",
         "en": "|Representation|IF-THEN rules|Tree structure|"
       }
     },
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_ordered_rules",
       "explanation": {
-        "ar": "أول قاعدة منطبقة",
+        "ar": "يفحص المصنّف القواعد بالترتيب ويتوقف عند أول قاعدة تنطبق على السجل. لذلك قد يتغيّر التنبؤ بتغيير ترتيب القواعد المتعارضة.",
         "en": "Rules are evaluated in a specific sequence. The first matching rule determines the predicted class. Therefore, rule order can affect the result when multiple rules match."
       }
     },
@@ -334,7 +334,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_default_rule",
       "explanation": {
-        "ar": "عندما لا تنطبق أي قاعدة صريحة",
+        "ar": "تُستخدم القاعدة الافتراضية إذا انتهى فحص القواعد الصريحة دون أن تنطبق أيّ منها على السجل. وهي تختلف عن آلية حل التعارض بين قواعد منطبقة.",
         "en": "A default rule handles a record when no explicit rule matches."
       }
     },
@@ -367,7 +367,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_default_example",
       "explanation": {
-        "ar": "القاعدة الافتراضية",
+        "ar": "الدرجة 45 أقل من 50 لكنها ليست أقل من 40، فلا يتحقّق أيّ من الشرطين المذكورين في السؤال. لذلك تحدّد القاعدة الافتراضية الفئة.",
         "en": "A mark of 45 matches neither explicit rule, so the default rule assigns Fail."
       }
     },
@@ -410,7 +410,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-11-04T16:24:54Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

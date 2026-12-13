@@ -1,0 +1,483 @@
+{
+  "topic": {
+    "ar": "المزايا والقيود والخلاصة",
+    "en": "Advantages, limits and synthesis"
+  },
+  "quiz_id": "Quiz_Ch07_T10_Advantages_Limits_And_Synthesis",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ما الميزة العملية لبناء Hierarchical Clustering دون تحديد عدد الـ Clusters مسبقًا؟",
+        "en": "In hierarchical clustering, which practical advantage comes from not needing k in advance?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لا تُحسب أي مسافة لهذه المهمة في النموذج",
+          "en": "No distance is ever computed for prediction"
+        },
+        {
+          "ar": "يمكن للمستخدم اختيار القطع لاحقاً كقاعدة",
+          "en": "The user can choose a cut later in practice"
+        },
+        {
+          "ar": "تحصل كل نقطة على تسمية أولاً لهذه الحالة",
+          "en": "Every point gets a label first for the task"
+        },
+        {
+          "ar": "إمكان استخراج مجموعتين فقط دون سواهما",
+          "en": "Only two clusters can exist for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "advantage_no_k",
+      "explanation": {
+        "ar": "يمكن اختيار عدد الـ Clusters لاحقًا بتغيير ارتفاع القطع في الشجرة نفسها، دون قصر النتيجة على مجموعتين.",
+        "en": "Because the full hierarchy is built, the final grouping can be selected afterwards. Skipping distance, prelabelling and a two-cluster limit are not advantages described here."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في التجميع الهرمي، لماذا تُعد الشجرة التجميعية سهلة القراءة؟",
+        "en": "In hierarchical clustering, why is the dendrogram considered easy to read?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لأنها تخفي كل مسافات الدمج لهذه الحالة",
+          "en": "It hides all merge distances for the model output"
+        },
+        {
+          "ar": "لأنها تستخدم التسميات فقط لهذه الطريقة",
+          "en": "It uses only labels for prediction for the method"
+        },
+        {
+          "ar": "لأنها تحتوي صفاً لكل تسمية لهذه الحالة",
+          "en": "It contains one row per label for the stated task"
+        },
+        {
+          "ar": "لأنها تعرض البنية في كل مستوى للمقارنة",
+          "en": "It shows the structure at every level in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "advantage_readable_tree",
+      "explanation": {
+        "ar": "تعرض الشجرة بنية التجميع عبر المستويات بشكل مرئي. أما إخفاء المسافات أو استخدام التسميات وحدها أو صف لكل تسمية فلا يفسر سهولة القراءة.",
+        "en": "The tree displays the grouping structure across levels in a visual form. Hiding distances, using only labels and one row per label do not explain the readability claim."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في التجميع الهرمي، أي معلومة إضافية يعطي التسلسل الكامل مقارنة بتقسيم مسطّح واحد؟",
+        "en": "In hierarchical clustering, what extra information does a full hierarchy give compared with one flat partition?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تجميعات عند ارتفاعات متعددة",
+          "en": "Groupings at several heights for the learner"
+        },
+        {
+          "ar": "قائمة التسميات النهائية فقط",
+          "en": "Only the final label list in the given model"
+        },
+        {
+          "ar": "قيمة مسافة واحدة فقط كقاعدة",
+          "en": "Only one distance value for the model output"
+        },
+        {
+          "ar": "عدد النقاط فقط لهذه الطريقة",
+          "en": "Only the number of points in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "advantage_all_levels",
+      "explanation": {
+        "ar": "يحتوي التسلسل على تقسيمات عند ارتفاعات كثيرة، بينما يعطي التقسيم المسطّح تجميعاً واحداً. أما قائمة التسميات أو مسافة واحدة أو عدد النقاط فلا تعرض كل المستويات.",
+        "en": "A hierarchy contains partitions at many heights, while a flat partition supplies only one grouping. A final label list, one distance or a point count cannot show all levels."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في التجميع الهرمي، أي بنية بيانات مطلوبة وتصبح مكلفة في البيانات الكبيرة؟",
+        "en": "In hierarchical clustering, which data structure is required and becomes costly on large sets?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "قاموس التسميات للمقارنة كإجابة",
+          "en": "The label dictionary in the given model"
+        },
+        {
+          "ar": "قائمة ارتفاع القطع لهذه الحالة",
+          "en": "The cut-height list for the stated task"
+        },
+        {
+          "ar": "مصفوفة المسافات الكاملة كقاعدة",
+          "en": "The full distance matrix for prediction"
+        },
+        {
+          "ar": "لوحة الألوان في النموذج للتنبؤ",
+          "en": "The colour palette for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "limit_full_matrix",
+      "explanation": {
+        "ar": "تحتاج الطريقة إلى مسافات لكل زوج، لذا تكبر المصفوفة الكاملة بسرعة. أما القواميس وقوائم القطع والألوان فليست البنية المكلفة المذكورة.",
+        "en": "The method needs distances for every pair, so the full matrix grows quickly. Dictionaries, cut lists and colours are not the costly structure named here."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في التجميع الهرمي، لماذا تمثل مصفوفة المسافات الكاملة مشكلة سرعة مع البيانات الكبيرة؟",
+        "en": "In hierarchical clustering, why is the full distance matrix a speed problem for large data?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لأن زوجاً واحداً يُعالَج لهذه الحالة",
+          "en": "Only one pair is handled for prediction"
+        },
+        {
+          "ar": "لأن كل زوج يجب أن يُعالَج في النموذج",
+          "en": "Every pair must be handled for the task"
+        },
+        {
+          "ar": "لأن المسافات لا تُحدَّث لهذه الطريقة",
+          "en": "Distances are never updated in practice"
+        },
+        {
+          "ar": "لأن النقاط تُحذف أولاً للتنبؤ عملياً",
+          "en": "Points are removed first for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "limit_slow_large",
+      "explanation": {
+        "ar": "يؤدي تخزين ومعالجة كل الأزواج إلى بطء الطريقة مع كبر البيانات. أما معالجة زوج واحد أو عدم تحديث المسافات أو حذف النقاط فلا يخلق تلك التكلفة.",
+        "en": "Storing and processing all pairs makes the method slow as the data grows. Handling one pair, never updating distances or removing points would not create that cost."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في التجميع الهرمي، أي مورد تستهلكه مصفوفة المسافات بكثافة؟",
+        "en": "In hierarchical clustering, which resource is consumed heavily by the distance matrix?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لون الشاشة لهذه الحالة",
+          "en": "Screen colour in practice"
+        },
+        {
+          "ar": "طول التسمية في النموذج",
+          "en": "Label length for the task"
+        },
+        {
+          "ar": "حجم الخط للتنبؤ عملياً",
+          "en": "Font size for the learner"
+        },
+        {
+          "ar": "الذاكرة في هذا الإعداد",
+          "en": "Memory in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "limit_memory",
+      "explanation": {
+        "ar": "المصفوفة التي تغطي كل زوج تستهلك ذاكرة كبيرة مع البيانات الضخمة. أما اللون وطول التسمية وحجم الخط فلا علاقة لها بالقيود.",
+        "en": "A matrix covering every pair is memory-hungry for large sets. Colour, label length and font size are unrelated to that limitation."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في Agglomerative Clustering، هل يمكن التراجع عن دمج مجموعتين في خطوة لاحقة من التشغيل نفسه؟",
+        "en": "In standard agglomerative hierarchical clustering, what happens to an earlier merge as the run proceeds?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لا يمكن التراجع عنها للفئة",
+          "en": "It cannot be undone in the given model"
+        },
+        {
+          "ar": "تُلغى دائماً للتنبؤ عملياً",
+          "en": "It is always undone in the given model"
+        },
+        {
+          "ar": "تتحول إلى فصل لهذه الطريقة",
+          "en": "It becomes a split for the stated task"
+        },
+        {
+          "ar": "تُخزَّن كتسمية لهذه الحالة",
+          "en": "It is stored as a label for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "merge_cannot_undo",
+      "explanation": {
+        "ar": "في Agglomerative Clustering تستمر عمليات الدمج دون فصل ما دُمج سابقًا.",
+        "en": "Once two clusters are joined, that join is fixed and cannot be reversed. Undoing, converting it into a split or storing it as a label are not part of the method."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في التجميع التقسيمي، ما الذي ينطبق على الفصل المكتمل؟",
+        "en": "In divisive clustering, what is true of a completed split?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يُعكس في المستوى التالي للمقارنة",
+          "en": "It is reversed at the next level in practice"
+        },
+        {
+          "ar": "يجب إعادته عند كل قطع في النموذج",
+          "en": "It must be redone at every cut for the class"
+        },
+        {
+          "ar": "لا يمكن التراجع عنه لاحقاً للفئة",
+          "en": "It cannot be undone later in the given model"
+        },
+        {
+          "ar": "يحذف مصفوفة المسافات لهذه الحالة",
+          "en": "It deletes the distance matrix for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "split_cannot_undo",
+      "explanation": {
+        "ar": "كالدمج، لا يمكن التراجع عن الفصل في التسلسل الهرمي. أما عكسه أو إعادته عند كل قطع أو حذف المصفوفة فليست من خصائص الطريقة.",
+        "en": "Like a merge, a split is permanent in the hierarchy. Reversing it, redoing it at every cut and deleting the matrix are not properties of the method."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في التجميع الهرمي، ما الذي يُحتفظ به ويُلقى في التجميع المسطّح الواحد؟",
+        "en": "In hierarchical clustering, what is retained that a single flat clustering discards?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدد النقاط في هذا الإعداد",
+          "en": "The number of points for this particular task"
+        },
+        {
+          "ar": "تتابع التجميعات المتداخلة",
+          "en": "The nested sequence of groupings for the task"
+        },
+        {
+          "ar": "الإحداثيات الأصلية كقاعدة",
+          "en": "The original coordinates for the model output"
+        },
+        {
+          "ar": "أسماء النقاط لهذه الطريقة",
+          "en": "The point names for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "hierarchy_vs_flat",
+      "explanation": {
+        "ar": "يحتفظ التسلسل بتجميعات متداخلة على كل مستوى، أما التقسيم المسطّح فيحتفظ بتقسيم واحد. أما عدد النقاط والإحداثيات والأسماء فليست وجه التمييز.",
+        "en": "A hierarchy keeps nested groupings at every level; a flat result keeps only one partition. Point count, coordinates and names are not what distinguishes the hierarchy."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في التجميع الهرمي، كيف تختلف البانية التجميعية والتقسيمية في نقطة البداية؟",
+        "en": "In hierarchical clustering, how do the agglomerative and divisive constructions differ in starting state?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "مسافات مقابل تسميات في النموذج للتنبؤ",
+          "en": "Distances versus labels for the model output"
+        },
+        {
+          "ar": "بيانات كبيرة مقابل صغيرة لهذه الطريقة",
+          "en": "Large data versus small data for the learner"
+        },
+        {
+          "ar": "قطع أولاً مقابل قطع أخيراً في النموذج",
+          "en": "Cut first versus cut last in the given model"
+        },
+        {
+          "ar": "مفردات مقابل مجموعة واحدة جامعة للفئة",
+          "en": "Singletons versus one full group in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "two_build_directions_review",
+      "explanation": {
+        "ar": "تبدأ التجميعية من مفردات وتبدأ التقسيمية من المجموعة الجامعة. كلتاهما تستخدم المسافات، ولا يحدد حجم البيانات ولا القطع المبكر الفرق بينهما.",
+        "en": "Agglomerative starts from singletons and divisive starts from the full group. Distances are used by both, data size does not define them and both can be cut after building."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في مقارنة أمثلة التجميع، أي فرق نهائي يُظهر أثر التحديث بالأصغر مقابل الأكبر؟",
+        "en": "In the worked clustering comparison, what final difference shows the effect of min versus max updating?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "إي تنتهي وحدها أو مع أ وبي للمقارنة",
+          "en": "E ends alone versus with A and B in practice"
+        },
+        {
+          "ar": "أ وبي لا ينضمان أبداً للتنبؤ عملياً",
+          "en": "A and B never join for the task as an answer"
+        },
+        {
+          "ar": "سي ودي لا ينضمان أبداً لهذه الطريقة",
+          "en": "C and D never join for the task as an answer"
+        },
+        {
+          "ar": "يتغير عدد النقاط عملياً لهذه الحالة",
+          "en": "The number of points changes for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_complete_contrast",
+      "explanation": {
+        "ar": "يضم المثالان أ مع بي وسي مع دي، لكن الوصل المفرد يترك إي وحدها بينما يضعها الوصل الكامل مع أ وبي. أما عدد النقاط فلا يتغير.",
+        "en": "Both examples join A with B and C with D, but single linkage leaves E alone while complete linkage places E with A and B. Point count does not change."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "قسّمت DIANA النقاط إلى {A,B,E} و{C,D}. بدءًا من {A,B} و{C,D} و{E}، تدمج Single Linkage المجموعة AB مع CD، وتدمج Complete Linkage المجموعة AB مع E. أيّهما يعطي تقسيم DIANA نفسه؟",
+        "en": "DIANA splits five points into {A,B,E} and {C,D}. Starting with {A,B}, {C,D} and {E}, single linkage merges AB with CD, while complete linkage merges AB with E. Which method reproduces the DIANA split?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الوصل المفرد وحده",
+          "en": "Single linkage alone"
+        },
+        {
+          "ar": "طريقتا الوصل معًا",
+          "en": "Both linkage methods"
+        },
+        {
+          "ar": "الوصل الكامل وحده",
+          "en": "Complete linkage only"
+        },
+        {
+          "ar": "لا واحدة من الطريقتين",
+          "en": "Neither linkage method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "diana_synthesis",
+      "explanation": {
+        "ar": "يفصل الانقسام الأول في DIANA النقاط A وB وE عن C وD، وهي نتيجة الوصل الكامل. أما الوصل المفرد فيجمع A وB وC وD معًا ويترك E وحدها.",
+        "en": "DIANA first separates A, B and E from C and D. Complete linkage yields that partition, while single linkage groups A, B, C and D together and leaves E alone."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "في التجميع الهرمي، ماذا يعني أن الدمج لا يمكن التراجع عنه؟",
+        "en": "In hierarchical clustering, what does it mean that a merge cannot be undone?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تُمحى المصفوفة بعد الضم لهذه الحالة",
+          "en": "The matrix is erased after joining for prediction"
+        },
+        {
+          "ar": "بعد الضم لا تفترق المجموعتان لاحقاً",
+          "en": "Once joined, two groups are never separated later"
+        },
+        {
+          "ar": "رسم القطع يجب أن يسبق الضم للمقارنة",
+          "en": "The cut must be drawn first in the training stage"
+        },
+        {
+          "ar": "تُحذف كل نقطة بعد الضم لهذه الطريقة",
+          "en": "Every point is deleted after joining for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "irreversible_merge",
+      "explanation": {
+        "ar": "خطوات التجميع الهرمي ثابتة: لا تستطيع مستوى لاحق فصل ضم سابق. أما محو المصفوفة أو رسم القطع أولاً أو حذف النقاط فليس معنى عدم التراجع.",
+        "en": "Hierarchical steps are fixed: a later level cannot split an earlier join. Erasing the matrix, drawing the cut first and deleting points are not what irreversibility means."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "في التجميع الهرمي التقسيمي، ما الذي يعنيه الفصل غير القابل للتراجع؟",
+        "en": "In divisive hierarchical clustering, what does an irreversible split imply?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تُحذف المجموعة الانشقاقية للتنبؤ عملياً",
+          "en": "The splinter group is deleted in the training stage"
+        },
+        {
+          "ar": "تُدار الشجرة في هذا الإعداد لهذه المهمة",
+          "en": "The dendrogram is rotated for the task as an answer"
+        },
+        {
+          "ar": "تتحول المسافات إلى تسميات للتنبؤ عملياً",
+          "en": "Distances become labels in this case for prediction"
+        },
+        {
+          "ar": "المجموعات المنفصلة لا تُعاد ضمها لاحقاً",
+          "en": "Separated groups are not rejoined later in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "irreversible_split",
+      "explanation": {
+        "ar": "الفصل في مستوى ما يبقى في كل المستويات الأدنى. أما حذف الانشقاقية أو تدوير الشجرة أو تحويل المسافات إلى تسميات فليس معنى عدم التراجع.",
+        "en": "A split made at one level remains in all lower levels. Deleting the splinter, rotating the tree and turning distances into labels are not the meaning of irreversibility."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:50Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

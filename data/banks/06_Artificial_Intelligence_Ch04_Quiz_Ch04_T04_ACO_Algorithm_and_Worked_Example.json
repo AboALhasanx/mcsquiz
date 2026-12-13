@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "إجراء خوارزمية النمل ومثال المدن الأربع",
+    "en": "ACO procedure and the four-city example"
+  },
+  "quiz_id": "Quiz_Ch04_T04_ACO_Algorithm_and_Worked_Example",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ماذا يُضبط أثناء تهيئة خوارزمية النمل؟",
+        "en": "What is set during ACO initialization?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "أفضل جولات سابقة عند التحديث",
+          "en": "Best tours from earlier runs , for the colony"
+        },
+        {
+          "ar": "المعاملات وأثر متساوٍ بالنملة",
+          "en": "Parameters and equal starting trails , by the ant"
+        },
+        {
+          "ar": "أثر منفصل لكل نملة على الحافة",
+          "en": "A separate trail per ant , in the tour , by the ant"
+        },
+        {
+          "ar": "قوائم منع لكل مدينة على الأثر",
+          "en": "Tabu lists for every city , for the colony"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_init",
+      "explanation": {
+        "ar": "التهيئة تضبط المعاملات وتعطي كل حافة قيمة فيرومون ابتدائية متساوية. لا تُحمّل جولات سابقة، ولا تملك النمل قيماً منفصلة، وقوائم المنع تُبنى أثناء الإنشاء.",
+        "en": "Initialization sets the parameters and gives every edge the same starting pheromone value. Earlier tours are not carried in, ants do not own separate pheromone values, and tabu lists are built during construction."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في ACO لمسألة البائع المتجوّل، كيف تبني النملة جولة تزور كل مدينة مرة قبل العودة إلى البداية؟",
+        "en": "In ACO for the travelling salesman problem, how does an ant build a tour visiting each city once before returning?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "نأخذ الأقرب دائماً عند التحديث",
+          "en": "Always take the nearest city"
+        },
+        {
+          "ar": "نتبع ترتيباً ثابتاً عند التحديث",
+          "en": "Follow a fixed city order , by the ant"
+        },
+        {
+          "ar": "ننتظر تحديث الأثر في الرسم بالنملة",
+          "en": "Wait until trails are updated"
+        },
+        {
+          "ar": "نختار المدينة غير المزارة بالنملة",
+          "en": "Choose the next unvisited city"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_construct",
+      "explanation": {
+        "ar": "تبدأ النملة من مدينة وتختار كل مرة المدينة التالية غير المزارة باحتمال الانتقال حتى تكتمل الجولة. أما اختيار الأقرب دائماً أو الترتيب الثابت أو الانتظار بعد التحديث فليس القاعدة.",
+        "en": "Each ant starts at a city and repeatedly chooses the next unvisited city using the transition probability until the tour is complete. Choosing always the nearest, a fixed order, or waiting for the update are not the rule."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في Ant System لمسألة البائع المتجوّل، ماذا نحسب بعد إكمال الجولات وقبل توزيع الفيرومون بحسب جودة الجولة؟",
+        "en": "In Ant System for the travelling salesman problem, what is computed after all tours are complete and before quality-based deposits?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "أطوال الجولات وأفضلها",
+          "en": "Tour lengths and the best tour , by the ant"
+        },
+        {
+          "ar": "معدل التبخر المستخدم",
+          "en": "The evaporation rate to use , at the update"
+        },
+        {
+          "ar": "قائمة منع عند التحديث",
+          "en": "A tabu list for the colony , for the colony"
+        },
+        {
+          "ar": "المدن المتبقية بالنملة",
+          "en": "Cities left to be visited , for the colony"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_evaluate",
+      "explanation": {
+        "ar": "بعد الإنشاء يحسب الخوارزم طول كل جولة ويحتفظ بأفضل جولة حتى الآن، ثم يحدث الفيرومون. أما معدل التبخر فيُضبط في التهيئة، وقوائم المنع تخص الإنشاء.",
+        "en": "After construction, the algorithm computes every tour length and remembers the best tour found so far, before updating pheromone. The evaporation rate is fixed at initialization, and tabu lists belong to construction."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "متى يتوقف تكرار خوارزمية النمل؟",
+        "en": "When does the ACO loop stop?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "أول اكتمال لجولة عند التحديث",
+          "en": "As soon as one tour is done , for the colony"
+        },
+        {
+          "ar": "تساوي كل الآثار في الرسم بالنملة",
+          "en": "When all trails become equal , for the colony"
+        },
+        {
+          "ar": "حد التكرار أو لا تحسن في الرسم",
+          "en": "Iteration limit or no improvement , in the tour"
+        },
+        {
+          "ar": "فراغ قوائم المنع عند التحديث",
+          "en": "When tabu lists empty out , in the tour , by the ant"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "aco_stop",
+      "explanation": {
+        "ar": "يتكرر الإنشاء والتقييم والتحديث حتى بلوغ الحد الأقصى للتكرارات أو توقف تحسن أفضل جولة. أما جولة واحدة أو تساوي الحواف أو قوائم المنع الفارغة فليست قواعد توقف.",
+        "en": "The loop repeats construction, evaluation and update until the maximum number of iterations is reached or the best tour stops improving. A single tour, equal edge values and empty tabu lists are not stop rules."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في ACO تتساوى آثار الفيرومون أولًا وتتناسب الجاذبية عكسيًا مع المسافة بمعامل تأثير موجب. لماذا تُرجَّح أقرب مدينة؟",
+        "en": "In ACO, initial trails are equal and inverse distance has a positive exponent. Why is the nearest city favoured?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الأثر القصير يقود على الأثر في الرسم",
+          "en": "Short trails already lead , by the ant"
+        },
+        {
+          "ar": "المسافة موزونة والأثر متساوٍ بالنملة",
+          "en": "Distance is weighted while trails tie"
+        },
+        {
+          "ar": "المزارة تكسب احتمالاً عند التحديث",
+          "en": "Visited cities gain probability"
+        },
+        {
+          "ar": "الروليت يتجاهل الاحتمال عند التحديث",
+          "en": "Roulette ignores probabilities , by the ant"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_beta_effect",
+      "explanation": {
+        "ar": "ما دام الفيرومون متساوياً على كل الحواف فالإرشاد وحده مؤثر، ووزن المسافة يجعل المدينة الأقرب شديدة الجاذبية. الفيرومون ليس أقوى بعد، والمدن المزارة احتمالها صفر، والروليت يستخدم الاحتمالات.",
+        "en": "With equal pheromone on all edges, only the heuristic matters, and the distance weight makes the nearest city highly attractive. Pheromone is not yet stronger anywhere, visited cities have zero probability, and roulette uses the probabilities."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في ACO تُودع كل نملة Q/L على كل حافة تسلكها، حيث Q ثابت موجب وL طول الجولة. أيّ الجولتين بطول 10 و18 تودع أكثر لكل حافة؟",
+        "en": "In ACO, each ant deposits Q/L on each traversed edge, with positive constant Q and tour length L. Which of two tours of lengths 10 and 18 deposits more per edge?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الأطول تستخدم أكثر في الرسم بالنملة",
+          "en": "Longer tour, more edges , by the ant"
+        },
+        {
+          "ar": "الجولتان متساويتان في الرسم بالنملة",
+          "en": "Both tours give the same , by the ant"
+        },
+        {
+          "ar": "لا إيداع قبل التبخر عند التحديث",
+          "en": "No deposit before evaporation"
+        },
+        {
+          "ar": "الجولة الأقصر إيداعاً أكبر بالنملة",
+          "en": "Shorter tour, larger per-edge value"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_deposit_short",
+      "explanation": {
+        "ar": "الإيداع ثابت مقسوم على طول الجولة، فالجولة الأقصر تعطي قيمة أكبر على كل حافة. كثرة الحواف لا ترفع الإيداع لكل حافة، والجولتان لا تُودعان المقدار نفسه.",
+        "en": "The deposit is a constant divided by tour length, so the shorter tour gives the larger value on each of its edges. Using more edges does not raise the per-edge deposit, and the two tours do not deposit the same amount."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في ACO مرّت نملتان بحواف مشتركة وأخرى منفردة. تودع كل نملة كمية موجبة ثابتة على كل حافة تسلكها. أيّ الحواف تتلقّى أكبر إيداع كلي؟",
+        "en": "Two ACO tours share some edges and have others to themselves. Each ant deposits a fixed positive amount on every edge it traverses. Which edges receive the largest total deposit?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "حواف استخدمتها الجولتان بالنملة",
+          "en": "Edges used by both tours"
+        },
+        {
+          "ar": "حواف استخدمتها جولة على الحافة",
+          "en": "Edges used by one tour"
+        },
+        {
+          "ar": "حواف لم تستخدم في الرسم بالنملة",
+          "en": "Edges unused by both tours"
+        },
+        {
+          "ar": "حواف قرب البداية عند التحديث",
+          "en": "Edges next to the start"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_shared_edges",
+      "explanation": {
+        "ar": "الحواف الواقعة على الجولتين تستقبل إيداعاً من كل نملة فتكسب الأكثر. ما استُخدم مرة يكسب أقل، وغير المستخدم لا يكسب شيئاً، ومدينة البداية ليست المعيار.",
+        "en": "Edges lying on both tours collect a deposit from each ant, so they gain the most. Edges used once gain less, unused edges gain nothing, and the starting city is not the criterion."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في ACO كان الفيرومون 1 وتبخّر نصفه. أودعت الجولة الأطول وحدها 10/18 على حافة. كيف تتغيّر قيمتها مقارنة بالبداية؟",
+        "en": "An ACO edge starts with pheromone 1. Half evaporates and only the longer tour deposits 10/18 on it. How does its value change relative to the start?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "فقدان كامل للأثر بالنملة",
+          "en": "Complete loss of trail , in the tour"
+        },
+        {
+          "ar": "أكبر كسب على الإطلاق",
+          "en": "The largest gain of all , by the ant"
+        },
+        {
+          "ar": "كسب موجب صغير بالنملة",
+          "en": "Small positive gain , for the colony"
+        },
+        {
+          "ar": "حذف من الرسم في الرسم",
+          "en": "Deletion from the graph , by the ant"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_long_tour_edges",
+      "explanation": {
+        "ar": "الحواف التي استخدمتها الجولة الأطول وحدها تستقبل إيداعها الأصغر فتكسب الأقل، لكنه موجب. لا تُفرَّغ لأن التبخر يترك نسبة، ولا تُحذف الحواف.",
+        "en": "Edges used only by the longer tour receive only its smaller deposit and therefore gain the least, though still positive. They are not emptied: evaporation leaves a fraction, and edges are never deleted."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في ACO، تتساوى المسافات والآثار الابتدائية وتتساوى إيداعات النملتين. لماذا يرتفع احتمال اختيار حافة مشتركة مقارنة بحافة سلكتها نملة واحدة؟",
+        "en": "With equal distances, initial trails and per-ant deposits in ACO, why does a shared edge gain probability relative to an edge used by one ant?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مسافته صارت أقصر عند التحديث",
+          "en": "Its distance grew shorter"
+        },
+        {
+          "ar": "النملتان أودعتا عليه بالنملة",
+          "en": "Both ants deposited on it"
+        },
+        {
+          "ar": "إرشاده استُبدل عند التحديث",
+          "en": "Its heuristic was replaced"
+        },
+        {
+          "ar": "هو وحده تبخر في الرسم بالنملة",
+          "en": "It alone evaporated , by the ant"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_prob_shift",
+      "explanation": {
+        "ar": "بعد التحديث تصبح الحافة المشتركة ذات فيرومون أعلى، فيرتفع ضربها الموزون واحتمالها. أما المسافات والإرشاد فثابتان، والتبخر يشمل كل الحواف.",
+        "en": "After the update, the edge belonging to both tours has a higher pheromone value, so its weighted product and probability rise. Distances and the heuristic stay fixed, and evaporation applies to every edge."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في ACO، تتساوى المسافات والآثار الابتدائية. إذا كان الإيداع Q/L، فلماذا يقلّ احتمال مدينة سلكت حافتها الجولة الأطول فقط مقارنة بحافة الجولة الأقصر؟",
+        "en": "In ACO, distances and initial trails are equal and deposits are Q/L. Why does an edge used only by the longer tour lose probability relative to one used only by the shorter tour?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "التبخر غيّر مسافتها عند التحديث",
+          "en": "Evaporation changed its distance , by the ant"
+        },
+        {
+          "ar": "قائمة منعها طالت في الرسم بالنملة",
+          "en": "Its tabu list grew longer , for the colony"
+        },
+        {
+          "ar": "الروليت أعاد قيمتها عند التحديث",
+          "en": "Roulette reset its value , for the colony"
+        },
+        {
+          "ar": "حافتها في الجولة الطويلة بالنملة",
+          "en": "Its edge was in the long tour , in the tour"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_prob_fall",
+      "explanation": {
+        "ar": "المدينة التي ظهرت حافتها في الجولة الأطول فقط تستقبل إيداعاً صغيراً وتخسر أمام الحواف المشتركة. التبخر لا يغيّر المسافات، وقوائم المنع تُبنى كل جولة، والروليت يسحب قيمة فقط.",
+        "en": "A city whose edge appeared only in the longer tour receives a small deposit and loses ground relative to shared edges. Evaporation does not change distances, tabu lists are rebuilt each tour, and roulette only draws a number."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في اختيار المدينة التالية بعجلة الروليت في ACO، كيف نستخدم عددًا عشوائيًا وفترات الاحتمال التراكمي؟",
+        "en": "How does ACO roulette selection use a random draw and cumulative probability intervals to choose the next city?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "السحب يقع في فترتها بالنملة",
+          "en": "The draw falls in its interval , in the tour"
+        },
+        {
+          "ar": "هي أول القائمة عند التحديث",
+          "en": "It is first in the list , for the colony"
+        },
+        {
+          "ar": "هي الأقرب للعش عند التحديث",
+          "en": "It is nearest the nest , in the tour , by the ant"
+        },
+        {
+          "ar": "هي الأطول منعاً عند التحديث",
+          "en": "It has the longest tabu , for the colony"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_roulette_choice",
+      "explanation": {
+        "ar": "تُرتَّب المدن وتُجمع احتمالاتها، ثم يُسحب رقم عشوائي وتُختار المدينة التي تقع فترتها على الرقم. ترتيب القائمة أو البعد عن العش أو حجم المنع لا يقرر السحب.",
+        "en": "Cities are ordered, their probabilities are accumulated, a random number is drawn, and the city whose interval contains the draw is chosen. List order, distance to the nest and tabu size do not decide the draw."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في ACO، لماذا قد تختار عجلة الروليت مدينة احتمالها صغير لكنه موجب؟",
+        "en": "In ACO, why can roulette selection choose a city with a small but positive probability?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الضعيفة بلا فرصة في الرسم",
+          "en": "Weak cities get zero chance , at the update"
+        },
+        {
+          "ar": "الجولة القصيرة ممنوعة",
+          "en": "Short tours are forbidden , for the colony"
+        },
+        {
+          "ar": "العشوائية تبقي الاستكشاف",
+          "en": "Randomness keeps exploration , on the trail"
+        },
+        {
+          "ar": "التبخر متوقف عند التحديث",
+          "en": "Evaporation is turned off , for the colony"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_poor_choice",
+      "explanation": {
+        "ar": "حتى الخيار الضعيف فترة احتماله غير صفرية، فالسحب العشوائي قد يختاره وتبقى المستعمرة تستكشف. المدن الضعيفة احتمالها موجب، والجولة القصيرة ليست ممنوعة، والتبخر يعمل.",
+        "en": "Even a poor choice has a nonzero interval, so random draws can pick it and the colony keeps exploring. Weak cities do have positive probability, the short tour is not forbidden, and evaporation is active."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

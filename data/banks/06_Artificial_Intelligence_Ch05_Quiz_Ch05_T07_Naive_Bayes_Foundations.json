@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "أساسيات بايز الساذج",
+    "en": "Naive Bayes foundations"
+  },
+  "quiz_id": "Quiz_Ch05_T07_Naive_Bayes_Foundations",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، ما أساس الخوارزمية؟",
+        "en": "In naive Bayes classification, what is the basis of the algorithm?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "ترجيح المسافة للفئة",
+          "en": "Distance weighting for the class"
+        },
+        {
+          "ar": "نظرية بايز للمقارنة",
+          "en": "Bayes theorem in this comparison"
+        },
+        {
+          "ar": "تعظيم الهامش كإجابة",
+          "en": "Margin maximization in the model"
+        },
+        {
+          "ar": "نسبة الكسب للمقارنة",
+          "en": "Gain ratio as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_basis",
+      "explanation": {
+        "ar": "يستخدم Naive Bayes نظرية بايز لحساب احتمال كل فئة في ضوء الخصائص المرصودة. أما المسافة والهامش ونسبة الكسب فتخصّ مصنّفات أخرى.",
+        "en": "Naive Bayes applies Bayes theorem to compute class probabilities. Distance, margins and gain ratios belong to other classifiers."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، أي افتراض يجعل الطريقة ساذجة؟",
+        "en": "In naive Bayes classification, what assumption makes the method naive?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "ترتيب الخصائص بالاسم عملياً لهذه الحالة",
+          "en": "Features sorted by name as a plausible answer"
+        },
+        {
+          "ar": "تساوي أحجام الفئات كإجابة في هذه الحالة",
+          "en": "Classes equally sized for the prediction task"
+        },
+        {
+          "ar": "حذف التسميات في هذا الإعداد لهذه المهمة",
+          "en": "Labels removed for the method in this setting"
+        },
+        {
+          "ar": "استقلال الخصائص مشروطاً بالفئة للمقارنة",
+          "en": "Features independent given class in the model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_independence",
+      "explanation": {
+        "ar": "يفترض Naive Bayes أن الخصائص مستقلة بعضها عن بعض عند معرفة الفئة. لا يشترط ذلك ترتيب السجلات أو تساوي أحجام الفئات أو حذف التسميات.",
+        "en": "The method assumes features are conditionally independent given the class. Sorting, equal class sizes and removing labels are not that assumption."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، ما الاحتمال البعدي؟",
+        "en": "In naive Bayes classification, what is a posterior probability?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "احتمال الفئة بعد الخصائص للفئة",
+          "en": "Class probability after features in the model"
+        },
+        {
+          "ar": "احتمال الفئة قبل الخصائص للفئة",
+          "en": "Class probability before features in practice"
+        },
+        {
+          "ar": "عدد الخصائص عملياً لهذه الحالة",
+          "en": "Feature count in this setting for the learner"
+        },
+        {
+          "ar": "إجمالي السجلات للمقارنة كإجابة",
+          "en": "Total record count for the class in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_posterior",
+      "explanation": {
+        "ar": "يمثّل Posterior احتمال الفئة بعد أخذ الخصائص المرصودة في الحسبان، بينما يمثّل Prior احتمالها قبل ذلك. عدد السجلات وحده ليس احتمالًا.",
+        "en": "The posterior is the probability of a class after the observed features are taken into account. The prior is before features, and counts are not probabilities."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، أي احتمال يُقدَّر قبل ملاحظة أي خصائص؟",
+        "en": "In naive Bayes classification, which probability is estimated before any features are observed?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "احتمال الفئة بعد الخصائص للمقارنة",
+          "en": "Class probability after features in the model"
+        },
+        {
+          "ar": "احتمال الخاصية عملياً لهذه الحالة",
+          "en": "Feature likelihood for the class in this case"
+        },
+        {
+          "ar": "احتمال الفئة قبل الخصائص للمقارنة",
+          "en": "Class probability before features in practice"
+        },
+        {
+          "ar": "مجموع التنعيم لهذه الطريقة كقاعدة",
+          "en": "Normalization total for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_prior",
+      "explanation": {
+        "ar": "يمثّل Prior احتمال الفئة قبل النظر إلى خصائص المثال الجديد. بعد ملاحظة الخصائص نحسب Posterior، أما Likelihood فيصف احتمال ملاحظة الخصائص عند معرفة الفئة، ولا يمثّل مجموعًا للتنعيم.",
+        "en": "A prior is the class probability estimated before looking at the observed features. The posterior comes after features, and likelihood or totals are different terms."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، ما الاحتمال الشرطي؟",
+        "en": "In naive Bayes classification, what is a likelihood?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "احتمال الفئة وحدها في هذا الإعداد",
+          "en": "Class probability alone for the stated task"
+        },
+        {
+          "ar": "احتمال الخاصية given الفئة كإجابة",
+          "en": "Feature probability given class in practice"
+        },
+        {
+          "ar": "إجمالي عدد الخصائص في هذا الإعداد",
+          "en": "Total feature count for the prediction task"
+        },
+        {
+          "ar": "عرض الهامش لهذه المهمة في النموذج",
+          "en": "Margin width for the method in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_likelihood",
+      "explanation": {
+        "ar": "يعبّر Likelihood هنا عن احتمال ملاحظة قيمة معيّنة للخاصية عند معرفة الفئة. يختلف ذلك عن احتمال الفئة نفسها، وعن عدد السجلات أو عرض الهامش.",
+        "en": "A likelihood is the probability of observing a feature value given a particular class. Class probability alone, counts and margins are different quantities."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، ما الدليل؟",
+        "en": "In naive Bayes classification, what is evidence?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "احتمال مسبق لفئة للفئة",
+          "en": "One class prior for the prediction task"
+        },
+        {
+          "ar": "قيمة ورقة لهذه الطريقة",
+          "en": "One leaf value in practice in the model"
+        },
+        {
+          "ar": "حد تقسيم في هذه الحالة",
+          "en": "A split threshold as a plausible answer"
+        },
+        {
+          "ar": "الاحتمال الكلي للخصائص",
+          "en": "Overall feature probability in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_evidence",
+      "explanation": {
+        "ar": "يمثّل Evidence الاحتمال الكلي لملاحظة الخصائص عبر جميع الفئات، وهو مقام صيغة بايز. لا يحلّ محلّه احتمال فئة واحدة أو قيمة ورقة أو عتبة تقسيم.",
+        "en": "Evidence is the overall probability of the observed features. Priors, leaf values and thresholds are not the denominator in Bayes theorem."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، كيف يتكوّن ناتج الفئة؟",
+        "en": "In naive Bayes classification, how is a class score formed?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المسبق مضروباً بالاحتمالات الشرطية",
+          "en": "Prior times feature likelihoods for the class"
+        },
+        {
+          "ar": "المسبق مضافاً إلى الأعداد للمقارنة",
+          "en": "Prior plus feature counts for the stated task"
+        },
+        {
+          "ar": "المسافة مقسومة على الهامش للمقارنة",
+          "en": "Distance divided by margin in this comparison"
+        },
+        {
+          "ar": "الكسب مقسوماً على التقسيم للمقارنة",
+          "en": "Gain divided by split for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_score",
+      "explanation": {
+        "ar": "لحساب درجة الفئة قبل التطبيع، نضرب Prior الخاص بها في حاصل ضرب قيم Likelihood للخصائص المرصودة عند تلك الفئة. نستخدم الضرب هنا لا الجمع أو المسافات أو نسب الكسب.",
+        "en": "The unnormalized score multiplies the class prior by the likelihoods of the observed features. Addition, distances and gain ratios are not used for that score."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، أي فئة يتنبأ بها النموذج؟",
+        "en": "In naive Bayes classification, which class is predicted?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الفئة الأولى لهذه المهمة",
+          "en": "The first class for prediction"
+        },
+        {
+          "ar": "أصغر فئة للمقارنة كإجابة",
+          "en": "The smallest class in practice"
+        },
+        {
+          "ar": "أعلى ناتج في هذا الإعداد",
+          "en": "The highest score in the model"
+        },
+        {
+          "ar": "الفئة المرتبة في النموذج",
+          "en": "The sorted class for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_prediction",
+      "explanation": {
+        "ar": "يختار المصنف الفئة ذات الناتج أو الاحتمال الأكبر. أما الموقع والحجم والترتيب الهجائي فلا يحددان التنبؤ.",
+        "en": "The classifier selects the class with the largest score or probability. Position, size and alphabetical order do not decide the prediction."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، لماذا يمكن تجاهل الدليل عند مقارنة الفئات؟",
+        "en": "In naive Bayes classification, why can evidence be ignored when comparing classes?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "هو دائماً صفر لهذه المهمة",
+          "en": "It is always zero in practice in the model"
+        },
+        {
+          "ar": "هو نفسه لكل الفئات كإجابة",
+          "en": "It is the same for every class in practice"
+        },
+        {
+          "ar": "يحل محل المسبق في النموذج",
+          "en": "It replaces the prior for the model output"
+        },
+        {
+          "ar": "يعدّ الخصائص لهذه الطريقة",
+          "en": "It counts the features for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_ignore_evidence",
+      "explanation": {
+        "ar": "مقام Evidence مشترك بين كل الفئات، لذلك لا يغير ترتيبها. ليس بالضرورة صفراً، ولا يحل محل Prior، ولا يعدّ الخصائص.",
+        "en": "The evidence term is common to all classes, so it does not change their ranking. It is not necessarily zero, does not replace the prior and is not a feature count."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، هل التنعيم مطلوب للتنبؤ بالفئة؟",
+        "en": "In naive Bayes classification, is normalization required to predict a class?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "مطلوب قبل التسجيل لهذه المهمة",
+          "en": "Required before scoring for the model output"
+        },
+        {
+          "ar": "مطلوب في التدريب فقط للمقارنة",
+          "en": "Required only in training in this comparison"
+        },
+        {
+          "ar": "مطلوب دائماً في بايز للمقارنة",
+          "en": "Always required for Bayes in this comparison"
+        },
+        {
+          "ar": "غير مطلوب لاختيار الفئة للفئة",
+          "en": "Not required for class choice for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_normalization",
+      "explanation": {
+        "ar": "التنعيم اختياري عندما يكون الهدف الفئة الفائزة فقط، لأن النتائج يمكن مقارنتها مباشرة. ليس شرطاً للتسجيل أو التدريب.",
+        "en": "Normalization is optional when the goal is only the winning class, because scores can be compared directly. It is not a precondition for scoring or training."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، كيف يُقدَّر الاحتمال الشرطي الفئوي؟",
+        "en": "In naive Bayes classification, how is a categorical likelihood estimated?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عدد المطابقات على عدد الفئة لهذه المهمة",
+          "en": "Matching count over class count in the model"
+        },
+        {
+          "ar": "عدد الفئة على إجمالي السجلات في النموذج",
+          "en": "Class count over total records for the class"
+        },
+        {
+          "ar": "عدد الخصائص على عدد الفئة في هذه الحالة",
+          "en": "Feature count over class count for the class"
+        },
+        {
+          "ar": "الإجمالي على عدد المطابقات لهذه الطريقة",
+          "en": "Total over matching count in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_categorical_likelihood",
+      "explanation": {
+        "ar": "للقيم الفئوية يكون تقدير Likelihood هو عدد ظهور القيمة داخل الفئة مقسوماً على سجلات الفئة. أما النسب الأخرى فتصف المسبق أو Counting آخر.",
+        "en": "For categorical values, likelihood is the count of that value inside the class divided by the total records in the class. The other ratios describe priors or unrelated counts."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في إجراء بايز الساذج، ماذا يُحسب بعد الاحتمالات المسبقة؟",
+        "en": "In the naive Bayes procedure, what is calculated after the class priors?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عمق الشجرة للمقارنة كإجابة",
+          "en": "Tree depth for the model output"
+        },
+        {
+          "ar": "عرض الهامش للمقارنة كإجابة",
+          "en": "Margin width in this comparison"
+        },
+        {
+          "ar": "الاحتمالات الشرطية للخصائص",
+          "en": "Feature likelihoods in practice"
+        },
+        {
+          "ar": "حدود التقسيم في هذه الحالة",
+          "en": "Split thresholds for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_step_order",
+      "explanation": {
+        "ar": "بعد المسبقات يحسب الإجراء الاحتمالات الشرطية للخصائص الملاحظة ثم يضربها لتسجيل الفئات. أما العمق والهوامش والحدود فلا علاقة لها.",
+        "en": "After priors, the procedure computes likelihoods for the observed feature values, then multiplies them to score each class. Depth, margins and thresholds are unrelated."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

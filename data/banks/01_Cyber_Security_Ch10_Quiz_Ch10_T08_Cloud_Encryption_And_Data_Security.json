@@ -1,0 +1,384 @@
+{
+  "topic": {
+    "ar": "نماذج التشفير السحابي وإدارة المفاتيح وسلامة البيانات",
+    "en": "Cloud encryption models, key management, and data integrity"
+  },
+  "quiz_id": "Quiz_Ch10_T08_Cloud_Encryption_And_Data_Security",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في نموذج التشفير السحابي، ماذا تُعيّن دالة التشفير؟",
+        "en": "In the cloud encryption model, what does the encryption function map?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "نصاً مُشفّراً وكلمة مرور إلى تقرير مطبوع للفئة",
+          "en": "Ciphertext and a password to a printed report as an answer"
+        },
+        {
+          "ar": "بيانات نصية ومفتاحاً إلى نص مُشفّر لهذه الحالة",
+          "en": "Plaintext data and a key to ciphertext for the stated task"
+        },
+        {
+          "ar": "اسم مستخدم ودوراً إلى موقع مكتبي في هذه الحالة",
+          "en": "A user name and a role to an office location for the class"
+        },
+        {
+          "ar": "رف خادم وكابلاً إلى عنوان شبكي للمقارنة كإجابة",
+          "en": "A server rack and a cable to a network address in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "encryption_mapping",
+      "explanation": {
+        "ar": "عكس الدالة نفسها بالمفتاح يُعيد النص الأصلي.",
+        "en": "The same keyed function reversed gives back the original plaintext."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في نمذجة قوة التشفير السحابي، أي مُدخلات تُحدّد قوة الأمان؟",
+        "en": "In cloud encryption strength modelling, which inputs determine security strength?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "طول اسم الملف وعمق المجلدات لهذه الطريقة كقاعدة",
+          "en": "File name length and folder depth for the learner in the given model"
+        },
+        {
+          "ar": "حجم غرفة الخوادم وسعة التبريد في النموذج للتنبؤ",
+          "en": "Server room size and cooling capacity for the method in this setting"
+        },
+        {
+          "ar": "عدد المستخدمين وعدد الطابعات عملياً لهذه الحالة",
+          "en": "Number of users and number of printers for prediction for the method"
+        },
+        {
+          "ar": "طول المفتاح ومقاومة الخوارزمية للهجمات المعروفة",
+          "en": "Key length and algorithmic resistance to known attacks for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "encryption_strength_factors",
+      "explanation": {
+        "ar": "تنمو القوة مع إنتروبيا المفتاح ومقاومة أساليب التحليل التشفيري.",
+        "en": "Strength grows with key entropy and with resistance to cryptanalytic methods."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في التشفير السحابي، لماذا يُفضَّل مفتاح متماثل طويل بمقاومة خوارزمية قوية؟",
+        "en": "In cloud encryption, why is a long symmetric key with strong algorithmic resistance preferred?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يرفع الإنتروبيا ويجعل استرداد المفتاح بالتجربة غير عملي",
+          "en": "It raises entropy and makes brute-force recovery impractical in practice"
+        },
+        {
+          "ar": "يُلغي الحاجة إلى أي إدارة مفاتيح لهذه المهمة في النموذج",
+          "en": "It removes the need for any key management for prediction for the method"
+        },
+        {
+          "ar": "يجعل البيانات المُشفّرة مقروءة دون مفتاح في هذا الإعداد",
+          "en": "It makes encrypted data readable without a key for the task as an answer"
+        },
+        {
+          "ar": "يُلغي كل عبء التخزين عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "It eliminates all storage overhead in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "long_key_value",
+      "explanation": {
+        "ar": "يجمع مقياس القوة بين طول المفتاح ومعامل تحجيم لمقاومة الخوارزمية.",
+        "en": "The strength measure combines key length with a scaling coefficient for algorithmic resistance."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في إدارة المفاتيح السحابية، أي أحداث تُخفض احتمال سلامة المفتاح؟",
+        "en": "In cloud key management, which events reduce key integrity probability?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "ضغط الملفات وترتيب المجلدات والأرشفة في هذا الإعداد لهذه المهمة",
+          "en": "File compression, folder sorting, and archiving for the task as an answer"
+        },
+        {
+          "ar": "معايرة الطابعة وتبديل الحبر وتحميل الورق لهذه المهمة في النموذج",
+          "en": "Printer calibration, toner replacement, and paper loading in this setting"
+        },
+        {
+          "ar": "تسرّب المفتاح وتعرّضه بسبب سوء الإعداد وإعادة استخدامه للمقارنة",
+          "en": "Key leakage, exposure through misconfiguration, and key reuse in practice"
+        },
+        {
+          "ar": "سطوع الشاشة وحجم النافذة واختيار الخط لهذه الطريقة كقاعدة للفئة",
+          "en": "Screen brightness, window size, and font choice for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "kms_integrity_factors",
+      "explanation": {
+        "ar": "تجنّب الأحداث الثلاثة يرفع احتمال بقاء سلسلة الثقة التشفيرية سليمة.",
+        "en": "Avoiding all three raises the probability that the cryptographic trust chain stays intact."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في نموذج سلامة المفتاح، لماذا تُضرب مكمّلات احتمالات الفشل؟",
+        "en": "In the key integrity model, why are the complements of failure probabilities multiplied?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لجمع حالات الفشل مخاطر منفصلة للمقارنة كإجابة",
+          "en": "To add the failures together as separate risks as an answer"
+        },
+        {
+          "ar": "لحساب احتمال ألا يحدث أي من أحداث الفشل للفئة",
+          "en": "To obtain the chance that none of the failure events occurs"
+        },
+        {
+          "ar": "لضمان تجاوز السلامة واحداً عملياً لهذه الحالة",
+          "en": "To guarantee that integrity exceeds one for the stated task"
+        },
+        {
+          "ar": "لتجاهل سوء الإعداد تماماً لهذه الطريقة كقاعدة",
+          "en": "To ignore misconfiguration entirely for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "kms_reliability_logic",
+      "explanation": {
+        "ar": "كل عامل هو احتمال تجنّب فشل واحد، وضربها يعطي احتمال التجنّب المشترك.",
+        "en": "Each factor is the probability of avoiding one failure; their product is the joint avoidance probability."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في الحوسبة السحابية الحافظة للخصوصية، ماذا يسمح التشفير المُتماثل؟",
+        "en": "In privacy-preserving cloud computation, what does homomorphic encryption allow?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "قراءة البيانات المُشفّرة بلا مفتاح إطلاقاً لهذه الحالة",
+          "en": "Reading encrypted data with no key at all for the task as an answer"
+        },
+        {
+          "ar": "حذف كل النص المُشفّر بعد عملية واحدة في النموذج للتنبؤ",
+          "en": "Deleting all ciphertext after a single operation in the given model"
+        },
+        {
+          "ar": "استبدال إدارة المفاتيح بضغط الملفات عملياً لهذه الحالة",
+          "en": "Replacing key management with file compression for the model output"
+        },
+        {
+          "ar": "إجراء الحسابات على بيانات مُشفّرة دون فك تشفيرها أولاً",
+          "en": "Computing on encrypted data without decrypting it first in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "homomorphic_encryption",
+      "explanation": {
+        "ar": "العملية على النصوص المُشفّرة تقابل العملية نفسها على النصوص الأصلية.",
+        "en": "An operation on ciphertexts corresponds to the matching operation on the underlying plaintexts."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في التشفير المُتماثل، ماذا يعني حفظ العمليات بين النص الأصلي والمُشفّر؟",
+        "en": "In homomorphic encryption, what does the preservation of operations between plaintext and ciphertext mean?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "دمج القيم المُشفّرة يعطي نتيجة مُشفّرة لدمج القيم الأصلية",
+          "en": "Combining encrypted values gives the encrypted result of combining the original values as an answer"
+        },
+        {
+          "ar": "يجب فك تشفير القيم قبل أي عملية لهذه الطريقة كقاعدة للفئة",
+          "en": "Encrypted values must be decrypted before any operation as a plausible answer in the training stage"
+        },
+        {
+          "ar": "كل نص مُشفّر متطابق بغض النظر عن أصله لهذه الطريقة كقاعدة",
+          "en": "Every ciphertext is identical regardless of its plaintext for the class in this case for prediction"
+        },
+        {
+          "ar": "تُغيّر العملية مفتاح التشفير في كل مرة عملياً لهذه الحالة",
+          "en": "The operation changes the encryption key each time in this learning setting for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "homomorphism_property",
+      "explanation": {
+        "ar": "تُتيح هذه الخاصية تحليلاً سحابياً آمناً وبيانات محمية ومحكومة وطنياً.",
+        "en": "This property supports secure cloud analytics while data stays protected and sovereign."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في التحقق من سلامة البيانات السحابية، كيف يُكشف العبث؟",
+        "en": "In cloud data integrity verification, how is tampering detected?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "بعدّ المجلدات التي تشغلها البيانات للمقارنة كإجابة في هذه الحالة",
+          "en": "By counting how many folders the data occupies for the prediction task in practice"
+        },
+        {
+          "ar": "بقراءة اسم الملف بالعكس كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "By reading the data label backwards for this particular task as a plausible answer"
+        },
+        {
+          "ar": "بمقارنة تجزئة البيانات المخزّنة بتجزئة البيانات المسترجعة كإجابة",
+          "en": "By comparing the hash of stored data with the hash of retrieved data for the class"
+        },
+        {
+          "ar": "بفحص لون لوحة التخزين للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "By checking the colour of the storage dashboard for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "hash_integrity_check",
+      "explanation": {
+        "ar": "تطابق التجزئتين يدل على سلامة البيانات، واختلافهما يعني فساداً أو تعديلاً.",
+        "en": "Equal hashes indicate intact data; a mismatch signals corruption or modification."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في دالة التحقق من السلامة السحابية، ماذا يعني فشل مقارنة التجزئة؟",
+        "en": "In the cloud integrity validation function, what does a failed hash comparison indicate?"
+      },
+      "bloom": "Apply",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "ضُغطت البيانات بكفاءة أعلى للمقارنة كإجابة في هذه الحالة",
+          "en": "The data was compressed more efficiently for prediction for the method"
+        },
+        {
+          "ar": "البيانات المسترجعة عُدّلت أو فسدت أثناء التخزين أو النقل",
+          "en": "The retrieved data was altered or corrupted during storage or transfer"
+        },
+        {
+          "ar": "جُدّد مفتاح التشفير تلقائياً كقاعدة للفئة في هذا الإعداد",
+          "en": "The encryption key was automatically renewed for the task as an answer"
+        },
+        {
+          "ar": "خدمة التخزين تملك سعة فراغ أكبر في النموذج للتنبؤ عملياً",
+          "en": "The storage service has more free capacity in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "integrity_validation_outcome",
+      "explanation": {
+        "ar": "تُعيد دالة التحقق حالة فشل تستوجب التحقيق أو الاستعادة.",
+        "en": "The validation function returns a failure state that prompts investigation or recovery."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في أداء التشفير السحابي، ماذا تُوازن نسبة الكفاءة؟",
+        "en": "In cloud encryption performance, what does the efficiency ratio balance?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لون المفتاح مقابل حجم المجلد في هذا الإعداد",
+          "en": "Key colour against folder size in this learning setting for the prediction task"
+        },
+        {
+          "ar": "طول اسم الملف مقابل عدد المستخدمين للمقارنة",
+          "en": "File name length against user count as a plausible answer in the training stage"
+        },
+        {
+          "ar": "سرعة الطابعة مقابل تكلفة الورق لهذه الطريقة",
+          "en": "Printer speed against paper cost for this particular task as a plausible answer"
+        },
+        {
+          "ar": "قوة التشفير مقابل زمنه وعبء المعالجة كإجابة",
+          "en": "Encryption strength against encryption time and processing overhead in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "encryption_efficiency_tradeoff",
+      "explanation": {
+        "ar": "التشفير الأقوى مفيد فقط إذا بقي الزمن والعبء مقبولين تشغيلياً.",
+        "en": "Stronger encryption is useful only if time and overhead remain operationally acceptable."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في أمن البيانات السحابية، أي حالات للبيانات تحتاج نماذج حماية مختلفة؟",
+        "en": "In cloud data security, which states of data require distinct protection models?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "البيانات الساكنة والبيانات أثناء النقل والبيانات قيد الاستخدام",
+          "en": "Data at rest, data in transit, and data in use in the given model"
+        },
+        {
+          "ar": "البيانات المطبوعة والمؤرشفة والمحذوفة في النموذج للتنبؤ عملياً",
+          "en": "Data in print, data in archives, and data in deletion in practice"
+        },
+        {
+          "ar": "البيانات في البريد والمحادثة والتقويم في النموذج للتنبؤ عملياً",
+          "en": "Data in email, data in chat, and data in calendars for the method"
+        },
+        {
+          "ar": "البيانات في النسخ الاحتياطي والاستعادة والتدقيق في هذا الإعداد",
+          "en": "Data in backup, data in recovery, and data in audit for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "data_states_protection",
+      "explanation": {
+        "ar": "كل حالة تواجه مسارات تعرّض مختلفة، لذا يجب أن يغطيها التشفير والتحكم بالمفاتيح.",
+        "en": "Each state faces different exposure paths, so encryption and key controls must cover all of them."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. هدى لفتة مجيد",
+    "en": "Asst. Prof. Dr. Huda Lafta Majeed"
+  },
+  "subject_id": "01_Cyber_Security",
+  "updated_at": "2026-12-13T16:31:48Z",
+  "subject_title": "أمن المعلومات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

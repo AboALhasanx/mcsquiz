@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "تحجيم اللياقة وصندوق أدوات الخوارزمية الجينية",
+    "en": "Fitness scaling and the GA toolbox"
+  },
+  "quiz_id": "Quiz_Ch06_T10_Fitness_Scaling_And_Synthesis",
+  "has_math": true,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ما الذي يفسد حين تكون قيم اللياقة متباعدة جداً؟",
+        "en": "What goes wrong when fitness values are too far apart?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تتوقف الطفرة عن إنتاج جينات جديدة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Mutation stops producing new genes for the model output in this learning setting"
+        },
+        {
+          "ar": "يأخذ عدد قليل من المتفوقين نسخاً كثيرة ويتقارب المجتمع مبكراً للفئة",
+          "en": "A few super individuals get many copies and the population converges prematurely"
+        },
+        {
+          "ar": "يأخذ كل فرد نسخة واحدة بالضبط في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Every individual gets exactly one copy for the class in this case for prediction"
+        },
+        {
+          "ar": "تصبح احتمالات الروليت سالبة في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "The roulette probabilities become negative in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_scaling_too_far",
+      "explanation": {
+        "ar": "الفجوات الواسعة تسمح للمهيمنين بملء الحوض فتنهارالتنوع ويحصل تقارب مبكر.",
+        "en": "Wide gaps let dominant individuals fill the pool, destroying diversity and causing premature convergence."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "ما الذي يفسد حين تكون قيم اللياقة متقاربة جداً؟",
+        "en": "What goes wrong when fitness values are too close together?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يُزال أفضل فرد دائماً لهذه الحالة للمقارنة كإجابة في هذه الحالة",
+          "en": "The best individual is always discarded as an answer for the class in this case"
+        },
+        {
+          "ar": "ينكمش المجتمع إلى فرد واحد لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "The population shrinks to one individual in the model for the task as an answer"
+        },
+        {
+          "ar": "يصبح العبور مستحيلاً للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "Crossover becomes impossible in this setting for the learner in the given model"
+        },
+        {
+          "ar": "لا تستطيع الفروق الصغيرة توجيه الانتقاء فيركد البحث ويبطئ للفئة",
+          "en": "Small differences cannot guide selection, causing stagnation and slow finishing"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_scaling_too_close",
+      "explanation": {
+        "ar": "عندما تتقارب قيم Fitness تصبح احتمالات الانتقاء شبه متساوية، فلا يبقى فرق واضح يوجّه البحث نحو الحلول الأفضل.",
+        "en": "Near-equal fitness makes selection effectively uniform, so the search has no gradient to follow."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ما الذي يحفظه تحجيم اللياقة الخطي؟",
+        "en": "What does linear fitness scaling preserve?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "متوسط المجتمع، مع جعل الأعلى مضاعفاً مختاراً منه",
+          "en": "The population average, while setting the maximum to a chosen multiple of it"
+        },
+        {
+          "ar": "الترتيب الدقيق لكل فرد للتنبؤ عملياً لهذه الحالة",
+          "en": "The exact rank order of every individual for the prediction task in practice"
+        },
+        {
+          "ar": "عدد البتات في كل كروموسوم لهذه المهمة في النموذج",
+          "en": "The number of bits in each chromosome in the model for the task as an answer"
+        },
+        {
+          "ar": "احتمال الطفرة لكل جين في هذه الحالة لهذه الطريقة",
+          "en": "The mutation probability per gene in this case for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_linear_scaling",
+      "explanation": {
+        "ar": "يختار التحجيم الخطي a و b كي يبقى المتوسط ويساوي الأعلى المُحجَّم C أضعاف المتوسط، و C بين 1.2 و 2.",
+        "en": "Linear scaling chooses a and b so the mean stays the same and the scaled maximum equals C times the mean, with C around one point two to two."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في تحجيم السيغما، ماذا يحدث لفرد دون المتوسط ناقص c في الانحراف المعياري؟",
+        "en": "In sigma scaling, what happens to an individual below the mean minus c times the standard deviation?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يصبح الفرد النخبة الجديد للمقارنة كإجابة",
+          "en": "It becomes the new elite individual in practice"
+        },
+        {
+          "ar": "تُضاعف لياقته في هذه الحالة لهذه الطريقة",
+          "en": "Its fitness is doubled for this particular task"
+        },
+        {
+          "ar": "تُجعل لياقته المُحجَّمة صفراً في النموذج",
+          "en": "Its scaled fitness is set to zero for the class"
+        },
+        {
+          "ar": "يُعطى الرتبة الأولى تلقائياً لهذه الحالة",
+          "en": "It is automatically given rank one in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_sigma_scaling",
+      "explanation": {
+        "ar": "يستخدم تحجيم السيغما القيمة القصوى بين صفر والانحراف، فيحصل الضعاف على لا نسخ.",
+        "en": "Sigma scaling uses max of zero and the deviations, so poorly performing individuals get no copies."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "كيف يُكتب تحجيم اللياقة بقانون القوة؟",
+        "en": "How is power-law fitness scaling written?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "اللياقة المُحجَّمة تساوي مجموع كل قيم اللياقة في النموذج للتنبؤ عملياً",
+          "en": "Scaled fitness equals the sum of all fitness values for the prediction task"
+        },
+        {
+          "ar": "اللياقة المُحجَّمة تساوي اللياقة الخام مرفوعة إلى ثابت k للتنبؤ عملياً",
+          "en": "Scaled fitness equals raw fitness raised to a constant k in the given model"
+        },
+        {
+          "ar": "اللياقة المُحجَّمة تساوي الخام مضروبة في الانحراف المعياري لهذه الحالة",
+          "en": "Scaled fitness equals raw fitness times the standard deviation in this case"
+        },
+        {
+          "ar": "اللياقة المُحجَّمة تساوي واحداً ناقص الرتبة في هذه الحالة لهذه الطريقة",
+          "en": "Scaled fitness equals one minus the rank for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_power_scaling",
+      "explanation": {
+        "ar": "يرفع التحجيم بقانون القوة قيمة Fitness إلى أسّ k يعتمد اختياره على طبيعة المسألة.",
+        "en": "Power-law scaling raises fitness to a problem-dependent exponent k."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في اختيار الروليت، مجموع اللياقة F ثابت عند 100. انخفضت أفضل لياقة f من 80 إلى 50 بعد التحجيم. باستخدام $p=\\dfrac{f}{F}$، كيف تغيّر احتمال اختيار الأفضل؟",
+        "en": "In roulette selection total fitness F stays at 100. Scaling changes the best fitness f from 80 to 50. Using $p=\\dfrac{f}{F}$, how does its selection probability change?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "ترتفع من خمسين إلى ثمانين بالمئة في النموذج",
+          "en": "It rises from fifty percent to eighty percent in the given model"
+        },
+        {
+          "ar": "تبقى عند خمسة وعشرين بالمئة بالضبط للمقارنة",
+          "en": "It stays at exactly twenty five percent for this particular task"
+        },
+        {
+          "ar": "تصبح صفراً للفئة في هذا الإعداد لهذه المهمة",
+          "en": "It becomes zero for the prediction task in practice in the model"
+        },
+        {
+          "ar": "تنخفض من نحو ثمانين بالمئة إلى خمسين بالمئة",
+          "en": "It drops from about eighty percent to fifty percent in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_scaling_effect",
+      "explanation": {
+        "ar": "نقسم لياقة الفرد على مجموع اللياقات. قبل التحجيم نحصل على 80 من 100، وبعده على 50 من 100، فينخفض الاحتمال من 80% إلى 50%.",
+        "en": "The share falls from 80/100 to 50/100, so the probability drops from 80% to 50%."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في ملخص صندوق أدوات الخوارزمية الجينية، ماذا يخزن الترميز الثنائي وكيف تُحدد الدقة؟",
+        "en": "In the GA toolbox summary, what does binary encoding store and how is precision set?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "سلاسل بتات، والدقة هي المدى مقسوماً على اثنان أس n ناقص واحد",
+          "en": "Bit strings, with precision set by the range over two to the power n minus one"
+        },
+        {
+          "ar": "أعداد حقيقية بدقة الفاصلة العائمة في هذه الحالة لهذه الطريقة",
+          "en": "Real numbers with floating-point precision for the prediction task in practice"
+        },
+        {
+          "ar": "تبديل للمدن لهذه المهمة في النموذج للتنبؤ عملياً لهذه الحالة",
+          "en": "A permutation of cities as an answer for the class in this case for prediction"
+        },
+        {
+          "ar": "شجرة بتدوين بولندي لهذه الحالة للمقارنة كإجابة في هذه الحالة",
+          "en": "A tree in Polish notation in the model for the task as an answer for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_toolbox_encoding",
+      "explanation": {
+        "ar": "تستخدم الخوارزميات الثنائية سلاسل البتات، والدقة هي عرض الفترة مقسوماً على اثنان أس n ناقص واحد.",
+        "en": "Binary-coded GAs use bit strings and precision equals the interval range divided by two to the power n minus one."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي خطط انتقاء تنطبق على كل ترميز في صندوق أدوات الخوارزمية الجينية؟",
+        "en": "Which selection schemes apply to every encoding in the GA toolbox?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "العبور الخطي والمزج فقط لهذه الطريقة كقاعدة للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Only linear and blend crossover in this case for prediction for the method in this setting for the learner"
+        },
+        {
+          "ar": "التبديل والعكس فقط لهذه المهمة في النموذج للتنبؤ عملياً لهذه الحالة للمقارنة",
+          "en": "Only swap and inversion for the task as an answer for the class in this case for prediction for the method"
+        },
+        {
+          "ar": "القياسي والروليت والرتبة والبطولة والمستقر وبولتزمان، مع النخبوية في النموذج",
+          "en": "Canonical, roulette wheel, rank, tournament, steady-state, and Boltzmann, plus elitism for the stated task"
+        },
+        {
+          "ar": "القلب والتبديل الثنائي فقط للمقارنة كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Only binary flipping and interchanging in the training stage for the model output in this learning setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_toolbox_selection",
+      "explanation": {
+        "ar": "الانتقاء مستقل عن الترميز، أما العبور والطفرة فالمعاملات التي تعتمد على الترميز.",
+        "en": "Selection is encoding-independent; crossover and mutation are the operators that depend on the encoding."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في ملخص الخوارزمية الجينية، أي معاملات تستغل وأيها تستكشف؟",
+        "en": "In the GA summary, which operators exploit and which explore?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "النخبوية تستكشف والروليت يستغل في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Elitism explores; roulette exploits for prediction for the method"
+        },
+        {
+          "ar": "الانتقاء يستغل الحلول الجيدة والعبور والطفرة يستكشفان في النموذج",
+          "en": "Selection exploits good solutions; crossover and mutation explore"
+        },
+        {
+          "ar": "الطفرة تستغل والانتقاء يستكشف عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "Mutation exploits; selection explores in this case for prediction"
+        },
+        {
+          "ar": "الترميز يستغل واللياقة تستكشف عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "Encoding exploits; fitness explores for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_exploit_explore",
+      "explanation": {
+        "ar": "الموازنة بين ضغط الانتقاء والتنوع هي جوهر تصميم الخوارزمية الجينية.",
+        "en": "Balancing selection pressure against diversity is the central art of GA design."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "وفق أسئلة المراجعة، ما الشيئان اللذان يجب تعريفهما قبل تشغيل الخوارزمية الجينية؟",
+        "en": "Which two things must be defined before a genetic algorithm can run?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "حجم مجتمع ومعدل طفرة في النموذج",
+          "en": "A population size and a mutation rate for the model output"
+        },
+        {
+          "ar": "نقطة عبور وحجم بطولة في النموذج",
+          "en": "A crossover point and a tournament size in the given model"
+        },
+        {
+          "ar": "مصفوفة فيرومون ومعدل تبخر للفئة",
+          "en": "A pheromone matrix and an evaporation rate for the learner"
+        },
+        {
+          "ar": "ترميزاً ودالة لياقة لهذه الحالة",
+          "en": "An encoding and a fitness function for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_ga_review_two_things",
+      "explanation": {
+        "ar": "تحتاج الخوارزمية الجينية إلى ترميز للحلول ودالة Fitness لتقييمها، ولا تشترط المشتقات أو الاستمرارية.",
+        "en": "A GA needs only an encoding and a fitness function, and needs neither derivatives nor continuity."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T21:32:48Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

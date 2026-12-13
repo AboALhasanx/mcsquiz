@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "مثال محلول بالوصل الكامل",
+    "en": "Complete linkage worked example"
+  },
+  "quiz_id": "Quiz_Ch07_T06_Complete_Linkage_Worked_Example",
+  "has_math": true,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "نقارن Single Linkage والكامل على خمس نقاط لعزل أثر قاعدة الوصل وحدها. ما الذي يجب تثبيته بين التجربتين؟",
+        "en": "To isolate the effect of switching from single to complete linkage on five points, what should remain fixed across the two runs?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مجموعة نقاط مختلفة عملياً لهذه الحالة",
+          "en": "A different set of points for the stated task"
+        },
+        {
+          "ar": "النقاط الخمس والمصفوفة نفسها للمقارنة",
+          "en": "The same five points and matrix for the class"
+        },
+        {
+          "ar": "الشجرة وحدها في النموذج للتنبؤ عملياً",
+          "en": "Only the dendrogram for the task as an answer"
+        },
+        {
+          "ar": "التسميات النهائية وحدها للتنبؤ عملياً",
+          "en": "Only the final labels for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_same_input",
+      "explanation": {
+        "ar": "يستخدم المثال الثاني النقاط الخمس والمصفوفة نفسها لكنه يغير قاعدة التحديث. أما نقاط جديدة أو الشجرة وحدها أو التسميات النهائية وحدها فليست المدخل.",
+        "en": "The second example uses the same five points and distance matrix but changes the update rule. New points, the tree alone and final labels alone are not the starting input."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في Complete Linkage، كيف نحسب المسافة من Cluster جديد إلى ثالث بعد دمج مجموعتين، باستخدام المسافتين السابقتين؟",
+        "en": "In complete linkage, which of the two previous distances determines the merged cluster's distance to a third cluster?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "أصغر مسافة قديمة للفئة",
+          "en": "The smallest old distance in practice"
+        },
+        {
+          "ar": "متوسط المسافات القديمة",
+          "en": "The mean old distance for the learner"
+        },
+        {
+          "ar": "أول مسافة قديمة كقاعدة",
+          "en": "The first old distance for prediction"
+        },
+        {
+          "ar": "أكبر مسافة قديمة للفئة",
+          "en": "The largest old distance for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_update_choice",
+      "explanation": {
+        "ar": "يستبدل Complete Linkage المسافات القديمة بأكبر مسافة بين الأزواج. أما الأصغر والمتوسط فيعرّفان Single Linkage والمتوسط.",
+        "en": "Complete linkage replaces old distances with the maximum pair distance. Minimum and mean choices define single and average linkage instead."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "باستخدام $d=\\max(d_i)$، في Complete Linkage، المسافتان من A وB إلى C هما 3.61 و2.83. ما مسافة Cluster AB إلى C؟",
+        "en": "Using $d=\\max(d_i)$, in complete linkage A and B are 3.61 and 2.83 from C. What is the distance from cluster AB to C?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المسافة 3.61",
+          "en": "Distance 3.61"
+        },
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        },
+        {
+          "ar": "المسافة 3.00",
+          "en": "Distance 3.00"
+        },
+        {
+          "ar": "المسافة 1.41",
+          "en": "Distance 1.41"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_ab_c",
+      "explanation": {
+        "ar": "في Complete Linkage نأخذ أكبر مسافة من القيم المعطاة: $\\max(3.61,2.83)=3.61$.",
+        "en": "Apply the linkage rule to the given distances: $\\max(3.61,2.83)=3.61$."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "باستخدام $d=\\max(d_i)$، في Complete Linkage، المسافتان من A وB إلى D هما 5.00 و4.24. ما مسافة Cluster AB إلى D؟",
+        "en": "Using $d=\\max(d_i)$, in complete linkage A and B are 5.00 and 4.24 from D. What is the distance from cluster AB to D?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "المسافة 4.24",
+          "en": "Distance 4.24"
+        },
+        {
+          "ar": "المسافة 3.16",
+          "en": "Distance 3.16"
+        },
+        {
+          "ar": "المسافة 5.00",
+          "en": "Distance 5.00"
+        },
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_ab_d",
+      "explanation": {
+        "ar": "في Complete Linkage نأخذ أكبر مسافة من القيم المعطاة: $\\max(5.00,4.24)=5.00$.",
+        "en": "Apply the linkage rule to the given distances: $\\max(5.00,4.24)=5.00$."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "باستخدام $d=\\max(d_i)$، في Complete Linkage، المسافتان من A وB إلى E هما 3.00 و3.16. ما مسافة Cluster AB إلى E؟",
+        "en": "Using $d=\\max(d_i)$, in complete linkage A and B are 3.00 and 3.16 from E. What is the distance from cluster AB to E?"
+      },
+      "bloom": "Apply",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "المسافة 3.00",
+          "en": "Distance 3.00"
+        },
+        {
+          "ar": "المسافة 3.16",
+          "en": "Distance 3.16"
+        },
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        },
+        {
+          "ar": "المسافة 4.00",
+          "en": "Distance 4.00"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_ab_e",
+      "explanation": {
+        "ar": "في Complete Linkage نأخذ أكبر مسافة من القيم المعطاة: $\\max(3.00,3.16)=3.16$.",
+        "en": "Apply the linkage rule to the given distances: $\\max(3.00,3.16)=3.16$."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "باستخدام $d=\\max(d_i)$، في Complete Linkage، المسافتان من C وD إلى E هما 3.16 و4.00. ما مسافة Cluster CD إلى E؟",
+        "en": "Using $d=\\max(d_i)$, in complete linkage C and D are 3.16 and 4.00 from E. What is the distance from cluster CD to E?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "المسافة 3.16",
+          "en": "Distance 3.16"
+        },
+        {
+          "ar": "المسافة 3.00",
+          "en": "Distance 3.00"
+        },
+        {
+          "ar": "المسافة 1.41",
+          "en": "Distance 1.41"
+        },
+        {
+          "ar": "المسافة 4.00",
+          "en": "Distance 4.00"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_cd_e",
+      "explanation": {
+        "ar": "في Complete Linkage نأخذ أكبر مسافة من القيم المعطاة: $\\max(3.16,4.00)=4.00$.",
+        "en": "Apply the linkage rule to the given distances: $\\max(3.16,4.00)=4.00$."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "باستخدام $d=\\max(d_i)$، في Complete Linkage، المسافات بين أزواج النقاط عبر المجموعتين AB وCD هي 3.61 و5.00 و2.83 و4.24. ما المسافة بين المجموعتين؟",
+        "en": "Using $d=\\max(d_i)$, in complete linkage the cross-cluster distances between AB and CD are 3.61, 5.00, 2.83 and 4.24. What is the intercluster distance?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المسافة 5.00",
+          "en": "Distance 5.00"
+        },
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        },
+        {
+          "ar": "المسافة 3.16",
+          "en": "Distance 3.16"
+        },
+        {
+          "ar": "المسافة 1.41",
+          "en": "Distance 1.41"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_ab_cd",
+      "explanation": {
+        "ar": "في Complete Linkage نأخذ أكبر مسافة من القيم المعطاة: $\\max(3.61,5.00,2.83,4.24)=5.00$.",
+        "en": "Apply the linkage rule to the given distances: $\\max(3.61,5.00,2.83,4.24)=5.00$."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في Complete Linkage تبقّت المجموعات AB وCD وE. المسافات بين AB وCD، وبين AB وE، وبين CD وE هي 5.00 و3.16 و4.00 بالترتيب. أيّ نقطة منفردة تنضمّ إلى AB تاليًا؟",
+        "en": "Complete linkage has AB, CD and E left. Distances AB–CD, AB–E and CD–E are 5.00, 3.16 and 4.00 respectively. Which single point joins AB next?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "سي في النموذج",
+          "en": "C in the given model"
+        },
+        {
+          "ar": "دي في النموذج",
+          "en": "D in the given model"
+        },
+        {
+          "ar": "إي في النموذج",
+          "en": "E in the given model"
+        },
+        {
+          "ar": "لا نقطة للفئة",
+          "en": "No point in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_third_pair",
+      "explanation": {
+        "ar": "أصغر مسافة تالية من أب إلى إي، لذا تنضم إي إلى أ وبي. أما سي ودي فمعاً بالفعل، ولا دمج يترك العدد كما هو.",
+        "en": "The smallest next distance is from AB to E, so E joins A and B. C and D are already together, and no merge would leave the count unchanged."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "باستخدام $d=\\min(d_i)$، بعد دمجين باستخدام Complete Linkage بقيت ثلاث مسافات بين المجموعات: 5.00 و3.16 و4.00. ما ارتفاع الدمج الثالث؟",
+        "en": "Use $d=\\min(d_i)$. After two complete-linkage merges the three intercluster distances are 5.00, 3.16 and 4.00. What is the third merge height?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "المسافة 1.00",
+          "en": "Distance 1.00"
+        },
+        {
+          "ar": "المسافة 3.16",
+          "en": "Distance 3.16"
+        },
+        {
+          "ar": "المسافة 1.41",
+          "en": "Distance 1.41"
+        },
+        {
+          "ar": "المسافة 5.00",
+          "en": "Distance 5.00"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_third_height",
+      "explanation": {
+        "ar": "لارتفاع الدمج التالي نأخذ أصغر مسافة بين المجموعات المتبقية من القيم المعطاة: $\\min(5.00,3.16,4.00)=3.16$.",
+        "en": "The next merge uses the smallest intercluster distance: $\\min(5.00,3.16,4.00)=3.16$."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "باستخدام $d=\\max(d_i)$، في Complete Linkage بقيت المجموعتان ABE وCD. المسافتان وفق Complete Linkage من AB ومن E إلى CD هما 5.00 و4.00. ما ارتفاع الدمج الأخير؟",
+        "en": "Use $d=\\max(d_i)$. Complete linkage ends with ABE and CD. Complete-linkage distances from AB and E to CD are 5.00 and 4.00. What is the final merge height?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "المسافة 3.16",
+          "en": "Distance 3.16"
+        },
+        {
+          "ar": "المسافة 3.00",
+          "en": "Distance 3.00"
+        },
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        },
+        {
+          "ar": "المسافة 5.00",
+          "en": "Distance 5.00"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_final_height",
+      "explanation": {
+        "ar": "في Complete Linkage نأخذ أكبر مسافة من القيم المعطاة: $\\max(5.00,4.00)=5.00$.",
+        "en": "Apply the linkage rule to the given distances: $\\max(5.00,4.00)=5.00$."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في Complete Linkage اندمجت A مع B ثم C مع D ثم انضمّت E إلى AB. ما التقسيم قبل الدمج الأخير؟",
+        "en": "Complete linkage merges A with B, then C with D, then adds E to AB. Which two clusters remain before the final merge?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "أ ب إي معاً وسي دي معاً لهذه الطريقة",
+          "en": "ABE together and CD together in practice"
+        },
+        {
+          "ar": "أ ب سي دي معاً وإي وحدها لهذه الحالة",
+          "en": "ABCD together and E alone for prediction"
+        },
+        {
+          "ar": "أ وبي وحدهما وسي دي إي معاً للمقارنة",
+          "en": "AB alone and CDE together for prediction"
+        },
+        {
+          "ar": "أ سي إي معاً وبي دي معاً لهذه الحالة",
+          "en": "ACE together and BD together in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_two_groups",
+      "explanation": {
+        "ar": "انضمّت E إلى AB وبقيت CD منفصلة، فصار التقسيم ABE وCD.",
+        "en": "The two final groups are A, B, E and C, D. The ABCD-and-E split is the single-linkage result, and the other groupings are not shown."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "على مصفوفة المسافات نفسها، ما التغيير في حساب المسافة بين المجموعات عند الانتقال من Single Linkage إلى Complete Linkage الذي قد يغيّر التقسيم؟",
+        "en": "With identical point distances, what change in the intercluster calculation from single to complete linkage can change the partition?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تغيير عدد النقاط في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Changing the number of points in this case for prediction"
+        },
+        {
+          "ar": "إعادة تسمية المصفوفة لهذه المهمة في النموذج للتنبؤ",
+          "en": "Renaming the matrix in practice in the model for the task"
+        },
+        {
+          "ar": "استخدام الأكبر بدل الأصغر في التحديثات لهذه الحالة",
+          "en": "Using maximum instead of minimum in updates for the class"
+        },
+        {
+          "ar": "القطع تحت كل فرع في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Cutting below every branch for the method in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complete_only_change",
+      "explanation": {
+        "ar": "تحويل التحديث من الأصغر إلى الأكبر يغيّر الدمج الثالث وبالتالي التقسيم النهائي. أما عدد النقاط وأسماء المصفوفة والقطع تحت الفروع فلا يفسر ذلك.",
+        "en": "Switching the update from minimum to maximum changes the third merge and therefore the final split. Point count, matrix names and cutting below branches do not explain it."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:50Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

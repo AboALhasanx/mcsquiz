@@ -77,8 +77,8 @@
     {
       "id": "q3",
       "stem": {
-        "ar": "أي الاستراتيجيات تُعلَّم بأنها تستخدم دالة استدلالية؟",
-        "en": "Which strategies are marked as using a heuristic?"
+        "ar": "عند مقارنة استراتيجيات البحث، أي الاستراتيجيات تُعلَّم بأنها تستخدم دالة استدلالية؟",
+        "en": "When comparing search strategies, which strategies are marked as using a heuristic?"
       },
       "bloom": "Understand",
       "answer": 3,
@@ -110,8 +110,8 @@
     {
       "id": "q4",
       "stem": {
-        "ar": "لماذا يحتاج التسلق التلّي ذاكرة أقل بكثير من الاستراتيجيات الأخرى؟",
-        "en": "Why does hill climbing need far less memory than the other strategies?"
+        "ar": "عند مقارنة استراتيجيات البحث، لماذا يحتاج التسلق التلّي ذاكرة أقل بكثير من الاستراتيجيات الأخرى؟",
+        "en": "When comparing search strategies, why does hill climbing need far less memory than the other strategies?"
       },
       "bloom": "Analyze",
       "answer": 1,
@@ -209,41 +209,41 @@
     {
       "id": "q7",
       "stem": {
-        "ar": "لماذا تكون الدالة المبالغة أسوأ من الدالة المقلِّلة؟",
-        "en": "Why is an overestimating heuristic worse than an underestimating one?"
+        "ar": "في بحث A*، ما الخطر عند المبالغة في تقدير الكلفة المتبقية إذا أعاد البحث أول هدف يسحبه من قائمة الانتظار؟",
+        "en": "In A* search, what risk does overestimating the remaining cost introduce when the first goal removed from the frontier is returned?"
       },
       "bloom": "Analyze",
       "answer": 0,
       "options": [
         {
-          "ar": "لأنها تخفي المسار الأمثل",
-          "en": "It hides the optimal path from view"
+          "ar": "قد يعيد مسارًا أعلى كلفة",
+          "en": "It can return a costlier path"
         },
         {
-          "ar": "لأنها تكبر الحدود بسرعة كبيرة",
-          "en": "It makes the frontier grow too quickly"
+          "ar": "قد يغيّر أوزان حواف الرسم",
+          "en": "It can alter actual edge costs"
         },
         {
-          "ar": "لأنها تكرر حالات كثيرة جداً",
-          "en": "It makes the search repeat many states"
+          "ar": "قد يبدّل شرط بلوغ الهدف",
+          "en": "It can change the goal test"
         },
         {
-          "ar": "لأنها تغلي اختبار الهدف",
-          "en": "It makes the goal test expensive"
+          "ar": "قد يحذف حواف من الرسم",
+          "en": "It can remove edges from the graph"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "overestimate_worse",
       "explanation": {
-        "ar": "التقدير الأعلى من الكلفة المتبقية الحقيقية يجعل المسار الواعد يبدو مكلفاً، فقد يهجره البحث ويعيد حلاً أكبر كلفة. أما التقليل فيجعل البحث يعمل أكثر، وهذا يكلّف زمناً ولا يكلّف صحة النتيجة.",
-        "en": "An estimate above the true remaining cost makes a promising path look expensive, so the search may abandon it and return a costlier solution. Underestimating only makes the search work harder, which costs time but never costs correctness."
+        "ar": "قد تجعل المبالغة في تقدير الكلفة مسارًا أمثل يبدو أغلى من مسار آخر يصل إلى الهدف، فيعيد بحث A* المسار الأعلى كلفة أولًا. يتغيّر ترتيب الفحص، لا أوزان الحواف أو بنية الرسم أو شرط الهدف.",
+        "en": "An overestimate can make an optimal path look more expensive than a suboptimal goal. A* may then return that goal first. The estimate changes priorities, not edge costs, the graph or the goal test."
       }
     },
     {
       "id": "q8",
       "stem": {
-        "ar": "متى تكون الدالة الاستدلالية مقبولة؟",
-        "en": "When is a heuristic function admissible?"
+        "ar": "عند مقارنة استراتيجيات البحث، متى تكون الدالة الاستدلالية مقبولة؟",
+        "en": "When comparing search strategies, when is a heuristic function admissible?"
       },
       "bloom": "Remember",
       "answer": 2,
@@ -308,8 +308,8 @@
     {
       "id": "q10",
       "stem": {
-        "ar": "ماذا يعني وصف البحث نفسه بأنه مقبول؟",
-        "en": "What does it mean to call the search itself admissible?"
+        "ar": "في البحث الاستدلالي، ماذا يضمن وصف خوارزمية البحث نفسها بأنها Admissible عند تحقّق شروطها؟",
+        "en": "In heuristic search, what does an admissible search algorithm guarantee when its conditions hold?"
       },
       "bloom": "Understand",
       "answer": 1,
@@ -410,7 +410,7 @@
     "en": "Prof. Dr. Saif Ali Al-Saidi"
   },
   "subject_id": "06_Artificial_Intelligence",
-  "updated_at": "2026-12-11T21:18:00Z",
+  "updated_at": "2026-12-13T21:32:49Z",
   "subject_title": "الذكاء الاصطناعي",
   "schema_version": 3,
   "semester_label": "كورس أول"

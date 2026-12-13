@@ -1,0 +1,615 @@
+{
+  "topic": {
+    "ar": "مفاهيم سرب الجزيئات ومعادلات التحديث",
+    "en": "Particle swarm concepts and update formulas"
+  },
+  "quiz_id": "Quiz_Ch04_T08_PSO_Concepts_and_Formulas",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "أي سلوك طبيعي تحاكيه خوارزمية سرب الجزيئات؟",
+        "en": "What natural behaviour does PSO imitate?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "النمل يضع أثراً بين العش والغذاء",
+          "en": "Ants laying trails between nest and food , for the particle"
+        },
+        {
+          "ar": "أسراب الطيور وأسماك تبحث عن الغذاء",
+          "en": "Bird flocks and fish schools searching for food , in flight"
+        },
+        {
+          "ar": "النحل يرقص عن مصادر رحيق غنية للجزيء",
+          "en": "Bees dancing about rich nectar sources , for the particle"
+        },
+        {
+          "ar": "معدن يبرد ببطء في فرن أثناء الطيران",
+          "en": "Metal slowly cooling in a furnace , in flight , at the update"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_inspiration",
+      "explanation": {
+        "ar": "تحاكي خوارزمية PSO أسراب الطيور أو أسماك وهي تبحث عن الغذاء. أما النمل فيخص خوارزمية ACO، والنحل خوارزمية ABC، والتبريد Simulated Annealing.",
+        "en": "PSO imitates a flock of birds or a school of fish searching for food. Ants belong to ACO, bees to ABC, and cooling to simulated annealing."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "من قدّم خوارزمية سرب الجزيئات؟",
+        "en": "Who introduced particle swarm optimization?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "دوريغو وكارابوغا",
+          "en": "Dorigo and Karaboga , in flight"
+        },
+        {
+          "ar": "دوريغو وحده للجزيء",
+          "en": "Dorigo alone , for the particle"
+        },
+        {
+          "ar": "كارابوغا وحده للجزيء",
+          "en": "Karaboga alone , for the particle"
+        },
+        {
+          "ar": "كينيدي وإيبرهارت",
+          "en": "Kennedy and Eberhart , in flight"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_authors",
+      "explanation": {
+        "ar": "قدّم جيمس كينيدي وراسل إيبرهارت خوارزمية PSO عام 1995. أما دوريغو فقدم نظام النمل، وكارابوغا خوارزمية ABC، كل على حدة.",
+        "en": "James Kennedy and Russell Eberhart introduced PSO in 1995. Dorigo introduced the ant system and Karaboga introduced ABC, separately."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ما الجزيء في خوارزمية سرب الجزيئات؟",
+        "en": "What is a particle in PSO?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "حل مرشح يتحرك في مساحة البحث",
+          "en": "A candidate solution moving in the search space , in flight"
+        },
+        {
+          "ar": "عائق ثابت داخل مساحة البحث",
+          "en": "A fixed obstacle inside the search space , for the particle"
+        },
+        {
+          "ar": "قيمة فيرومون مخزّنة على مسار",
+          "en": "A pheromone value stored on a path , in the swarm , in flight"
+        },
+        {
+          "ar": "مصدر غذاء لا يغيّر مكانه للجزيء",
+          "en": "A food source that never changes place , for the particle"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_particle",
+      "explanation": {
+        "ar": "الجزيء هو طائر واحد: حل مرشح يتحرك في مساحة البحث. أما العوائق وقيم الفيرومون ومصادر الغذاء الثابتة فليست جزيئات.",
+        "en": "A particle is one bird: a candidate solution that moves through the search space. Obstacles, pheromone values and static food sources are not particles."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، ماذا يمثّل موضع الجزيء؟",
+        "en": "In particle swarm optimization, what does a particle position represent?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "أفضل حل لكل السرب في السرب",
+          "en": "The best solution of the whole swarm , in flight"
+        },
+        {
+          "ar": "المسافة إلى أقرب جزيء",
+          "en": "The distance to the nearest particle , in flight"
+        },
+        {
+          "ar": "الحل المرشح الحالي للجزيء",
+          "en": "The current candidate solution , in the swarm"
+        },
+        {
+          "ar": "عدد أبعاد المسألة في السرب",
+          "en": "The number of dimensions in the problem"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_position",
+      "explanation": {
+        "ar": "الموضع هو الحل المرشح الحالي، ويُكتب كمتجه من القيم. أما الأفضل العالمي والمسافة بين الجزيئات وعدد الأبعاد فمفاهيم مختلفة.",
+        "en": "The position is the current candidate solution, written as a vector of values. The global best, inter-particle distance and dimensionality are different concepts."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، ماذا يصف سرعة الجزيء؟",
+        "en": "In particle swarm optimization, what does a particle velocity describe?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "جودة موضعه الحالي في السرب بالذاكرة",
+          "en": "The quality of its current position"
+        },
+        {
+          "ar": "الخطوة واتجاه نقلته التالية للجزيء",
+          "en": "The step and direction of its next move"
+        },
+        {
+          "ar": "عمر الجزيء في التشغيل أثناء الحركة",
+          "en": "The age of the particle in the run , in flight"
+        },
+        {
+          "ar": "المسافة بين مصدري غذاء عند التحديث",
+          "en": "The distance between two food sources"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_velocity",
+      "explanation": {
+        "ar": "السرعة هي الخطوة التي سيأخذها الجزيء مع اتجاهها قبل تحديث الموضع التالي. أما الجودة فالصلاحية، والعمر غير مستخدم، ومصادر الغذاء خوارزمية ABC.",
+        "en": "Velocity is the step the particle will take, with its direction, before the next position update. Quality is fitness, age is not used, and food sources belong to ABC."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، ماذا يسجّل مصطلح الأفضل الشخصي؟",
+        "en": "In particle swarm optimization, what does the term personal best record?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "أفضل موقع وُجد في السرب كله",
+          "en": "The best site found anywhere in the swarm"
+        },
+        {
+          "ar": "الموضع الأول المُعطى عند البدء",
+          "en": "The first position assigned at startup"
+        },
+        {
+          "ar": "أكبر سرعة مرّ بها الجزيء للجزيء",
+          "en": "The largest velocity the particle had"
+        },
+        {
+          "ar": "أفضل موقع زاره الجزيء في السرب",
+          "en": "The best site the particle has visited"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_pbest",
+      "explanation": {
+        "ar": "كل جزيء يتذكّر أفضل موضع زاره هو نفسه. أما الأفضل في أي مكان فهو الأفضل العالمي، والموضع الأولي أو ذروة السرعة شيئان آخران.",
+        "en": "Each particle remembers the best position it has personally visited. The best anywhere is the global best, and the start position or peak velocity are different things."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، ما الأفضل العالمي؟",
+        "en": "In particle swarm optimization, what is the global best?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "أفضل موقع وُجد من أي جزيء",
+          "en": "The best site found by any particle , in flight"
+        },
+        {
+          "ar": "أفضل موقع زاره جزيء واحد",
+          "en": "The best site one particle once visited , in flight"
+        },
+        {
+          "ar": "نقطة انطلاق السرب في السرب",
+          "en": "The starting point of the swarm , at the update"
+        },
+        {
+          "ar": "الحد الأعلى للسرعة في السرب",
+          "en": "The upper bound on velocity , for the particle"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_gbest",
+      "explanation": {
+        "ar": "الأفضل العالمي هو أفضل موضع وجده أي جزيء في السرب ويُشارك بين الجميع. أفضل جزيء واحد شخصي، ونقطة البدء عشوائية، وحد السرعة تقييد.",
+        "en": "The global best is the best position found by any particle in the swarm and is shared by all. A single particle best is personal, the start is arbitrary, and the velocity bound is a limit."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، ماذا يفعل وزن القصور الذاتي؟",
+        "en": "In particle swarm optimization, what does the inertia weight do?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يشدّ الجزيء إلى أفضله الشخصي",
+          "en": "It pulls the particle toward its own best"
+        },
+        {
+          "ar": "يشدّ الجزيء إلى أفضل السرب للجزيء",
+          "en": "It pulls the particle toward the swarm best"
+        },
+        {
+          "ar": "يُبقي جزءاً من السرعة القديمة",
+          "en": "It keeps part of the old velocity , in flight"
+        },
+        {
+          "ar": "يسحب رقماً عشوائياً جديداً للجزيء",
+          "en": "It draws a fresh random number , in the swarm"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_inertia",
+      "explanation": {
+        "ar": "القصور الذاتي يُبقي جزءاً من السرعة السابقة. أما الحدّان المعرفي والاجتماعي فيُوفّر الشدّين، والعوامل العشوائية تضربهما.",
+        "en": "Inertia keeps a fraction of the previous velocity. The cognitive and social terms supply the two pulls, and random factors multiply those pulls."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، أي سلوك بحث ينتج عن قصور ذاتي ابتدائي عالٍ؟",
+        "en": "In particle swarm optimization, which search behaviour follows from a high starting inertia?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الاستقرار السريع عند موقع جيد في السرب",
+          "en": "Rapid settling on a known good site"
+        },
+        {
+          "ar": "الاستكشاف عبر استمرار الحركة في السرب",
+          "en": "Exploration through continued motion"
+        },
+        {
+          "ar": "عدد أبعاد أصغر في السرب أثناء الطيران",
+          "en": "A smaller number of dimensions , in flight"
+        },
+        {
+          "ar": "إزالة التأثير الاجتماعي أثناء الطيران",
+          "en": "Removing the social influence , in flight"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_inertia_large",
+      "explanation": {
+        "ar": "الوزن الكبير يُبقي حركة قديمة أكثر، فيستكشف السرب. أما الوزن الصغير فيُقرّب من المناطق الجيدة، ولا يتغير عدد الأبعاد ولا الحد الاجتماعي.",
+        "en": "A large inertia weight keeps more old motion, so the swarm explores. Small inertia settles around good regions, and neither dimensionality nor the social term is changed."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، ماذا يحدث للتقارب عندما يُخفَّض القصور الذاتي؟",
+        "en": "In particle swarm optimization, what happens to convergence when inertia is reduced?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "طيران طويل إلى مناطق غير مزارة",
+          "en": "Long flights into unvisited regions"
+        },
+        {
+          "ar": "حدّ سرعة أكبر للجزيء أثناء الحركة",
+          "en": "A larger velocity limit , at the update"
+        },
+        {
+          "ar": "عوامل عشوائية قريبة من واحد للجزيء",
+          "en": "Drawn random factors close to one"
+        },
+        {
+          "ar": "الاستغلال حول مناطق جيدة معروفة",
+          "en": "Exploitation around known good regions"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_inertia_small",
+      "explanation": {
+        "ar": "الوزن الصغير يُقلّل الحركة القديمة، فتستقر الجزيئات حول المناطق الجيدة. أما الطيران الطويل فيحتاج وزناً كبيراً، وحدّ السرعة والسحب العشوائي معاملان منفصلان.",
+        "en": "Small inertia reduces old motion, so particles settle around good regions. Long flights need large inertia, and the velocity cap and random draws are separate parameters."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، ماذا يقيس معاملَا التسارع؟",
+        "en": "In particle swarm optimization, what do the two acceleration coefficients scale?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الشدّ المعرفي والاجتماعي للجزيء",
+          "en": "The cognitive and social pulls"
+        },
+        {
+          "ar": "القصور الذاتي وحدّ السرعة للجزيء",
+          "en": "The inertia and the velocity cap"
+        },
+        {
+          "ar": "الصلاحية والكلفة أثناء الطيران",
+          "en": "The fitness and the cost , in flight"
+        },
+        {
+          "ar": "حدود كل بُعد للجزيء عند التحديث",
+          "en": "The bounds on each dimension"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_coefficients",
+      "explanation": {
+        "ar": "المعاملان يضربان الشدّ نحو الأفضل الشخصي ونحو الأفضل العالمي. أما القصور الذاتي والحدود والصلاحية وحدّ السرعة فأشياء منفصلة.",
+        "en": "The two coefficients scale the pull toward personal best and the pull toward global best. Inertia, bounds, fitness and the velocity cap are separate items."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، كم مرة تُسحب العوامل العشوائية؟",
+        "en": "In particle swarm optimization, how often are the random factors drawn?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "مرة واحدة في بداية التشغيل",
+          "en": "Once at the start of the whole run , for the particle"
+        },
+        {
+          "ar": "عند تغيّر الأفضل العالمي فقط",
+          "en": "Only when the global best changes , in flight , on the move"
+        },
+        {
+          "ar": "من جديد لكل جزيء وبُعد وتكرار",
+          "en": "Anew for each particle, dimension and iteration , in flight"
+        },
+        {
+          "ar": "بعد بلوغ حدّ السرعة فقط للجزيء",
+          "en": "Only after the velocity limit is reached , at the update"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_random_factors",
+      "explanation": {
+        "ar": "في PSO نختار عددين عشوائيين من المجال [0, 1] من جديد لكل جسيم ولكل بُعد في كل تكرار. لا نكتفي بسحب واحد طوال التشغيل.",
+        "en": "Two random numbers in the unit interval are drawn anew for every particle, every dimension and every iteration. Drawing once or only after an event would remove the stochastic variation."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، لأي شيء يخدم حدّ السرعة الاختياري؟",
+        "en": "In particle swarm optimization, what is the optional velocity limit for?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "جعل الصلاحية موجبة دائماً للجزيء",
+          "en": "Making the fitness always positive , in flight"
+        },
+        {
+          "ar": "إبقاء الجزيئات داخل مساحة البحث",
+          "en": "Keeping particles inside the search space"
+        },
+        {
+          "ar": "إلغاء الحاجة إلى الأفضل الشخصي",
+          "en": "Removing the need for personal bests"
+        },
+        {
+          "ar": "ترتيب الجزيئات بحسب الجودة للجزيء",
+          "en": "Sorting the particles by quality , in flight"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_vmax",
+      "explanation": {
+        "ar": "الحدّ الأقصى الاختياري للسرعة يمنع الجزيئات من الخروج من مساحة البحث. لا يغيّر إشارة الصلاحية، ولا يلغي الذاكرة، ولا يرتّب الجزيئات.",
+        "en": "An optional maximum velocity stops particles from flying out of the search space. It does not change fitness signs, remove memory, or sort particles."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، ما الأجزاء الثلاثة لتحديث السرعة؟",
+        "en": "In particle swarm optimization, what are the three parts of the velocity update?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الصلاحية والكلفة وحدّ النفاد في السرب أثناء الطيران",
+          "en": "Fitness, cost and abandonment limit , in flight"
+        },
+        {
+          "ar": "الفيرومون والإرشاد والتبخر أثناء الطيران عند التحديث",
+          "en": "Pheromone, heuristic and evaporation"
+        },
+        {
+          "ar": "الجار والطفرة والانتقاء الجشع في السرب أثناء الطيران",
+          "en": "Neighbour, mutation and greedy choice"
+        },
+        {
+          "ar": "القصور الذاتي والشدّ المعرفي والاجتماعي عند التحديث",
+          "en": "Inertia, cognitive pull and social pull"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_velocity_parts",
+      "explanation": {
+        "ar": "السرعة الجديدة تجمع القصور الذاتي والشدّ نحو الأفضل الشخصي والشدّ نحو الأفضل العالمي. أما حدود الصلاحية والفيرومون ومؤثرات الجوار فخص خوارزميات أخرى.",
+        "en": "The new velocity adds inertia, the pull toward personal best, and the pull toward global best. Fitness terms, pheromone terms and neighbour operators belong to other algorithms."
+      }
+    },
+    {
+      "id": "q15",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، نحو أي هدف يوجّه حدّ الذاكرة الذاتية؟",
+        "en": "In particle swarm optimization, what target does the self-memory term steer toward?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "نحو أفضل موضع زاره هو للجزيء",
+          "en": "Toward its own best visited position , on the move"
+        },
+        {
+          "ar": "نحو أفضل موضع للسرب في السرب",
+          "en": "Toward the best position of the swarm , in flight"
+        },
+        {
+          "ar": "نحو مركز مساحة البحث للجزيء",
+          "en": "Toward the centre of the search space , in flight"
+        },
+        {
+          "ar": "نحو سحبه العشوائي السابق",
+          "en": "Toward its previous random draw , for the particle"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_cognitive",
+      "explanation": {
+        "ar": "الحد المعرفي يستخدم الفرق بين الأفضل الشخصي والموضع الحالي، فيشدّ نحو ذاكرة الجزيء نفسه. أما الحد الاجتماعي فيستخدم أفضل السرب، لا المركز ولا السحوبات السابقة.",
+        "en": "The cognitive term uses the difference between personal best and current position, pulling toward the particle's own memory. The social term uses the swarm best, not the centre or past draws."
+      }
+    },
+    {
+      "id": "q16",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، أفضل موضع لمن يجتذب الحد الجماعي؟",
+        "en": "In particle swarm optimization, whose best position attracts the group term?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "نحو أفضل موضع زاره هو",
+          "en": "Toward its own best visited position"
+        },
+        {
+          "ar": "نحو الحد الأدنى لكل بُعد",
+          "en": "Toward the lower bound of each dimension"
+        },
+        {
+          "ar": "نحو أفضل موضع للسرب للجزيء",
+          "en": "Toward the best position of the swarm"
+        },
+        {
+          "ar": "نحو سرعة صفرية عند التحديث",
+          "en": "Toward zero velocity , for the particle"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_social",
+      "explanation": {
+        "ar": "الحد الاجتماعي يشدّ نحو الأفضل العالمي الذي وجده أي جزيء. أما الأفضل الشخصي فهو الحد المعرفي، والحدود والسرعة الصفرية ليست أهدافاً له.",
+        "en": "The social term pulls toward the global best found by any particle. Personal best is the cognitive term, while bounds and zero velocity are not targets of this term."
+      }
+    },
+    {
+      "id": "q17",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، كيف يُحدَّث موضع الجزيء؟",
+        "en": "In particle swarm optimization, how is a particle position updated?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "نطرح السرعة الجديدة من الموضع القديم",
+          "en": "Subtract the new velocity from the old position"
+        },
+        {
+          "ar": "نضيف السرعة الجديدة إلى الموضع القديم",
+          "en": "Add the new velocity to the old position , in flight"
+        },
+        {
+          "ar": "نستبدل الموضع بالأفضل العالمي في السرب",
+          "en": "Replace the position by the global best , in flight"
+        },
+        {
+          "ar": "نضرب الموضع في وزن القصور أثناء الحركة",
+          "en": "Multiply the position by the inertia weight , in flight"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_position_update",
+      "explanation": {
+        "ar": "يتحرك الجزيء خطوة بإضافة سرعته الجديدة إلى موضعه الحالي. أما الطرح أو القفز إلى الأفضل أو ضرب الموضع نفسه فليس تحديث الموضع.",
+        "en": "The particle moves one step by adding its new velocity to its current position. Subtracting, jumping to the best, or scaling the position itself are not the position update."
+      }
+    },
+    {
+      "id": "q18",
+      "stem": {
+        "ar": "في تحسين سرب الجزيئات، كيف يُغيَّر وزن القصور الذاتي عادةً أثناء التشغيل؟",
+        "en": "In particle swarm optimization, how is the inertia weight usually changed during a run?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يبدأ منخفضاً ثم يرتفع أثناء الحركة",
+          "en": "Start low and raise it over time"
+        },
+        {
+          "ar": "يبقى صفراً طوال الوقت أثناء الحركة",
+          "en": "Keep it fixed at zero throughout"
+        },
+        {
+          "ar": "يُؤخذ من الأفضل العالمي كل خطوة",
+          "en": "Set it from the global best each step"
+        },
+        {
+          "ar": "يبدأ مرتفعاً ثم ينخفض بمرور الوقت",
+          "en": "Start high and lower it over time"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pso_inertia_schedule",
+      "explanation": {
+        "ar": "يبدأ وزن القصور عادةً كبيراً نحو تسعة أعشار ليستكشف السرب، ثم يُخفَّض نحو أربعة أعشار لتستقر الجزيئات. أما العكس أو التثبيت على صفر أو الأخذ من الأفضل فليس الجدول المعتاد.",
+        "en": "Inertia is often started large, about nine tenths, so the swarm explores, then reduced toward about four tenths so particles settle. The reverse, a fixed zero or a value copied from the best are not the usual schedule."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

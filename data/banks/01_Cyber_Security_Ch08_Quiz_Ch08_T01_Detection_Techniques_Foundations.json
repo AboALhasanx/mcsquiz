@@ -1,0 +1,318 @@
+{
+  "topic": {
+    "ar": "أساسيات تقنيات كشف البرمجيات الخبيثة",
+    "en": "Foundations of malware detection techniques"
+  },
+  "quiz_id": "Quiz_Ch08_T01_Detection_Techniques_Foundations",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في الأمن السيبراني، ما الغرض من تقنيات كشف البرمجيات الخبيثة؟",
+        "en": "In cybersecurity, what is the purpose of malware detection techniques?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "جعل البرمجيات الضارة أسهل توزيعاً للمهاجمين عملياً لهذه الحالة",
+          "en": "To make malicious software easier for attackers to distribute for the method in this setting"
+        },
+        {
+          "ar": "تحديد البرمجيات الضارة وتحييدها قبل أن تضر الأنظمة أو البيانات",
+          "en": "To identify and neutralise malicious software before it harms systems or data for the method"
+        },
+        {
+          "ar": "استبدال كل أجهزة الشبكة بحاسوب مركزي واحد لهذه الحالة للمقارنة",
+          "en": "To replace all network devices with a single central machine in this setting for the learner"
+        },
+        {
+          "ar": "تخزين كل الملفات بشكل دائم دون أي فحص في النموذج للتنبؤ عملياً",
+          "en": "To store every file permanently without any inspection in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "detection_purpose",
+      "explanation": {
+        "ar": "توجد طرق الكشف لرصد البرمجيات الخبيثة وتحييدها مبكراً، بما يمنع الاختراقات والخسائر والتعطيل.",
+        "en": "Detection methods exist to spot and neutralise malware early, preventing breaches, losses, and disruption."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في تحليل البرمجيات الخبيثة، كيف يختلف التحليل الساكن عن التحليل الديناميكي؟",
+        "en": "In malware analysis, how does static analysis differ from dynamic analysis?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "التحليل الساكن يعمل على أجهزة الشبكة فقط والديناميكي على الطابعات فقط في النموذج للتنبؤ",
+          "en": "Static analysis only runs on network devices, while dynamic analysis only runs on printers for prediction for the method"
+        },
+        {
+          "ar": "التحليل الساكن يحذف العينة والديناميكي يبقيها كما هي عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "Static analysis deletes the sample, while dynamic analysis keeps it unchanged in the training stage for the model output"
+        },
+        {
+          "ar": "المصطلحان يصفان العملية نفسها باسمين مختلفين للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "Both terms describe the same process under two different names in the given model for the stated task in this comparison"
+        },
+        {
+          "ar": "التحليل الساكن يفحص الشيفرة دون تشغيلها، والتحليل الديناميكي يراقب السلوك أثناء التنفيذ",
+          "en": "Static analysis inspects code without running it, while dynamic analysis observes behaviour during execution in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "static_vs_dynamic",
+      "explanation": {
+        "ar": "الفحص الساكن يقرأ الشيفرة دون تنفيذ، والفحص الديناميكي يراقب ما يفعله البرنامج عند التشغيل.",
+        "en": "Static inspection reads code without execution; dynamic inspection watches what the program does when it runs."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، أي خمس عائلات رئيسية معترف بها؟",
+        "en": "In malware detection, which five main technique families are recognised?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "التوقيع والسلوك والاستدلال والشذوذ والكشف بتعلم الآلة للمقارنة",
+          "en": "Signature, behaviour, heuristic, anomaly, and machine-learning detection"
+        },
+        {
+          "ar": "الجدار الناري والموجّه والمبدّل والبروكسي والبوابة لهذه المهمة",
+          "en": "Firewall, router, switch, proxy, and gateway devices for the stated task"
+        },
+        {
+          "ar": "النسخ الاحتياطي والترقيع والتشفير والسجلات والأرشفة في النموذج",
+          "en": "Backup, patching, encryption, logging, and archiving for the stated task"
+        },
+        {
+          "ar": "التصيد والتنزيل العابر والدودة وحصان طروادة والابتزاز للمقارنة",
+          "en": "Phishing, drive-by, worm, Trojan, and ransomware for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "five_detection_families",
+      "explanation": {
+        "ar": "العائلات الرئيسية هي الكشف بالتوقيع وبالسلوك وبالاستدلال وبالشذوذ وطرق تعلم الآلة والذكاء الاصطناعي.",
+        "en": "The main families are signature-based, behaviour-based, heuristic, anomaly-based, and ML/AI methods."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، مع ماذا تقارن عائلة الكشف بالتوقيع الملفات؟",
+        "en": "In malware detection, what does the signature-based family compare files against?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "خط أساس للسلوك الطبيعي للنظام في النموذج للتنبؤ عملياً",
+          "en": "A baseline of normal system behaviour in this learning setting"
+        },
+        {
+          "ar": "قائمة حية للعناوين المشبوهة فقط لهذه المهمة في النموذج",
+          "en": "A live list of suspicious network addresses only for the class"
+        },
+        {
+          "ar": "قاعدة بيانات لتوقيعات البرمجيات الخبيثة المعروفة للفئة",
+          "en": "A database of known malware signatures for the prediction task"
+        },
+        {
+          "ar": "عينة عشوائية من المستندات غير الضارة في النموذج للتنبؤ",
+          "en": "A random sample of harmless documents in this learning setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "signature_family",
+      "explanation": {
+        "ar": "يقارن الكشف بالتوقيع الملفات بأجزاء شيفرة مميزة مخزّنة في قاعدة التوقيعات.",
+        "en": "Signature-based detection matches files to distinctive code fragments stored in a signature database."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، ماذا تراقب عائلة الكشف بالسلوك؟",
+        "en": "In malware detection, what does the behaviour-based family monitor?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "إدخالات قاعدة التوقيعات المخزّنة فقط في هذه الحالة لهذه الطريقة",
+          "en": "Only the stored signature database entries in the model for the task as an answer"
+        },
+        {
+          "ar": "أفعال البرنامج مثل تغييرات الملفات أو طلبات الشبكة غير المتوقعة",
+          "en": "Program actions such as unexpected file changes or network requests for the class"
+        },
+        {
+          "ar": "سعر ترخيص البرنامج الذي يملكه المستخدم في النموذج للتنبؤ عملياً",
+          "en": "The price of the software licence held by the user for the method in this setting"
+        },
+        {
+          "ar": "الحجم الفعلي لوحدة التخزين لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "The physical size of the storage device for the class in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "behavior_family",
+      "explanation": {
+        "ar": "يراقب الكشف بالسلوك الأفعال ويُعلّم النشاط المشبوه بدل مطابقة أنماط الشيفرة المخزّنة.",
+        "en": "Behaviour-based detection watches actions, flagging suspicious activity rather than matching stored code patterns."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، ماذا يفحص الأسلوب الاستدلالي؟",
+        "en": "In malware detection, what does the heuristic family examine?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "سلاسل التوقيعات المسجّلة سابقاً فقط لهذه الحالة للمقارنة",
+          "en": "Only previously recorded signature strings for prediction for the method"
+        },
+        {
+          "ar": "سجل تصفح المستخدم للسنة الماضية في النموذج للتنبؤ عملياً",
+          "en": "The user’s browsing history from last year for prediction for the method"
+        },
+        {
+          "ar": "لون أيقونة التطبيق في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "The colour of the application icon in practice in the model for the task"
+        },
+        {
+          "ar": "بنى الشيفرة والأوامر بحثاً عن علامات أنماط ضارة للمقارنة",
+          "en": "Code structures and commands for signs of malicious patterns in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "heuristic_family",
+      "explanation": {
+        "ar": "يفحص التحليل الاستدلالي بنية الشيفرة وأوامرها لرصد خصائص مشبوهة دون توقيع معروف.",
+        "en": "Heuristic analysis inspects code structure and commands to spot suspicious characteristics without a known signature."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، ماذا يؤسّس الأسلوب القائم على الشذوذ أولاً؟",
+        "en": "In malware detection, what does the anomaly-based family establish first?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "خط أساس للسلوك الطبيعي تُقارن به الحركة لهذه الطريقة",
+          "en": "A baseline of normal behaviour to compare against in practice"
+        },
+        {
+          "ar": "قائمة كاملة بكل عينات البرمجيات المعروفة لهذه المهمة",
+          "en": "A complete list of every known malware sample in this setting"
+        },
+        {
+          "ar": "حد ثابت لمبالغ ملاحظات الفدية لهذه المهمة في النموذج",
+          "en": "A fixed payment threshold for ransom notes in the given model"
+        },
+        {
+          "ar": "نسخة احتياطية من كل ملف على الجهاز في النموذج للتنبؤ",
+          "en": "A backup copy of every file on the device for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "anomaly_family",
+      "explanation": {
+        "ar": "يتعلم Anomaly Detection السلوك الطبيعي أولًا، ثم يعامل الانحرافات الكبيرة بوصفها تهديدات محتملة.",
+        "en": "Anomaly detection learns normal behaviour first, then treats large deviations as possible threats."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، على أي شيء يعتمد أسلوب تعلم الآلة؟",
+        "en": "In malware detection, what does the machine-learning family rely on?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "قائمة مكتوبة يدوياً بكل أمر ممنوع في النموذج للتنبؤ عملياً",
+          "en": "A handwritten list of every forbidden command for the learner in the given model"
+        },
+        {
+          "ar": "افتراض أن كل سلوك غير معتاد غير ضار لهذه المهمة في النموذج",
+          "en": "The assumption that all unusual behaviour is harmless as an answer for the class"
+        },
+        {
+          "ar": "تعلّم أنماط معقدة من مجموعات بيانات كبيرة دون قواعد مكتوبة",
+          "en": "Learning complex patterns from large datasets without explicit rules in practice"
+        },
+        {
+          "ar": "توقيع ثابت واحد لكل البرمجيات الخبيثة لهذه الحالة للمقارنة",
+          "en": "A single fixed signature for all malware as an answer for the class in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ml_family",
+      "explanation": {
+        "ar": "تتعلّم أنظمة تعلم الآلة والذكاء الاصطناعي من عينات كبيرة وتتكيّف مع برمجيات جديدة دون برمجة كل حالة صراحةً.",
+        "en": "ML and AI systems learn from many samples and adapt to new malware without being explicitly programmed for each case."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، لماذا تعمل العائلات المختلفة معاً بشكل أفضل؟",
+        "en": "In malware detection, why do different technique families work better together?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تصبح كل التقنيات أسرع بدمجها باسم واحد عملياً",
+          "en": "All techniques become faster when combined into one name in this setting"
+        },
+        {
+          "ar": "كل تقنية تغطي سلوكيات ونقاط ضعف مختلفة عملياً",
+          "en": "Each technique covers different behaviours and weaknesses for the method"
+        },
+        {
+          "ar": "الدمج يُلغي الحاجة إلى فحص أي ملف لهذه المهمة",
+          "en": "Combining them removes the need to scan any file for the prediction task"
+        },
+        {
+          "ar": "كل تقنية تضمن نتائج متطابقة لكل عينة للمقارنة",
+          "en": "Each technique guarantees identical results for every sample in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "layered_reason",
+      "explanation": {
+        "ar": "للطرق نقاط قوة مكمّلة، لذا يغطي دمجها التهديدات المعروفة وغير المألوفة بكفاءة أعلى.",
+        "en": "Methods have complementary strengths, so layering them covers known and unfamiliar threats more reliably."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. هدى لفتة مجيد",
+    "en": "Asst. Prof. Dr. Huda Lafta Majeed"
+  },
+  "subject_id": "01_Cyber_Security",
+  "updated_at": "2026-12-13T21:32:46Z",
+  "subject_title": "أمن المعلومات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

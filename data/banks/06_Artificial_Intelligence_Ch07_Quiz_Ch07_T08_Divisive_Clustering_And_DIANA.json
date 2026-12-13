@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "التجميع التقسيمي وديانا",
+    "en": "Divisive clustering and DIANA"
+  },
+  "quiz_id": "Quiz_Ch07_T08_Divisive_Clustering_And_DIANA",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "بدءاً من مجموعة البيانات الكاملة، أي مسار يسلكه التسلسل التقسيمي؟",
+        "en": "Starting from the full data set, which path does a divisive hierarchy follow?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "من المفردات صعوداً إلى مجموعة واحدة كقاعدة",
+          "en": "From singletons up to one group for the learner"
+        },
+        {
+          "ar": "من مجموعة واحدة نزولاً إلى مفردات للمقارنة",
+          "en": "From one group down to singletons for the class"
+        },
+        {
+          "ar": "من اليمين إلى اليسار فقط في النموذج للتنبؤ",
+          "en": "From right to left only for the prediction task"
+        },
+        {
+          "ar": "من التسميات إلى الألوان فقط في هذا الإعداد",
+          "en": "From labels to colours only for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "divisive_direction",
+      "explanation": {
+        "ar": "التجميع التقسيمي تنازلي: يبدأ بكل النقاط معاً ويتكرر الفصل حتى تصبح كل نقطة وحدها. أما النمو التصاعدي فهو تجميعي.",
+        "en": "Divisive clustering is top-down: it begins with all points together and splits repeatedly until each point stands alone. Bottom-up growth is agglomerative."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في Divisive Clustering، ما عدد الـ Clusters عند بدء التشغيل؟",
+        "en": "In divisive clustering, how many clusters exist at the very beginning?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كل نقطة في Cluster خاص بها",
+          "en": "One cluster per point for the model output"
+        },
+        {
+          "ar": "مجموعتان متساويتان في الحجم",
+          "en": "Two equal clusters for the prediction task"
+        },
+        {
+          "ar": "لا توجد أيّ مجموعة في البداية",
+          "en": "No clusters for the method in this setting"
+        },
+        {
+          "ar": "Cluster واحد يضمّ جميع النقاط",
+          "en": "One cluster with all points for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "top_down_start",
+      "explanation": {
+        "ar": "تبدأ Divisive Clustering بكل النقاط في Cluster واحد، ثم تقسّمه تدريجيًا إلى مجموعات أصغر.",
+        "en": "The process starts from a single all-points cluster. Singleton clusters occur at the end, and no valid run starts with two arbitrary groups or none."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في التجميع التقسيمي، متى تنتهي عملية الفصل؟",
+        "en": "In divisive clustering, when does the splitting process end?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عندما تصبح كل نقطة وحدها للمقارنة",
+          "en": "When every point is alone for the class"
+        },
+        {
+          "ar": "عند بقاء Cluster واحد يضمّ النقاط",
+          "en": "When one cluster remains for prediction"
+        },
+        {
+          "ar": "عندما تمتلئ المصفوفة لهذه الطريقة",
+          "en": "When the matrix is full for the learner"
+        },
+        {
+          "ar": "عندما تُقطع الشجرة في هذا الإعداد",
+          "en": "When the tree is cut in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "top_down_stop",
+      "explanation": {
+        "ar": "إذا استمر التقسيم حتى اكتمال الشجرة، تنتهي كل نقطة في Cluster مستقل. المجموعة الواحدة التي تضمّ الجميع هي حالة البداية.",
+        "en": "The top-down run ends with singleton clusters. Stopping at one cluster would mean nothing was split, and matrix fullness or cutting is not the stopping rule."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في التجميع التقسيمي، ماذا يعني اختصار ديانا؟",
+        "en": "In divisive clustering, what does the abbreviation DIANA stand for?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "متوسط عقد مباشر لهذه الحالة",
+          "en": "Direct Average Nodes in the training stage"
+        },
+        {
+          "ar": "مسافة وتعيين عدد في النموذج",
+          "en": "Distance And Number Assignment in practice"
+        },
+        {
+          "ar": "تحليل تقسيمي في هذا الإعداد",
+          "en": "Divisive Analysis for this particular task"
+        },
+        {
+          "ar": "متوسط مدمج في شجرة للمقارنة",
+          "en": " Dendrogram Integrated Average in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "diana_full_name",
+      "explanation": {
+        "ar": "ديانا تعني تحليلاً تقسيمياً. أما التوسعات الأخرى فليست اسم هذه الطريقة في التجميع.",
+        "en": "DIANA expands to Divisive Analysis. The other expansions are not the name of this clustering method."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في التجميع الهرمي، من اقترح طريقة ديانا التقسيمية؟",
+        "en": "In hierarchical clustering, who proposed the DIANA divisive method?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "إقليدس وبايز للمقارنة",
+          "en": "Euclid and Bayes in the given model"
+        },
+        {
+          "ar": "كوفمان وروسو للمقارنة",
+          "en": "Kaufman and Rousseeuw for the class"
+        },
+        {
+          "ar": "وارد وفِيشَر للمقارنة",
+          "en": "Ward and Fisher for the stated task"
+        },
+        {
+          "ar": "بلمان ودري فوس كقاعدة",
+          "en": "Bellman and Dreyfus for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "diana_authors",
+      "explanation": {
+        "ar": "تنسب الطريقة إلى كوفمان وروسو. أما الأزواج الأخرى فلا تُنسب إليها هنا.",
+        "en": "The method is attributed to Kaufman and Rousseeuw. The other name pairs are not credited with DIANA here."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في ديانا، أي نقطة تبدأ المجموعة الانشقاقية الجديدة؟",
+        "en": "In DIANA, which point starts the new splinter group?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "النقطة الأقرب للمركز لهذه الحالة",
+          "en": "The point closest to the centre for the model output"
+        },
+        {
+          "ar": "النقطة الأولى في الجدول للمقارنة",
+          "en": "The first point in the table for the prediction task"
+        },
+        {
+          "ar": "النقطة ذات الاسم الأقصر للمقارنة",
+          "en": "The point with the shortest name for the stated task"
+        },
+        {
+          "ar": "النقطة الأكثر اختلافاً عن البقية",
+          "en": "The point most different from the others in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "splinter_seed",
+      "explanation": {
+        "ar": "تختار ديانا النقطة ذات متوسط عدم التشابه الأكبر كبذرة. أما النقطة المركزية أو الأولى في الجدول أو قصيرة الاسم فلا تختارها القاعدة.",
+        "en": "DIANA selects the point with the largest average dissimilarity as the seed. Central, first-listed and short-named points are not chosen by that rule."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في ديانا، أي نقاط متبقية تتبع البذرة إلى المجموعة الانشقاقية؟",
+        "en": "In DIANA, which remaining points follow the seed into the splinter group?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الأقرب إليها بالمتوسط مقارنة بالباقين",
+          "en": "Those closer on average to it than to the rest for the task"
+        },
+        {
+          "ar": "ذوات الأسماء الأقصر في النموذج للتنبؤ",
+          "en": "Those with the shortest names for prediction for the method"
+        },
+        {
+          "ar": "الواقعة في الصف الأخير في هذا الإعداد",
+          "en": "Those in the last table row in this setting for the learner"
+        },
+        {
+          "ar": "ذوات المسافة الصفر عملياً لهذه الحالة",
+          "en": "Those with zero distance for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "splinter_followers",
+      "explanation": {
+        "ar": "تنتقل النقطة حين يكون متوسط بعدها عن المجموعة الانشقاقية أصغر من متوسط بعدها عن المجموعة المتبقية. أما الأسماء وموقع الصف والفجوة الصفرية فليست الاختبار.",
+        "en": "A point moves when its average distance to the splinter group is smaller than its average distance to the remaining group. Names, row position and zero gaps are not the test."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في ديانا، ماذا تعني القيمة الموجبة في اختبار الانتقال؟",
+        "en": "In DIANA, what does a positive value of the move test mean?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يجب أن تخرج النقطة من البيانات في النموذج",
+          "en": "The point must leave the data set for the stated task"
+        },
+        {
+          "ar": "تصبح النقطة تسمية جديدة في النموذج للتنبؤ",
+          "en": "The point becomes a new label for the prediction task"
+        },
+        {
+          "ar": "النقطة أقرب إلى المجموعة الانشقاقية للفئة",
+          "en": "The point is closer to the splinter group in practice"
+        },
+        {
+          "ar": "الفصل انتهى بالفعل لهذه المهمة في النموذج",
+          "en": "The split is already finished for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "diana_move_decision",
+      "explanation": {
+        "ar": "القيمة الموجبة تعني أن متوسط البعد عن النقاط المتبقية أكبر من البعد عن المجموعة الانشقاقية، فيكون الانتقال مبرراً. أما الحذف أو التسمية أو انتهاء الفصل فنتائج أخرى.",
+        "en": "A positive value means the average distance to the remaining points exceeds the distance to the splinter group, so moving is justified. Deletion, relabelling and finishing are different outcomes."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في ديانا، متى يُعلن اكتمال فصل واحد؟",
+        "en": "In DIANA, when is one split declared complete?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عندما تنتقل نقطة واحدة في هذا الإعداد لهذه المهمة",
+          "en": "When one point moves in the given model"
+        },
+        {
+          "ar": "عندما لا توجد نقطة بقيمة انتقال موجبة لهذه الحالة",
+          "en": "When no point has a positive move value"
+        },
+        {
+          "ar": "عندما تفرغ المصفوفة لهذه المهمة في النموذج للتنبؤ",
+          "en": "When the matrix is emptied for the task"
+        },
+        {
+          "ar": "عندما تُعاد تسمية كل التسميات لهذه الطريقة كقاعدة",
+          "en": "When all labels are renamed in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "diana_stop_test",
+      "explanation": {
+        "ar": "تُعاد فحص النقاط المتبقية ويقف الفصل عندما تكون كل قيم الانتقال غير موجبة. أما انتقال نقطة واحدة فلا يكفي، ولا إفراغ أو إعادة تسمية.",
+        "en": "The process rechecks the remaining points and stops when every move value is non-positive. A single move is not enough, and emptying or renaming is not involved."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في التجميع التقسيمي، ما الذي يحدث لكل مجموعة جديدة بعد الفصل؟",
+        "en": "In divisive clustering, what happens to each new group after a split?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تُحذف لهذه المهمة في النموذج للتنبؤ",
+          "en": "It is deleted in this setting for the learner"
+        },
+        {
+          "ar": "تصبح مصفوفة المسافات في هذا الإعداد",
+          "en": "It becomes the distance matrix for prediction"
+        },
+        {
+          "ar": "تُعاد تسميتها وتبقى كما هي للمقارنة",
+          "en": "It is renamed and kept unchanged for the task"
+        },
+        {
+          "ar": "تُفصل بالطريقة نفسها مرة أخرى للفئة",
+          "en": "It is split again in the same way in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "diana_repeat",
+      "explanation": {
+        "ar": "نكرّر التقسيم على الـ Clusters الناتجة حتى تنفرد كل نقطة إذا كان المطلوب بناء التسلسل كاملًا.",
+        "en": "The same procedure is applied recursively to the new clusters until singletons remain. Deletion, becoming a matrix and renaming alone are not the procedure."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في التجميع التقسيمي، كيف تُعرض عمليات الفصل المتتالية؟",
+        "en": "In divisive clustering, how are the successive splits displayed?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "في شجرة تجميعية تُرسم من الأعلى للأسفل لهذه الحالة",
+          "en": "In a dendrogram drawn from the top down"
+        },
+        {
+          "ar": "في مصفوفة مسافات فقط لهذه المهمة في النموذج للتنبؤ",
+          "en": "In a distance matrix only for the class"
+        },
+        {
+          "ar": "في قائمة مسطّحة للتسميات للتنبؤ عملياً لهذه الحالة",
+          "en": "In a flat list of labels for prediction"
+        },
+        {
+          "ar": "في قطع أفقي واحد في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "In a single horizontal cut for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "diana_dendrogram",
+      "explanation": {
+        "ar": "تسجّل ديانا عمليات الفصل في شجرة تُرسم من الأعلى للأسفل. أما المصفوفة وحدها أو قائمة التسميات أو قطع واحد فلا تعرض تسلسل الفصل.",
+        "en": "DIANA records splits in a top-down dendrogram. A matrix alone, a flat label list and one cut do not show the sequence of divisions."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في التجميع الهرمي، كيف تعارض الطريقة التقسيمية الطريقة التجميعية؟",
+        "en": "In hierarchical clustering, how does divisive clustering oppose agglomerative clustering?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تستخدم تسميات بدل المسافات في النموذج",
+          "en": "It uses labels instead of distances for the prediction task"
+        },
+        {
+          "ar": "تتوقف قبل حساب المسافات للتنبؤ عملياً",
+          "en": "It stops before computing distances for the prediction task"
+        },
+        {
+          "ar": "تفصل من مجموعة واحدة بدل دمج المفردات",
+          "en": "It splits from one group instead of merging from singletons"
+        },
+        {
+          "ar": "تعمل مع نقطتين فقط عملياً لهذه الحالة",
+          "en": "It works only with two points for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "divisive_vs_agglomerative",
+      "explanation": {
+        "ar": "تبدأ التقسيمية بالمجموعة الكاملة وتفصل للأسفل، بينما تبدأ التجميعية بالمفردات وتدمج للأعلى. أما التسميات أو تخطي المسافات أو حصر العمل بنقطتين فليست وجه المقارنة.",
+        "en": "Divisive starts with the full set and splits down; agglomerative starts with singletons and merges up. Labels, skipping distances and a two-point restriction are not the contrast."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:50Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

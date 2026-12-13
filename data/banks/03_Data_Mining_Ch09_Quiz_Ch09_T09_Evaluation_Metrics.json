@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "مقاييس تقييم الانحدار",
+    "en": "Regression evaluation metrics"
+  },
+  "quiz_id": "Quiz_Ch09_T09_Evaluation_Metrics",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في تقييم الانحدار، ماذا يحسب متوسط الخطأ المطلق؟",
+        "en": "In regression evaluation, what does mean absolute error compute?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "نسبة تسميات الفئات الصحيحة لهذه المهمة في النموذج",
+          "en": "The proportion of correct class labels in this learning setting for the prediction task"
+        },
+        {
+          "ar": "متوسط الفروق المطلقة بين القيم الفعلية والمتوقّعة",
+          "en": "The average of the absolute differences between actual and predicted values in practice"
+        },
+        {
+          "ar": "متوسط الفروق التربيعية في هذا الإعداد لهذه المهمة",
+          "en": "The average of squared differences for the task as an answer for the class in this case"
+        },
+        {
+          "ar": "الجذر التربيعي للفروق التربيعية في النموذج للتنبؤ",
+          "en": "The square root of squared differences in this learning setting for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_mae_definition",
+      "explanation": {
+        "ar": "الأخطاء المطلقة تُعامل الانحرافات خطياً حسب حجمها.",
+        "en": "Absolute errors treat all deviations linearly in magnitude."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في مقاييس الانحدار، لماذا يكون متوسط الخطأ المطلق سهلاً في الشرح؟",
+        "en": "In regression metrics, why is mean absolute error easy to communicate?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لأنه دائماً بين صفر وواحد لهذه المهمة",
+          "en": "It is always between zero and one for the class"
+        },
+        {
+          "ar": "لأنه يتجاهل كل خطأ صغير للتنبؤ عملياً",
+          "en": "It ignores every small error in the given model"
+        },
+        {
+          "ar": "لأنه يحوّل الهدف إلى فئات لهذه المهمة",
+          "en": "It converts the target into classes in practice"
+        },
+        {
+          "ar": "لأنه مُعبَّر بوحدات الهدف نفسها للفئة",
+          "en": "It is expressed in the same units as the target"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_mae_units",
+      "explanation": {
+        "ar": "كما أنه أقل حساسية للأخطاء المتطرفة من المقاييس التربيعية.",
+        "en": "It is also less sensitive to extreme errors than squared measures."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في تقييم الانحدار، ما الذي يُمتوسطه خطأ المتوسط التربيعي؟",
+        "en": "In regression evaluation, what does mean squared error average?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الفروق التربيعية بين القيم الفعلية والمتوقّعة في النموذج",
+          "en": "Squared differences between actual and predicted values as an answer"
+        },
+        {
+          "ar": "الفروق المطلقة فقط في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Absolute differences only in the training stage for the model output"
+        },
+        {
+          "ar": "القيم المتوقّعة فقط لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "Predicted values only for the method in this setting for the learner"
+        },
+        {
+          "ar": "قيم الهدف فقط للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "The target values only for the model output in this learning setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_mse_definition",
+      "explanation": {
+        "ar": "التربيع يُعطي الأخطاء الكبيرة تأثيراً أكبر بكثير.",
+        "en": "Squaring gives large errors much greater influence."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "يتنبأ نموذج انحدار بالمسافة بالأمتار. ما وحدة متوسط مربعات الأخطاء MSE؟",
+        "en": "A regression model predicts distances in metres. What units does its mean squared error have?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "نقاط مئوية",
+          "en": "Percentages"
+        },
+        {
+          "ar": "أمتار طولية",
+          "en": "Linear metres"
+        },
+        {
+          "ar": "أمتار مربعة",
+          "en": "Square metres"
+        },
+        {
+          "ar": "بلا وحدات",
+          "en": "No units at all"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_mse_units",
+      "explanation": {
+        "ar": "نقيس كل خطأ بالأمتار، ثم نربّعه فتكون وحدته المتر المربّع. لا يغيّر حساب المتوسط هذه الوحدة، لذلك يُقاس MSE بالأمتار المربعة، بينما يعود RMSE إلى الأمتار.",
+        "en": "Each error is measured in metres. Squaring it gives square metres, and averaging preserves that unit. Taking the square root gives RMSE in metres."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في تقييم الانحدار، كيف يُحصل على الجذر التربيعي لمتوسط الخطأ؟",
+        "en": "In regression evaluation, how is root mean squared error obtained?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "بطرح المتوسط من كل تنبؤ في النموذج للتنبؤ",
+          "en": "By subtracting the mean from each prediction for prediction"
+        },
+        {
+          "ar": "بأخذ الجذر التربيعي لمتوسط الخطأ التربيعي",
+          "en": "By taking the square root of mean squared error in practice"
+        },
+        {
+          "ar": "بتربيع متوسط الخطأ المطلق للمقارنة كإجابة",
+          "en": "By squaring the mean absolute error for the prediction task"
+        },
+        {
+          "ar": "بقسمة الخطأ المطلق على الهدف كقاعدة للفئة",
+          "en": "By dividing absolute error by the target in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_rmse_definition",
+      "explanation": {
+        "ar": "يُعيد وحدات الهدف الأصلية مع معاقبة الأخطاء الكبيرة.",
+        "en": "It restores the original target units while penalising large errors."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في مقاييس الانحدار، كيف يختلف الجذر التربيعي للخطأ عن متوسط الخطأ المطلق؟",
+        "en": "In regression metrics, how does root mean squared error differ from mean absolute error?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يُعطي دائماً رقماً أصغر لهذه الطريقة كقاعدة",
+          "en": "It always gives a smaller number as a plausible answer"
+        },
+        {
+          "ar": "يتجاهل الأخطاء الكبيرة تماماً للتنبؤ عملياً",
+          "en": "It ignores large errors completely for the stated task"
+        },
+        {
+          "ar": "يقيس اختلال الفئات بدلاً من ذلك لهذه المهمة",
+          "en": "It measures class imbalance instead in the given model"
+        },
+        {
+          "ar": "ما زال يُثقّل الأخطاء الكبيرة أكثر للمقارنة",
+          "en": "It still weights large errors more heavily in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_rmse_vs_mae",
+      "explanation": {
+        "ar": "كلاهما بوحدات الهدف، لكن حساسيتهما للقيم الشاذة تختلف.",
+        "en": "Both use target units, but their sensitivity to outliers differs."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في تقييم الانحدار، ماذا يقارن معامل التحديد؟",
+        "en": "In regression evaluation, what does the coefficient of determination compare?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "أخطاء النموذج التربيعية مع التباين حول متوسط الهدف لهذه المهمة",
+          "en": "Model squared errors with variation around the target mean"
+        },
+        {
+          "ar": "الفئات الصحيحة مع الخاطئة لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "Correct classes with incorrect classes for the stated task"
+        },
+        {
+          "ar": "حجم التدريب مع حجم الاختبار عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "Training size with test size for prediction for the method"
+        },
+        {
+          "ar": "المتنبئات مع بعضها للفئة في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Predictors with each other in this setting for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_r2_baseline",
+      "explanation": {
+        "ar": "متوسط الهدف هو خط الأساس المرجعي من حيث الخطأ التربيعي.",
+        "en": "The mean prediction is the reference baseline in squared-error terms."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في تقييم الانحدار، ماذا يدل معامل تحديد يساوي واحداً؟",
+        "en": "In regression evaluation, what does a coefficient of determination equal to one indicate?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "نموذجاً يتنبأ بالمتوسط دائماً للمقارنة",
+          "en": "A model that always predicts the mean in the given model"
+        },
+        {
+          "ar": "مهمة تصنيف بدلاً من ذلك في هذا الإعداد",
+          "en": "A classification task instead for the class in this case"
+        },
+        {
+          "ar": "تطابقاً تاماً على الملاحظات المُقيَّمة",
+          "en": "A perfect fit on the evaluated observations as an answer"
+        },
+        {
+          "ar": "نموذجاً عشوائياً بلا مهارة لهذه المهمة",
+          "en": "A random model with no skill in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_r2_perfect",
+      "explanation": {
+        "ar": "هو وصف للملاحظات المُقيَّمة، لا ضمان للبيانات المستقبلية.",
+        "en": "It is a statement about the evaluated observations, not guaranteed future data."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في تقييم الانحدار، ماذا تقول نتيجة التحديد الصفرية عن النموذج المُعدّل؟",
+        "en": "In regression scoring, what does a zero determination score say about the fitted model?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لم يُعدّل أي نموذج إطلاقاً للتنبؤ عملياً",
+          "en": "No model was fitted at all for the model output in this learning setting"
+        },
+        {
+          "ar": "أداءً يعادل التنبؤ بمتوسط مجموعة التقييم",
+          "en": "Performance equivalent to predicting the evaluation-set mean in practice"
+        },
+        {
+          "ar": "كل تنبؤ دقيق تماماً للفئة في هذا الإعداد",
+          "en": "Every prediction is exact for the method in this setting for the learner"
+        },
+        {
+          "ar": "أصبح الهدف فئوياً لهذه المهمة في النموذج",
+          "en": "The target became categorical in the training stage for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_r2_zero",
+      "explanation": {
+        "ar": "يصف أداء الخطأ التربيعي بالنسبة إلى خط الأساس المتوسط.",
+        "en": "It describes squared-error performance relative to the mean baseline."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في تقييم الانحدار، متى يمكن أن يكون معامل التحديد سالباً؟",
+        "en": "In regression evaluation, when can the coefficient of determination be negative?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "حين تكون كل التنبؤات مثالية لهذه الطريقة كقاعدة",
+          "en": "When all predictions are perfect for the prediction task in practice"
+        },
+        {
+          "ar": "حين يكون الهدف عددياً لهذه الطريقة كقاعدة للفئة",
+          "en": "When the target is numerical as an answer for the class in this case"
+        },
+        {
+          "ar": "حين يُحسب المقياس على بيانات التدريب في النموذج",
+          "en": "When the metric is computed on training data for the prediction task"
+        },
+        {
+          "ar": "حين يكون النموذج أسوأ من التنبؤ بالمتوسط كإجابة",
+          "en": "When the model performs worse than predicting the mean for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_r2_negative",
+      "explanation": {
+        "ar": "القيمة العالية وحدها لا تضمن أداءً جيداً على بيانات جديدة.",
+        "en": "A high value alone also does not guarantee good performance on new data."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. أحمد شاكر عبد الرضا",
+    "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
+  },
+  "subject_id": "03_Data_Mining",
+  "updated_at": "2026-12-13T21:32:47Z",
+  "subject_title": "تنقيب البيانات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

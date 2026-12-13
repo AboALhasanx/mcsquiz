@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "مصطلحات التجميع الهرمي والشجرة",
+    "en": "Hierarchical terms and dendrogram"
+  },
+  "quiz_id": "Quiz_Ch07_T02_Hierarchical_Terms_And_Dendrogram",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في التجميع الهرمي، ما الذي تعبر عنه المسافة بين نقطتين؟",
+        "en": "In hierarchical clustering, what does the distance between two points express?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدد الـ Clusters في تلك المرحلة",
+          "en": "How many clusters exist in practice"
+        },
+        {
+          "ar": "مدى تباعدهما للمقارنة كإجابة",
+          "en": "How far apart they are for the task"
+        },
+        {
+          "ar": "أي تسمية تفوز في هذا الإعداد",
+          "en": "Which label wins in the given model"
+        },
+        {
+          "ar": "طول الصفحة في النموذج للتنبؤ",
+          "en": "How tall the page is for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "distance_meaning",
+      "explanation": {
+        "ar": "تقيس المسافة تباعد نقطتين، ولا تعبّر عن عدد الـ Clusters أو تسميات الفئات.",
+        "en": "Distance states how far apart two points are. It is not a count of clusters, a label vote or a page measurement."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في التجميع الهرمي، أي مقياس هندسي يُسمى الطريقة المعتادة لمقارنة نقطتين؟",
+        "en": "In hierarchical clustering, which geometric measure is named as the usual way to compare two points?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "رتبة مانهاتن لهذه الحالة",
+          "en": "Manhattan rank for the learner"
+        },
+        {
+          "ar": "مسافة التسمية في النموذج",
+          "en": "Label distance for the learner"
+        },
+        {
+          "ar": "مسافة اللون لهذه الطريقة",
+          "en": "Colour distance for prediction"
+        },
+        {
+          "ar": "المسافة الإقليدية كقاعدة",
+          "en": "Euclidean distance in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "euclidean_common",
+      "explanation": {
+        "ar": "Euclidean Distance هي المسافة الهندسية المعتادة. أما الرتبة والتسمية واللون فليست المقياس الموصوف هنا.",
+        "en": "Euclidean distance is named as the usual geometric distance. Rank, label and colour distances are not the standard measure described here."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في التجميع التجميعي، أي معلومات تخزنها مصفوفة المسافات؟",
+        "en": "In agglomerative clustering, what information does the distance matrix store?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المسافة لكل زوج من العناصر للمقارنة",
+          "en": "Distance for every pair of items in practice"
+        },
+        {
+          "ar": "العدد النهائي للـ Clusters وحده",
+          "en": "Only the final cluster count for the learner"
+        },
+        {
+          "ar": "ألوان النقاط فقط عملياً لهذه الحالة",
+          "en": "Only point colours for the task as an answer"
+        },
+        {
+          "ar": "ارتفاعات الشجرة فقط للمقارنة كإجابة",
+          "en": "Only dendrogram heights for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "distance_matrix_content",
+      "explanation": {
+        "ar": "تخزّن Distance Matrix المسافات بين كل زوج من النقاط أو الـ Clusters بحسب مرحلة الخوارزمية.",
+        "en": "The matrix holds the distance between every pair of points or clusters. It does not store only the final count, colours or merge heights."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في التجميع الهرمي، ما الذي يجعل مصفوفة المسافات متماثلة؟",
+        "en": "In hierarchical clustering, what makes the distance matrix symmetric?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "كل صف بلون مختلف لهذه الحالة",
+          "en": "Every row is a different colour for the stated task"
+        },
+        {
+          "ar": "كل قيمة سالبة في هذا الإعداد",
+          "en": "Every value is negative in this case for prediction"
+        },
+        {
+          "ar": "المسافة متساوية في الاتجاهين",
+          "en": "Both directions have the same distance for the task"
+        },
+        {
+          "ar": "القطر فارغ في النموذج للتنبؤ",
+          "en": "The diagonal is empty for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "matrix_symmetry",
+      "explanation": {
+        "ar": "المسافة من النقطة الأولى للثانية تساوي المسافة العائدة. أما الألوان والقيم السالبة والقطر الفارغ فلا تعرف التماثل.",
+        "en": "The distance from the first point to the second equals the distance back. Colours, negative values and an empty diagonal do not define symmetry."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في مصفوفة المسافات للتجميع، أي قيمة تظهر على القطر؟",
+        "en": "In a clustering distance matrix, what value appears on the diagonal?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "أكبر مسافة للمقارنة كإجابة",
+          "en": "The largest distance for the class"
+        },
+        {
+          "ar": "صفر لهذه المهمة في النموذج",
+          "en": "Zero for prediction for the method"
+        },
+        {
+          "ar": "تسمية عشوائية لهذه الطريقة",
+          "en": "A random label for the stated task"
+        },
+        {
+          "ar": "ارتفاع الـ Cluster في الشجرة",
+          "en": "The cluster height for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "matrix_diagonal",
+      "explanation": {
+        "ar": "المسافة بين النقطة ونفسها صفر، لذلك يحمل القطر صفراً. ليس أكبر قيمة ولا تسمية عشوائية ولا ارتفاع دمج.",
+        "en": "A point has zero distance from itself, so the diagonal holds zero. It is not the largest value, a random label or a merge height."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في التجميع الهرمي، ما الذي يحدده قانون الوصل؟",
+        "en": "In hierarchical clustering, what does a linkage rule determine?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كم عدد النقاط للمقارنة كإجابة",
+          "en": "How many points exist for the prediction task in practice"
+        },
+        {
+          "ar": "كيف تُطبع التسميات في النموذج",
+          "en": "How labels are printed for the learner in the given model"
+        },
+        {
+          "ar": "كيف تُحذف المصفوفة في النموذج",
+          "en": "How the matrix is deleted in this setting for the learner"
+        },
+        {
+          "ar": "طريقة قياس المسافة بين مجموعتين",
+          "en": "How cluster-to-cluster distance is measured for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "linkage_meaning",
+      "explanation": {
+        "ar": "تحدّد Linkage كيفية قياس المسافة بين مجموعتين من النقاط، مثل أصغر مسافة أو أكبرها أو متوسطها.",
+        "en": "Linkage defines the distance between two clusters, such as closest, farthest or average pair. It does not set the point count, printing or deletion."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في التجميع التجميعي، ما الدمج؟",
+        "en": "In agglomerative clustering, what is a merge?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "دمج أقرب مجموعتين من النقاط",
+          "en": "Joining the two closest clusters in practice"
+        },
+        {
+          "ar": "تقسيم Cluster إلى مجموعات أصغر",
+          "en": "Splitting one cluster into many for the task"
+        },
+        {
+          "ar": "إعادة تسمية نقطة للتنبؤ عملياً",
+          "en": "Renaming a point in this case for prediction"
+        },
+        {
+          "ar": "محو المصفوفة في النموذج للتنبؤ",
+          "en": "Erasing the matrix for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "merge_meaning",
+      "explanation": {
+        "ar": "في Agglomerative Clustering ندمج أقرب مجموعتين وفق قاعدة Linkage، فينتج Cluster واحد منهما.",
+        "en": "A merge joins the two closest current clusters into a single cluster. Splitting, renaming and erasing are not merge operations."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في التجميع الهرمي، ماذا تعرض الشجرة التجميعية؟",
+        "en": "In hierarchical clustering, what does a dendrogram show?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "التسميات النهائية فقط في النموذج",
+          "en": "Only the final labels for prediction"
+        },
+        {
+          "ar": "صفوف البيانات الخام فقط للمقارنة",
+          "en": "Only the raw data rows for the class"
+        },
+        {
+          "ar": "شجرة كل عمليات الدمج لهذه الحالة",
+          "en": "The tree of all merges for the class"
+        },
+        {
+          "ar": "مصفوفة المسافات فقط لهذه الطريقة",
+          "en": "Only the distance matrix in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "dendrogram_meaning",
+      "explanation": {
+        "ar": "تعرض الشجرة التجميعية تسلسل الدمج كاملاً على شكل شجرة. أما التسميات النهائية والصفوف الخام والمصفوفة وحدها فلا تعرض تلك الشجرة.",
+        "en": "The dendrogram records the whole sequence of merges as a tree. Final labels, raw rows and the matrix alone do not display that tree."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في الشجرة التجميعية للتجميع، ماذا تمثل الأوراق؟",
+        "en": "In a dendrogram of clustering, what do the leaves represent?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مسافات الدمج لهذه الطريقة",
+          "en": "The merge distances for the stated task"
+        },
+        {
+          "ar": "نقاط البيانات لهذه الحالة",
+          "en": "The data points for the prediction task"
+        },
+        {
+          "ar": "ارتفاع القطع لهذه الطريقة",
+          "en": "The cut height for this particular task"
+        },
+        {
+          "ar": "أسماء الـ Clusters الناتجة",
+          "en": "The cluster names in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "dendrogram_leaves",
+      "explanation": {
+        "ar": "تمثّل أوراق Dendrogram نقاط البيانات المفردة، بينما توضّح الفروع كيفية اندماجها.",
+        "en": "Leaves at the bottom are the individual data points. Heights, cut lines and cluster names are drawn above them, not at the leaves."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في الشجرة التجميعية، ما الذي يعلمه كل خط أفقي؟",
+        "en": "In a dendrogram, what does each horizontal line mark?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "نقطة بيانات محذوفة لهذه الحالة",
+          "en": "A deleted data point for the stated task"
+        },
+        {
+          "ar": "مصفوفة مسافات جديدة في النموذج",
+          "en": "A new distance matrix in the given model"
+        },
+        {
+          "ar": "عمود تسميات عملياً لهذه الحالة",
+          "en": "A label column for the task as an answer"
+        },
+        {
+          "ar": "دمجاً عند ارتفاع معين للمقارنة",
+          "en": "A merge at a given height for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "horizontal_line_meaning",
+      "explanation": {
+        "ar": "الخط الأفقي يسجل عملية ضم، وارتفاعه هو المسافة التي تم عندها الضم. أما الحذف والمصفوفات الجديدة وأعمدة التسميات فلا تُرسم هكذا.",
+        "en": "A horizontal line records a join, and its height is the distance where the clusters were joined. Deletions, new matrices and label columns are not drawn this way."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في التجميع الهرمي، ما الذي يحدث عند قطع الشجرة التجميعية؟",
+        "en": "In hierarchical clustering, what happens when the dendrogram is cut?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "كل فرع يقطعه الخط يمثّل Cluster",
+          "en": "Crossed branches become final clusters for the task"
+        },
+        {
+          "ar": "تختفي كل النقاط عملياً لهذه الحالة",
+          "en": "All points disappear for the method in this setting"
+        },
+        {
+          "ar": "تتضاعف مصفوفة المسافات لهذه الحالة",
+          "en": "The distance matrix doubles for the prediction task"
+        },
+        {
+          "ar": "ينعكس التسلسل الهرمي للتنبؤ عملياً",
+          "en": "The hierarchy is reversed for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "cut_meaning",
+      "explanation": {
+        "ar": "رسم خط أفقي يجعل الفروع التي يقطعها هي المجموعات النهائية. النقاط تبقى، والمصفوفة لا تتضاعف، والتسلسل يحتفظ بترتيبه.",
+        "en": "Drawing a horizontal cut selects the branches it crosses as the final groups. Points remain, the matrix is not doubled and the hierarchy keeps its order."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في Hierarchical Clustering، ما الذي يحدّد عدد الـ Clusters عند قطع Dendrogram؟",
+        "en": "In hierarchical clustering, which choice controls how many final clusters a cut gives?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "لون الأوراق في هذا الإعداد",
+          "en": "The colour of the leaves for the learner"
+        },
+        {
+          "ar": "عدد صفوف المصفوفة للمقارنة",
+          "en": "The number of matrix rows for prediction"
+        },
+        {
+          "ar": "ارتفاع خط القطع في النموذج",
+          "en": "The height of the cut in the given model"
+        },
+        {
+          "ar": "ترتيب التسميات لهذه الحالة",
+          "en": "The order of labels for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "cut_height_control",
+      "explanation": {
+        "ar": "يحدّد ارتفاع القطع عدد الفروع التي يعبرها الخط، وكل فرع مقطوع يمثّل Cluster واحدًا.",
+        "en": "Cutting at a different height crosses a different number of branches and therefore gives a different cluster count. Colour, row count and label order do not set it."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:50Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

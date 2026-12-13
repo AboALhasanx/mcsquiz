@@ -70,7 +70,7 @@
       "bank_kind": "practice",
       "concept_id": "mm_net_risk",
       "explanation": {
-        "ar": "المخاطر عبر القطاعات تُجمع، لأن كل واحد تعرّض موجود بالتوازي مو بالتتابع.",
+        "ar": "تمثّل القطاعات مصادر تعرّض متوازية، لا مراحل متتابعة لمعالجة الخطر نفسه. لذلك يجمع النموذج مخاطر القطاعات.",
         "en": "Risks across segments add, because each one is an exposure that exists in parallel rather than in sequence."
       }
     },
@@ -176,34 +176,34 @@
     {
       "id": "q6",
       "stem": {
-        "ar": "بمتوسط احتمال فشل 0.2 عبر خمس طبقات، شنو احتمال النجاح؟",
-        "en": "With an average layer failure probability of 0.2 across five layers, what is the success probability?"
+        "ar": "إذا كان احتمال فشل كل طبقة من خمس طبقات مستقلة يساوي 0.2، فما احتمال فشلها جميعًا؟",
+        "en": "Five independent layers each have a failure probability of 0.2. What is the probability that all five fail?"
       },
       "bloom": "Analyze",
       "answer": 1,
       "options": [
         {
-          "ar": "حوالي ثمانين بالمئة، وهي قيمة مكمّلة للفشل الكلي.",
-          "en": "About eighty percent, the complement of failure."
+          "ar": "80.000 بالمئة",
+          "en": "80.000 percent"
         },
         {
-          "ar": "حوالي 0.032%، لأن (0.2)^5 قيمة صغيرة جداً.",
-          "en": "About 0.032 percent, since the fifth power of 0.2 is tiny."
+          "ar": "0.032 بالمئة",
+          "en": "0.032 percent"
         },
         {
-          "ar": "حوالي 1%، وهو احتمال الفشل مقسوماً على خمسة.",
-          "en": "About one percent, the failure probability divided by five."
+          "ar": "1.000 بالمئة",
+          "en": "1.000 percent"
         },
         {
-          "ar": "حوالي عشرين بالمئة، متوسط احتمال الفشل.",
-          "en": "About twenty percent, the average failure probability."
+          "ar": "20.000 بالمئة",
+          "en": "20.000 percent"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "mm_worked_p_success",
       "explanation": {
-        "ar": "رفع 0.2 للأس خمسة يعطي 0.00032، أي 0.032 بالمئة، وهو تخفيض ما ينتجه أي نموذج جمعي.",
-        "en": "Raising 0.2 to the fifth power gives 0.00032, which is 0.032 percent, a reduction no additive model would produce."
+        "ar": "بما أن الطبقات مستقلة واحتمال الفشل متساوٍ بينها، نرفع 0.2 إلى القوة الخامسة فنحصل على 0.00032، أي 0.032 بالمئة. معرفة المتوسط وحده لا تكفي لتحديد حاصل الضرب.",
+        "en": "Independence lets us multiply the five equal probabilities: 0.2 to the fifth power is 0.00032, or 0.032%. The arithmetic mean alone would not determine the product."
       }
     },
     {
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "mm_emicro",
       "explanation": {
-        "ar": "يقيس كسر الاتصال اللي أزالته السياسة، فيرتفع كل ما احتُوي ترافيك غير ضروري.",
+        "ar": "يقيس المؤشر نسبة الاتصالات التي أزالتها السياسة من مجموع الاتصالات الأصلي، فيرتفع كلما منعت السياسة اتصالات غير ضرورية إضافية.",
         "en": "It measures the fraction of communication that policy removed, so it rises as unnecessary traffic is contained."
       }
     }
@@ -278,7 +278,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

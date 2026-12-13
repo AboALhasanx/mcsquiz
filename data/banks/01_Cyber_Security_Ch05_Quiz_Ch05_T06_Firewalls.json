@@ -136,7 +136,7 @@
       "bank_kind": "practice",
       "concept_id": "fw_stateless_mechanism",
       "explanation": {
-        "ar": "الجدارات المبكّرة كانت تطابق ترويسات الحزم مع قوائم التحكّم بالوصول، بلا أي ذاكرة للاتصال.",
+        "ar": "طابقت جدران الحماية المبكرة ترويسات الحزم مع قوائم Access Control، من دون الاحتفاظ بحالة الاتصال.",
         "en": "Early firewalls matched packet headers against access control lists, with no memory of any connection."
       }
     },
@@ -169,7 +169,7 @@
       "bank_kind": "practice",
       "concept_id": "fw_stateful_mechanism",
       "explanation": {
-        "ar": "الفحص المتتبّع للحالة يتتبّع حالة الاتصال ويفحص تسلسلات المرور، فالحزمة تُحكم من خلال الجلسة اللي تنتمي لها.",
+        "ar": "يربط الفحص المعتمد على الحالة كل حزمة بالجلسة التي تنتمي إليها، فيقيّمها في ضوء حالة الاتصال وتسلسل الحزم السابقة.",
         "en": "Stateful inspection tracks connection state and inspects traffic sequences, so a packet can be judged by the session it belongs to."
       }
     },
@@ -301,7 +301,7 @@
       "bank_kind": "practice",
       "concept_id": "fw_dpi_role",
       "explanation": {
-        "ar": "الفحص العميق يصنّف الترافيك ببصمة التطبيق، وهذا اللي يخليه مفيداً لمّا ما يعود المنفذ يعرّف التطبيق.",
+        "ar": "يستدل الفحص العميق على التطبيق من خصائص حركة المرور، وهو ما يفيد عندما لا يكفي رقم المنفذ وحده لتحديد التطبيق.",
         "en": "DPI classifies traffic by application signature, which is what makes it usable when the port no longer identifies the application."
       }
     },
@@ -334,7 +334,7 @@
       "bank_kind": "practice",
       "concept_id": "fw_identity_integration",
       "explanation": {
-        "ar": "تكامل الهوية يخلي السياسة تلحق الشخص مو عنوان IP، وهذا مهم لمّا تتنقّل الأجهزة.",
+        "ar": "يربط تكامل الهوية السياسة بالمستخدم بدل ربطها بعنوان IP وحده، فتظل السياسة قابلة للتطبيق عندما يتنقل الجهاز بين الشبكات.",
         "en": "Identity integration lets policy follow the person rather than the IP address, which matters when devices roam."
       }
     },
@@ -400,7 +400,7 @@
       "bank_kind": "practice",
       "concept_id": "fw_evasion_tunneling",
       "explanation": {
-        "ar": "الترافيك المتهرّب يبدو كترافيك ويب مسموح، فالسياسة اللي تسمح بالناقل تمرّر الحمولة معه.",
+        "ar": "السماح ببروتوكول ويب لا يضمن سلامة كل محتوى يحمله. لذلك لا تكفي سياسة تعتمد على نوع الاتصال وحده لتقييم الحمولة.",
         "en": "The evasive traffic looks like permitted web traffic, so the policy that allows the carrier also lets the cargo through."
       }
     },
@@ -433,7 +433,7 @@
       "bank_kind": "practice",
       "concept_id": "fw_adaptive_response",
       "explanation": {
-        "ar": "الجدارات التكيّفية تحدّد خصائص الترافيك حتى تحت التمويه، لأنها تنمذج السلوك مو بس تطابق البصمات.",
+        "ar": "تعتمد جدران الحماية التكيّفية على نمذجة سلوك حركة المرور إلى جانب مطابقة البصمات، مما يساعدها على تمييز الأنماط المموّهة.",
         "en": "Adaptive firewalls identify traffic characteristics even under obfuscation, because they model behaviour rather than only matching signatures."
       }
     },
@@ -506,8 +506,8 @@
     {
       "id": "q16",
       "stem": {
-        "ar": "ليش ما يكفي نعرف معدّلي الخطأ؟",
-        "en": "Why is it not enough to know the two error rates?"
+        "ar": "عند تقدير تكلفة أخطاء جدار الحماية، لماذا لا يكفي معدّلا الإنذارات الكاذبة والحالات الفائتة حتى مع معرفة حجم حركة المرور من كل نوع؟",
+        "en": "When estimating firewall error costs, why are false positive and false negative rates insufficient even if traffic volumes for both classes are known?"
       },
       "bloom": "Analyze",
       "answer": 0,
@@ -532,8 +532,8 @@
       "bank_kind": "practice",
       "concept_id": "fw_impact_weighting",
       "explanation": {
-        "ar": "تفويت تدفق ضارّ واحد يقدر يكلّف أكثر بكثير من حجب تدفق سليم، فلازم تُوزن المعدّلات بما يكلّفه كل خطأ فعلاً.",
-        "en": "A single missed malicious flow can cost far more than a blocked legitimate one, so the rates have to be weighted by what each error actually costs."
+        "ar": "قد تكون تكلفة تفويت تدفّق ضار أعلى بكثير من تكلفة حجب تدفّق سليم. لذلك نحتاج إلى تكلفة كل نوع من الخطأ إلى جانب معدّله وعدد الحالات.",
+        "en": "Missed malicious traffic and incorrectly blocked legitimate traffic may have very different costs. Rates and traffic volumes alone do not price those errors."
       }
     },
     {
@@ -575,7 +575,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-11-04T16:43:43Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

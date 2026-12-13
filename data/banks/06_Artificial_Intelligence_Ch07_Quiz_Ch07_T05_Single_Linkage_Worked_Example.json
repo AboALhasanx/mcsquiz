@@ -1,0 +1,483 @@
+{
+  "topic": {
+    "ar": "مثال محلول بالوصل المفرد",
+    "en": "Single linkage worked example"
+  },
+  "quiz_id": "Quiz_Ch07_T05_Single_Linkage_Worked_Example",
+  "has_math": true,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في Single Linkage، بدأنا بكل نقطة في Cluster منفصل. بعد أربع عمليات دمج ثنائية بقي Cluster واحد. بكم نقطة بدأنا؟",
+        "en": "Single linkage starts with one cluster per point. Four binary merges leave a single cluster. How many points were there?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "ثلاث نقاط للفئة",
+          "en": "Three points in practice"
+        },
+        {
+          "ar": "خمس نقاط كقاعدة",
+          "en": "Five points for the task"
+        },
+        {
+          "ar": "أربع نقاط للفئة",
+          "en": "Four points for the task"
+        },
+        {
+          "ar": "سبع نقاط كقاعدة",
+          "en": "Seven points in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_example_size",
+      "explanation": {
+        "ar": "يستخدم المثال خمس نقاط موسومة. أما الأعداد الأخرى فلا تطابق الجدول.",
+        "en": "The example uses five labelled points. The other counts do not match that table."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في التجميع بSingle Linkage نحسب مسافة نقطتين بأخذ الجذر التربيعي لمجموع مربّعات فروق الإحداثيات. ما اسم المسافة؟",
+        "en": "A single-linkage run measures point distance as the square root of the sum of squared coordinate differences. What metric is used?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "مسافة التسمية في النموذج",
+          "en": "Label distance for the stated task"
+        },
+        {
+          "ar": "مسافة اللون لهذه الطريقة",
+          "en": "Colour distance in the given model"
+        },
+        {
+          "ar": "مسافة القطع لهذه الطريقة",
+          "en": "Cut distance in the training stage"
+        },
+        {
+          "ar": "المسافة الإقليدية كقاعدة",
+          "en": "Euclidean distance for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_example_distance",
+      "explanation": {
+        "ar": "مسافات الضم في المثال محسوبة من المسافة الإقليدية بين النقاط. أما التسميات والألوان وارتفاع القطع فليست مسافات بين نقاط.",
+        "en": "The worked join distances come from Euclidean point distance. Labels, colours and cut height are not point distances."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في Hierarchical Clustering، نأخذ أصغر مسافة بين أزواج النقاط من مجموعتين مختلفتين. ما قاعدة Linkage المستخدمة؟",
+        "en": "A hierarchical clustering update uses the smaller of the two old distances to a third cluster. Which linkage rule is this?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "طريقة Single Linkage",
+          "en": "Single linkage"
+        },
+        {
+          "ar": "طريقة Complete Linkage",
+          "en": "Complete linkage"
+        },
+        {
+          "ar": "طريقة Average Linkage",
+          "en": "Average linkage"
+        },
+        {
+          "ar": "اختيار مسافة عشوائية",
+          "en": "Random linkage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_example_linkage",
+      "explanation": {
+        "ar": "يحتفظ المثال بأصغر مسافة سابقة بعد كل ضم. أما قواعد الأكبر أو المتوسط أو العشوائي فلا تستخدم في هذا المثال.",
+        "en": "The example keeps the smallest old distance after each join. Maximum, mean and random rules are not used in this example."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في Single Linkage للنقاط A(1,1) وB(2,1) وC(4,3) وD(5,4) وE(1,4)، أيّ زوج يُدمج أولًا بالمسافة الإقليدية؟",
+        "en": "Single linkage uses Euclidean distances for A(1,1), B(2,1), C(4,3), D(5,4), E(1,4). Which pair merges first?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "سي ودي للفئة",
+          "en": "C and D"
+        },
+        {
+          "ar": "أ وإي كقاعدة",
+          "en": "A and E"
+        },
+        {
+          "ar": "أ وبي كقاعدة",
+          "en": "A and B"
+        },
+        {
+          "ar": "بي وسي للفئة",
+          "en": "B and C"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_first_pair",
+      "explanation": {
+        "ar": "أصغر مسافة ابتدائية بين أ وبي، لذا يُدمجان أولاً. أما الأزواج الأخرى فمسافاتها الابتدائية أكبر.",
+        "en": "The smallest initial distance is between A and B, so they merge first. The other pairs have larger initial distances."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "باستخدام $d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}$، في Single Linkage أقرب نقطتين هما A(1,1) وB(2,1). عند أيّ مسافة إقليدية يحدث الدمج الأول؟",
+        "en": "Using $d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}$, in single linkage the closest points are A(1,1) and B(2,1). At what Euclidean distance does the first merge occur?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "المسافة 0.50",
+          "en": "Distance 0.50"
+        },
+        {
+          "ar": "المسافة 1.00",
+          "en": "Distance 1.00"
+        },
+        {
+          "ar": "المسافة 1.41",
+          "en": "Distance 1.41"
+        },
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_first_height",
+      "explanation": {
+        "ar": "فرقا الإحداثيات هما 1 و0. بأخذ الجذر التربيعي لمجموع مربّعيهما نحصل على مسافة 1.00 لأقرب منزلتين عشريتين.",
+        "en": "Coordinate differences are 1 and 0. The square root of the sum of their squares gives 1.00 to two decimal places."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "باستخدام $d=\\min(d_i)$، في Single Linkage، المسافتان من A وB إلى C هما 3.61 و2.83. ما مسافة Cluster AB إلى C؟",
+        "en": "Using $d=\\min(d_i)$, in single linkage A and B are 3.61 and 2.83 from C. What is the distance from cluster AB to C?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "المسافة 3.61",
+          "en": "Distance 3.61"
+        },
+        {
+          "ar": "المسافة 4.24",
+          "en": "Distance 4.24"
+        },
+        {
+          "ar": "المسافة 3.00",
+          "en": "Distance 3.00"
+        },
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_ab_to_c",
+      "explanation": {
+        "ar": "في Single Linkage نأخذ أصغر مسافة من القيم المعطاة: $\\min(3.61,2.83)=2.83$.",
+        "en": "Apply the linkage rule to the given distances: $\\min(3.61,2.83)=2.83$."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "باستخدام $d=\\min(d_i)$، في Single Linkage، المسافتان من A وB إلى D هما 5.00 و4.24. ما مسافة Cluster AB إلى D؟",
+        "en": "Using $d=\\min(d_i)$, in single linkage A and B are 5.00 and 4.24 from D. What is the distance from cluster AB to D?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المسافة 4.24",
+          "en": "Distance 4.24"
+        },
+        {
+          "ar": "المسافة 5.00",
+          "en": "Distance 5.00"
+        },
+        {
+          "ar": "المسافة 3.00",
+          "en": "Distance 3.00"
+        },
+        {
+          "ar": "المسافة 1.41",
+          "en": "Distance 1.41"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_ab_to_d",
+      "explanation": {
+        "ar": "في Single Linkage نأخذ أصغر مسافة من القيم المعطاة: $\\min(5.00,4.24)=4.24$.",
+        "en": "Apply the linkage rule to the given distances: $\\min(5.00,4.24)=4.24$."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "باستخدام $d=\\min(d_i)$، في Single Linkage، المسافتان من A وB إلى E هما 3.00 و3.16. ما مسافة Cluster AB إلى E؟",
+        "en": "Using $d=\\min(d_i)$, in single linkage A and B are 3.00 and 3.16 from E. What is the distance from cluster AB to E?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "المسافة 3.16",
+          "en": "Distance 3.16"
+        },
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        },
+        {
+          "ar": "المسافة 3.00",
+          "en": "Distance 3.00"
+        },
+        {
+          "ar": "المسافة 4.00",
+          "en": "Distance 4.00"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_ab_to_e",
+      "explanation": {
+        "ar": "في Single Linkage نأخذ أصغر مسافة من القيم المعطاة: $\\min(3.00,3.16)=3.00$.",
+        "en": "Apply the linkage rule to the given distances: $\\min(3.00,3.16)=3.00$."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في Single Linkage للمجموعات AB وC وD وE، المسافة بين C وD هي 1.41، وجميع المسافات الأخرى لا تقلّ عن 2.83. أيّ زوج يُدمج تاليًا؟",
+        "en": "Single linkage has clusters AB, C, D and E. C and D are 1.41 apart and all other distances are at least 2.83. Which pair merges next?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "أ وإي كقاعدة",
+          "en": "A and E"
+        },
+        {
+          "ar": "سي ودي للفئة",
+          "en": "C and D"
+        },
+        {
+          "ar": "بي وسي للفئة",
+          "en": "B and C"
+        },
+        {
+          "ar": "دي وإي للفئة",
+          "en": "D and E"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_second_pair",
+      "explanation": {
+        "ar": "بعد التحديث الأول تصبح أصغر قيمة في المصفوفة بين سي ودي، لذا يُدمجان ثانياً. أما الأزواج الأخرى فليست الأدنى التالي.",
+        "en": "After the first update the smallest matrix entry is the distance between C and D, so they join second. The other pairs are not the next minimum."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "باستخدام $d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}$، في Single Linkage تُدمج النقطتان C(4,3) وD(5,4). ما ارتفاع الدمج بالمسافة الإقليدية لأقرب منزلتين عشريتين؟",
+        "en": "Use $d=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}$. Single linkage merges C(4,3) and D(5,4). What is the Euclidean merge height to two decimal places?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "المسافة 1.00",
+          "en": "Distance 1.00"
+        },
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        },
+        {
+          "ar": "المسافة 3.00",
+          "en": "Distance 3.00"
+        },
+        {
+          "ar": "المسافة 1.41",
+          "en": "Distance 1.41"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_second_height",
+      "explanation": {
+        "ar": "فرقا الإحداثيات هما 1 و1. بأخذ الجذر التربيعي لمجموع مربّعيهما نحصل على مسافة 1.41 لأقرب منزلتين عشريتين.",
+        "en": "Coordinate differences are 1 and 1. The square root of the sum of their squares gives 1.41 to two decimal places."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "باستخدام $d=\\min(d_i)$، في Single Linkage، مسافتا Cluster AB إلى C وD هما 2.83 و4.24. ما المسافة من AB إلى Cluster CD؟",
+        "en": "Using $d=\\min(d_i)$, in single linkage cluster AB is 2.83 from C and 4.24 from D. What is the distance from AB to cluster CD?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        },
+        {
+          "ar": "المسافة 1.41",
+          "en": "Distance 1.41"
+        },
+        {
+          "ar": "المسافة 3.16",
+          "en": "Distance 3.16"
+        },
+        {
+          "ar": "المسافة 5.00",
+          "en": "Distance 5.00"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_ab_cd_height",
+      "explanation": {
+        "ar": "في Single Linkage نأخذ أصغر مسافة من القيم المعطاة: $\\min(2.83,4.24)=2.83$.",
+        "en": "Apply the linkage rule to the given distances: $\\min(2.83,4.24)=2.83$."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "باستخدام $d=\\min(d_i)$، في Single Linkage بقي Cluster ABCD والنقطة E فقط. مسافات E إلى نقاط Cluster هي 3.00 و3.16 و3.16 و4.00. ما ارتفاع الدمج الأخير؟",
+        "en": "Use $d=\\min(d_i)$. Only ABCD and E remain in single linkage. Distances from E to the four members are 3.00, 3.16, 3.16 and 4.00. What is the final merge height?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "المسافة 2.83",
+          "en": "Distance 2.83"
+        },
+        {
+          "ar": "المسافة 4.00",
+          "en": "Distance 4.00"
+        },
+        {
+          "ar": "المسافة 3.00",
+          "en": "Distance 3.00"
+        },
+        {
+          "ar": "المسافة 5.00",
+          "en": "Distance 5.00"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_final_height",
+      "explanation": {
+        "ar": "في Single Linkage نأخذ أصغر مسافة من القيم المعطاة: $\\min(3.00,3.16,3.16,4.00)=3.00$.",
+        "en": "Apply the linkage rule to the given distances: $\\min(3.00,3.16,3.16,4.00)=3.00$."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "في Single Linkage، بدأنا بخمس نقاط وحدثت الدمجات عند 1.00 و1.41 و2.83 و3.00. ما عدد الـ Clusters عند قطع الشجرة على ارتفاع 2؟",
+        "en": "Single linkage starts with five points and merges at heights 1.00, 1.41, 2.83 and 3.00. How many clusters remain at cut height 2?"
+      },
+      "bloom": "Apply",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدد المجموعات 2",
+          "en": "Cluster count 2"
+        },
+        {
+          "ar": "عدد المجموعات 3",
+          "en": "Cluster count 3"
+        },
+        {
+          "ar": "عدد المجموعات 4",
+          "en": "Cluster count 4"
+        },
+        {
+          "ar": "عدد المجموعات 1",
+          "en": "Cluster count 1"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_cut_at_two",
+      "explanation": {
+        "ar": "يعبر القطع عند ذلك الارتفاع ثلاثة فروع، فيعطي أ وبي، وسي ودي، وإي. لا يعبر اثنين أو أربعة أو صفراً عند هذا الارتفاع.",
+        "en": "A cut at that height crosses three branches, giving A and B, C and D, and E. It does not cross two, four or zero branches there."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "في Single Linkage اندمجت A مع B ثم C مع D ثم AB مع CD، وانضمّت E أخيرًا. ما التقسيم عند القطع أسفل الدمج الأخير مباشرة؟",
+        "en": "Single linkage merges A with B, then C with D, then AB with CD. E joins last. Which groups appear just below the final merge?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "أ وبي وحدهما وسي ودي وحدهما كقاعدة",
+          "en": "AB alone and CD alone for the learner"
+        },
+        {
+          "ar": "كل نقطة وحدها كإجابة في هذه الحالة",
+          "en": "Every point alone for the stated task"
+        },
+        {
+          "ar": "كل النقاط في مجموعة واحدة للمقارنة",
+          "en": "All points in one group for the class"
+        },
+        {
+          "ar": "أب سي دي معاً وإي وحدها في النموذج",
+          "en": "ABCD together and E alone in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "single_higher_cut",
+      "explanation": {
+        "ar": "القطع قبل ارتفاع الدمج الأخير بقليل يعطي مجموعتين: أ وبي وسي ودي معاً، وإي وحدها. أما ثلاث مجموعات فتحتاج قطعاً أدنى، ومجموعة واحدة قطعاً أعلى.",
+        "en": "Cutting just below the final height gives two groups: A, B, C, D together and E on its own. Three groups require a lower cut and one group requires cutting above the last merge."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:50Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

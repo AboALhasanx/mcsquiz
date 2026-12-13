@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "قاعدة الانتقال واختيار المدينة في مستعمرة النمل",
+    "en": "The ACO transition rule and city choice"
+  },
+  "quiz_id": "Quiz_Ch07_T03_Transition_Rule_And_City_Choice",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في قاعدة انتقال تحسين مستعمرة النمل، على ما يعتمد احتمال الانتقال؟",
+        "en": "In the ACO transition rule, what does the probability of a move depend on?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "رتبة المدينة الحالية في الجولة للمقارنة كإجابة",
+          "en": "The rank of the current city in the tour for the prediction task"
+        },
+        {
+          "ar": "الفيرومون والمرغوبية الحدسية بوزنين ألفا وبيتا",
+          "en": "Pheromone and heuristic desirability, weighted by alpha and beta"
+        },
+        {
+          "ar": "المسافة إلى المدينة التالية فقط في هذا الإعداد",
+          "en": "Only the distance to the next city for prediction for the method"
+        },
+        {
+          "ar": "عدد النمل في المستعمرة فقط لهذه الطريقة كقاعدة",
+          "en": "Only the number of ants in the colony for the class in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_transition_probability",
+      "explanation": {
+        "ar": "ينمو الاحتمال مع الفيرومون مرفوعاً لألفا والمرغوبية مرفوعة لبيتا، ويُطبَّع على الجيران الممكنين.",
+        "en": "The probability grows with pheromone to the power alpha and heuristic to the power beta, normalised over feasible neighbours."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "إذا عُطّل وزن الفيرومون في قاعدة الانتقال، كيف تختار النملة؟",
+        "en": "If the pheromone weight is switched off in the transition rule, how does an ant choose?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تُتجاهل المسافة ويهم الفيرومون فقط في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Distance is ignored and only pheromone matters in the model for the task as an answer for the class"
+        },
+        {
+          "ar": "تتوقف النملة عن الحركة تماماً للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "The ant stops moving altogether in the training stage for the model output in this learning setting"
+        },
+        {
+          "ar": "يصبح التبخر صفراً تلقائياً في النموذج للتنبؤ عملياً لهذه الحالة للمقارنة",
+          "en": "Evaporation becomes zero automatically in this learning setting for the prediction task in practice"
+        },
+        {
+          "ar": "يُتجاهل الفيرومون ويصبح الاختيار قاعدة أقرب مدينة جشعية مع عشوائية للفئة",
+          "en": "Pheromone is ignored and the choice becomes a greedy nearest-city rule with randomness in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_alpha_zero",
+      "explanation": {
+        "ar": "جعل ألفا صفراً يزيل ذاكرة المستعمرة المتعلّمة ويترك رؤية المسافة فقط.",
+        "en": "Setting alpha to zero removes the learned colony memory, leaving only the heuristic view of distance."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "إذا عُطّلت مرغوبية المسافة في قاعدة الانتقال، أي خطر تواجهه المستعمرة؟",
+        "en": "If the distance heuristic is switched off in the transition rule, what risk does the colony face?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الفيرومون وحده يوجّه الاختيار، وقد يسبب ركوداً على جولة ضعيفة لهذه الطريقة",
+          "en": "Only pheromone guides the choice, which can cause stagnation on a poor tour for the model output"
+        },
+        {
+          "ar": "المسافة الحدسية وحدها توجّه الاختيار في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Only the heuristic distance guides the choice in this setting for the learner in the given model"
+        },
+        {
+          "ar": "تختار النملة أبعد مدينة دائماً للفئة في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "The ant always picks the farthest city in the given model for the stated task in this comparison"
+        },
+        {
+          "ar": "يُجعل الفيرومون واحداً على كل حافة في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "Pheromone is set to one on every edge in this case for prediction for the method in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_beta_zero",
+      "explanation": {
+        "ar": "بدون المرغوبية الحدسية قد تستقر المستعمرة سريعاً على جولة واحدة ليست جيدة.",
+        "en": "Without the heuristic, the colony can quickly settle on a single tour that may not be good."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ما الطرق الثلاث لاختيار المدينة التالية المذكورة للنملة؟",
+        "en": "Which three ways of choosing the next city are listed for an ant?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الروليت والرتبة والبطولة في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "Roulette, rank, and tournament for the class in this case for prediction"
+        },
+        {
+          "ar": "التبديل والإدراج والعكس كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Swap, insert, and reverse for this particular task as a plausible answer"
+        },
+        {
+          "ar": "الاختيار العشوائي وأقرب مدينة ومزيج من الفيرومون والمسافة كإجابة",
+          "en": "Random choice, nearest city, and a combination of pheromone and distance"
+        },
+        {
+          "ar": "الطفرة والعبور والعكس للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "Mutation, crossover, and inversion in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_three_ways",
+      "explanation": {
+        "ar": "يعتمد الاختيار العشوائي على الاستكشاف، واختيار الأقرب جشع، بينما تجمع ACO بين أثر الفيرومون المتعلَّم ومعلومة المسافة.",
+        "en": "Pure random explores, nearest city is greedy, and ACO combines learned pheromone with visible distance."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في قاعدة الانتقال، ماذا يحتوي مجموعة الجيران الممكنين؟",
+        "en": "In the transition rule, what does the set of feasible neighbours contain?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "المدن ذات الفيرومون فوق عتبة ثابتة كإجابة",
+          "en": "The cities with pheromone above a fixed threshold for prediction"
+        },
+        {
+          "ar": "المدن التي لم تزرها النملة بعد في النموذج",
+          "en": "The cities the ant has not visited yet in the model for the task"
+        },
+        {
+          "ar": "كل المدن بما فيها المزار منها لهذه الحالة",
+          "en": "All cities including the ones already visited in this comparison"
+        },
+        {
+          "ar": "المدينة الأقرب إلى العش فقط في هذه الحالة",
+          "en": "Only the city closest to the nest for the method in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_feasible_neighbours",
+      "explanation": {
+        "ar": "الجيران الممكنون هم المدن غير المزار، وهذا يضمن بناء جولة صحيحة.",
+        "en": "Feasible neighbours are the unvisited cities, which guarantees the ant builds a valid tour."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "لماذا تُقسَّم احتمالية الانتقال على مجموع الجيران الممكنين؟",
+        "en": "Why is the transition probability divided by a sum over feasible neighbours?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لجعل قيم الفيرومون أعداداً صحيحة عملياً لهذه الحالة",
+          "en": "To make the pheromone values integers in the model for the task as an answer"
+        },
+        {
+          "ar": "لإزالة أثر المسافة تماماً للتنبؤ عملياً لهذه الحالة",
+          "en": "To remove the effect of distance entirely for the learner in the given model"
+        },
+        {
+          "ar": "لإجبار النملة على اختيار المدينة نفسها دائماً للفئة",
+          "en": "To force the ant to choose the same city every time in practice in the model"
+        },
+        {
+          "ar": "كي تجمع احتمالات كل المدن الممكنة إلى واحد للمقارنة",
+          "en": "So the probabilities of all possible next cities add up to one for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_normalization",
+      "explanation": {
+        "ar": "المقام يُطبّع الأوزان إلى توزيع احتمالي صحيح على الانتقالات المتاحة.",
+        "en": "The denominator normalises the weights into a proper probability distribution over the available moves."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في انتقال المدينة التالية بالروليت، كيف تُحدد المدينة المختارة من السحبة العشوائية؟",
+        "en": "In roulette selection of the next city, how is the chosen city determined from the random draw?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "أول مدينة يصل احتمالها التراكمي إلى السحبة أو يتجاوزها",
+          "en": "The first city whose cumulative probability reaches or exceeds the draw"
+        },
+        {
+          "ar": "المدينة ذات الاحتمال الأكبر دائماً لهذه الطريقة كقاعدة",
+          "en": "Always the city with the largest probability for the class in this case"
+        },
+        {
+          "ar": "المدينة ذات الاحتمال التراكمي الأصغر في النموذج للتنبؤ",
+          "en": "The city whose cumulative probability is smallest in the training stage"
+        },
+        {
+          "ar": "آخر مدينة في القائمة المرتبة للتنبؤ عملياً لهذه الحالة",
+          "en": "The last city in the sorted list in the model for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_cumulative_selection",
+      "explanation": {
+        "ar": "تُرتَّب المدن وتُحسب الاحتمالات التراكمية وتختار السحبة الفترة المناسبة.",
+        "en": "Cities are ordered, cumulative probabilities computed, and the draw selects the matching interval."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "مع تساوي كل الفيرومون، كيف يغيّر رفع بيتا احتمالات المدينة التالية؟",
+        "en": "With all pheromone equal, how does increasing beta change the next-city probabilities?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يعكس ترتيب التفضيل للتنبؤ عملياً لهذه الحالة",
+          "en": "It reverses the order of preference for prediction for the method"
+        },
+        {
+          "ar": "يجعل كل الاحتمالات صفراً لهذه الطريقة كقاعدة",
+          "en": "It sets every probability to zero in this setting for the learner"
+        },
+        {
+          "ar": "يجعل المدينة الأقرب تهيمن بقوة أكبر للمقارنة",
+          "en": "It makes the nearest city dominate even more strongly in practice"
+        },
+        {
+          "ar": "يجعل كل المدن متساوية الاحتمال في هذه الحالة",
+          "en": "It makes all cities equally likely for the method in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_probability_higher_beta",
+      "explanation": {
+        "ar": "بيتا الأكبر يُضخّم مرغوبية مقلوب المسافة، فتزداد حصة المدن القريبة وتنقص البعيدة.",
+        "en": "A larger beta amplifies the inverse-distance heuristic, so near cities gain probability and distant ones lose it."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "لماذا تُبقى العشوائية في قاعدة اختيار المدينة حتى بعد حساب الاحتمالات؟",
+        "en": "Why is randomness retained in the city-choice rule even after probabilities are computed?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تلغي الحاجة إلى التبخر لهذه الحالة للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "It removes the need for evaporation for this particular task as a plausible answer in the training stage"
+        },
+        {
+          "ar": "تسمح للمستعمرة باستكشاف بدائل، فلا تسلك كل النمل الحافة الأفضل الحالية كإجابة",
+          "en": "It lets the colony explore alternatives, so not every ant follows the same current best edge in practice"
+        },
+        {
+          "ar": "تجعل الاحتمالات غير ضرورية كقاعدة للفئة في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "It makes the probabilities unnecessary in the model for the task as an answer for the class in this case"
+        },
+        {
+          "ar": "تضمن أن تأخذ كل نملة عدداً مختلفاً من المدن في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "It guarantees each ant takes a different number of cities for this particular task as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_exploration_randomness",
+      "explanation": {
+        "ar": "معظم السحوبات قد تختار المدينة القريبة، لكن الخيارات الأندر تُبقي الحواف البديلة حية.",
+        "en": "Most draws may pick the near city, but rarer choices keep alternative edges alive."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في مثال المدن الأربع، سارت نملة بطول أربعة عشر وثابت إيداع واحد. كم تضع على كل حافة؟",
+        "en": "In the four-city example, an ant tours a route of length fourteen with deposit constant one. What does it deposit on each edge?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "أربعة عشر لهذه الحالة للمقارنة كإجابة",
+          "en": "Fourteen for the model output"
+        },
+        {
+          "ar": "واحد مقسوماً على أربعة في هذا الإعداد",
+          "en": "One over four in this setting"
+        },
+        {
+          "ar": "نصف في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "One half for the model output"
+        },
+        {
+          "ar": "واحد مقسوماً على أربعة عشر في النموذج",
+          "en": "One over fourteen in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_four_city_deposit",
+      "explanation": {
+        "ar": "الإيداع هو الثابت مقسوماً على طول الجولة، فالجولة الأقصر تضع أكثر على كل حافة.",
+        "en": "The deposit is the constant divided by the tour length, so a shorter tour deposits more per edge."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T21:32:48Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

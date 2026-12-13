@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "مثال بايز الساذج والتنعيم",
+    "en": "Naive Bayes worked example and smoothing"
+  },
+  "quiz_id": "Quiz_Ch05_T08_Naive_Bayes_Example",
+  "has_math": true,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في تدريب Naive Bayes على قرار لعب الغولف، لدينا 9 أيام لعب و5 أيام دون لعب. كم سجلًا استُخدم إذا كان لكل يوم سجل واحد؟",
+        "en": "A Naive Bayes golf classifier trains on 9 days with play and 5 without, one record per day. How many records were used?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "خمسة في النموذج",
+          "en": "Five in this setting"
+        },
+        {
+          "ar": "أربعة عشر للفئة",
+          "en": "Fourteen in practice"
+        },
+        {
+          "ar": "تسعة في النموذج",
+          "en": "Nine in this setting"
+        },
+        {
+          "ar": "اثنا عشر كإجابة",
+          "en": "Twelve for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_example_size",
+      "explanation": {
+        "ar": "يستخدم المثال أربعة عشر سجلاً، تسعة نعم وخمسة لا. أما الأعداد الأخرى فهي عدد فئات أو إجماليات غير ذات صلة.",
+        "en": "The example uses fourteen records; nine are yes and five are no. The other numbers are class counts or unrelated totals."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في Naive Bayes، من أصل 14 يومًا حدث اللعب في 9 أيام. باستخدام $P(C)=\\dfrac{n_C}{N}$، ما الاحتمال القبلي للعب دون تنعيم؟",
+        "en": "In Naive Bayes, play occurs on 9 of 14 days. Using $P(C)=\\dfrac{n_C}{N}$, what is the unsmoothed prior for play?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الاحتمال 5/14",
+          "en": "Probability 5/14"
+        },
+        {
+          "ar": "الاحتمال 9/5",
+          "en": "Probability 9/5"
+        },
+        {
+          "ar": "الاحتمال 14/9",
+          "en": "Probability 14/9"
+        },
+        {
+          "ar": "الاحتمال 9/14",
+          "en": "Probability 9/14"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_yes_prior",
+      "explanation": {
+        "ar": "نحسب Prior بقسمة عدد أيام اللعب على عدد الأيام كلها: $P(Y)=\\dfrac{9}{14}$. أما 5 فهي عدد الأيام التي لم يحدث فيها لعب.",
+        "en": "Divide the play count by the total: $P(Y)=\\dfrac{9}{14}$. Five is the no-play count."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "يرمّز نموذج Naive Bayes حالة الجو والحرارة والرطوبة ووجود الرياح بالترتيب. إذا كانت S تعني مشمسًا وH حارًا وN عادية و0 غياب الرياح، فما وصف السجل (S,H,N,0)؟",
+        "en": "A Naive Bayes input encodes outlook, temperature, humidity and wind in order. S denotes sunny, H hot, N normal and 0 no wind. Which description matches (S,H,N,0)?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "شمس وحار ورطب عادي بلا ريح لهذه المهمة",
+          "en": "Sunny, hot, normal, not windy for the class"
+        },
+        {
+          "ar": "ممطر وبارد ورطب عالي بريح لهذه الطريقة",
+          "en": "Rainy, cool, high, windy in this comparison"
+        },
+        {
+          "ar": "غائم ومعتدل ورطب عادي بريح لهذه المهمة",
+          "en": "Overcast, mild, normal, windy for the class"
+        },
+        {
+          "ar": "شمس وبارد ورطب عالي بلا ريح في النموذج",
+          "en": "Sunny, cool, high, not windy for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_target_instance",
+      "explanation": {
+        "ar": "المثيل المطلوب تصنيفه له طقس شمس وحرارة حارة ورطوبة عادية ولا ريح. أما المثيلات الأخرى فتغير قيمة أو أكثر.",
+        "en": "The instance to classify has sunny outlook, hot temperature, normal humidity and no wind. The other triples change one or more of those values."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في Naive Bayes، درجة فئة اللعب 0.02116 ودرجة عدم اللعب 0.00343. أيّ الفئتين يتنبأ بها المصنّف عند تساوي كلفة الخطأ؟",
+        "en": "A Naive Bayes classifier scores Play = Yes at 0.02116 and Play = No at 0.00343. Which class is predicted with equal error costs?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "اللعب لا في هذه الحالة",
+          "en": "Play no for the task as an answer"
+        },
+        {
+          "ar": "متساويتان لهذه الطريقة",
+          "en": "Both are equal in this comparison"
+        },
+        {
+          "ar": "اللعب نعم لهذه الطريقة",
+          "en": "Play yes in practice in the model"
+        },
+        {
+          "ar": "لا يمكن تسجيل أي للفئة",
+          "en": "Neither can be scored in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_winning_class",
+      "explanation": {
+        "ar": "ناتج نعم أكبر من ناتج لا، لذلك يتنبأ النموذج باللعب نعم. الناتجان ليسا متساويين وكلاهما قابل للحساب.",
+        "en": "The yes score is larger than the no score, so play is predicted as yes. The scores are not equal and both are computable."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في Naive Bayes درجتا نعم ولا هما 86 و14 بعد ضربهما في العامل نفسه. باستخدام $P(Y)=\\dfrac{s_Y}{s_Y+s_N}$، ما احتمال نعم بعد التطبيع؟",
+        "en": "In Naive Bayes, the Yes and No scores are 86 and 14 after common rescaling. Using $P(Y)=\\dfrac{s_Y}{s_Y+s_N}$, what is the normalized Yes probability?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الاحتمال 14%",
+          "en": "Probability 14%"
+        },
+        {
+          "ar": "الاحتمال 86%",
+          "en": "Probability 86%"
+        },
+        {
+          "ar": "الاحتمال 50%",
+          "en": "Probability 50%"
+        },
+        {
+          "ar": "الاحتمال 99%",
+          "en": "Probability 99%"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_normalized_value",
+      "explanation": {
+        "ar": "نقسم درجة نعم على مجموع الدرجتين: $\\dfrac{86}{86+14}=0.86$. احتمال نعم 86% واحتمال لا 14%.",
+        "en": "Normalize the Yes score: $\\dfrac{86}{86+14}=0.86$. The remaining 14% belongs to No."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، ما الذي يسبب مشكلة الاحتمال الصفري؟",
+        "en": "In naive Bayes classification, what causes the zero probability problem?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "مجموعة تدريب كبيرة كإجابة",
+          "en": "A large training set in this comparison"
+        },
+        {
+          "ar": "مسبق فئة مرتفع في النموذج",
+          "en": "A high-class prior for the model output"
+        },
+        {
+          "ar": "ناتج مُعايير لهذه الطريقة",
+          "en": "A normalized score for the model output"
+        },
+        {
+          "ar": "قيمة لم تظهر في فئة للفئة",
+          "en": "An unseen value in a class in the model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_zero_cause",
+      "explanation": {
+        "ar": "إذا لم تظهر قيمة خاصية في فئة، تكون قيمة Likelihood لها قبل التنعيم صفراً. أما المجموعات الكبيرة والمسبقات المرتفعة والتنعيم فلا تخلق احتمالاً صفرياً.",
+        "en": "If a feature value never appears in a class, its likelihood is zero. Large sets, high priors and normalization do not create a zero likelihood."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، ماذا يفعل احتمال شرطي صفري واحد؟",
+        "en": "In naive Bayes classification, what does one zero likelihood do?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يجعل الناتج كله صفراً للفئة",
+          "en": "Makes the whole score zero in practice"
+        },
+        {
+          "ar": "يُضاعف الناتج في هذه الحالة",
+          "en": "Doubles the score for the model output"
+        },
+        {
+          "ar": "يحذف المسبق للمقارنة كإجابة",
+          "en": "Removes the prior for the model output"
+        },
+        {
+          "ar": "يرتب الخصائص في هذا الإعداد",
+          "en": "Sorts the features for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_zero_effect",
+      "explanation": {
+        "ar": "لأن نتائج الفئات حاصل ضرب، يجعل احتمال صفري واحد الناتج كله صفراً. لا يضاعف ولا يحذف ولا يعيد ترتيب شيء.",
+        "en": "Because class scores are products, a single zero likelihood makes the entire product zero. It does not double, remove or reorder anything."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، ماذا يضيف تنعيم لابلاس إلى كل عد فئوي؟",
+        "en": "In naive Bayes classification, what does Laplace smoothing add to each categorical count?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عدد الفئة في النموذج",
+          "en": "The class count for the class"
+        },
+        {
+          "ar": "عدد الخصائص للمقارنة",
+          "en": "The feature count in practice"
+        },
+        {
+          "ar": "واحداً في هذه الحالة",
+          "en": "One for the task as an answer"
+        },
+        {
+          "ar": "إجمالي السجلات للفئة",
+          "en": "The total records in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "laplace_addition",
+      "explanation": {
+        "ar": "في Laplace Smoothing نضيف واحدًا إلى تكرار كل قيمة ممكنة للخاصية الفئوية، فتحصل حتى القيمة التي لم تظهر في الفئة على احتمال غير صفري. لا نضيف عدد الفئات أو الخصائص أو إجمالي السجلات إلى كل تكرار.",
+        "en": "Laplace smoothing adds one to each categorical count so unseen values receive a nonzero probability. Class counts, feature counts and totals are not the added term."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في تنعيم لابلاس، ماذا يعدّ المضاف إلى المقام؟",
+        "en": "In Laplace smoothing, what does the denominator addition count?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "إجمالي السجلات للفئة",
+          "en": "Total records for the prediction task"
+        },
+        {
+          "ar": "قيم الخاصية المحتملة",
+          "en": "Possible feature values for the class"
+        },
+        {
+          "ar": "تسميات الفئات كإجابة",
+          "en": "Class labels in practice in the model"
+        },
+        {
+          "ar": "دورات التدريب كإجابة",
+          "en": "Training cycles as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "laplace_denominator",
+      "explanation": {
+        "ar": "يُضاف إلى المقام عدد القيم المحتملة للخاصية. أما السجلات والتسميات ودورات التدريب فليست حد التنعيم في المقام.",
+        "en": "The denominator adds the number of possible values of that feature. Records, labels and training cycles are not the smoothing denominator term."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في Naive Bayes دون تنعيم، تتوزّع حالات عدم اللعب الخمس بين ثلاثة أيام مشمسة ويومين ممطرين. لماذا تصبح درجة عدم اللعب صفرًا ليوم غائم؟",
+        "en": "In unsmoothed Naive Bayes the five no-play cases consist of three sunny and two rainy days. Why is the no-play score zero for an overcast day?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لفئة لا مسبق عملياً لهذه الحالة",
+          "en": "No has no prior in this setting for the learner"
+        },
+        {
+          "ar": "الخصائص مرتبة في النموذج للتنبؤ",
+          "en": "The features are sorted for the prediction task"
+        },
+        {
+          "ar": "المجموع صفر لهذه الطريقة كقاعدة",
+          "en": "The total is zero for prediction for the method"
+        },
+        {
+          "ar": "الغيم غائب عن سجلات لا للمقارنة",
+          "en": "Overcast is absent from no records in the model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_overcast_zero",
+      "explanation": {
+        "ar": "لا تظهر قيمة Overcast في أيّ سجل من الفئة No، فتكون قيمة Likelihood لها صفرًا قبل التنعيم، ويصبح حاصل الضرب صفرًا رغم أن قيمة Prior للفئة No موجبة.",
+        "en": "Overcast never appears in a no record, so its likelihood is zero and the product collapses. The no class still has a prior and a nonzero total."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في Naive Bayes، ما أثر تنعيم Laplace في احتمال قيمة فئوية معروفة لم ترد ضمن سجلات فئة محدّدة؟",
+        "en": "In Naive Bayes, what does Laplace smoothing assign to a known categorical value not seen in a given class?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "احتمالاً غير صفري كإجابة",
+          "en": "A nonzero probability in practice"
+        },
+        {
+          "ar": "احتمالاً صفرياً للمقارنة",
+          "en": "A zero probability for prediction"
+        },
+        {
+          "ar": "تسمية فئة في هذا الإعداد",
+          "en": "A class label for the stated task"
+        },
+        {
+          "ar": "قاعدة تقسيم لهذه الطريقة",
+          "en": "A split rule for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_smoothing_result",
+      "explanation": {
+        "ar": "يستبدل التنعيم الاحتمال الصفري بقيمة موجبة صغيرة. لا يُبقي صفراً ولا يسنِد تسميات ولا يضع قاعدة تقسيم.",
+        "en": "Smoothing replaces the zero likelihood with a small positive value. It does not preserve zero, assign labels or define a split."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في تصنيف بايز الساذج، أي خاصية تُعد ميزة؟",
+        "en": "In naive Bayes classification, which property is an advantage?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تفاعلات خصائص دقيقة في النموذج",
+          "en": "Exact feature interactions for the class"
+        },
+        {
+          "ar": "تكلفة تدريب صفرية لهذه الطريقة",
+          "en": "Zero training cost as a plausible answer"
+        },
+        {
+          "ar": "تدريب وتنبؤ سريعان لهذه المهمة",
+          "en": "Fast training and prediction in practice"
+        },
+        {
+          "ar": "لا تقديرات احتمالية في النموذج",
+          "en": "No probability estimates in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "nb_strength",
+      "explanation": {
+        "ar": "Naive Bayes سريع في التدريب والتنبؤ ويعمل جيداً مع خصائص كثيرة. لا يلتقط تفاعلات دقيقة لكنه يقدّر الاحتمالات.",
+        "en": "Naive Bayes trains and predicts quickly and works well with many features. It does not capture exact interactions and still estimates probabilities."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

@@ -312,7 +312,7 @@
       "bank_kind": "source",
       "concept_id": "ase_source_ch07_q20",
       "explanation": {
-        "ar": "دالة شدة الفشل في النموذج الأساسي دالة خطية تنازلية: $\\lambda(\\mu) = \\lambda_0 (1 - \\mu/v_0)$. تنخفض الشدة خطياً مع ازدياد الأعطال المكتشفة والمصلحة.",
+        "ar": "دالة قيمة Failure Intensity في النموذج الأساسي دالة خطية تنازلية: $\\lambda(\\mu) = \\lambda_0 (1 - \\mu/v_0)$. تنخفض الشدة خطياً مع ازدياد الأعطال المكتشفة والمصلحة.",
         "en": "In Musa's Basic Execution Time Model, the failure intensity $\\lambda(\\mu)$ decreases linearly as a function of the cumulative failures experienced ($\\mu$): $$\\lambda(\\mu) = \\lambda_0 \\left(1 - \\frac{\\mu}{v_0}\\right)$$ Where: - $\\lambda_0$: Initial failure intensity at the beginning of execution ($\\mu = 0$). - $v_0$: Total number of failures that would be experienced in infinite execution time. - $\\mu$: Cumulative number of failures experienced up to that point."
       }
     },
@@ -450,7 +450,7 @@
       "bank_kind": "source",
       "concept_id": "ase_source_ch07_q23",
       "explanation": {
-        "ar": "دالة شدة الفشل في نموذج بواسون اللوغاريتمي تنخفض أسياً مع عدد الأخطاء: $\\lambda(\\mu) = \\lambda_0 \\exp(-\\theta \\mu)$.",
+        "ar": "دالة قيمة Failure Intensity في نموذج بواسون اللوغاريتمي تنخفض أسياً مع عدد الأخطاء: $\\lambda(\\mu) = \\lambda_0 \\exp(-\\theta \\mu)$.",
         "en": "In the Logarithmic Poisson execution time model (Musa–Okumoto, 1984), failure intensity decreases exponentially with respect to cumulative failures experienced ($\\mu$): $$\\lambda(\\mu) = \\lambda_0 \\exp(-\\theta \\mu)$$ Where $\\theta$ is the failure intensity decay parameter. This exponential decay captures the realistic observation that early faults contribute much more heavily to failure intensity than subtle faults discovered late in testing."
       }
     },
@@ -494,7 +494,7 @@
       "bank_kind": "source",
       "concept_id": "ase_source_ch07_q24",
       "explanation": {
-        "ar": "الرمز $\\theta$ في نموذج بواسون اللوغاريتمي يمثل معامل تلاشي شدة الفشل (Failure intensity decay parameter).",
+        "ar": "الرمز $\\theta$ في نموذج بواسون اللوغاريتمي يمثل معامل تلاشي قيمة Failure Intensity.",
         "en": "In the Logarithmic Poisson formulation, $\\theta$ is explicitly termed the failure intensity decay parameter (measured in $\\text{failure}^{-1}$). It quantifies the relative reduction in failure intensity per failure experienced: $$\\theta = -\\frac{d\\lambda / d\\mu}{\\lambda}$$"
       }
     },
@@ -538,7 +538,7 @@
       "bank_kind": "source",
       "concept_id": "ase_source_ch07_q25",
       "explanation": {
-        "ar": "معادلة جيلينسكي-موراندا: شدة الفشل عند العطل رقم $i$ تتناسب مع عدد الأخطاء المتبقية: $\\phi [N - (i - 1)]$.",
+        "ar": "معادلة جيلينسكي-موراندا: قيمة Failure Intensity عند العطل رقم $i$ تتناسب مع عدد الأخطاء المتبقية: $\\phi [N - (i - 1)]$.",
         "en": "The Jelinski–Moranda model (1972) assumes that software contains an initial total of $N$ faults, each contributing an equal hazard rate $\\phi$. When the $i$-th failure occurs, $(i - 1)$ faults have already been completely and perfectly removed without introducing new faults. Thus, during the interval between the $(i-1)$-th and $i$-th failure, the failure intensity is: $$\\lambda(t_i) = \\phi [N - (i - 1)]$$"
       }
     },
@@ -592,7 +592,7 @@
     "en": "Asst. Prof. Dr. Ali Fahim Ni'ma"
   },
   "subject_id": "04_Advanced_Software_Eng",
-  "updated_at": "2026-11-13T12:50:00Z",
+  "updated_at": "2026-12-13T21:32:48Z",
   "subject_title": "هندسة البرمجيات",
   "schema_version": 3,
   "semester_label": "كورس أول",

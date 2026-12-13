@@ -42,7 +42,7 @@
     };
     var lettersFor = ctx.lettersFor || function () { return ['أ', 'ب', 'ج', 'د']; };
     var richHtml = ctx.richHtml || function (t) { return escapeHtml(t); };
-    var explanationHtml = ctx.explanationHtml || function (q) { return richHtml(explText(q)); };
+    var renderExplanation = ctx.renderExplanation || function (body, q) { body.innerHTML = richHtml(explText(q)); };
 
     function currentSaveKey() {
       var ses = S.session;
@@ -412,8 +412,8 @@
         if (expl) {
           var exp = document.createElement('div');
           exp.className = 'saved-q-expl';
-          exp.setAttribute('dir', 'auto');
-          exp.innerHTML = '<span class="saved-expl-label">الشرح</span><div class="saved-expl-body">' + explanationHtml(q) + '</div>';
+          exp.innerHTML = '<span class="saved-expl-label">الشرح</span><div class="saved-expl-body"></div>';
+          renderExplanation(exp.querySelector('.saved-expl-body'), q);
           solutionWrap.appendChild(exp);
         }
 

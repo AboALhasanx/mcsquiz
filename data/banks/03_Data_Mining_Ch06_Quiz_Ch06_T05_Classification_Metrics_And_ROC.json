@@ -18,26 +18,26 @@
       "answer": 2,
       "options": [
         {
-          "ar": "يواصل التقسيم حتى عزل كل سجل.",
-          "en": "Continue splitting until every record is isolated."
+          "ar": "يواصل التقسيم حتى عزل كل سجل. للمقارنة",
+          "en": "Continue splitting until every record is isolated. in practice"
         },
         {
-          "ar": "عندما تكون أسماء الفئات متطابقة",
-          "en": "when the classes have identical names"
+          "ar": "عندما تكون أسماء الفئات متطابقة للتنبؤ",
+          "en": "when the classes have identical names in practice in the model"
         },
         {
-          "ar": "نسبة جميع التنبؤات الصحيحة",
-          "en": "the percentage of all predictions that are correct"
+          "ar": "نسبة جميع التنبؤات الصحيحة لهذه الحالة",
+          "en": "the percentage of all predictions that are correct in practice"
         },
         {
-          "ar": "أنماطاً تميّز فئة عن أخرى",
-          "en": "patterns that distinguish one class from another"
+          "ar": "أنماطاً تميّز فئة عن أخرى كقاعدة للفئة",
+          "en": "patterns that distinguish one class from another for the class"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_accuracy_meaning",
       "explanation": {
-        "ar": "نسبة جميع التنبؤات الصحيحة",
+        "ar": "تقيس الدقة نسبة جميع التنبؤات الصحيحة إلى مجموع التنبؤات، أي نسبة الإصابات الصحيحة.",
         "en": "Accuracy measures the percentage of all predictions that are correct."
       }
     },
@@ -51,20 +51,20 @@
       "answer": 3,
       "options": [
         {
-          "ar": "الدقة الموجبة فقط",
-          "en": "precision over positives"
+          "ar": "الدقة الموجبة فقط في هذا الإعداد",
+          "en": "precision over positives for the learner"
         },
         {
-          "ar": "الاستدعاء على الموجبة",
-          "en": "recall over positives"
+          "ar": "الاستدعاء على الموجبة في النموذج",
+          "en": "recall over positives in the given model"
         },
         {
-          "ar": "النوعية على السالبة",
-          "en": "specificity over negatives"
+          "ar": "النوعية على السالبة كقاعدة للفئة",
+          "en": "specificity over negatives for the class"
         },
         {
-          "ar": "الدقة على كل السجلات",
-          "en": "accuracy over all records"
+          "ar": "الدقة على كل السجلات لهذه الحالة",
+          "en": "accuracy over all records for prediction"
         }
       ],
       "bank_kind": "practice",
@@ -84,20 +84,20 @@
       "answer": 3,
       "options": [
         {
-          "ar": "تضمن الدقة العالية العثور على كل حالة من الفئة الأقلية.",
-          "en": "High accuracy guarantees that every minority case is found."
+          "ar": "تضمن الدقة العالية العثور على كل حالة من الفئة الأقلية. للمقارنة",
+          "en": "High accuracy guarantees that every minority case is found. in practice"
         },
         {
-          "ar": "ينبغي ألا يستخدم النموذج بيانات الاختبار أثناء التدريب.",
-          "en": "The model should not use the test data during training."
+          "ar": "ينبغي ألا يستخدم النموذج بيانات الاختبار أثناء التدريب. للمقارنة",
+          "en": "The model should not use the test data during training. for the learner"
         },
         {
-          "ar": "من كل الإيجابيات الفعلية، كم حالة حددها النموذج؟",
-          "en": "Of all actual positives, how many did the model identify?"
+          "ar": "من كل الإيجابيات الفعلية، كم حالة حددها النموذج؟ للمقارنة كإجابة",
+          "en": "Of all actual positives, how many did the model identify? for the class"
         },
         {
-          "ar": "عندما يتنبأ النموذج بالإيجابية، كم مرة يكون تنبؤه صحيحاً؟",
-          "en": "When the model predicts positive, how often is it correct?"
+          "ar": "عندما يتنبأ النموذج بالإيجابية، كم مرة يكون تنبؤه صحيحاً؟ للتنبؤ",
+          "en": "When the model predicts positive, how often is it correct? in the model"
         }
       ],
       "bank_kind": "practice",
@@ -110,33 +110,33 @@
     {
       "id": "q4",
       "stem": {
-        "ar": "عن أي سؤال تجيب الدقة الموجبة؟",
-        "en": "What question does precision answer?"
+        "ar": "يصنّف نموذج 40 عنصراً، 30 منها ذات صلة فعلاً. أي مقياس يصف نسبة الإصابات هذه؟",
+        "en": "A model flags 40 items, 30 of them truly relevant. Which metric describes this hit rate?"
       },
       "bloom": "Apply",
       "answer": 1,
       "options": [
         {
-          "ar": "ما متوسط سرعة النموذج",
-          "en": "how fast the model runs on average"
+          "ar": "ما متوسط سرعة النموذج لهذه الحالة",
+          "en": "how fast the model runs on average for the learner"
         },
         {
-          "ar": "كم من الموجبة المتوقعة صحيح",
-          "en": "how many predicted positives are right"
+          "ar": "كم من الموجبة المتوقعة صحيح للفئة",
+          "en": "how many predicted positives are right in practice"
         },
         {
-          "ar": "كم من الموجبة الفعلية وُجد",
-          "en": "how many actual positives are found"
+          "ar": "كم من الموجبة الفعلية وُجد للتنبؤ",
+          "en": "how many actual positives are found for prediction"
         },
         {
-          "ar": "كم سجلاً جرى اختباره فعلاً",
-          "en": "how many records were actually tested"
+          "ar": "كم سجلاً جرى اختباره فعلاً للتنبؤ",
+          "en": "how many records were actually tested in the model"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_precision_example",
       "explanation": {
-        "ar": "الدقة الموجبة تسأل عن نسبة ما وُسم موجباً وهو موجب فعلاً.",
+        "ar": "يقيس Precision نسبة الحالات الموجبة فعلًا من بين الحالات التي صنّفها النموذج على أنها موجبة.",
         "en": "Precision asks what share of the records flagged positive really are positive."
       }
     },
@@ -150,26 +150,26 @@
       "answer": 1,
       "options": [
         {
-          "ar": "عندما يكون تفويت حالة موجبة هو مصدر القلق الوحيد",
-          "en": "when missing a positive case is the only concern"
+          "ar": "عندما يكون تفويت حالة موجبة هو مصدر القلق الوحيد للفئة",
+          "en": "when missing a positive case is the only concern in the model"
         },
         {
-          "ar": "عندما تكون التنبؤات الإيجابية الكاذبة مكلفة",
-          "en": "when false positive predictions are costly"
+          "ar": "عندما تكون التنبؤات الإيجابية الكاذبة مكلفة في النموذج",
+          "en": "when false positive predictions are costly in the given model"
         },
         {
-          "ar": "عندما تكون جميع الفئات متساوية التكرار",
-          "en": "when every class has equal frequency"
+          "ar": "عندما تكون جميع الفئات متساوية التكرار للمقارنة كإجابة",
+          "en": "when every class has equal frequency in practice in the model"
         },
         {
-          "ar": "ما نسبة التنبؤات الصحيحة من جميع التنبؤات؟",
-          "en": "What percentage of all predictions is correct?"
+          "ar": "ما نسبة التنبؤات الصحيحة من جميع التنبؤات؟ لهذه الحالة",
+          "en": "What percentage of all predictions is correct? for prediction"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_precision_cost",
       "explanation": {
-        "ar": "عندما تكون التنبؤات الإيجابية الكاذبة مكلفة",
+        "ar": "نعطي الأولوية لمقياس Precision عندما تكون كلفة الإيجابيات الكاذبة مرتفعة، لأنه يقيس مدى صحة التنبؤات الموجبة.",
         "en": "Precision is important when false positive predictions are costly."
       }
     },
@@ -183,26 +183,26 @@
       "answer": 3,
       "options": [
         {
-          "ar": "درجات التحقق",
-          "en": "validation scores"
+          "ar": "درجات التحقق للتنبؤ",
+          "en": "validation scores in the given model"
         },
         {
-          "ar": "أداء مقبول",
-          "en": "Acceptable performance"
+          "ar": "أداء مقبول للمقارنة",
+          "en": "Acceptable performance for the class"
         },
         {
-          "ar": "سلبية فعلياً",
-          "en": "actually negative"
+          "ar": "سلبية فعلياً للتنبؤ",
+          "en": "actually negative in the given model"
         },
         {
-          "ar": "موجبة فعلياً",
-          "en": "actually positive"
+          "ar": "موجبة فعلياً للتنبؤ",
+          "en": "actually positive in the given model"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_recall_question",
       "explanation": {
-        "ar": "موجبة فعلياً",
+        "ar": "الاستدعاء يجيب عن سؤال: من بين كل الحالات الموجبة فعلياً، كم حالة حددها النموذج بشكل صحيح؟",
         "en": "Of all the cases that are actually positive, how many did the model correctly identify?"
       }
     },
@@ -216,26 +216,26 @@
       "answer": 0,
       "options": [
         {
-          "ar": "كم من الموجبة الفعلية وُجد",
-          "en": "how many actual positives are found"
+          "ar": "كم من الموجبة الفعلية وُجد كقاعدة للفئة",
+          "en": "how many actual positives are found in the given model"
         },
         {
-          "ar": "كم من الموجبة المتوقعة صحيح",
-          "en": "how many predicted positives are right"
+          "ar": "كم من الموجبة المتوقعة صحيح لهذه الحالة",
+          "en": "how many predicted positives are right for the learner"
         },
         {
-          "ar": "كم سجلاً موجوداً في البيانات",
-          "en": "how many records exist in the data"
+          "ar": "كم سجلاً موجوداً في البيانات في النموذج",
+          "en": "how many records exist in the data for the stated task"
         },
         {
-          "ar": "كم سمة يستخدم النموذج هنا",
-          "en": "how many features the model uses"
+          "ar": "كم سمة يستخدم النموذج في النموذج للتنبؤ",
+          "en": "how many features the model uses as a plausible answer"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_recall_example",
       "explanation": {
-        "ar": "الاستدعاء يسأل عن نسبة الحالات الموجبة فعلاً التي أمسك بها النموذج.",
+        "ar": "يقيس Recall نسبة الحالات الموجبة التي اكتشفها النموذج من مجموع الحالات الموجبة فعلًا.",
         "en": "Recall asks what share of the truly positive cases the model managed to catch."
       }
     },
@@ -249,26 +249,26 @@
       "answer": 2,
       "options": [
         {
-          "ar": "ترتيبات قواعد مختلفة",
-          "en": "different rule orders"
+          "ar": "ترتيبات قواعد مختلفة للمقارنة",
+          "en": "different rule orders for the class"
         },
         {
-          "ar": "التعويض الإحصائي",
-          "en": "statistical imputation"
+          "ar": "التعويض الإحصائي كقاعدة للفئة",
+          "en": "statistical imputation in the model"
         },
         {
-          "ar": "تفويت حالة موجبة",
-          "en": "missing a positive case"
+          "ar": "تفويت حالة موجبة كقاعدة للفئة",
+          "en": "missing a positive case in practice"
         },
         {
-          "ar": "Precision وRecall",
-          "en": "precision and recall"
+          "ar": "Precision وRecall لهذه الحالة",
+          "en": "precision and recall for prediction"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_recall_cost",
       "explanation": {
-        "ar": "تفويت حالة موجبة",
+        "ar": "تزداد أهمية Recall عندما تكون عواقب تفويت حالة موجبة خطيرة، مثل عدم اكتشاف مريض مصاب.",
         "en": "Recall is especially important when missing a positive case can have serious consequences."
       }
     },
@@ -282,26 +282,26 @@
       "answer": 1,
       "options": [
         {
-          "ar": "موجبة فعلياً",
-          "en": "actually positive"
+          "ar": "موجبة فعلياً للتنبؤ",
+          "en": "actually positive in the given model"
         },
         {
-          "ar": "سلبية فعلياً",
-          "en": "actually negative"
+          "ar": "سلبية فعلياً للتنبؤ",
+          "en": "actually negative in the given model"
         },
         {
-          "ar": "درجات التحقق",
-          "en": "validation scores"
+          "ar": "درجات التحقق للتنبؤ",
+          "en": "validation scores in the given model"
         },
         {
-          "ar": "أداء مقبول",
-          "en": "Acceptable performance"
+          "ar": "أداء مقبول للمقارنة",
+          "en": "Acceptable performance for the class"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_specificity_question",
       "explanation": {
-        "ar": "سلبية فعلياً",
+        "ar": "النوعية تجيب عن سؤال: من بين كل الحالات السلبية فعلياً، كم حالة حددها النموذج بشكل صحيح؟",
         "en": "Of all the cases that are actually negative, how many did the model correctly identify?"
       }
     },
@@ -316,19 +316,19 @@
       "options": [
         {
           "ar": "كم من السالبة الفعلية وُجد",
-          "en": "how many actual negatives are found"
+          "en": "how many actual negatives are found for prediction"
         },
         {
           "ar": "كم من الموجبة الفعلية وُجد",
-          "en": "how many actual positives are found"
+          "en": "how many actual positives are found for prediction"
         },
         {
-          "ar": "كم سجلاً جرى حذفه هنا",
-          "en": "how many records were dropped here"
+          "ar": "كم سجلاً جرى حذفه للمقارنة",
+          "en": "how many records were dropped for the model output"
         },
         {
           "ar": "كم صنفاً موجود في البيانات",
-          "en": "how many classes exist in total"
+          "en": "how many classes exist in total in the given model"
         }
       ],
       "bank_kind": "practice",
@@ -348,26 +348,26 @@
       "answer": 0,
       "options": [
         {
-          "ar": "Precision وRecall",
-          "en": "precision and recall"
+          "ar": "Precision وRecall لهذه الحالة",
+          "en": "precision and recall for prediction"
         },
         {
-          "ar": "التعويض الإحصائي",
-          "en": "statistical imputation"
+          "ar": "التعويض الإحصائي كقاعدة للفئة",
+          "en": "statistical imputation in the model"
         },
         {
-          "ar": "تفويت حالة موجبة",
-          "en": "missing a positive case"
+          "ar": "تفويت حالة موجبة كقاعدة للفئة",
+          "en": "missing a positive case in practice"
         },
         {
-          "ar": "عدد استخدام السمات",
-          "en": "Attribute Use Count"
+          "ar": "عدد استخدام السمات في النموذج",
+          "en": "Attribute Use Count for the learner"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_f1",
       "explanation": {
-        "ar": "Precision وRecall",
+        "ar": "يجمع مقياس F1 بين Precision وRecall باستخدام المتوسط التوافقي، فينخفض إذا كان أحدهما منخفضًا.",
         "en": "F1-score combines precision and recall into one measure."
       }
     },
@@ -381,26 +381,26 @@
       "answer": 0,
       "options": [
         {
-          "ar": "عتبات قرار مختلفة",
-          "en": "different decision thresholds"
+          "ar": "عتبات قرار مختلفة كقاعدة للفئة",
+          "en": "different decision thresholds in the given model"
         },
         {
-          "ar": "التصنيف والانحدار",
-          "en": "classification and regression"
+          "ar": "التصنيف والانحدار كقاعدة للفئة",
+          "en": "classification and regression in the given model"
         },
         {
-          "ar": "أحجام تدريب مختلفة",
-          "en": "different training-set sizes"
+          "ar": "أحجام تدريب مختلفة لهذه الحالة",
+          "en": "different training-set sizes for the stated task"
         },
         {
-          "ar": "متوسط منفعة التصنيف",
-          "en": "Average Utility of Classification"
+          "ar": "متوسط منفعة التصنيف في النموذج",
+          "en": "Average Utility of Classification for prediction"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_roc_threshold",
       "explanation": {
-        "ar": "عتبات قرار مختلفة",
+        "ar": "يقيّم منحنى ROC النموذج عند عتبات قرار مختلفة، لا عند عتبة واحدة ثابتة.",
         "en": "It evaluates the model at different decision thresholds."
       }
     },
@@ -414,26 +414,26 @@
       "answer": 1,
       "options": [
         {
-          "ar": "Accuracy وSpecificity",
-          "en": "accuracy and specificity"
+          "ar": "Accuracy وSpecificity للمقارنة",
+          "en": "accuracy and specificity in the given model"
         },
         {
-          "ar": "المساحة تحت منحنى ROC",
-          "en": "Area Under the ROC Curve"
+          "ar": "المساحة تحت منحنى ROC للمقارنة",
+          "en": "Area Under the ROC Curve in the given model"
         },
         {
-          "ar": "مجموعات رسائل متشابهة",
-          "en": "groups of similar emails"
+          "ar": "مجموعات رسائل متشابهة للمقارنة",
+          "en": "groups of similar emails in the given model"
         },
         {
-          "ar": "الدقة في التحقق المتقاطع",
-          "en": "Accuracy Under Cross-validation"
+          "ar": "الدقة في التحقق المتقاطع للفئة",
+          "en": "Accuracy Under Cross-validation in practice"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_auc_meaning",
       "explanation": {
-        "ar": "المساحة تحت منحنى ROC",
+        "ar": "AUC تعني المساحة تحت منحنى ROC، وهي رقم واحد يلخّص أداء المنحنى كله.",
         "en": "AUC stands for Area Under the ROC Curve, a single number summarising that curve."
       }
     },
@@ -447,26 +447,26 @@
       "answer": 2,
       "options": [
         {
-          "ar": "درجات التحقق",
-          "en": "validation scores"
+          "ar": "درجات التحقق للفئة",
+          "en": "validation scores in the model"
         },
         {
-          "ar": "سلبية فعلياً",
-          "en": "actually negative"
+          "ar": "سلبية فعلياً للفئة",
+          "en": "actually negative in the model"
         },
         {
-          "ar": "أداء عشوائي",
-          "en": "Random performance"
+          "ar": "أداء عشوائي للتنبؤ",
+          "en": "Random performance in practice"
         },
         {
-          "ar": "موجبة فعلياً",
-          "en": "actually positive"
+          "ar": "موجبة فعلياً للفئة",
+          "en": "actually positive in the model"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_auc_random",
       "explanation": {
-        "ar": "أداء عشوائي",
+        "ar": "قيمة AUC تساوي 0.50 تقع على القطر، أي أن النموذج يرتب الموجبات بلا أفضل من الصدفة، وهذا أداء عشوائي.",
         "en": "An AUC of 0.50 is the diagonal, which means the model ranks positives no better than chance."
       }
     }
@@ -476,7 +476,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-11-04T17:05:55Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

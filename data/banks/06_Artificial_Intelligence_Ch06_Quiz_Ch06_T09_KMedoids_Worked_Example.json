@@ -1,0 +1,483 @@
+{
+  "topic": {
+    "ar": "مثال K-Medoids محسوب",
+    "en": "K-Medoids worked example"
+  },
+  "quiz_id": "Quiz_Ch06_T09_KMedoids_Worked_Example",
+  "has_math": true,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في K-Medoids، اختيرت نقطتان لتكونا Medoids وبقيت ست نقاط أخرى. كم نقطة في البيانات؟",
+        "en": "A K-Medoids dataset contains two medoids and six non-medoid observations. How many points are there in total?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "أربع نقاط لهذه المهمة",
+          "en": "Four points in this case"
+        },
+        {
+          "ar": "ثماني نقاط في النموذج",
+          "en": "Eight points in practice"
+        },
+        {
+          "ar": "ست نقاط للتنبؤ عملياً",
+          "en": "Six points for the class"
+        },
+        {
+          "ar": "عشر نقاط كقاعدة للفئة",
+          "en": "Ten points for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_points",
+      "explanation": {
+        "ar": "يحتوي المثال اليدوي على ثماني نقاط موسومة، إحداها شاذة بعيدة. أما الأعداد الأخرى فلا تطابق.",
+        "en": "The hand example has eight labelled points, one of them a distant outlier. The other counts do not match."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في K-Medoids تُحسب المسافة بجمع القيم المطلقة لفروق الإحداثيات. ما اسم هذا المقياس؟",
+        "en": "A K-Medoids run sums absolute coordinate differences to measure dissimilarity. What distance is this?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "مسافة إقليدية للمقارنة",
+          "en": "Euclidean distance in practice"
+        },
+        {
+          "ar": "مسافة جيب التمام للفئة",
+          "en": "Cosine distance for prediction"
+        },
+        {
+          "ar": "تطابق التسمية للمقارنة",
+          "en": "Label match in this comparison"
+        },
+        {
+          "ar": "مسافة مانهاتن للمقارنة",
+          "en": "Manhattan distance in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "example_distance",
+      "explanation": {
+        "ar": "اختيرت Manhattan Distance لأنها سهلة يدوياً وأقل تأثراً بالفجوات الكبيرة من المسافة المربعة.",
+        "en": "Manhattan distance is chosen because it is easy by hand and less affected by big gaps than a squared distance."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في K-Medoids تقع النقاط A إلى D قرب (2,2) والنقاط E إلى G قرب (9,8)، بينما O=(16,16). أيّ نقطة معزولة عن التجمّعين؟",
+        "en": "In K-Medoids, A through D cluster near (2,2), E through G near (9,8), and O=(16,16). Which point is isolated from both groups?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "النقطة O",
+          "en": "Point O"
+        },
+        {
+          "ar": "النقطة A",
+          "en": "Point A"
+        },
+        {
+          "ar": "النقطة B",
+          "en": "Point B"
+        },
+        {
+          "ar": "النقطة G",
+          "en": "Point G"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "outlier_point",
+      "explanation": {
+        "ar": "تقع النقطة O بعيداً عن المجموعتين الطبيعيتين وتُمثّل مثالًا على Outlier. أما النقاط الأخرى فتنتمي إلى المجموعات.",
+        "en": "Point O sits far from the two natural groups and is used to show outlier behaviour. The other points belong to the groups."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في K-Medoids، المسافات من النقاط المختلفة A وB وC وD وE وF وG وO إلى أقرب Medoid هي 0 و2 و3 و2 و14 و14 و14 و0 بالترتيب. أيّ نقطتين اختيرتا لتكونا Medoids؟",
+        "en": "In K-Medoids, distinct points A,B,C,D,E,F,G,O have respective distances 0,2,3,2,14,14,14,0 to their nearest medoid. Which two points are medoids?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "A و G",
+          "en": "A and G"
+        },
+        {
+          "ar": "B و G",
+          "en": "B and G"
+        },
+        {
+          "ar": "A و O",
+          "en": "A and O"
+        },
+        {
+          "ar": "C و O",
+          "en": "C and O"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bad_start",
+      "explanation": {
+        "ar": "يبدأ المثال قصداً بـ A والنقطة الشاذة O كي يُظهر كيف تصلح التبديلات بدءاً سيئاً. أما الأزواج الأخرى فنتائج لاحقة.",
+        "en": "The example deliberately starts with A and the outlier O to show how swaps repair a poor start. The other pairs are later results."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في K-Medoids، لدينا مجموعتان كثيفتان ونقطة بعيدة O. عند k = 2 اخترنا A من المجموعة الأولى وO لتكونا Medoids. لماذا قد تكون البداية مكلفة؟",
+        "en": "K-Medoids has two dense groups and an isolated point O. With k = 2, choosing A from the first group and O leaves the second group far from both. Why can this start be costly?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "لأنه يضم نقاطاً قليلة لهذه المهمة",
+          "en": "It has too few points for the model output"
+        },
+        {
+          "ar": "لأنه يضم النقطة الشاذة في النموذج",
+          "en": "It includes the outlier in this comparison"
+        },
+        {
+          "ar": "لأنه يستخدم تسميات في هذا الإعداد",
+          "en": "It uses labels in this case for prediction"
+        },
+        {
+          "ar": "لأنه يتخطى المسافات للتنبؤ عملياً",
+          "en": "It skips distances for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "why_poor",
+      "explanation": {
+        "ar": "اختيار O بوصفها Medoid يترك المجموعة الكثيفة الثانية دون ممثّل قريب، فتزداد مسافات نقاطها.",
+        "en": "Using O as a medoid wastes a representative on a far point. The start is not short of points, does not use labels and does not skip distances."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في K-Medoids، مجموع المسافات إلى الـ Medoid في Cluster 1 يساوي 35 وفي Cluster 2 يساوي 14. باستخدام $C=C_1+C_2$، ما التكلفة الكلية؟",
+        "en": "In K-Medoids the sums of distances to the respective medoids are 35 and 14. Using $C=C_1+C_2$, what is the total cost?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "التكلفة 25",
+          "en": "Cost 25"
+        },
+        {
+          "ar": "التكلفة 23",
+          "en": "Cost 23"
+        },
+        {
+          "ar": "التكلفة 69",
+          "en": "Cost 69"
+        },
+        {
+          "ar": "التكلفة 49",
+          "en": "Cost 49"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "start_cost",
+      "explanation": {
+        "ar": "نجمع تكلفة كل Cluster دون قسمة على عدد النقاط: $C=35+14=49$.",
+        "en": "K-Medoids adds the contributions: $C=35+14=49$. The objective is a sum, not a mean."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في PAM، لدينا 8 نقاط منها 2 من الـ Medoids. باستخدام $S=k(n-k)$، كم تبديلًا ممكنًا بين Medoid ونقطة لم تُختَر؟",
+        "en": "PAM has n = 8 points and k = 2 medoids. Using $S=k(n-k)$, how many medoid to non-medoid swaps are possible?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عدد التبديلات: 12",
+          "en": "Swap count: 12"
+        },
+        {
+          "ar": "عدد التبديلات: 2",
+          "en": "Swap count: 2"
+        },
+        {
+          "ar": "عدد التبديلات: 6",
+          "en": "Swap count: 6"
+        },
+        {
+          "ar": "عدد التبديلات: 8",
+          "en": "Swap count: 8"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "swap_count",
+      "explanation": {
+        "ar": "لكل Medoid ستة بدائل من النقاط الأخرى، فيكون عدد التبديلات $S=2(8-2)=12$.",
+        "en": "Each medoid has six non-medoid alternatives, giving $S=2(8-2)=12$."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في PAM، اخترنا A وO لتكونا Medoids بتكلفة 49. تكاليف استبدال A بـB أو O بـE أو O بـG أو A بـC هي 43 و27 و25 و42 بالترتيب. أيّ تبديل يخفض التكلفة أكثر؟",
+        "en": "PAM starts with A and O at cost 49. Replacing A by B, O by E, O by G or A by C yields costs 43, 27, 25 and 42 respectively. Which reduces cost most?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "خروج A ودخول B",
+          "en": "A out, B in"
+        },
+        {
+          "ar": "خروج O ودخول E",
+          "en": "O out, E in"
+        },
+        {
+          "ar": "خروج O ودخول G",
+          "en": "O out, G in"
+        },
+        {
+          "ar": "خروج A ودخول C",
+          "en": "A out, C in"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "first_swap",
+      "explanation": {
+        "ar": "تبديل O بخروجه ودخول G يعطي أكثر فرق سالب في الجولة الأولى، فتفقد النقطة الشاذة دورها بوصفها Medoid.",
+        "en": "Swapping O out and G in gives the most negative first delta, so the outlier loses its medoid role."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في PAM تغيّرت التكلفة من 49 إلى 25. باستخدام $\\Delta C=C_{new}-C_{old}$، ما التغيّر الموقّع في التكلفة؟",
+        "en": "In PAM cost changes from 49 to 25. Using $\\Delta C=C_{new}-C_{old}$, what is the signed cost change?"
+      },
+      "bloom": "Apply",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "التغيّر +24",
+          "en": "Change +24"
+        },
+        {
+          "ar": "التغيّر −24",
+          "en": "Change −24"
+        },
+        {
+          "ar": "التغيّر −22",
+          "en": "Change −22"
+        },
+        {
+          "ar": "التغيّر +12",
+          "en": "Change +12"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "first_gain",
+      "explanation": {
+        "ar": "نطرح التكلفة القديمة من الجديدة: $\\Delta C=25-49=-24$. تعني الإشارة السالبة أن التبديل خفّض التكلفة.",
+        "en": "Subtract the old cost from the new one: $\\Delta C=25-49=-24$. A negative change is an improvement."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في PAM، النقطتان A وG هما الـ Medoids. إذا استبدلنا A بـB، فما الزوج الجديد؟",
+        "en": "PAM currently uses A and G. The only cost-reducing swap replaces A with B. Which medoids remain after accepting it?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "A و G",
+          "en": "A and G"
+        },
+        {
+          "ar": "B و E",
+          "en": "B and E"
+        },
+        {
+          "ar": "A و O",
+          "en": "A and O"
+        },
+        {
+          "ar": "B و G",
+          "en": "B and G"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "second_change",
+      "explanation": {
+        "ar": "بعد استبدال الشاذ يقبل التبديل التالي استبدال A بـ B، فيصبح الميدويدان B و G. أما A و G فحالة وسيطة فقط.",
+        "en": "After the outlier is replaced, the next accepted swap replaces A by B, leaving B and G. A and G is only the intermediate state."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في K-Medoids، تكلفة Cluster B تساوي 5 وتكلفة Cluster G تساوي 18. باستخدام $C=C_B+C_G$، ما التكلفة النهائية؟",
+        "en": "K-Medoids clusters B and G cost 5 and 18 respectively. Using $C=C_B+C_G$, what is the final cost?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "التكلفة 23",
+          "en": "Cost 23"
+        },
+        {
+          "ar": "التكلفة 25",
+          "en": "Cost 25"
+        },
+        {
+          "ar": "التكلفة 27",
+          "en": "Cost 27"
+        },
+        {
+          "ar": "التكلفة 49",
+          "en": "Cost 49"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "final_cost",
+      "explanation": {
+        "ar": "تكلفة كل Cluster هي مجموع مسافات نقاطه إلى الـ Medoid الخاص به. التكلفة الكلية $C=5+18=23$.",
+        "en": "Add the two within-cluster costs: $C=5+18=23$. Each cost sums distances to the corresponding medoid."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في PAM، التكلفة الحالية 23 وأقل تكلفة بعد أيّ تبديل منفرد 25. لماذا يتوقف البحث الذي لا يقبل إلا خفض التكلفة؟",
+        "en": "In PAM the current cost is 23 and the lowest cost after any single swap is 25. Why does a strict improvement search stop?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "اكتملت تسميات جميع النقاط",
+          "en": "All points now have labels"
+        },
+        {
+          "ar": "تغيّر عدد الـ Medoids فجأة",
+          "en": "The medoid count changed"
+        },
+        {
+          "ar": "كل تبديل يرفع كلفة الحلّ",
+          "en": "Every swap increases cost"
+        },
+        {
+          "ar": "حُذفت المسافات المخزّنة",
+          "en": "Stored distances were lost"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "stop_rule",
+      "explanation": {
+        "ar": "مع الميدويدين B و G كل التبديلات المختبرة ذات فرق موجب، فلا تبديل مفيد. أما التسميات وتغيير k ومسح المسافات فلا توقف التشغيل.",
+        "en": "With medoids B and G all tested swaps have positive delta, so none helps. Labels, changing k and clearing distances do not stop the run."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "في K-Medoids، اخترنا B=(2,2) وG=(9,9) لتكونا Medoids. بقية النقاط A=(1,1) وC=(2,3) وD=(3,1) وE=(8,8) وF=(9,7) وO=(16,16). ما نقاط Cluster B وفق Manhattan Distance بما فيها B؟",
+        "en": "K-Medoids uses B=(2,2) and G=(9,9). Other points are A=(1,1), C=(2,3), D=(3,1), E=(8,8), F=(9,7), O=(16,16). Which points including the medoid belong to B by Manhattan distance?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "E و F و G و O",
+          "en": "E, F, G, O"
+        },
+        {
+          "ar": "A و B و C و D",
+          "en": "A, B, C, D"
+        },
+        {
+          "ar": "A و C و E و G",
+          "en": "A, C, E, G"
+        },
+        {
+          "ar": "B و D و F و O",
+          "en": "B, D, F, O"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "kmedoids_final_first_group",
+      "explanation": {
+        "ar": "النقاط A وB وC وD أقرب إلى B من G بمقياس Manhattan Distance، لذا تنتمي إلى Cluster B الذي تمثّله النقطة B بوصفها Medoid.",
+        "en": "The final first cluster holds A, B, C and D with medoid B. The other set is the second cluster or a different mix."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "في K-Medoids عند k = 2 وباستخدام مسافة مانهاتن، تبلغ تكلفة الزوج B وG مقدار 23، وأقل تكلفة لزوج يضمّ O هي 42. لماذا لا تظهر O في الزوج الأمثل؟",
+        "en": "In K-Medoids with k = 2 and Manhattan distance, the pair B and G costs 23. The lowest cost among pairs containing O is 42. Why is O absent from the optimal pair?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تسميتها تمنع اختيارها مركزًا",
+          "en": "Its label excludes it from selection"
+        },
+        {
+          "ar": "ترتيبها الأخير يمنع اختيارها",
+          "en": "Its row appears last in the data table"
+        },
+        {
+          "ar": "هي أقرب إلى B من بقية النقاط",
+          "en": "It lies closer to B than to any other point"
+        },
+        {
+          "ar": "أفضل زوج يضمّها أعلى كلفة",
+          "en": "Its best pair has a higher total cost"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "outlier_not_medoid",
+      "explanation": {
+        "ar": "عند k = 2 تبلغ تكلفة اختيار B وG معًا 23، بينما تبلغ أقل تكلفة لزوج يضمّ O مقدار 42. لذلك لا تظهر O بوصفها Medoid في الزوج الأمثل، لكنها تظهر في حل أمثل عند k = 3.",
+        "en": "At k = 2, B and G cost 23, whereas the cheapest pair containing O costs 42. This is a property of the example, not a ban on outliers: O is an optimal medoid at k = 3."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:50Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

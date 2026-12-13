@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "العبور الثنائي وهاوية هامينغ",
+    "en": "Binary crossover and the Hamming cliff"
+  },
+  "quiz_id": "Quiz_Ch06_T07_Binary_Crossover",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "قبل العبور، ما الذي يقرر ما إذا كان الوالدان سيعبران أصلاً؟",
+        "en": "Before crossover, what decides whether a pair of parents is crossed at all?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "معدل تبخر الفيرومون في النموذج",
+          "en": "The evaporation rate of the pheromone in the given model"
+        },
+        {
+          "ar": "قرعة باحتمال يساوي معدل العبور",
+          "en": "A coin toss with probability equal to the crossover rate"
+        },
+        {
+          "ar": "رتبة الوالد الأسوأ لهذه الحالة",
+          "en": "The rank of the worse parent in this case for prediction"
+        },
+        {
+          "ar": "عدد المدن في الجولة في النموذج",
+          "en": "The number of cities in the tour for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_crossover_probability",
+      "explanation": {
+        "ar": "خطوة مونت كارلو تقرر العبور باحتمال العبور، وإن فشل يُنسخ الوالدان دون تغيير.",
+        "en": "A Monte Carlo step decides crossover with probability pc; if it fails, the pair is copied unchanged."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في العبور أحادي النقطة، ماذا يحدث عند النقطة المختارة k؟",
+        "en": "In single-point crossover, what happens at the chosen point k?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تُقطع سلسلة واحدة فقط وتُزال الأخرى في هذا الإعداد",
+          "en": "Only one parent is cut and the other is discarded in this case for prediction"
+        },
+        {
+          "ar": "يُبدّل كل بت مع جاره للمقارنة كإجابة في هذه الحالة",
+          "en": "Every bit is swapped with its neighbour in practice in the model for the task"
+        },
+        {
+          "ar": "تُلصق السلسلتان في سلسلة واحدة لهذه الطريقة كقاعدة",
+          "en": "The two strings are concatenated into one for the prediction task in practice"
+        },
+        {
+          "ar": "تُقطع السلسلتان ويُتبادل الذيلان إلى يمين k كقاعدة",
+          "en": "Both strings are cut and the tails to the right of k are swapped in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_single_point",
+      "explanation": {
+        "ar": "قطعة واحدة بين الواحد والطول ناقص واحد تنتج فرخين بتبادل المقاطع بعد القطع.",
+        "en": "One cut between one and length minus one produces two offspring by exchanging the segments after the cut."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في العبور ثنائي النقطة، أي مقطع يُتبادل بين الوالدين؟",
+        "en": "In two-point crossover, which segment is exchanged between the parents?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "المقطع الأوسط بين نقطتي القطع للمقارنة",
+          "en": "The middle segment between the two cut points in practice"
+        },
+        {
+          "ar": "المقطعان الخارجيان فقط للمقارنة كإجابة",
+          "en": "The two outer segments only for prediction for the method"
+        },
+        {
+          "ar": "أول بت من كل سلسلة فقط للمقارنة كإجابة",
+          "en": "Only the first bit of each string for the prediction task"
+        },
+        {
+          "ar": "الكروموسوم كاملاً للوالد الأليق كقاعدة",
+          "en": "The entire chromosome of the fitter parent for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_two_point",
+      "explanation": {
+        "ar": "قطعان يتبادلان الجينات الواقعة بينهما، وتبادل المقطعين الخارجيين يعطي زوج الأفراخ نفسه.",
+        "en": "Two cuts exchange the genes between them; exchanging the outer parts instead gives the same pair of offspring."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "كيف يقرر العبور الموحد أي والد يساهم بكل جين؟",
+        "en": "How does uniform crossover decide which parent contributes each gene?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الأفضل يساهم بكل الجينات لهذه المهمة في النموذج",
+          "en": "The best parent contributes every gene for prediction for the method"
+        },
+        {
+          "ar": "تُسند الجينات حسب بُعدها عن نقطة القطع للمقارنة",
+          "en": "Genes are assigned by their distance from the cut point in this case"
+        },
+        {
+          "ar": "تُسحب قناع عشوائي، قرعة لكل موضع جين في النموذج",
+          "en": "A random mask is drawn, one coin toss per gene position in this case"
+        },
+        {
+          "ar": "النصف الأيسر من الوالد الأول دائماً لهذه الحالة",
+          "en": "The left half always comes from the first parent for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_uniform",
+      "explanation": {
+        "ar": "بت القناع واحد يأخذ الجين من الوالد الأول وصفر من الثاني، والفرخ الثاني يستخدم القاعدة المعاكسة.",
+        "en": "A mask bit of one takes the gene from parent one and a zero from parent two; offspring two uses the opposite rule."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في العبور الموحد النصفي، كم بتاً مختلفاً يُتبادل؟",
+        "en": "In half-uniform crossover, how many differing bits are swapped?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "كل المواضع التي يتفق فيها الوالدان للمقارنة",
+          "en": "All positions where the parents agree in this setting for the learner"
+        },
+        {
+          "ar": "نصف المواضع التي يختلف فيها الوالدان بالضبط",
+          "en": "Exactly half of the positions where the parents differ for prediction"
+        },
+        {
+          "ar": "نصف كل مواضع الجينات بالضبط للمقارنة كإجابة",
+          "en": "Exactly half of all gene positions for the learner in the given model"
+        },
+        {
+          "ar": "بت واحد فقط يُختار عشوائياً للمقارنة كإجابة",
+          "en": "One bit only, chosen at random in the model for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_hux",
+      "explanation": {
+        "ar": "إذا اختلف الوالدان في h بتاً، فيُختار نصفها عشوائياً ويُتبادل.",
+        "en": "If the parents differ in h bits, exactly h over two of those positions are chosen at random and swapped."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "لماذا يزيل عبور الخلط التحيز الموضعي؟",
+        "en": "Why does shuffle crossover remove positional bias?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يقطع دائماً في منتصف السلسلة بالضبط عملياً لهذه الحالة للمقارنة",
+          "en": "It always cuts at the exact middle of the string for prediction for the method"
+        },
+        {
+          "ar": "يستخدم الأليق من الوالدين فقط في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "It uses only the fitter of the two parents for the prediction task in practice"
+        },
+        {
+          "ar": "يضاعف طول الكروموسوم قبل القطع للفئة في هذا الإعداد لهذه المهمة",
+          "en": "It doubles the chromosome length before cutting for the method in this setting"
+        },
+        {
+          "ar": "يمكن وراثة الجينات المتباعدة معاً كالجينات المتجاورة في النموذج",
+          "en": "Genes far apart can be inherited together as often as neighbours for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_shuffle",
+      "explanation": {
+        "ar": "يُخلط الوالدان بالتبديل نفسه، ويُقطعان مرة، ثم يُعاد الترتيب فتصبح نقاط القطع مستقلة عن الموقع.",
+        "en": "Both parents are shuffled by the same permutation, cut once, then unshuffled so cut points are location-independent."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في العبور ثلاثي الوالدين، ما دور الوالد الثالث؟",
+        "en": "In three-parent crossover, what role does the third parent play?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يعمل كقناع: حيث يتفق الأولان يُحفظ بتّهما وحيث يختلفان يُؤخذ بتّه للمقارنة",
+          "en": "It acts as a mask: where the first two agree their bit is kept, where they differ its bit is taken"
+        },
+        {
+          "ar": "يُزال قبل تكوّن الأفراخ كقاعدة للفئة في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "It is discarded before the offspring are formed in this setting for the learner in the given model"
+        },
+        {
+          "ar": "يساهم دائماً في النصف الأول من الفرخ في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "It always contributes the first half of the child for the prediction task in practice in the model"
+        },
+        {
+          "ar": "يحل محل الوالد الأضعف من الاثنين لهذه الحالة للمقارنة كإجابة في هذه الحالة",
+          "en": "It replaces the weaker of the first two parents in this setting for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_three_parent",
+      "explanation": {
+        "ar": "تُستخدم سلسلة الوالد الثالث تماماً كقناع عبور فوق مواضع الاختلاف بين الأولين.",
+        "en": "The third parental string is used exactly like a crossover mask over the differences of the first two."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "ما التحيز الموضعي في العبور الثنائي؟",
+        "en": "What is positional bias in binary crossover?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تؤثر الطفرة على البت الأخير فقط لهذه الحالة للمقارنة",
+          "en": "Mutation affects only the last bit as an answer for the class in this case"
+        },
+        {
+          "ar": "تُحسب اللياقة للجين الأول فقط لهذه المهمة في النموذج",
+          "en": "Fitness is computed only for the first gene for the method in this setting"
+        },
+        {
+          "ar": "وراثة جينين معاً تعتمد على بُعدهما على السلسلة للفئة",
+          "en": "Whether two genes are inherited together depends on how far apart they sit"
+        },
+        {
+          "ar": "يُنسخ أفضل جين دائماً إلى الموضع الأول للتنبؤ عملياً",
+          "en": "The best gene is always copied to the first position in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_positional_bias",
+      "explanation": {
+        "ar": "يجعل العبور أحادي النقطة الجينات المتجاورة تنتقل معاً أكثر من المتباعدة، ويقلل ذلك العبور متعدد النقاط والموحد.",
+        "en": "Single-point crossover makes nearby genes travel together more often than distant ones; multi-point and uniform reduce this."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ما هاوية هامينغ في الترميز الثنائي؟",
+        "en": "What is the Hamming cliff in binary encoding?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الطفرة تغير بتاً واحداً دائماً كقاعدة للفئة في هذا الإعداد لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "Mutation always changes exactly one bit for this particular task as a plausible answer in the training stage"
+        },
+        {
+          "ar": "القيم الصحيحة المتجاورة قد تختلف في عدة بتات، فيحتاج التغيير بخطوة واحدة قلبات كثيرة في النموذج",
+          "en": "Neighbouring integer values can differ in several bits, so a one-step change needs many flips for prediction"
+        },
+        {
+          "ar": "كروموسومان لهما اللياقة نفسها بالبناء لهذه المهمة في النموذج للتنبؤ عملياً لهذه الحالة للمقارنة",
+          "en": "Two chromosomes have the same fitness by construction as an answer for the class in this case for prediction"
+        },
+        {
+          "ar": "طول الكروموسوم دائماً قوة للاثنين كإجابة في هذه الحالة لهذه الطريقة كقاعدة للفئة في هذا الإعداد",
+          "en": "The chromosome length is always a power of two for prediction for the method in this setting for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_hamming_cliff",
+      "explanation": {
+        "ar": "السبعة هي صفر واحد واحد واحد والثمانية واحدة صفر صفر صفر، فالخطوة الواحدة تقلب البتات الأربعة.",
+        "en": "Seven is zero one one one and eight is one zero zero zero, so a unit step flips all four bits."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "كيف يزيل رمز غراي هاوية هامينغ؟",
+        "en": "How does Gray code remove the Hamming cliff?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يضاعف عدد البتات لكل جين في النموذج للتنبؤ عملياً لهذه الحالة للمقارنة",
+          "en": "It doubles the number of bits used per gene in this learning setting for the prediction task in practice"
+        },
+        {
+          "ar": "يستبدل العبور بالطفرة لهذه المهمة في النموذج للتنبؤ عملياً لهذه الحالة",
+          "en": "It replaces crossover with mutation for this particular task as a plausible answer in the training stage"
+        },
+        {
+          "ar": "يرتب المجتمع قبل الانتقاء في هذا الإعداد لهذه المهمة في النموذج للتنبؤ",
+          "en": "It sorts the population before selection for the stated task in this comparison for this particular task"
+        },
+        {
+          "ar": "يُجمع كل بت بالبت الذي إلى يساره بحيث تختلف الأعداد المتتالية ببت واحد",
+          "en": "Each bit is XORed with the bit to its left so consecutive integers differ in one bit for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s6_gray_code",
+      "explanation": {
+        "ar": "ترميز غراي يُسقط الأعداد بحيث تختلف القيم المتجاورة ببت واحد فقط، فيملّس سطح البحث.",
+        "en": "Gray coding maps integers so that neighbouring values differ in exactly one bit, smoothing the search landscape."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T18:13:43Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

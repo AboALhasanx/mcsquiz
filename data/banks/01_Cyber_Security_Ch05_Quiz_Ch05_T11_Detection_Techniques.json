@@ -37,7 +37,7 @@
       "bank_kind": "practice",
       "concept_id": "det_signature_logic",
       "explanation": {
-        "ar": "يعتمد على مطابقة الأنماط مع قاعدة بيانات تهديدات معروفة، فما يشوف إلا اللي وصفه أحد سابقاً.",
+        "ar": "تقارن هذه الطريقة الأنماط بقاعدة توقيعات تهديدات معروفة، لذلك يقتصر الكشف المباشر على الأنماط التي تصفها التوقيعات المتاحة.",
         "en": "It relies on pattern matching against a database of known threats, so it only sees what someone has already described."
       }
     },
@@ -143,8 +143,8 @@
     {
       "id": "q5",
       "stem": {
-        "ar": "شنو يتحكّم به ثابت الحساسية k بذلك النموذج؟",
-        "en": "What does the sensitivity constant k control in that model?"
+        "ar": "في كشف الشذوذ بعتبة تساوي المتوسط زائد k من الانحرافات المعيارية، ما الذي يتحكّم فيه k؟",
+        "en": "In anomaly detection with a threshold of the mean plus k standard deviations, what does k control?"
       },
       "bloom": "Analyze",
       "answer": 2,
@@ -202,7 +202,7 @@
       "bank_kind": "practice",
       "concept_id": "det_anomaly_fp_problem",
       "explanation": {
-        "ar": "الجدّة والخبث مو نفس الشي، فأي تغيير شرعي بالسلوك يرفع تنبيهاً لحد ما يتكيّف خط الأساس.",
+        "ar": "ليس كل سلوك جديد ضارًا. قد يولّد تغيّر مشروع في النشاط تنبيهًا خاطئًا إلى أن يتكيّف خط الأساس مع السلوك الجديد.",
         "en": "Novelty and malice are not the same thing, so any legitimate change in behaviour raises an alert until the baseline adapts."
       }
     },
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "det_ml_loss",
       "explanation": {
-        "ar": "النموذج يعدّل نفسه كل ما اختلف توقّعه عن التسمية، وذلك الاختلاف هو اللي تقيسه دالة الخسارة.",
+        "ar": "تقيس دالة الخسارة الفرق بين توقّع النموذج والتسمية الفعلية. يستخدم التدريب هذه القيمة لتوجيه تعديل معاملات النموذج.",
         "en": "The model adjusts itself whenever its prediction disagrees with the label, and that disagreement is what the loss function measures."
       }
     },
@@ -308,8 +308,8 @@
     {
       "id": "q10",
       "stem": {
-        "ar": "شنو يميّز التعلّم الخاضع للإشراف عن غير الخاضع بهذا السياق؟",
-        "en": "What distinguishes supervised from unsupervised learning in this context?"
+        "ar": "في كشف التسلّل بالتعلّم الآلي، ما الفرق بين التعلّم الخاضع للإشراف وغير الخاضع له من حيث بيانات التدريب؟",
+        "en": "In machine-learning intrusion detection, how do supervised and unsupervised learning differ in their training data?"
       },
       "bloom": "Understand",
       "answer": 0,
@@ -367,7 +367,7 @@
       "bank_kind": "practice",
       "concept_id": "det_ml_data_need",
       "explanation": {
-        "ar": "المصنّف ما يتعلّم إلا الفئات اللي عنده أمثلة عليها، وترافيك هجوم حقيقي بتسميات موثوقة نادر ومكلف الإنتاج.",
+        "ar": "يحتاج التصنيف الخاضع للإشراف إلى أمثلة موسومة للفئات المراد تعلّمها. ومن الصعب والمكلف جمع بيانات هجمات حقيقية ذات تسميات موثوقة.",
         "en": "A classifier can only learn classes it has examples of, and real attack traffic with reliable labels is both rare and expensive to produce."
       }
     },
@@ -466,7 +466,7 @@
       "bank_kind": "practice",
       "concept_id": "det_which_for_zero_day",
       "explanation": {
-        "ar": "الجدّة بالضبط هي اللي صُمّم نهج انحراف خط الأساس لملاحظتها، أما نهج التوقيع فلا يعرف إلا الموصوف سابقاً.",
+        "ar": "يستطيع قياس الانحراف عن خط الأساس إبراز سلوك جديد، بينما تعتمد مطابقة التوقيعات على أوصاف لأنماط معروفة مسبقًا.",
         "en": "Novelty is exactly what a baseline-deviation approach is designed to notice, while a signature approach can only recognise the already described."
       }
     },
@@ -575,7 +575,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

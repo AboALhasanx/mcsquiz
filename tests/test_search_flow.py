@@ -64,6 +64,14 @@ def test_search_flow():
         summary.click()
         page.wait_for_timeout(100)
         common.check('details preview opens on summary click', details.evaluate('(el) => el.open'))
+        explanation = first_card.locator('.search-expl-body')
+        common.check('search explanation defaults to Arabic', explanation.get_attribute('dir') == 'rtl')
+        page.click('#btn-menu-catalog')
+        page.check('input[name="explanation-lang"][value="en"]')
+        page.click('#btn-close-menu')
+        common.check('language change retains open search result and query',
+                     explanation.is_visible() and explanation.get_attribute('dir') == 'ltr'
+                     and input_el.input_value() == 'تشفير')
 
         correct_opt = first_card.locator('.search-card-opt.is-correct')
         common.check('correct option is flagged with .is-correct', correct_opt.count() > 0)

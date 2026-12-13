@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "بدايات K-Means واختيار k وتحضير البيانات",
+    "en": "K-Means starts, k, and data preparation"
+  },
+  "quiz_id": "Quiz_Ch06_T05_KMeans_Starts_and_Data_Preparation",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في تجميع K-Means، لماذا قد تكون الإجابة المستقرة سيئة؟",
+        "en": "In K-Means clustering, why can a stable answer still be poor?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "التسميات مفقودة للتنبؤ عملياً لهذه الحالة",
+          "en": "Labels are missing as a plausible answer"
+        },
+        {
+          "ar": "لا يمكن للخطوات الصغيرة الخروج منها للفئة",
+          "en": "Small steps cannot escape it in practice"
+        },
+        {
+          "ar": "k كبير جداً لهذه المهمة في النموذج للتنبؤ",
+          "en": "k is too large for the task as an answer"
+        },
+        {
+          "ar": "المراكز متوسطات للتنبؤ عملياً لهذه الحالة",
+          "en": "Centres are averages for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "poor_stable",
+      "explanation": {
+        "ar": "عند الحد الأدنى المحلي لا تغيّر الخطوات الصغيرة النتيجة، فيتوقف عند إجابة مستقرة سيئة. غياب التسميات وكبر k مسألتان أخريان.",
+        "en": "At a local minimum every small step leaves the result unchanged, so the run stops at a poor stable answer. Missing labels and large k are separate issues."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في تجميع K-Means، ماذا تحقق التشغيلات العشوائية المتعددة؟",
+        "en": "In K-Means clustering, what does running many random starts achieve?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يضمن تكوين Cluster وحيد",
+          "en": "Guarantees one cluster in practice"
+        },
+        {
+          "ar": "يزيل الحاجة للتحجيم عملياً",
+          "en": "Removes scaling in this comparison"
+        },
+        {
+          "ar": "ينشئ تسميات في هذا الإعداد",
+          "en": "Creates labels for the stated task"
+        },
+        {
+          "ar": "يحتفظ بأفضل نتيجة للمقارنة",
+          "en": "Keeps the best result in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "multiple_runs",
+      "explanation": {
+        "ar": "تجرّب البدايات المتعدّدة حلولًا مختلفة وتحتفظ بأقلها تكلفة. عدد الـ Clusters تحدّده k وليس عدد مرات التشغيل.",
+        "en": "Repeated starts explore different local minima and the cheapest result is kept. They do not force one cluster, remove scaling or create labels."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في تهيئة K-Means++، كيف تُختار المراكز اللاحقة؟",
+        "en": "In K-Means++ initialization, how are later centres picked?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تُفضَّل النقاط البعيدة للفئة",
+          "en": "Far points are favoured for the class"
+        },
+        {
+          "ar": "تُنسخ النقطة الأولى للمقارنة",
+          "en": "The first point is copied in practice"
+        },
+        {
+          "ar": "تُرتَّب النقاط للتنبؤ عملياً",
+          "en": "Points are sorted for the stated task"
+        },
+        {
+          "ar": "تُقرأ التسميات للتنبؤ عملياً",
+          "en": "Labels are read as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "plus_plus_start",
+      "explanation": {
+        "ar": "يختار K-Means++ المراكز اللاحقة من النقاط مع تفضيل البعيدة منها. لا ينسخ النقطة الأولى ولا يرتب النقاط ولا يقرأ تسميات.",
+        "en": "K-Means++ picks later centres among data points with far ones much more likely. It does not copy the first point, sort points or read labels."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في تجميع K-Means، كيف يُختار k؟",
+        "en": "In K-Means clustering, how is k chosen?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "قراءته من التسميات كقاعدة للفئة",
+          "en": "Read it from labels for prediction for the method"
+        },
+        {
+          "ar": "تحديده بعد التوقف للتنبؤ عملياً",
+          "en": "Set it after stopping in this case for prediction"
+        },
+        {
+          "ar": "تجربة قيم متعددة وفحص المجموعات",
+          "en": "Try several values and inspect groups in practice"
+        },
+        {
+          "ar": "عدّ النقاط الشاذة للتنبؤ عملياً",
+          "en": "Count the outliers for the method in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "choose_k",
+      "explanation": {
+        "ar": "يُجرب المستخدم قيم k متعددة ويفحص ملاءمة المجموعات للهدف. التسميات غائبة، و k يُحدد قبل التشغيل، والنقاط الشاذة لا تحدده.",
+        "en": "The practitioner runs several k values and checks whether the groups match the real goal. Labels are absent, k is set before running and outliers do not set it."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في تجميع K-Means، ماذا ينتج عن k خاطئ؟",
+        "en": "In K-Means clustering, what follows from a wrong k?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تسميات مثالية للتنبؤ عملياً",
+          "en": "Perfect labels in this comparison"
+        },
+        {
+          "ar": "مجموعات بلا معنى في النموذج",
+          "en": "Meaningless groups for prediction"
+        },
+        {
+          "ar": "لا مراكز عملياً لهذه الحالة",
+          "en": "No centroids for the model output"
+        },
+        {
+          "ar": "تكرار لا نهائي كقاعدة للفئة",
+          "en": "Infinite loop for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "wrong_k",
+      "explanation": {
+        "ar": "القيمة الخاطئة تعطي مجموعات لا تطابق البنية الحقيقية. التسميات غير موجودة، والمراكز تُنتج، والتكرار ينتهي.",
+        "en": "A wrong k gives groups that do not match the real structure. Labels do not exist, centroids are still produced and the loop still terminates."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في تجميع K-Means، لماذا يجب تحجيم الخصائص؟",
+        "en": "In K-Means clustering, why should features be scaled?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تتحول التسميات لأرقام للفئة",
+          "en": "Labels become numeric for the class"
+        },
+        {
+          "ar": "يُكتشف k عملياً لهذه الحالة",
+          "en": "k is discovered for the stated task"
+        },
+        {
+          "ar": "يُلغى التكرار للتنبؤ عملياً",
+          "en": "The loop is removed in this setting"
+        },
+        {
+          "ar": "ألا تهيمن خاصية على المسافة",
+          "en": "No feature should dominate distance"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "scale_reason",
+      "explanation": {
+        "ar": "يسمح التجميع المعتمد على المسافة لخاصية بمدى كبير بالهيمنة. التحجيم لا ينشئ تسميات ولا يكتشف k ولا يلغي التكرار.",
+        "en": "Distance-based clustering lets a large-range feature dominate. Scaling does not create labels, discover k or remove iteration."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في تجميع K-Means، ماذا يفعل التوحيد القياسي؟",
+        "en": "In K-Means clustering, what does standardization do?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "طرح المتوسط وقسمة التشتت للمقارنة",
+          "en": "Subtract mean, divide spread in practice"
+        },
+        {
+          "ar": "إضافة تسميات وترتيب الصفوف عملياً",
+          "en": "Add labels, sort rows in this comparison"
+        },
+        {
+          "ar": "حذف كل الشذوذ لهذه الطريقة كقاعدة",
+          "en": "Delete all outliers for the model output"
+        },
+        {
+          "ar": "مضاعفة كل خاصية في النموذج للتنبؤ",
+          "en": "Double every feature for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "scale_method",
+      "explanation": {
+        "ar": "عند تطبيق Standardization على خاصية ذات انحراف معياري غير صفري، نطرح متوسطها من كل قيمة ثم نقسم الفرق على انحرافها المعياري. لا يتطلب ذلك إضافة تسميات أو فرز السجلات أو حذفها أو مضاعفتها.",
+        "en": "Standardization subtracts each feature mean and divides by its standard deviation. Labels, sorting, deletion and doubling are not standardization."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في تجميع العملاء، عمرا عميلين 25 و60 سنة ودخلاهما 40000 و41000. ما الفرق الذي قد يظهر أثره بوضوح بعد توحيد مقياسي العمر والدخل؟",
+        "en": "Two customers are aged 25 and 60 with incomes of 40000 and 41000. Which difference may become more apparent in clustering after putting both features on comparable scales?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يختفي الدخل للمقارنة كإجابة",
+          "en": "Income disappears for the class"
+        },
+        {
+          "ar": "تصبح التسميات معروفة عملياً",
+          "en": "Labels become known in practice"
+        },
+        {
+          "ar": "أن فجوة العمر مهمة للمقارنة",
+          "en": "The age gap matters in practice"
+        },
+        {
+          "ar": "يصبح k أصغر للمقارنة كإجابة",
+          "en": "k becomes smaller for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "scale_effect",
+      "explanation": {
+        "ar": "بعد التحجيم يصبح فرق العمر مؤثراً بدل أن يختفي أمام الدخل. الدخل لا يختفي، والتسميات تبقى غائبة، و k لا يتغير.",
+        "en": "After scaling, the age difference separates the customers instead of being invisible beside income. Income does not disappear, labels stay absent and k is unchanged."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في K-Means، لماذا تؤثّر القيم المتطرفة في موضع الـ Centroid؟",
+        "en": "In K-Means clustering, which effect explains why extreme points distort a cluster centre?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تُضيف تسميات للمقارنة",
+          "en": "They add labels for prediction"
+        },
+        {
+          "ar": "تُشد المتوسطات عملياً",
+          "en": "They pull averages in practice"
+        },
+        {
+          "ar": "تُثبّت k كقاعدة للفئة",
+          "en": "They fix k for the stated task"
+        },
+        {
+          "ar": "تُوقف التحديثات للفئة",
+          "en": "They stop updates in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "outlier_harm",
+      "explanation": {
+        "ar": "لأن Centroid متوسط حسابي، قد تجذبه نقطة بعيدة نحوها أو تصبح وحدها في Cluster مستقل.",
+        "en": "A centroid is an average, so an extreme point drags it away or grabs a cluster. Outliers do not add labels, set k or stop updates."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في تجميع K-Means، ماذا يُفعل بالنقاط الشاذة الواضحة؟",
+        "en": "In K-Means clustering, what should be done with clear outliers?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "نسخها كمراكز في النموذج",
+          "en": "Copy them as centres in practice"
+        },
+        {
+          "ar": "إعطاؤها تسميات للمقارنة",
+          "en": "Give them labels in this setting"
+        },
+        {
+          "ar": "مضاعفة وزنها في النموذج",
+          "en": "Double their weight in this case"
+        },
+        {
+          "ar": "إزالتها أو كبحها عملياً",
+          "en": "Remove or cap them for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "outlier_action",
+      "explanation": {
+        "ar": "يجب فحص النقاط الشاذة الواضحة وإزالتها أو كبحها قبل التجميع. أما نسخها أو تسميتها أو مضاعفة وزنها فيزيد التشويه.",
+        "en": "Clear outliers should be inspected, removed or capped before clustering. Copying them, labelling them or increasing their weight makes the distortion worse."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في تجميع K-Means، أي خصائص مطلوبة؟",
+        "en": "In K-Means clustering, what kind of features are required?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "خصائص عددية لهذه المهمة",
+          "en": "Numeric features in this case"
+        },
+        {
+          "ar": "خصائص تسميات في النموذج",
+          "en": "Label features for prediction"
+        },
+        {
+          "ar": "أسماء نصوص فقط للمقارنة",
+          "en": "Text names only for the class"
+        },
+        {
+          "ar": "مسارات ملفات في النموذج",
+          "en": "File paths in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "numeric_requirement",
+      "explanation": {
+        "ar": "تحتاج المسافات إلى أرقام، لذلك يتطلب K-Means خصائص عددية. أما التسميات والأسماء والمسارات فليست مدخلات عددية.",
+        "en": "Distances need numbers, so K-Means needs numeric features. Labels, names and paths are not numeric inputs."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في تجميع K-Means، كيف تُعالج القيم الفئوية؟",
+        "en": "In K-Means clustering, how are categorical values handled?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تُستخدم مباشرة في النموذج",
+          "en": "Use them directly in practice"
+        },
+        {
+          "ar": "تُحذف الصفوف كقاعدة للفئة",
+          "en": "Delete the rows for the class"
+        },
+        {
+          "ar": "تُرمَّز أولاً لهذه المهمة",
+          "en": "Encode them first in practice"
+        },
+        {
+          "ar": "تُعدّ كـ k في هذا الإعداد",
+          "en": "Treat them as k for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "category_handling",
+      "explanation": {
+        "ar": "يجب ترميز الفئات مثل الألوان والمدن قبل حساب المسافات، مع صعوبة تفسير كثرة الفئات المُرمّزة.",
+        "en": "Categories such as colours or cities must be encoded before distance calculations, though many encoded categories are hard to interpret."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

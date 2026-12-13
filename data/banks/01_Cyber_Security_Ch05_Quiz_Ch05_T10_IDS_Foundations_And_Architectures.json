@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "ids_ips_core_difference",
       "explanation": {
-        "ar": "الاثنان يقدران يستخدمان نفس تقنيات الكشف؛ اللي يفصلهم هو هل يُسمح للنظام يتدخّل بمسار الترافيك.",
+        "ar": "قد يستخدم النظامان تقنيات الكشف نفسها. الفرق هو صلاحية التدخل مباشرةً في حركة المرور بدل الاكتفاء بإصدار التنبيهات.",
         "en": "Both can use the same detection techniques; what separates them is whether the system is allowed to intervene in the traffic path."
       }
     },
@@ -136,7 +136,7 @@
       "bank_kind": "practice",
       "concept_id": "ids_gen1",
       "explanation": {
-        "ar": "أنظمة الجيل الأول طابقت التوقيعات المعروفة، ونموذج Denning للشذوذ وفّر الأساس النظري اللي استغلّه الجيل التالي.",
+        "ar": "اعتمد الجيل الأول على مطابقة التوقيعات المعروفة. وقدّم نموذج Denning لاكتشاف الشذوذ أساسًا نظريًا استخدمه الجيل اللاحق.",
         "en": "First-generation systems matched known signatures, while Denning's anomaly model supplied the theoretical foundation that the next generation exploited."
       }
     },
@@ -242,8 +242,8 @@
     {
       "id": "q8",
       "stem": {
-        "ar": "شنو يعني إن IDS و IPS يعملان كعُقد رؤية؟",
-        "en": "What does it mean that IDS and IPS act as visibility nodes?"
+        "ar": "ما المقصود بوصف IDS وIPS داخل الشبكة بأنهما نقطتا رصد للنشاط الداخلي؟",
+        "en": "What does deploying IDS and IPS as visibility nodes inside a network add to perimeter monitoring?"
       },
       "bloom": "Understand",
       "answer": 1,
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "ids_visibility_nodes",
       "explanation": {
-        "ar": "شغلهما يضمن إن النشاط الخبيث اللي ما انفلتر عند الحافة يظل يُكتشف ويُخفَّف داخلياً.",
+        "ar": "تتيح الحماية الداخلية اكتشاف النشاط الضار الذي لم تمنعه ضوابط حدود الشبكة والتخفيف من أثره، فتتكامل الطبقتان.",
         "en": "Their job is to ensure malicious activity that was not filtered at the edge is still detected and mitigated internally."
       }
     },
@@ -334,7 +334,7 @@
       "bank_kind": "practice",
       "concept_id": "hids_tradeoff",
       "explanation": {
-        "ar": "الـ HIDS يعطي دقّة داخل الجهاز، بس ما يقدر يقولك شنو يصير بالأجهزة الثانية.",
+        "ar": "يعرض HIDS تفاصيل النشاط داخل الجهاز الذي يراقبه، لكنه لا يوفّر بمفرده صورة عن النشاط داخل الأجهزة الأخرى.",
         "en": "HIDS gives granularity inside the machine, but it cannot tell you what is happening on the other hosts."
       }
     },
@@ -400,7 +400,7 @@
       "bank_kind": "practice",
       "concept_id": "nids_weakness",
       "explanation": {
-        "ar": "لمّا تكون الحمولة مشفّرة، المستشعر يظل يشوف الترويسات وسلوك التدفق، بس مو المحتوى اللي تعتمد عليه التوقيعات.",
+        "ar": "عند تشفير الحمولة تبقى بعض الترويسات وخصائص التدفق مرئية، بينما لا يتاح للمستشعر محتوى الحمولة اللازم لمطابقة توقيعات المحتوى.",
         "en": "When the payload is encrypted the sensor can still see headers and flow behaviour, but not the content that signatures depend on."
       }
     },
@@ -433,7 +433,7 @@
       "bank_kind": "practice",
       "concept_id": "hybrid_ids",
       "explanation": {
-        "ar": "يدمج تحليل السجلات وكشف الشذوذ ومراقبة السلوك من نقطتي المراقبة.",
+        "ar": "يجمع النظام تحليل السجلات وAnomaly Detection ومراقبة السلوك عبر نقطتي الرصد.",
         "en": "It integrates log analysis, anomaly detection and behaviour monitoring across both vantage points."
       }
     },
@@ -466,7 +466,7 @@
       "bank_kind": "practice",
       "concept_id": "ips_inline",
       "explanation": {
-        "ar": "وجوده بالمسار هو اللي يسمح بالحجب الفوري، لأن الحزمة لازم تمرّ بالجهاز قبل ما توصل وجهتها.",
+        "ar": "تمرّ الحزمة بالجهاز قبل وصولها إلى الوجهة، لذلك يستطيع الجهاز الموجود في مسار الاتصال حجبها فورًا.",
         "en": "Being in the path is what allows real-time blocking, because the packet must pass through the device before it reaches its destination."
       }
     },
@@ -499,7 +499,7 @@
       "bank_kind": "practice",
       "concept_id": "ids_out_of_band",
       "explanation": {
-        "ar": "خارج المسار يعني يشوف نسخة من الترافيك، فيقدر يبلّغ فقط، والإنسان هو اللي يقرّر شنو يسوي.",
+        "ar": "يتلقى المستشعر خارج المسار نسخة من حركة المرور، فيصدر تنبيهًا دون أن يوقف الحزمة الأصلية بنفسه. يتولى المحلّل قرار الاستجابة في هذا المثال.",
         "en": "Out of band means it sees a copy of the traffic, so it can only report, and a human has to decide what to do."
       }
     },
@@ -575,7 +575,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

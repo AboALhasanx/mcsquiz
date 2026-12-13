@@ -2933,6 +2933,44 @@ html[data-theme="light"] .badge-accent-emerald {
 .menu-item svg { width: 21px; height: 21px; flex-shrink: 0; color: var(--text-muted); }
 .menu-item:hover svg { color: var(--text-main); }
 
+.explanation-language {
+  margin: .5rem .75rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.explanation-language legend { padding: 0; margin-bottom: .5rem; }
+.explanation-choices {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+}
+.explanation-choices label { position: relative; flex: 1; }
+.explanation-choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.explanation-choices span {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  padding: 0 .35rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.explanation-choices input:checked + span { background: var(--accent); color: var(--accent-ink); }
+.explanation-choices input:focus-visible + span { outline: 2px solid var(--text-main); outline-offset: 1px; }
+[data-explanation] { text-align: start; }
+
 /* the label takes the room, the badge sits right after it */
 .menu-item-label {
   flex: 1;

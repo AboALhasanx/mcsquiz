@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "spoofing_three_consequences",
       "explanation": {
-        "ar": "الانتحال يخفي أصل المهاجم ويكسر الفلاتر الساذجة اللي تثق بحقل عنوان المرسل، وهو الشرط المسبق لانعكاس وتضخيم UDP.",
+        "ar": "عنوان المرسل وحده لا يثبت هوية المصدر. لذلك قد يخفي الانتحال المصدر الفعلي، ويُضعف موثوقية المرشّحات التي تعتمد على العنوان وحده، ويرتبط بانعكاس حركة UDP وتضخيمها.",
         "en": "Spoofing hides the attacker's origin, defeats naive filters that trust the sender-address field, and is the precondition for UDP reflection and amplification."
       }
     },
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "raguard_layer",
       "explanation": {
-        "ar": "RA-Guard يضيف ترشيح طبقة الربط لإعلانات الموجّه، ولهذا يجلس على المبدّل مو على الموجّه.",
+        "ar": "تعمل RA-Guard في طبقة ربط البيانات لترشيح إعلانات الموجّه، ولذلك تُطبَّق على المبدّل في هذا المثال.",
         "en": "RA-Guard adds layer-two filtering for router advertisements, which is why it sits on the switch rather than on a router."
       }
     },
@@ -301,7 +301,7 @@
       "bank_kind": "practice",
       "concept_id": "raguard_evasion",
       "explanation": {
-        "ar": "الفلاتر الساذجة اللي تفحص أول ترويسة فقط تنخدع بإخفاء الإعلان أعمق بسلسلة ترويسات امتداد، فلهذا لازم تُتحقّق السلسلة كاملة.",
+        "ar": "لا يكفي فحص الترويسة الأولى للحكم على سلامة الإعلان، إذ قد تتضمن الحزمة سلسلة من ترويسات الامتداد. لذلك يشمل التحقق السلسلة كاملة.",
         "en": "A naive filter that only inspects the first header can be bypassed by hiding the advertisement deeper in an extension-header chain, so the whole chain must be validated."
       }
     },
@@ -542,7 +542,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

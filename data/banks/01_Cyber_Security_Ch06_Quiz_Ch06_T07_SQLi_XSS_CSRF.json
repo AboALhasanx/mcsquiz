@@ -70,7 +70,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_sqli_variants",
       "explanation": {
-        "ar": "blind SQLi يستنتج النتائج من سلوك التطبيق، وحقن NoSQL يطبّق نفس الفكرة على المخازن المرنة اللي حلت محل العلائقية.",
+        "ar": "يتعلق وصف Blind SQLi بكيفية ظهور أثر الخلل في التطبيق، بينما يشير NoSQL Injection إلى نوع مخزن البيانات المتأثر. كلاهما يرتبط بعدم الفصل السليم بين البيانات وبنية الاستعلام.",
         "en": "Blind SQLi infers results from application behaviour, and NoSQL injection applies the same idea to the flexible stores that replaced relational ones."
       }
     },
@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_sqli_defence",
       "explanation": {
-        "ar": "التهريب يعالج العَرَض، أما الربط فيثبّت بنية الاستعلام فالنص المحقون يبقى بيانات مو كود.",
+        "ar": "يفصل ربط المعاملات بين بنية الاستعلام وقيم الإدخال، فتظل القيم بيانات لا تعليمات. أما تهريب المحارف وحده فيعتمد على سياق استخدامها.",
         "en": "Escaping treats the symptom, while binding keeps the query structure fixed so injected text stays data rather than becoming code."
       }
     },
@@ -169,7 +169,7 @@
       "bank_kind": "practice",
       "concept_id": "w6_xss_spa",
       "explanation": {
-        "ar": "لمّا يكون المتصفح هو اللي يعرض، السكربت المحقون يشتغل بنفس السياق اللي يبني الصفحة بدل قالب سيرفر منفصل.",
+        "ar": "عندما يبني المتصفح الصفحة، قد يؤدي التعامل غير الآمن مع المدخلات إلى تنفيذ شيفرة في سياق الصفحة نفسها. موضع المعالجة هنا هو المتصفح لا قالب الخادم.",
         "en": "When the browser does the rendering, injected script runs in the same context that builds the page rather than in a separate server template."
       }
     },
@@ -377,7 +377,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

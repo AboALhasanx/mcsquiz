@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "مستعمرة النحلبائع متجول ومستعمرة النحل بالفيرومون",
+    "en": "ABC for the travelling salesman and pheromone-based ABC"
+  },
+  "quiz_id": "Quiz_Ch07_T08_ABC_For_TSP_And_PABC",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "لماذا تفشل صيغة جوار مستعمرة النحل المستمرة على جولة بائع متجول؟",
+        "en": "Why does the continuous ABC neighbour formula fail on a travelling-salesman tour?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "التبخر يُزيل الجولة تماماً للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Evaporation removes the tour entirely in the training stage for the model output"
+        },
+        {
+          "ar": "تُنتج مدينة كسرية غير موجودة، والتقريب يكرر مدناً أو يفقدها",
+          "en": "It produces a non-existent fractional city, and rounding repeats or loses cities"
+        },
+        {
+          "ar": "الجولات ليس لها قيمة لياقة للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Tours have no fitness value in the model for the task as an answer for the class"
+        },
+        {
+          "ar": "لا تستطيع النحل المتفرج اختيار الجولات للفئة في هذا الإعداد",
+          "en": "Onlooker bees cannot choose tours for this particular task as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_tsp_vector_fails",
+      "explanation": {
+        "ar": "الجولة ترتيب، فالحساب المستمر قد يكسر التبديل الصحيح.",
+        "en": "A tour is an order, so a continuous arithmetic move can break the valid permutation."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في مستعمرة نحل متقطعة لبائع متجول، ما مصدر الغذاء؟",
+        "en": "In a discrete ABC for the TSP, what is a food source?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "متجه حقيقي للمسافات في هذا الإعداد",
+          "en": "A real-valued vector of distances in practice in the model"
+        },
+        {
+          "ar": "مصفوفة الفيرومون في النموذج للتنبؤ",
+          "en": "The pheromone matrix in practice in the model for the task"
+        },
+        {
+          "ar": "مدينة واحدة مختارة عشوائياً كإجابة",
+          "en": "A single city chosen at random in this case for prediction"
+        },
+        {
+          "ar": "جولة، أي تبديل للمدن في هذه الحالة",
+          "en": "A tour, which is a permutation of the cities for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_tsp_food_source",
+      "explanation": {
+        "ar": "يمثّل مصدر الغذاء جولة، وتحسب Fitness بمقلوب طول الجولة، وتُنشأ الحلول المجاورة بحركات متقطعة.",
+        "en": "The food source becomes a tour, fitness is one over tour length, and neighbour search uses discrete moves."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ماذا تفعل حركة التبديل العشوائي بالجولة؟",
+        "en": "What does a random swap move do to a tour?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يُبدّل المدينتين في موقعين عشوائيين للفئة",
+          "en": "Exchanges the cities at two random positions in practice"
+        },
+        {
+          "ar": "ينقل مدينة من موقعها إلى آخر لهذه الطريقة",
+          "en": "Moves one city from its position to another in this case"
+        },
+        {
+          "ar": "يعكس مقطعاً كاملاً لهذه المهمة في النموذج",
+          "en": "Reverses a whole subsequence in this case for prediction"
+        },
+        {
+          "ar": "يحذف مدينة ويُلحقها في النهاية في النموذج",
+          "en": "Removes a city and appends it at the end in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_swap_move",
+      "explanation": {
+        "ar": "التبديل العشوائي يُبقي كل مدينة مرة واحدة، فتبقى الجولة صحيحة.",
+        "en": "A random swap keeps every city exactly once, so the result remains a valid tour."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ماذا تفعل حركة الإدراج العشوائي بالجولة؟",
+        "en": "What does a random insertion move do to a tour?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يعكس ترتيب كل المدن في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Reverses the order of all cities as an answer for the class in this case"
+        },
+        {
+          "ar": "يُكرّر مدينة في موقع جديد لهذه الحالة للمقارنة كإجابة",
+          "en": "Duplicates one city in a new position for the learner in the given model"
+        },
+        {
+          "ar": "يزيل مدينة من موقع ويعيد إدراجها في موقع آخر للمقارنة",
+          "en": "Removes a city from one position and reinserts it at another in practice"
+        },
+        {
+          "ar": "يُبدّل مقطعين كاملين للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Exchanges two subsequences wholesale for the prediction task in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_insert_move",
+      "explanation": {
+        "ar": "الإدراج يزيل مدينة ويعيد إدراجها، فيحافظ على مجموعة المدن في الجولة.",
+        "en": "Insertion removes and reinserts a city, preserving the set of cities in the tour."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "ماذا تفعل حركة تحسين المسار اثنين-أمثل؟",
+        "en": "What does a two-opt move do?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يجعل طول الجولة صفراً للفئة في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Sets the tour length to zero for this particular task as a plausible answer"
+        },
+        {
+          "ar": "يزيل حافتين ويعيد وصل الجولة بالطريقة الأخرى لإزالة التقاطع للفئة",
+          "en": "Removes two edges and reconnects the tour the other way, undoing a crossing"
+        },
+        {
+          "ar": "يضيف مدينتين جديدتين إلى الجولة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Adds two new cities to the tour as a plausible answer in the training stage"
+        },
+        {
+          "ar": "يُبدّل أول مدينة وآخرها فقط في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Exchanges the first and last cities only for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_two_opt",
+      "explanation": {
+        "ar": "يزيل اثنين-أمثل التقاطع بعكس المقطع بين الحافتين المقطوعتين، وهي حركة العكس نفسها.",
+        "en": "Two-opt removes a crossing by reversing the segment between the two cut edges, which is the same as a reversing move."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "كيف يختلف تبديل المقاطع العكسي عن التبديل العادي للمقاطع؟",
+        "en": "How does reversing swap of subsequences differ from ordinary swap of subsequences?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يُحذف مقطع بدل تبديله في النموذج للتنبؤ",
+          "en": "One subsequence is deleted instead of swapped for prediction for the method"
+        },
+        {
+          "ar": "تُرتَّب الجولة حسب رقم المدينة للمقارنة",
+          "en": "The tour is sorted by city number for the class in this case for prediction"
+        },
+        {
+          "ar": "تُطبق الحركة على أول مدينتين فقط كإجابة",
+          "en": "The move is applied only to the first two cities for the class in this case"
+        },
+        {
+          "ar": "يُعكس كل مقطع مُبدَّل باحتمال نصف للفئة",
+          "en": "Each swapped subsequence is reversed with probability one half in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_rss_vs_rrss",
+      "explanation": {
+        "ar": "في النسخة العكسية قد يُعكس كل مقطع مُبدَّل قبل إعادة إدراجه.",
+        "en": "In the reversing variant each exchanged subsequence may itself be reversed before reinsertion."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في مستعمرة النحل المعتمدة على الفيرومون، كيف تُبنى الجولات الابتدائية؟",
+        "en": "In pheromone-based ABC, how are the initial tours built?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "بقاعدة انتقال مستعمرة النمل باستخدام الفيرومون لا عشوائياً للمقارنة",
+          "en": "By the ant-colony transition rule using pheromone, not at random for prediction"
+        },
+        {
+          "ar": "بسحب تبديل موحد عشوائي في هذا الإعداد لهذه المهمة في النموذج للتنبؤ",
+          "en": "By drawing a uniformly random permutation in practice in the model for the task"
+        },
+        {
+          "ar": "بترتيب المدن حسب المسافة من العش عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "By sorting cities by distance from the nest for the prediction task in practice"
+        },
+        {
+          "ar": "بنسخ الجولة نفسها في كل مصدر غذاء في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "By copying the same tour into every food source in this setting for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_pabc_initialization",
+      "explanation": {
+        "ar": "تستخدم خوارزمية النحل المعتمدة على الفيرومون قاعدة ACO لبناء الجولات الأولية، فتنعكس تفضيلات الحواف المتعلَّمة على المجتمع الابتدائي.",
+        "en": "PABC initializes tours with the ACO rule so the starting population already reflects learned edge preferences."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي احتمال للمتفرجين تستخدمه مستعمرة النحل بالفيرومون؟",
+        "en": "Which onlooker probability does PABC use?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "واحد مقسوماً على عدّاد المحاولات لهذه الحالة",
+          "en": "One over the trial counter in the model for the task as an answer for the class"
+        },
+        {
+          "ar": "الفيرومون مقسوماً على طول الجولة لهذه الحالة",
+          "en": "The pheromone divided by the tour length in the model for the task as an answer"
+        },
+        {
+          "ar": "0.9 في اللياقة على أفضل لياقة زائد 0.1 للفئة",
+          "en": "Zero point nine times fitness over best fitness plus zero point one in practice"
+        },
+        {
+          "ar": "اللياقة على مجموع اللياقات فقط في هذه الحالة",
+          "en": "Fitness over the sum of all fitness values only in this setting for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_pabc_onlooker",
+      "explanation": {
+        "ar": "تعتمد خوارزمية النحل بالفيرومون صيغة كارابوغا: نضرب نسبة Fitness للمصدر إلى أفضل قيمة لها في 0.9 ثم نضيف 0.1.",
+        "en": "PABC adopts Karaboga style probability zero point nine times fitness over best fitness plus zero point one."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "ماذا تُخلّف الجولة المهجورة في مستعمرة النحل بالفيرومون؟",
+        "en": "What does an abandoned tour leave behind in PABC?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تصفير عدّاد المحاولات دون تغيير آخر للفئة في هذا الإعداد",
+          "en": "The trial counter reset without any other change for this particular task as a plausible answer"
+        },
+        {
+          "ar": "فيروموناً على حوافها قبل تبخّر كل المسارات وإعادة الكاشف",
+          "en": "Pheromone deposited on its edges before all trails evaporate and the bee restarts for the class"
+        },
+        {
+          "ar": "لا شيء، فالنحلة تنساها تماماً في هذه الحالة لهذه الطريقة",
+          "en": "Nothing; the bee forgets it completely for the class in this case for prediction for the method"
+        },
+        {
+          "ar": "جولة عشوائية جديدة بلا سجل بحث للتنبؤ عملياً لهذه الحالة",
+          "en": "A new random tour with no search history as an answer for the class in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_pabc_scout",
+      "explanation": {
+        "ar": "بخلاف الكاشف العادي تُخلّف الجولة المهجورة فيروموناً كي تُبنى جولات جديدة على ما تعلّمته المستعمرة عن الحواف الجيدة.",
+        "en": "Unlike a plain scout, an abandoned PABC tour leaves pheromone so new tours build on what the colony learned about good edges."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "ما الفكرة الرئيسية خلف مستعمرة النحل بالفيرومون؟",
+        "en": "What is the main idea behind pheromone-based ABC?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "استبدال كل البحث المحلي بجولات عشوائية في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Replacing all local search with random tours as an answer for the class in this case"
+        },
+        {
+          "ar": "إزالة النحل المتفرج تماماً في النموذج للتنبؤ عملياً لهذه الحالة للمقارنة",
+          "en": "Removing onlooker bees entirely in the model for the task as an answer for the class"
+        },
+        {
+          "ar": "استخدام العبور الثنائي على الجولات في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "Using binary crossover on tours in the model for the task as an answer for the class"
+        },
+        {
+          "ar": "دمج ذاكرة مستعمرة النمل مع بحث جوار مستعمرة النحل في حلقة واحدة للمقارنة",
+          "en": "Combining ant-colony memory with bee-colony neighbour search in one loop in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_pabc_idea",
+      "explanation": {
+        "ar": "تجمع الخوارزمية الهجينة بين ذاكرة الفيرومون في ACO وحركات الجوار والاختيار الجشع والنحل الكشّاف في ABC.",
+        "en": "PABC keeps ACO pheromone memory while using ABC neighbour moves, greedy choice, and scouts."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T21:32:48Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

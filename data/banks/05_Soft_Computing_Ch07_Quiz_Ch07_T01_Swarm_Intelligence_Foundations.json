@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "أساسيات الذكاء السربي",
+    "en": "Foundations of swarm intelligence"
+  },
+  "quiz_id": "Quiz_Ch07_T01_Swarm_Intelligence_Foundations",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "ما الذكاء السربي؟",
+        "en": "What is swarm intelligence?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "دراسة كيف تتعلم شبكة عصبية واحدة من بيانات مُسمّاة للفئة في هذا الإعداد",
+          "en": "The study of how one neural network learns from labelled data in this setting for the learner in the given model"
+        },
+        {
+          "ar": "سلوك جماعي لعديد من العوامل البسيطة تتفاعل محلياً فيما بينها ومع بيئتها",
+          "en": "Collective behaviour of many simple agents interacting locally with each other and their environment in practice"
+        },
+        {
+          "ar": "عامل قوي واحد يخطط للحل كاملاً بشكل مركزي لهذه المهمة في النموذج للتنبؤ",
+          "en": "A single powerful agent that plans the whole solution centrally in this learning setting for the prediction task"
+        },
+        {
+          "ar": "طريقة تمنح كل عامل رؤية شاملة فريدة للمسألة لهذه الحالة للمقارنة كإجابة",
+          "en": "A method that assigns each agent a unique global view of the problem as a plausible answer in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_si_definition",
+      "explanation": {
+        "ar": "لا يرى أي عامل المسألة كاملة، لكن المستعمرة تحلها عبر التفاعل المحلي.",
+        "en": "No single agent sees the whole problem, yet the colony solves it through local interaction."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "ماذا يعني اللامركزية في نظام الذكاء السربي؟",
+        "en": "What does decentralized mean in a swarm-intelligence system?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "قائد واحد يوزّع مهمة على كل عامل بالدور للفئة في هذا الإعداد لهذه المهمة",
+          "en": "One leader assigns a task to each agent in turn for this particular task as a plausible answer"
+        },
+        {
+          "ar": "كل عامل يخزّن نسخة كاملة من الحل العام في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Each agent stores a complete copy of the global solution in practice in the model for the task"
+        },
+        {
+          "ar": "يتوقف النظام حين يوافق القائد على خطة عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "The system stops when the leader approves a plan for the model output in this learning setting"
+        },
+        {
+          "ar": "لا يوجد قائد ولا خطة شاملة، وكل عامل يتبع القواعد البسيطة نفسها للمقارنة",
+          "en": "There is no leader and no global plan; every agent follows the same simple rules for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_si_decentralized",
+      "explanation": {
+        "ar": "اللامركزية تجعل المستعمرة بلا نقطة تحكم واحدة وتزيد متانتها.",
+        "en": "Decentralization is why the colony has no single point of control and remains robust."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ماذا يعني التفاعل المحلي لعامل في السرب؟",
+        "en": "What does local interaction mean for a swarm agent?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يستشعر جيرانه فقط أو بقعة البيئة التي يقف عليها للفئة",
+          "en": "It senses only its neighbours or the patch of environment it stands on for prediction"
+        },
+        {
+          "ar": "يقرأ وصف المسألة كاملاً قبل الفعل لهذه الطريقة كقاعدة",
+          "en": "It reads the full problem statement before acting for the prediction task in practice"
+        },
+        {
+          "ar": "يتواصل مباشرة مع كل عامل في المستعمرة للمقارنة كإجابة",
+          "en": "It communicates directly with every agent in the colony for prediction for the method"
+        },
+        {
+          "ar": "ينتظر تعليماً مركزياً في كل خطوة للفئة في هذا الإعداد",
+          "en": "It waits for a central instruction at each step in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_si_local",
+      "explanation": {
+        "ar": "الاستشعار المحلي يُبقي القواعد بسيطة والحوسبة موزّعة.",
+        "en": "Local sensing keeps the rules simple and the computation distributed."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ما التغذية الراجعة الإيجابية في السرب؟",
+        "en": "What is positive feedback in a swarm?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يختار كل عامل مستقلاً عمّا وجده الآخرون في هذه الحالة لهذه الطريقة",
+          "en": "All agents choose independently of what others found for the prediction task in practice"
+        },
+        {
+          "ar": "ينقص عدد العوامل بعد كل نجاح في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "The number of agents decreases after each success in the model for the task as an answer"
+        },
+        {
+          "ar": "الاكتشافات الجيدة تجذب عوامل أكثر، فيزيد الفيرومون أو الرقص كإجابة",
+          "en": "Good findings recruit more agents, so more pheromone or more dancing follows in practice"
+        },
+        {
+          "ar": "يُزال المصدر المكتوب ويُنسى فوراً للفئة في هذا الإعداد لهذه المهمة",
+          "en": "A found source is immediately discarded and forgotten for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_positive_feedback",
+      "explanation": {
+        "ar": "التغذية الراجعة الإيجابية تُضخّم الاكتشافات الجيدة بجذب عوامل إليها.",
+        "en": "Positive feedback amplifies good discoveries by recruiting more agents to them."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "أي دور تلعب التغذية الراجعة السلبية في السرب؟",
+        "en": "What role does negative feedback play in a swarm?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "يضمن بقاء أول اكتشاف مهيمنلاً في النموذج للتنبؤ عملياً",
+          "en": "It guarantees the first discovery remains dominant as an answer for the class in this case"
+        },
+        {
+          "ar": "التبخر واستنفاد المصادر يمنعان انغلاق المستعمرة مبكراً",
+          "en": "Evaporation and exhausted sources stop the colony locking in too early for the stated task"
+        },
+        {
+          "ar": "يجعل المسار الأفضل أقوى في كل تكرار عملياً لهذه الحالة",
+          "en": "It makes the best trail stronger on every iteration in the model for the task as an answer"
+        },
+        {
+          "ar": "يزيل كل عشوائية من البحث لهذه المهمة في النموذج للتنبؤ",
+          "en": "It removes all randomness from the search in this learning setting for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_negative_feedback",
+      "explanation": {
+        "ar": "التغذية الراجعة السلبية كالتبخر توازن تأثير التغذية الإيجابية.",
+        "en": "Negative feedback such as evaporation balances the reinforcing effect of positive feedback."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "ما التغيّر المُستحث بالبيئة في مستعمرات النمل؟",
+        "en": "What is stigmergy in the context of ant colonies?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تواصل مباشر بالرقص داخل العش في هذه الحالة لهذه الطريقة",
+          "en": "Direct communication by dancing inside the nest in this setting for the learner"
+        },
+        {
+          "ar": "خطة مركزية تكتبها الملكة قبل البحث للفئة في هذا الإعداد",
+          "en": "A central plan written by the queen before foraging in this case for prediction"
+        },
+        {
+          "ar": "خريطة وراثية يرثها كل نملة جديدة لهذه المهمة في النموذج",
+          "en": "A genetic map inherited by every new ant in the model for the task as an answer"
+        },
+        {
+          "ar": "تواصل غير مباشر عبر البيئة، حيث تعمل الأرض كذاكرة للفئة",
+          "en": "Indirect communication through the environment, where the ground acts as memory"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_stigmergy",
+      "explanation": {
+        "ar": "تضع النملة فيروموناً أثناء المشي وتتبع غيرها المسار الأقوى، فالبيئة نفسها تخزّن المعلومة.",
+        "en": "An ant lays pheromone as it walks and others follow the stronger trail; the environment itself stores the information."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "كيف يختلف النمل والنحل في طريقة مشاركة المعلومة؟",
+        "en": "How do ants and bees differ in the way they share information?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "النمل يتواصل غير مباشر عبر الفيرومون على الأرض والنحل مباشرة بالرقص في الخلية",
+          "en": "Ants communicate indirectly through pheromone on the ground; bees communicate directly by dancing in the hive for the class"
+        },
+        {
+          "ar": "كلاهما يستخدم قائداً مركزياً يوزّع المسارات في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Both use a central leader that assigns routes in practice in the model for the task as an answer for the class in this case"
+        },
+        {
+          "ar": "النمل يرقص والنحل يضع مسارات فيرومون كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Ants dance and bees lay pheromone trails for the task as an answer for the class in this case for prediction for the method"
+        },
+        {
+          "ar": "لا يستخدم أي منهما تغذية راجعة كإجابة في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "Neither uses any form of feedback for this particular task as a plausible answer in the training stage for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_ants_bees_communication",
+      "explanation": {
+        "ar": "كلاهما يتبع النمط نفسه، أي ذهاب عوامل أكثر حيث المكافأة أعلى، لكن القناة مختلفة.",
+        "en": "Both follow the same pattern — more agents go where rewards are better — but the channel differs."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "أي خوارزمية ألهمها بحث النحل عن الرحيق؟",
+        "en": "Which algorithm is inspired by honeybee foraging?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تحسين سرب الجسيمات لهذه الحالة",
+          "en": "Particle swarm optimization in this setting"
+        },
+        {
+          "ar": "التلدين المحاكى في هذا الإعداد",
+          "en": "Simulated annealing for the prediction task"
+        },
+        {
+          "ar": "مستعمرة النحل الاصطناعية للفئة",
+          "en": "Artificial bee colony in the training stage"
+        },
+        {
+          "ar": "تحسين مستعمرة النمل في النموذج",
+          "en": "Ant colony optimization for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_si_examples",
+      "explanation": {
+        "ar": "تستلهم ACO سلوك النمل، وتستلهم ABC سلوك النحل، بينما تحاكي Particle Swarm Optimization حركة الأفراد داخل السرب.",
+        "en": "Ants give ACO, honeybees give ABC, bird flocks and fish schools give particle swarm optimization."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في رقصة النحل الاهتزازية، ماذا يُشفّر طول الجري الاهتزازي؟",
+        "en": "In the honeybee waggle dance, what does the length of the waggle run encode?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "درجة الحرارة داخل المستعمرة كإجابة",
+          "en": "The temperature inside the colony in this comparison"
+        },
+        {
+          "ar": "المسافة إلى مصدر الغذاء في النموذج",
+          "en": "The distance to the food source for the model output"
+        },
+        {
+          "ar": "زاوية الشمس عند الظهر لهذه الطريقة",
+          "en": "The angle of the sun at noon for the prediction task"
+        },
+        {
+          "ar": "عدد النحل في الخلية في هذا الإعداد",
+          "en": "The number of bees in the hive in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_waggle",
+      "explanation": {
+        "ar": "الزاوية تعطي الاتجاه بالنسبة للشمس والطول يعطي المسافة، والمصدر الأغنى يحصل على رقصة أنشط.",
+        "en": "The angle gives direction relative to the sun and the length gives distance; a richer source earns a livelier dance."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في السرب، ما الذي يُبقي جزءاً من المستعمرة يستكشف بينما يستغل الباقي؟",
+        "en": "In a swarm, what keeps part of the colony exploring while the rest exploits?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "متحكم مركزي يناوب المهام للمقارنة كإجابة",
+          "en": "A central controller that alternates tasks in this comparison"
+        },
+        {
+          "ar": "العدد الثابت للكروموسومات في هذا الإعداد",
+          "en": "The fixed number of chromosomes for prediction for the method"
+        },
+        {
+          "ar": "تدرّج الدالة الهدف عند الأفضل في النموذج",
+          "en": "The gradient of the objective at the best point for the class"
+        },
+        {
+          "ar": "التبخر والعشوائية العواملُ الكاشفة للفئة",
+          "en": "Evaporation, randomness, and scouts in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_exploit_explore_swarm",
+      "explanation": {
+        "ar": "الاستغلال يرسل عوامل أكثر إلى المصادر الجيدة، والتبخر والعشوائية والكشافون يحفظون الاستكشاف.",
+        "en": "Exploitation sends more agents to good sources; evaporation, randomness, and scouts preserve exploration."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T21:32:48Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

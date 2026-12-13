@@ -1,0 +1,384 @@
+{
+  "topic": {
+    "ar": "نماذج الدرجة المرجّحة والتجميع والاستدلال البايزي",
+    "en": "Weighted scoring, ensembles, and Bayesian detection models"
+  },
+  "quiz_id": "Quiz_Ch08_T09_Layered_Mathematical_Models",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في نموذج الدرجة المرجّحة، ماذا يُشكّل درجة الخطر الكلية؟",
+        "en": "In the weighted scoring model, what makes up the total risk score?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "أعلى درجة واحدة أنتجتها إحدى الطرق للفئة",
+          "en": "The single highest score produced by any one method in this setting"
+        },
+        {
+          "ar": "مجموع مرجّح لدرجات كل طرق الكشف للمقارنة",
+          "en": "A weighted sum of the scores from all detection methods in practice"
+        },
+        {
+          "ar": "عدد الطرق المثبّتة على الجهاز في النموذج",
+          "en": "The number of methods installed on the device in the training stage"
+        },
+        {
+          "ar": "المدة المنقضية منذ آخر تحديث أمني عملياً",
+          "en": "The time elapsed since the last security update for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "weighted_total_risk",
+      "explanation": {
+        "ar": "كل طريقة تسهم بدرجة مضروبة بوزن، وتُجمع هذه المساهمات معاً.",
+        "en": "Each method contributes a score multiplied by a weight, and the contributions are added together."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في نموذج الدرجة المرجّحة، ماذا يمثّل كل وزن؟",
+        "en": "In the weighted scoring model, what does each weight represent?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الحجم الفعلي للملف المفحوص للتنبؤ عملياً",
+          "en": "The physical size of a scanned file for the stated task"
+        },
+        {
+          "ar": "عدد المحللين العاملين ذلك اليوم للمقارنة",
+          "en": "The number of analysts working that day in this setting"
+        },
+        {
+          "ar": "المبلغ المدفوع مقابل برنامج الأمن عملياً",
+          "en": "The price paid for the security software for the method"
+        },
+        {
+          "ar": "موثوقية طريقة الكشف وأهميتها لهذه المهمة",
+          "en": "The reliability and importance of that detection method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "weight_meaning",
+      "explanation": {
+        "ar": "تُعبّر الأوزان عن مقدار الثقة بالنظام في كل طريقة استناداً إلى موثوقيتها.",
+        "en": "Weights express how much trust the system places in each method based on its reliability."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في نموذج الدرجة المرجّحة، كيف يمكن للفريق تفضيل أداة الكشف الأكثر فعالية؟",
+        "en": "In the weighted scoring model, how can a team favour its most effective detector?"
+      },
+      "bloom": "Apply",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "بإعطاء تلك الطريقة وزناً أكبر في المجموع للفئة",
+          "en": "By assigning that method a larger weight in the total in practice"
+        },
+        {
+          "ar": "بحذف درجات كل الطرق الأخرى لهذه الطريقة كقاعدة",
+          "en": "By deleting the scores from every other method in the given model"
+        },
+        {
+          "ar": "بضبط كل الأوزان على القيمة نفسها للتنبؤ عملياً",
+          "en": "By setting all weights to the same value in this learning setting"
+        },
+        {
+          "ar": "بإيقاف الفحص بعد النتيجة الأولى في هذا الإعداد",
+          "en": "By stopping the scan after the first result in the training stage"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "weight_prioritisation",
+      "explanation": {
+        "ar": "الأوزان الأكبر تمنح الطرق المُثبتة تأثيراً أكبر في قرار الخطر النهائي.",
+        "en": "Larger weights give proven methods more influence over the final risk decision."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في نموذج التجميع، ماذا تُعامل طرق الكشف المختلفة؟",
+        "en": "In the ensemble model, what are the different detection methods treated as?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "أجهزة تخزين تحتفظ بنسخ منفصلة لكل ملف للفئة",
+          "en": "Storage devices that hold separate copies of each file for the prediction task"
+        },
+        {
+          "ar": "حسابات مستخدمين بصلاحيات مختلفة لهذه المهمة",
+          "en": "User accounts with different permission levels in this setting for the learner"
+        },
+        {
+          "ar": "مصنّفات تُدمج تنبؤاتها في قرار نهائي عملياً",
+          "en": "Classifiers whose predictions are combined into a final decision for the class"
+        },
+        {
+          "ar": "كابلات شبكة تربط مكاتب منفصلة للتنبؤ عملياً",
+          "en": "Network cables connecting separate offices for the prediction task in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ensemble_classifiers",
+      "explanation": {
+        "ar": "تعمل طرق التوقيع والسلوك والاستدلال والشذوذ وتعلم الآلة كمصنّفات داخل التجميع.",
+        "en": "Signature, behaviour, heuristic, anomaly, and ML methods act as classifiers in the ensemble."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في نموذج التجميع، ماذا تسهم كل مصنّف؟",
+        "en": "In the ensemble model, what does each classifier contribute?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "نسخة مخزّنة من توقيع البرنامج الخبيث للفئة",
+          "en": "A stored copy of the malware signature in this setting"
+        },
+        {
+          "ar": "صوتاً حول كون العينة برنامجاً خبيثاً للفئة",
+          "en": "A vote on whether the sample is malware for the method"
+        },
+        {
+          "ar": "كلمة مرور جديدة لحساب الأمن في هذا الإعداد",
+          "en": "A new password for the security account for the method"
+        },
+        {
+          "ar": "قياساً مادياً لقرص التخزين للمقارنة كإجابة",
+          "en": "A physical measurement of the storage disk in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ensemble_vote",
+      "explanation": {
+        "ar": "تُدلي كل طريقة بصوتها، وتغذّي الأصوات الحكم النهائي.",
+        "en": "Each method casts a vote, and the votes feed into a final judgement."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في نموذج التجميع، كيف يُتخذ القرار النهائي؟",
+        "en": "In the ensemble model, how is the final decision reached?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "بقبول إجابة أبطأ مصنّف فقط لهذه المهمة في النموذج",
+          "en": "By accepting only the slowest classifier’s answer in the given model"
+        },
+        {
+          "ar": "بحذف كل الأصوات التي تخالف الصوت الأول في النموذج",
+          "en": "By deleting all votes that disagree with the first one for the class"
+        },
+        {
+          "ar": "بطلب التصويت من كل مستخدم في المؤسسة لهذه الطريقة",
+          "en": "By asking every user in the organisation to vote for the stated task"
+        },
+        {
+          "ar": "بأغلبية الأصوات أو بحد على مجموعة درجات المصنّفات",
+          "en": "By majority vote or by a threshold on the combined classifier scores"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ensemble_majority",
+      "explanation": {
+        "ar": "تُعامل العينة كبرنامج خبيث عندما يتفق عدد كافٍ من المصنّفات أو يتجاوز مجموع درجاتها حداً.",
+        "en": "The sample is treated as malware when enough classifiers agree or their combined score clears a threshold."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في نموذج التجميع، ماذا يتحكم به حد الاتفاق؟",
+        "en": "In the ensemble model, what does the agreement threshold control?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عدد المصنّفات التي يجب أن تتفق قبل تعليم العينة للفئة",
+          "en": "How many classifiers must agree before the sample is flagged for the class"
+        },
+        {
+          "ar": "عدد الملفات التي يمكن تخزينها على كل جهاز لهذه المهمة",
+          "en": "How many files may be stored on each device for the method in this setting"
+        },
+        {
+          "ar": "عدد مرات تغيير المؤسسة لشعارها لهذه المهمة في النموذج",
+          "en": "How often the organisation changes its logo for the method in this setting"
+        },
+        {
+          "ar": "عدد المستخدمين الذين يمكنهم مشاركة حساب واحد للمقارنة",
+          "en": "How many users may share one account in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "ensemble_threshold_meaning",
+      "explanation": {
+        "ar": "اشتراط اتفاق أشد يقلّل القرارات المتسرعة لكنه قد يفوت تهديدات تكشفها طرق قليلة.",
+        "en": "A stricter agreement requirement reduces hasty decisions but may miss threats only a few methods detect."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في نموذج الكشف البايزي، ماذا تُعبّر عنه الاحتمالية البعدية؟",
+        "en": "In the Bayesian detection model, what does the posterior probability express?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تكلفة شراء برمجيات كشف جديدة السنة القادمة في النموذج للتنبؤ عملياً",
+          "en": "The cost of buying new detection software next year for the prediction task"
+        },
+        {
+          "ar": "عدد الحزم التي ترسلها كل طابعة لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "The number of packets sent by every printer in this setting for the learner"
+        },
+        {
+          "ar": "احتمال أن تشير الخصائص المُرصدة إلى برنامج خبيث في ضوء الأدلة للفئة",
+          "en": "The probability that observed features indicate malware, given the evidence"
+        },
+        {
+          "ar": "المسافة الفعلية بين الأجهزة في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "The physical distance between devices in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bayesian_posterior",
+      "explanation": {
+        "ar": "يُحدّث الاستدلال البايزي احتمال وجود برنامج خبيث باستخدام أدلة كل طريقة كشف.",
+        "en": "Bayesian inference updates the chance of malware using evidence gathered from each detection method."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في النموذج البايزي، كيف تسهم طرق الكشف؟",
+        "en": "In the Bayesian model, how do the detection methods contribute?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تُبالغ كل طريقة في إلغاء أدلة الباقي لهذه الطريقة",
+          "en": "Each method overwrites all evidence from the others in this case for prediction"
+        },
+        {
+          "ar": "تُقدّم كل طريقة دليلاً يُحدّث احتمال الضرر عملياً",
+          "en": "Each method supplies evidence that updates the malware probability in the model"
+        },
+        {
+          "ar": "تُغيّر كل طريقة الإعداد الفعلي للجهاز لهذه المهمة",
+          "en": "Each method changes the physical configuration of the device in the given model"
+        },
+        {
+          "ar": "تُلغي كل طريقة الحاجة إلى رصد أي خصائص في النموذج",
+          "en": "Each method removes the need to observe any features as an answer for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bayesian_evidence",
+      "explanation": {
+        "ar": "تُنتج الأدلة المجمّعة من عدة طرق احتمالاً بأن العينة ضارة.",
+        "en": "Combined evidence from several methods produces a likelihood that the sample is malicious."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في نموذج الكشف البايزي، متى تُعلَّم العينة كبرنامج خبيث؟",
+        "en": "In the Bayesian detection model, when is the sample flagged as malware?"
+      },
+      "bloom": "Apply",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عندما ترفض إحدى الطرق إعطاء أي نتيجة عملياً لهذه الحالة",
+          "en": "When any single method refuses to produce a result in the given model"
+        },
+        {
+          "ar": "عندما لم تُفحص العينة من قبل في هذه الحالة لهذه الطريقة",
+          "en": "When the sample has never been scanned before for the prediction task"
+        },
+        {
+          "ar": "عندما ينخفض عدد الطرق المتاحة لهذه الطريقة كقاعدة للفئة",
+          "en": "When the number of available methods is reduced in the training stage"
+        },
+        {
+          "ar": "عندما يتجاوز الاحتمال المُحدَّث الحد المختار في النموذج",
+          "en": "When the updated probability exceeds the chosen threshold in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bayesian_threshold",
+      "explanation": {
+        "ar": "يحوّل الحد الاحتمال المحسوب إلى قرار تعليم أو عدم تعليم.",
+        "en": "A threshold turns the calculated probability into a flag or no-flag decision."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في الكشف اللحظي، لماذا يُعد التحديث المستمر قيّماً في النموذج البايزي؟",
+        "en": "In real-time detection, why is continuous updating valuable in the Bayesian model?"
+      },
+      "bloom": "Evaluate",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تُعيد الأدلة الجديدة حساب الاحتمال مع تغيّر الحال عملياً",
+          "en": "New evidence revises the probability as the situation changes in the given model"
+        },
+        {
+          "ar": "يُثبَّت الاحتمال نهائياً بعد الحساب الأول في هذا الإعداد",
+          "en": "The probability is fixed permanently after the first calculation in this setting"
+        },
+        {
+          "ar": "يتوقف النموذج عن استخدام أدلة الطرق القديمة لهذه الطريقة",
+          "en": "The model stops using evidence from older detection methods for the model output"
+        },
+        {
+          "ar": "يُزال الحد من عملية القرار للمقارنة كإجابة في هذه الحالة",
+          "en": "The threshold is removed from the decision process for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "bayesian_continuous_update",
+      "explanation": {
+        "ar": "تحديث الاحتمالات مع ورود البيانات يدعم الكشف الاستباقي في الظروف المتغيّرة.",
+        "en": "Updating probabilities as data arrives supports proactive detection in changing conditions."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. هدى لفتة مجيد",
+    "en": "Asst. Prof. Dr. Huda Lafta Majeed"
+  },
+  "subject_id": "01_Cyber_Security",
+  "updated_at": "2026-12-13T16:31:47Z",
+  "subject_title": "أمن المعلومات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

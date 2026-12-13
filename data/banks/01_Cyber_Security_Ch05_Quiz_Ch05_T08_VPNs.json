@@ -37,7 +37,7 @@
       "bank_kind": "practice",
       "concept_id": "vpn_three_properties",
       "explanation": {
-        "ar": "هذي الثلاثة هي اللي تخلي الشبكة الخاصة تمتد فوق الإنترنت العام بلا ثقة بالمسار.",
+        "ar": "تتيح الخصائص الثلاث المذكورة توسيع الشبكة الخاصة عبر الإنترنت العام من دون اشتراط الثقة بكل جزء من مسار النقل.",
         "en": "Those three are what let a private network be extended over the public internet without trusting the path."
       }
     },
@@ -202,7 +202,7 @@
       "bank_kind": "practice",
       "concept_id": "vpn_wireguard_primitives",
       "explanation": {
-        "ar": "WireGuard يستخدم عمداً مجموعة حديثة صغيرة بدل ما يعرض قائمة خيارات قديمة، وهذا اللي يخلي قاعدة شيفرته ضئيلة.",
+        "ar": "يكتفي WireGuard بمجموعة صغيرة من الخوارزميات الحديثة بدل دعم عدد كبير من البدائل القديمة، مما يساعد على تقليل حجم الشيفرة.",
         "en": "WireGuard deliberately uses a small modern set rather than offering a menu of legacy options, which is what keeps its codebase tiny."
       }
     },
@@ -334,7 +334,7 @@
       "bank_kind": "practice",
       "concept_id": "vpn_deployment_cloud",
       "explanation": {
-        "ar": "الشبكات السحابية المنشأ مبنية للطوبولوجيات متعدّدة السحابات والهجينة اللي صارت موجودة فعلاً ببيئات المؤسسات.",
+        "ar": "تراعي الشبكات المصممة للسحابة بيئات المؤسسات التي تجمع بين عدة سحابات أو تربط السحابة ببنية محلية.",
         "en": "Cloud-native VPNs are built for the multi-cloud and hybrid topologies that enterprise estates now actually have."
       }
     },
@@ -367,7 +367,7 @@
       "bank_kind": "practice",
       "concept_id": "vpn_vuln_list",
       "explanation": {
-        "ar": "أخطاء الإعداد والمصادقة الضعيفة والبروتوكولات المتقادمة وسرقة بيانات الاعتماد هي اللي تقوّض الـ VPN عملياً.",
+        "ar": "قد تضعف حماية VPN بسبب أخطاء الإعداد أو ضعف المصادقة أو تقادم البروتوكولات أو سرقة بيانات الاعتماد، حتى عند تشفير الاتصال.",
         "en": "Misconfiguration, weak authentication, obsolete protocols and stolen credentials are what actually undermine VPNs in practice."
       }
     },
@@ -400,7 +400,7 @@
       "bank_kind": "practice",
       "concept_id": "vpn_obsolete_protocols",
       "explanation": {
-        "ar": "PPTP و L2TP بدون IPsec يفتقدان حماية تشفيرية كافية، فلهذا يُذكران كإرث قديم مو كتوصية.",
+        "ar": "لا يوفّر PPTP ولا L2TP بمفرده من دون IPsec حماية تشفيرية كافية. لذلك يردان هنا بوصفهما تقنيتين قديمتين لا توصيتين للاستخدام.",
         "en": "PPTP and L2TP without IPsec lack adequate cryptographic protection, so they are listed as legacy rather than recommended."
       }
     },
@@ -433,7 +433,7 @@
       "bank_kind": "practice",
       "concept_id": "vpn_gateway_compromise",
       "explanation": {
-        "ar": "البوابة هي النقطة الوحيدة اللي يُوثق فيها بالخارج داخل الشبكة، فاللي يمسكها يرث تلك الثقة على كل الشبكة الداخلية.",
+        "ar": "تشكّل بوابة VPN نقطة ثقة للاتصالات الواردة من الخارج، لذا قد يؤدي اختراقها إلى تعريض الموارد الداخلية التي تسمح بالوصول إليها للخطر.",
         "en": "The gateway is the single point where the outside is trusted inside, so whoever holds it inherits that trust for the whole internal network."
       }
     },
@@ -466,7 +466,7 @@
       "bank_kind": "practice",
       "concept_id": "vpn_latency_formula",
       "explanation": {
-        "ar": "النفق يضيف شغلاً لكل حزمة، فالزمن هو الأساسي زائد تلك الكلفة، مو كسراً منه.",
+        "ar": "تضيف معالجة النفق وقتًا لكل حزمة. لذلك نضيف زمن المعالجة إلى الزمن الأساسي بدل ضرب الزمن الأساسي في كسر منه.",
         "en": "The tunnel adds work to every packet, so the latency is the baseline plus that added cost rather than a fraction of it."
       }
     },
@@ -499,7 +499,7 @@
       "bank_kind": "practice",
       "concept_id": "vpn_is_not_authorization",
       "explanation": {
-        "ar": "الـ VPN يوفّر نقلاً مشفّراً ومصادقة أطراف؛ أما شنو مسموح للمستخدم يسوي فهذا قرار تخويل منفصل.",
+        "ar": "يوفّر VPN قناة مشفّرة ويتيح مصادقة الأطراف، أما تحديد الموارد التي يحق للمستخدم الوصول إليها فهو قرار تفويض منفصل.",
         "en": "A VPN provides encrypted transport and endpoint authentication; what a user is then allowed to do is a separate authorization decision."
       }
     }
@@ -509,7 +509,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

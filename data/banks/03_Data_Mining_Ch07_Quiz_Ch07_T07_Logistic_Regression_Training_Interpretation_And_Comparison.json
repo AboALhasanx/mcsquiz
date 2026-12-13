@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_example_class4",
       "explanation": {
-        "ar": "التنبؤ بالنجاح",
+        "ar": "في مثال الطالب تمثّل الفئة 1 النجاح. عندما يتجاوز احتمال النجاح المقدّر عتبة القرار، يختار النموذج فئة النجاح.",
         "en": "Because 0.6900 ≥ 0.5, predict Pass (Class 1). Example B: A student studies for 2 hours."
       }
     },
@@ -169,7 +169,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_example_class2",
       "explanation": {
-        "ar": "التنبؤ بالرسوب",
+        "ar": "إذا انخفض احتمال النجاح المقدّر عن عتبة القرار، يختار النموذج الفئة 0 التي تمثّل الرسوب في هذا المثال.",
         "en": "Because 0.1680 < 0.5, predict Fail (Class 0)."
       }
     },
@@ -202,7 +202,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_coeff_learn",
       "explanation": {
-        "ar": "ملاءمة التسميات المشاهدة",
+        "ar": "يضبط التدريب معاملات النموذج بحيث تلائم الاحتمالات المتوقعة التسميات الفعلية لأمثلة التدريب، لا تسميات مفترضة لبيانات جديدة.",
         "en": "The coefficients are not normally chosen by hand. The training algorithm adjusts them to make the predicted probabilities fit the observed labels. For binary classification, a common objective is binary cross-entropy (log loss):"
       }
     },
@@ -235,7 +235,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_loss",
       "explanation": {
-        "ar": "الخسارة الثنائية Cross-Entropy",
+        "ar": "تستخدم Logistic Regression الثنائية عادةً خسارة Binary Cross-Entropy، لأنها تعاقب النموذج بشدة عندما يمنح الفئة الصحيحة احتمالًا منخفضًا جدًا.",
         "en": "30. Learn coefficients: Estimate the intercept and feature coefficients by optimizing the logistic loss, commonly binary cross-entropy, often with regularization."
       }
     },
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_regularization",
       "explanation": {
-        "ar": "فرط التكيّف",
+        "ar": "يحدّ التنظيم من Overfitting بإضافة عقوبة على كِبر المعاملات، فيقلّ ميل النموذج إلى ملاءمة تفاصيل عارضة في بيانات التدريب.",
         "en": "Can use regularization to help control overfitting."
       }
     },
@@ -367,7 +367,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_odds_not_prob",
       "explanation": {
-        "ar": "يضرب أرجحية الفئة 1 بنحو 2.01",
+        "ar": "عند زيادة الخاصية وحدة واحدة مع ثبات بقية الخصائص، يضرب المعامل 0.7 أرجحية الفئة 1 في نحو 2.01 لأن هذه قيمة الدالة الأسية عند 0.7. يتغيّر بهذا العامل مقدار الأرجحية، لا الاحتمال نفسه.",
         "en": "For example, if bᵢ = 0.7, then exp(0.7) ≈ 2.01. Under the model, a one-unit increase in that feature multiplies the odds of Class 1 by about 2.01, holding other features constant. This is an odds interpretation, not a direct doubling of probability."
       }
     },
@@ -400,7 +400,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_discriminative",
       "explanation": {
-        "ar": "تمييزياً",
+        "ar": "يُعدّ Logistic Regression نموذجًا تمييزيًا لأنه يتعلّم احتمال الفئة مباشرةً عند معرفة الخصائص، دون نمذجة توزيع الخصائص داخل كل فئة.",
         "en": "|Model type|Discriminative: models P(Y | X).|Generative: models P(X | Y) and P(Y).|"
       }
     },
@@ -433,7 +433,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_nb_generative",
       "explanation": {
-        "ar": "توليدياً",
+        "ar": "يُعدّ Naive Bayes نموذجًا توليديًا لأنه يقدّر احتمال كل فئة وتوزيع الخصائص داخلها، ثم يستخدم قاعدة بايز لاستنتاج احتمال الفئة عند معرفة الخصائص.",
         "en": "|Model type|Discriminative: models P(Y | X).|Generative: models P(X | Y) and P(Y).|"
       }
     },
@@ -466,7 +466,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_no_independence",
       "explanation": {
-        "ar": "الاستقلال الشرطي",
+        "ar": "لا تشترط Logistic Regression استقلال الخصائص عند معرفة الفئة، لأنها تنمذج احتمال الفئة مباشرةً. أما Naive Bayes فيستخدم افتراض الاستقلال الشرطي لحساب احتمالات الخصائص.",
         "en": "|Feature assumption|No conditional-independence assumption is required.|Uses a conditional- independence assumption in its standard form.|"
       }
     }
@@ -476,7 +476,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-11-04T17:05:55Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

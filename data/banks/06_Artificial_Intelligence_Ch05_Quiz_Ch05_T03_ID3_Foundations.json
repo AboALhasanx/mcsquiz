@@ -1,0 +1,483 @@
+{
+  "topic": {
+    "ar": "أساسيات شجرة القرار ID3",
+    "en": "ID3 decision tree foundations"
+  },
+  "quiz_id": "Quiz_Ch05_T03_ID3_Foundations",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في شجرة القرار، ماذا يمثل العقدة الداخلية؟",
+        "en": "In a decision tree, what does an internal node represent?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "إجابة نهائية للفئة",
+          "en": "A final answer in this setting"
+        },
+        {
+          "ar": "شرطاً لهذه الطريقة",
+          "en": "A condition in this comparison"
+        },
+        {
+          "ar": "نتيجة فرع للمقارنة",
+          "en": "A branch outcome for the class"
+        },
+        {
+          "ar": "عدد سجلات للمقارنة",
+          "en": "A dataset count for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "decision_tree_internal",
+      "explanation": {
+        "ar": "كل عقدة داخلية تختبر شرطاً، والفروع تحمل النتائج والأوراق تحمل التنبؤات. أما الإجابات النهائية وعدد السجلات فليست عقداً داخلية.",
+        "en": "Each internal node tests a condition; branches carry outcomes and leaves hold predictions. Final answers and counts are not internal nodes."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في شجرة القرار، ما العقدة الجذرية؟",
+        "en": "In a decision tree, what is the root node?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الورقة الأخيرة للمقارنة",
+          "en": "The last leaf for the model output"
+        },
+        {
+          "ar": "قيمة مفقودة لهذه المهمة",
+          "en": "A missing value in this comparison"
+        },
+        {
+          "ar": "عدد الفئات لهذه الطريقة",
+          "en": "A class count for the model output"
+        },
+        {
+          "ar": "الشرط الأول لهذه المهمة",
+          "en": "The first condition for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "decision_tree_root",
+      "explanation": {
+        "ar": "الجذر هو أول قرار أو شرط في الشجرة. أما الأوراق فتأتي في النهاية، والقيم المفقودة أو عدد الفئات ليست عقداً.",
+        "en": "The root is the first decision or condition in the tree. Leaves come last, and missing values or class counts are not nodes."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في شجرة القرار، ماذا يمثل الفرع؟",
+        "en": "In a decision tree, what does a branch represent?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "نتيجة لشرط لهذه المهمة",
+          "en": "An outcome of a condition in practice"
+        },
+        {
+          "ar": "فئة متنبأ بها للمقارنة",
+          "en": "A predicted class for the stated task"
+        },
+        {
+          "ar": "شجرة كاملة لهذه المهمة",
+          "en": "A whole tree in practice in the model"
+        },
+        {
+          "ar": "سجل تدريب لهذه الطريقة",
+          "en": "A training record for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "decision_tree_branch",
+      "explanation": {
+        "ar": "الفرع هو نتيجة ممكنة لشرط، أما الورقة فتعطي الفئة المتنبأ بها. والشجرة كاملة والسجل الواحد ليسا فرعاً.",
+        "en": "A branch is one possible outcome of a condition; a leaf gives the predicted class. Whole trees and single records are not branches."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في شجرة القرار، ماذا تحمل العقدة الورقية؟",
+        "en": "In a decision tree, what does a leaf node hold?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الشرط التالي لهذه المهمة",
+          "en": "The next condition for the class"
+        },
+        {
+          "ar": "حد التقسيم في هذه الحالة",
+          "en": "A split threshold for prediction"
+        },
+        {
+          "ar": "فئة متنبأ بها في النموذج",
+          "en": "A predicted class for prediction"
+        },
+        {
+          "ar": "ملف إدخال في هذا الإعداد",
+          "en": "An input file in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "decision_tree_leaf",
+      "explanation": {
+        "ar": "تخزن الورقة الفئة أو القيمة المتنبأ بها النهائية. أما الشروط فتخص العقد الداخلية، والحدود التقسيم، والملفات التخزين.",
+        "en": "A leaf stores the final predicted class or value. Conditions belong to internal nodes, thresholds to splits and files to storage."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في أشجار ID3، أي مقياسين يختaran التقسيم؟",
+        "en": "In ID3 decision trees, which pair of measures selects the split?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "المسافة وعدد الأصوات لهذه المهمة",
+          "en": "Distance and vote count in this comparison"
+        },
+        {
+          "ar": "الإنتروبيا وكسب المعلومات كإجابة",
+          "en": "Entropy and information gain for the class"
+        },
+        {
+          "ar": "الاحتمال المسبق والاحتمال الشرطي",
+          "en": "Prior and likelihood as a plausible answer"
+        },
+        {
+          "ar": "الهامش والنواة في النموذج للتنبؤ",
+          "en": "Margin and kernel in practice in the model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "id3_criterion",
+      "explanation": {
+        "ar": "تستخدم خوارزمية ID3 مقياس Entropy لتقدير مدى اختلاط الفئات، ثم تختار الخاصية التي تحقق أكبر Information Gain. لا تعتمد هذه الخطوة على المسافة أو الاحتمالات المسبقة أو الهوامش.",
+        "en": "ID3 uses entropy to measure impurity and information gain to choose the attribute. Distance, priors and margins belong to other algorithms."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في أشجار ID3، ماذا تقيس الإنتروبيا؟",
+        "en": "In ID3 decision trees, what does entropy measure?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عدد الفروع لهذه المهمة",
+          "en": "The number of branches in this setting"
+        },
+        {
+          "ar": "حجم الملف لهذه الطريقة",
+          "en": "The size of a file for the stated task"
+        },
+        {
+          "ar": "اسم الفئة لهذه الطريقة",
+          "en": "The class name for the prediction task"
+        },
+        {
+          "ar": "عدم اليقين في البيانات",
+          "en": "Uncertainty in a dataset for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "entropy_def",
+      "explanation": {
+        "ar": "يقيس Entropy مقدار عدم اليقين بشأن فئة السجل. يزداد عندما تتوزّع السجلات بالتساوي بين الفئات، ولا يمكن استنتاجه من عدد الفروع أو حجم الملف أو أسماء الفئات.",
+        "en": "Entropy measures uncertainty or impurity in a dataset. Branch counts, file sizes and class names do not express impurity."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في أشجار ID3، ما مدى الإنتروبيا لفئتين؟",
+        "en": "In ID3 decision trees, what is the entropy range for two classes?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "من صفر إلى واحد لهذه المهمة",
+          "en": "Zero to one in this comparison"
+        },
+        {
+          "ar": "من سالب واحد إلى واحد للفئة",
+          "en": "Minus one to one for the class"
+        },
+        {
+          "ar": "من واحد إلى عشرة في النموذج",
+          "en": "One to ten for the stated task"
+        },
+        {
+          "ar": "واحد فقط عملياً لهذه الحالة",
+          "en": "Only one as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "entropy_binary_range",
+      "explanation": {
+        "ar": "في Classification الثنائي باستخدام لوغاريتم الأساس اثنين، تتراوح قيمة Entropy من صفر إلى واحد. أما المدى السالب أو الأكبر فخارج حالة الفئتين.",
+        "en": "For binary classification entropy runs from zero to one. Negative or larger ranges are outside this two-class case."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في أشجار ID3، ما إنتروبيا المجموعة النقية؟",
+        "en": "In ID3 decision trees, what is the entropy of a pure subset?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "واحد في النموذج للتنبؤ عملياً",
+          "en": "One for the class in this case"
+        },
+        {
+          "ar": "إنتروبيا الأصل في هذا الإعداد",
+          "en": "The parent entropy in practice"
+        },
+        {
+          "ar": "صفر للتنبؤ عملياً لهذه الحالة",
+          "en": "Zero for the task as an answer"
+        },
+        {
+          "ar": "عدد التقسيمات للمقارنة كإجابة",
+          "en": "The split count for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "pure_subset_entropy",
+      "explanation": {
+        "ar": "تحتوي المجموعة النقية على فئة واحدة فقط، لذا قيمة Entropy لها صفر. أما الواحد وإنتروبيا الأصل وعدد التقسيمات فلا تصف النقاء.",
+        "en": "A pure subset contains only one class, so its uncertainty is zero. One, parent entropy and split counts do not describe purity."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في أشجار ID3، أي كمية تبقى بعد التقسيم حسب خاصية؟",
+        "en": "In ID3 decision trees, what quantity is left after splitting by an attribute?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عدم اليقين قبل التقسيم في هذا الإعداد",
+          "en": "Uncertainty before any split in this comparison"
+        },
+        {
+          "ar": "عدم اليقين المتبقي بعد التقسيم كإجابة",
+          "en": "Remaining uncertainty after a split in practice"
+        },
+        {
+          "ar": "العدد الكلي للسجلات في النموذج للتنبؤ",
+          "en": "The total record count in practice in the model"
+        },
+        {
+          "ar": "عدد الفئات في هذا الإعداد لهذه المهمة",
+          "en": "The number of classes for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "weighted_entropy_def",
+      "explanation": {
+        "ar": "تقيس Weighted Entropy عدم اليقين المتبقي بعد التقسيم. أما عدم اليقين البدائي فهو الإنتروبيا العادية.",
+        "en": "Weighted entropy measures the uncertainty left after splitting by an attribute. The starting uncertainty is plain entropy, not the weighted form."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في أشجار ID3، ماذا يقيس كسب المعلومات؟",
+        "en": "In ID3 decision trees, what does information gain measure?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "عدم اليقين قبل التقسيم للمقارنة",
+          "en": "Uncertainty before a split in this comparison"
+        },
+        {
+          "ar": "عدد السجلات لهذه الطريقة كقاعدة",
+          "en": "The number of records for the prediction task"
+        },
+        {
+          "ar": "عدد الفئات كإجابة في هذه الحالة",
+          "en": "The number of classes for the prediction task"
+        },
+        {
+          "ar": "النقص في الإنتروبيا بعد التقسيم",
+          "en": "Entropy reduction after a split for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "information_gain_def",
+      "explanation": {
+        "ar": "يقيس Information Gain مقدار انخفاض Entropy بعد تقسيم البيانات وفق خاصية محددة. نقارن القيمة قبل التقسيم بالمتوسط المرجّح بعدها، فلا تكفي القيمة الأولى وحدها أو مجرد عدّ السجلات.",
+        "en": "Information gain is the reduction in entropy achieved by splitting on an attribute. It is not the original uncertainty or a simple count."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في أشجار ID3، أي خاصية تُختار للتقسيم؟",
+        "en": "In ID3 decision trees, which attribute is chosen for a split?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "الأعلى كسباً للمعلومات للفئة",
+          "en": "The one with highest gain for the class"
+        },
+        {
+          "ar": "الأقصر اسماً للمقارنة كإجابة",
+          "en": "The one with shortest name in the model"
+        },
+        {
+          "ar": "الأولى في القائمة في النموذج",
+          "en": "The first listed one in this comparison"
+        },
+        {
+          "ar": "الأكثر قيماً للمقارنة كإجابة",
+          "en": "The one with most values for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "highest_gain_rule",
+      "explanation": {
+        "ar": "يختار ID3 الخاصية ذات أعلى Information Gain. أما طول الاسم وموقع الخاصية وعدد قيمها فليست قاعدة الاختيار.",
+        "en": "ID3 selects the attribute with the highest information gain. Name length, position and raw value count are not the selection rule."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في أشجار القرار، ماذا تعني ID3؟",
+        "en": "In decision trees, what does ID3 stand for?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "مقسم المعلومات الثالث في النموذج",
+          "en": "Information Divider Three in this comparison"
+        },
+        {
+          "ar": "الشجرة التكاملية للمقارنة كإجابة",
+          "en": "Integrated Dichotomiser Tree in this setting"
+        },
+        {
+          "ar": "التجزئة التكرارية الثالثة كإجابة",
+          "en": "Iterative Dichotomiser Three in this setting"
+        },
+        {
+          "ar": "شجرة القرار التكرارية في النموذج",
+          "en": "Iterative Decision Tree for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "id3_expansion",
+      "explanation": {
+        "ar": "ID3 تعني المجزئ التكراري الثالث. أما العبارات الأخرى فتغيّر الاسم بطرق قريبة لكنها ليست اسم الخوارزمية.",
+        "en": "ID3 expands to Iterative Dichotomiser Three. The other phrases are near misses that change the method name but not the actual algorithm."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "في أشجار ID3، ما الذي يوقف تكرار التقسيم؟",
+        "en": "In ID3 decision trees, what stops the recursion of splitting?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "عرض ثابت للعرض في النموذج",
+          "en": "A fixed display width in this comparison"
+        },
+        {
+          "ar": "عقدة نقية أو نفاد الخصائص",
+          "en": "Pure node or no attributes for the class"
+        },
+        {
+          "ar": "اسم ملف أطول لهذه الطريقة",
+          "en": "A longer file name as a plausible answer"
+        },
+        {
+          "ar": "بذرة عشوائية لهذه الطريقة",
+          "en": "A random seed for the class in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "id3_stopping",
+      "explanation": {
+        "ar": "يتوقف ID3 حين تنتمي كل السجلات إلى فئة واحدة أو حين لا تبقى خصائص. أما عرض العرض وأسماء الملفات والبذور فليست شروط توقف.",
+        "en": "ID3 stops when every record in a node has one class or when no attributes remain. Display width, file names and seeds are not stopping conditions."
+      }
+    },
+    {
+      "id": "q14",
+      "stem": {
+        "ar": "في أشجار ID3، ماذا يُسنَد عند عدم بقاء خصائص؟",
+        "en": "In ID3 decision trees, what is assigned when no attributes remain?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الخاصية الأولى للفئة",
+          "en": "The first feature in the model"
+        },
+        {
+          "ar": "تسمية فارغة للمقارنة",
+          "en": "An empty label in this setting"
+        },
+        {
+          "ar": "العقدة الأصلية للفئة",
+          "en": "The parent node for prediction"
+        },
+        {
+          "ar": "الفئة الأكثرية للفئة",
+          "en": "The majority class in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "id3_majority",
+      "explanation": {
+        "ar": "عندما يتوقف التقسيم لنفاد الخصائص، تأخذ العقدة الفئة الأكثرية. أما الخصائص والتسميات الفارغة والعقد الأصلية فليست بديلاً.",
+        "en": "When splitting cannot continue because attributes are exhausted, the node receives the majority class. Features, empty labels and parent nodes are not that fallback."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "المقارنة بين الكشف بالتوقيع والكشف بالسلوك",
+    "en": "Signature-based versus behaviour-based detection"
+  },
+  "quiz_id": "Quiz_Ch08_T02_Signature_And_Behavior_Comparison",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في الكشف بالتوقيع، ماذا يعمل التوقيع؟",
+        "en": "In signature-based detection, what does a signature act like?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "نسخة كاملة من القرص الصلب المصاب للمقارنة كإجابة",
+          "en": "A complete copy of the entire infected hard drive for the method in this setting"
+        },
+        {
+          "ar": "سلسلة أو نمط مميّز يعمل كبصمة لبرنامج خبيث معيّن",
+          "en": "A distinctive string or pattern that fingerprints a specific malware in practice"
+        },
+        {
+          "ar": "رقم عشوائي يُسنَد لكل مستند مفحوص في هذا الإعداد",
+          "en": "A random number assigned to every scanned document for prediction for the method"
+        },
+        {
+          "ar": "جدول أسبوعي لتشغيل النسخ الاحتياطي للتنبؤ عملياً",
+          "en": "A weekly schedule for running backups in the training stage for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "signature_fingerprint",
+      "explanation": {
+        "ar": "التوقيع نمط شيفرة مميّز يعمل كبصمة لبرنامج خبيث معيّن.",
+        "en": "A signature is a distinctive code pattern that serves as a fingerprint for a particular malware item."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "عندما يفحص مضاد الفيروسات ملفاً ويجد توقيعاً مطابقاً، ماذا يحدث؟",
+        "en": "When antivirus scans a file and finds a matching signature, what happens?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يُضاف الملف بهدوء إلى قائمة الموثوق لهذه الطريقة",
+          "en": "A scanned file is silently added to the trusted list in the given model"
+        },
+        {
+          "ar": "تُحذف قاعدة بيانات مضاد الفيروسات تلقائياً للفئة",
+          "en": "The antivirus database is deleted automatically for the prediction task"
+        },
+        {
+          "ar": "يعاد الفحص من البداية إلى ما لا نهاية في النموذج",
+          "en": "The scan restarts from the beginning indefinitely in the training stage"
+        },
+        {
+          "ar": "يُعلَّم الملف ويُمنع التهديد لهذه الطريقة كقاعدة",
+          "en": "A scanned file is flagged and the threat is blocked for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "signature_scan_result",
+      "explanation": {
+        "ar": "المطابقة تسمح لأداة الفحص بتعليم التهديد وحظره فوراً.",
+        "en": "A match lets the scanner immediately flag and block the detected threat."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "ما الميزة الأساسية للكشف بالتوقيع ضد البرمجيات المعروفة؟",
+        "en": "What is a key advantage of signature-based detection for known malware?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "فعّال ونادراً ما يُخطئ في برنامج شرعي لهذه المهمة",
+          "en": "It is efficient and rarely misidentifies legitimate software in practice"
+        },
+        {
+          "ar": "لا يحتاج أي تحديث كي يبقى فعّالاً للمقارنة كإجابة",
+          "en": "It never needs any updates to remain effective in the model for the task"
+        },
+        {
+          "ar": "يكشف كل تهديد جديد قبل ظهوره لهذه الحالة للمقارنة",
+          "en": "It detects every brand-new threat before it appears for the model output"
+        },
+        {
+          "ar": "يُزيل كل التنبيهات الخاطئة من كل أداة أمنية للفئة",
+          "en": "It removes all false alerts from every security tool for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "signature_strength",
+      "explanation": {
+        "ar": "مطابقة التوقيعات المعروفة فعّالة وتُنتج إنذارات خاطئة قليلة، لكن للبرمجيات المُصنّفة فقط.",
+        "en": "Matching known signatures is efficient and produces few false positives, but only for catalogued malware."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "لماذا يجب تحديث قواعد التوقيعات بانتظام؟",
+        "en": "Why must signature databases be updated regularly?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تصبح التوقيعات القديمة غير قانونية الحفظ في هذا الإعداد",
+          "en": "Old signatures become illegal to keep on any device in the given model"
+        },
+        {
+          "ar": "تنخفض سرعة الفحص بشكل دائم بعد كل تحديث للمقارنة كإجابة",
+          "en": "Scanning speed drops permanently after each update for the stated task"
+        },
+        {
+          "ar": "البرمجيات الجديدة والمعدّلة لن تطابق أي نمط مخزّن للفئة",
+          "en": "New and modified malware will not match any stored pattern in practice"
+        },
+        {
+          "ar": "تتوقف الملفات الشرعية عن الفحص تماماً في النموذج للتنبؤ",
+          "en": "Legitimate files stop being scanned altogether for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "signature_limit",
+      "explanation": {
+        "ar": "لا تستطيع الطريقة كشف البرمجيات غير المعروفة أو المعدّلة، لذا تُضاف توقيعات جديدة مع ظهور المتغيّرات.",
+        "en": "The method cannot spot unknown or altered malware, so new signatures must be added as variants appear."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "كيف يقرر الكشف بالسلوك أن برنامجاً قد يكون ضاراً؟",
+        "en": "How does behaviour-based detection decide that a program may be harmful?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "بمقارنة أيقونته بكتالوج أيقونات معتمدة للمقارنة كإجابة",
+          "en": "By comparing its icon with a catalogue of approved icons for the model output"
+        },
+        {
+          "ar": "بمراقبة أفعاله بدلاً من الرجوع إلى قائمة توقيعات للفئة",
+          "en": "By watching its actions instead of consulting a signature list for the method"
+        },
+        {
+          "ar": "بالتحقق من عدد مرات تنزيله بشكل قانوني للمقارنة كإجابة",
+          "en": "By checking how many times it has been downloaded legally for the stated task"
+        },
+        {
+          "ar": "بطلب تقييم المستخدم للبرنامج يدوياً عملياً لهذه الحالة",
+          "en": "By asking the user to rate the program manually for prediction for the method"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "behavior_basis",
+      "explanation": {
+        "ar": "يحكم على الأفعال، لذا لا يعتمد على قاعدة توقيعات معروفة.",
+        "en": "It judges actions, so it does not depend on a known signature database."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "أي أفعال تُعد إشارات مشبوهة في الكشف بالسلوك؟",
+        "en": "Which actions count as suspicious signals in behaviour-based detection?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "فتح نافذة مساعدة أو قراءة مستند تمهيدي في النموذج للتنبؤ عملياً لهذه الحالة للمقارنة",
+          "en": "Opening a help window or reading a readme document in the model for the task as an answer for the class"
+        },
+        {
+          "ar": "تغيير مظهر سطح المكتب إلى لون أغمق للمقارنة كإجابة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "Changing the desktop theme to a darker colour in the given model for the stated task in this comparison"
+        },
+        {
+          "ar": "طباعة تقرير روتيني على طابعة موثوقة لهذه المهمة في النموذج للتنبؤ عملياً لهذه الحالة",
+          "en": "Printing a routine report on a trusted printer for the class in this case for prediction for the method"
+        },
+        {
+          "ar": "الوصول إلى ملفات حساسة أو حركة شبكة غير متوقعة أو تغيّر مفاجئ في ملفات النظام عملياً",
+          "en": "Accessing sensitive files, unexpected network traffic, or sudden system-file changes in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "suspicious_actions",
+      "explanation": {
+        "ar": "محاولات الوصول إلى ملفات حساسة والاتصالات غير المعتادة وتغييرات ملفات النظام سلوكيات مشبوهة نموذجية.",
+        "en": "Attempts to reach sensitive files, unusual communications, and system-file changes are typical suspicious behaviours."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "لماذا يمكن للكشف بالسلوك المساعدة ضد تهديدات اليوم صفر؟",
+        "en": "Why can behaviour-based detection help against zero-day threats?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يحكم على الأفعال الضارة حتى دون تسجيل توقيع لهذه المهمة",
+          "en": "It judges harmful actions even when no signature has been recorded for the class"
+        },
+        {
+          "ar": "يضمن أن كل ثغرة جديدة مُرقّعة مسبقاً عملياً لهذه الحالة",
+          "en": "It guarantees that every new vulnerability is already patched in the given model"
+        },
+        {
+          "ar": "يحجب كل حركة الشبكة دون أي تحليل لهذه المهمة في النموذج",
+          "en": "It blocks all network traffic without any analysis for prediction for the method"
+        },
+        {
+          "ar": "يعتمد على قائمة كاملة بأسماء البرمجيات المستقبلية للفئة",
+          "en": "It relies on a complete list of all future malware names for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "behavior_zero_day",
+      "explanation": {
+        "ar": "قد لا يكون للبرنامج الجديد أو المعدّل توقيع، لكنه ما زال يؤدي أفعالاً ضارة يمكن ملاحظتها.",
+        "en": "New or modified malware may lack a signature but still performs observable harmful actions."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "لماذا يحتاج الكشف بالسلوك إلى ضبط دقيق؟",
+        "en": "Why does behaviour-based detection need careful tuning?"
+      },
+      "bloom": "Analyze",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "لا يستطيع مراقبة أفعال أي برنامج إطلاقاً لهذه الحالة للمقارنة كإجابة",
+          "en": "It cannot observe any program actions at all in the training stage for the model output"
+        },
+        {
+          "ar": "يُنتج دائماً نتائج متطابقة على كل جهاز للمقارنة كإجابة في هذه الحالة",
+          "en": "It always produces identical results on every device for the learner in the given model"
+        },
+        {
+          "ar": "قد تتصرف البرامج الشرعية أحياناً بشكل غير معتاد فتُطلق إنذارات خاطئة",
+          "en": "Legitimate programs may occasionally act unusually and trigger false alerts in practice"
+        },
+        {
+          "ar": "يُلغي الحاجة إلى فحص ملفات النظام تماماً لهذه الحالة للمقارنة كإجابة",
+          "en": "It removes the need to inspect system files entirely for the learner in the given model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "behavior_false_positive",
+      "explanation": {
+        "ar": "السلوك غير المعتاد ليس دائماً ضاراً، لذا يساعد الضبط على التمييز بين النشاط المشبوه والبريء.",
+        "en": "Unusual behaviour is not always malicious, so tuning helps separate suspicious from benign activity."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في كشف البرمجيات الخبيثة، كيف يكمّل أسلوبا التوقيع والسلوك بعضهما؟",
+        "en": "In malware detection, how do signature and behaviour methods complement each other?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الطريقتان تعملان فقط على ملفات لم تُفحص مطلقاً لهذه المهمة في النموذج للتنبؤ عملياً",
+          "en": "Both methods only work on files that have never been scanned in practice in the model for the task"
+        },
+        {
+          "ar": "التوقيعات تصيد التهديدات المعروفة بسرعة والسلوك يصيد الجديدة أو المعدّلة في النموذج",
+          "en": "Signatures quickly catch known threats while behaviour catches new or modified ones for the method"
+        },
+        {
+          "ar": "التوقيعات تكشف الأفعال والسلوك يخزّن أنماط الشيفرة للفئة في هذا الإعداد لهذه المهمة",
+          "en": "Signatures detect actions while behaviour stores code patterns for the prediction task in practice"
+        },
+        {
+          "ar": "إحدى الطريقتين تحل محل الأخرى دائماً في الأنظمة الحديثة لهذه الحالة للمقارنة كإجابة",
+          "en": "One method always replaces the other in modern systems in this comparison for this particular task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "complementary_pair",
+      "explanation": {
+        "ar": "إحداهما سريعة مع التهديدات المعروفة والأخرى تتكيّف مع غير المألوفة، فيغطيان معاً نطاقاً أوسع.",
+        "en": "One is fast on established threats; the other adapts to unfamiliar ones, covering a wider range together."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "لماذا يقلّل دمج طريقتَي الكشف التهديدات الفائتة والإنذارات الخاطئة؟",
+        "en": "Why does combining both detection methods reduce missed threats and wrong alerts?"
+      },
+      "bloom": "Evaluate",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تتفق الطريقتان دائماً على كل عينة ممكنة لهذه الحالة للمقارنة كإجابة",
+          "en": "Both methods always agree on every possible sample for the prediction task"
+        },
+        {
+          "ar": "يحذف الدمج كل سجلات الكشف السابقة في هذه الحالة لهذه الطريقة كقاعدة",
+          "en": "The combination deletes all records of previous detections in this setting"
+        },
+        {
+          "ar": "يجعل الدمج قاعدة التوقيعات غير ضرورية للتهديدات المعروفة في النموذج",
+          "en": "It makes the signature database unnecessary for known threats in the model"
+        },
+        {
+          "ar": "تغطي كل طريقة فجوة تركتها الأخرى، فتحسّن القرار الكلي للتنبؤ عملياً",
+          "en": "Each method covers a gap left by the other, improving the overall decision"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "false_negative_positive",
+      "explanation": {
+        "ar": "يقلّل الدمج بين الأسلوبين كلّاً من التهديدات الفائتة والإنذارات الخاطئة مقارنةً باستخدام أحدهما وحده.",
+        "en": "Combining approaches reduces both false negatives and false positives compared with using either alone."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. هدى لفتة مجيد",
+    "en": "Asst. Prof. Dr. Huda Lafta Majeed"
+  },
+  "subject_id": "01_Cyber_Security",
+  "updated_at": "2026-12-13T16:31:47Z",
+  "subject_title": "أمن المعلومات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

@@ -18,20 +18,20 @@
       "answer": 1,
       "options": [
         {
-          "ar": "فترة رقمية واحدة للقيم كلها.",
-          "en": "One interval for the entire value range."
+          "ar": "فترة رقمية واحدة للقيم كلها. للتنبؤ",
+          "en": "One interval for the entire value range. in practice"
         },
         {
-          "ar": "عموداً ثنائياً لكل فئة.",
-          "en": "One binary column for each category."
+          "ar": "عموداً ثنائياً لكل فئة. لهذه الحالة",
+          "en": "One binary column for each category. for the learner"
         },
         {
-          "ar": "حافة بيانية لكل السجلات.",
-          "en": "One graph edge for each data record."
+          "ar": "حافة بيانية لكل السجلات. في النموذج",
+          "en": "One graph edge for each data record. for the learner"
         },
         {
-          "ar": "رمزاً ترتيبياً للفئات.",
-          "en": "One ordinal code for all categories."
+          "ar": "رمزاً ترتيبياً للفئات. كقاعدة للفئة",
+          "en": "One ordinal code for all categories. for the learner"
         }
       ],
       "bank_kind": "practice",
@@ -44,27 +44,27 @@
     {
       "id": "q2",
       "stem": {
-        "ar": "في مثال One-hot، إلى ماذا تشير 1 و0؟",
-        "en": "In the one-hot example, what do 1 and 0 indicate?"
+        "ar": "في ترميز One-hot لفئة واحدة، ماذا تمثّل القيمتان 1 و0 في عمود فئة معيّنة؟",
+        "en": "In single-category one-hot encoding, what do 1 and 0 mean in a category column?"
       },
       "bloom": "Understand",
       "answer": 3,
       "options": [
         {
-          "ar": "تمثل 1 رتبة ترتيبية، وتمثل 0 قيمة رقمية.",
-          "en": "1 marks an ordinal rank; 0 marks a continuous value."
+          "ar": "تمثل 1 رتبة ترتيبية، وتمثل 0 قيمة رقمية. للتنبؤ عملياً",
+          "en": "1 marks an ordinal rank; 0 marks a continuous value. for the class"
         },
         {
-          "ar": "تعني 1 أن القيمة مفقودة، وتعني 0 أنها غير متاحة.",
-          "en": "1 means the value is missing; 0 means it is noisy."
+          "ar": "تعني 1 أن القيمة مفقودة، وتعني 0 أنها غير متاحة. للفئة",
+          "en": "1 means the value is missing; 0 means it is noisy. for the learner"
         },
         {
-          "ar": "تمثل 1 حافة بيانية، ويمثل 0 عقدة في الرسم.",
-          "en": "1 represents a graph edge; 0 represents a node."
+          "ar": "تمثل 1 حافة بيانية، ويمثل 0 عقدة في الرسم. لهذه الحالة",
+          "en": "1 represents a graph edge; 0 represents a node. in the given model"
         },
         {
-          "ar": "تعني 1 أن الفئة موجودة، وتعني 0 أنها غير موجودة.",
-          "en": "1 means the category is present; 0 means it is absent."
+          "ar": "تعني 1 أن الفئة موجودة، وتعني 0 أنها غير موجودة. للفئة",
+          "en": "1 means the category is present; 0 means it is absent. in practice"
         }
       ],
       "bank_kind": "practice",
@@ -77,8 +77,8 @@
     {
       "id": "q3",
       "stem": {
-        "ar": "إذا كانت الفئات A وB وO، فما المتجه الذي يمثل المريض P2 ذي الفئة B؟",
-        "en": "With categories A, B, and O, what vector represents patient P2 with category B?"
+        "ar": "رُتّبت أعمدة One-hot بالتسلسل A ثم B ثم O. ما متجه المريض P2 إذا كانت فئته B؟",
+        "en": "The one-hot columns are ordered A, B, O. Which vector represents patient P2 in category B?"
       },
       "bloom": "Apply",
       "answer": 3,
@@ -117,20 +117,20 @@
       "answer": 2,
       "options": [
         {
-          "ar": "يحول كل فئة إلى مشاهدة زمنية مستقلة لأغراض التحليل.",
-          "en": "It converts each category into a time-series observation for analysis."
+          "ar": "يحول كل فئة إلى مشاهدة زمنية مستقلة لأغراض التحليل. كقاعدة للفئة",
+          "en": "It converts each category into a time-series observation for analysis. for the prediction task"
         },
         {
-          "ar": "يمنع الخوارزميات الرقمية من قبول أي مدخل فئوي.",
-          "en": "It prevents numerical algorithms from accepting categorical input values."
+          "ar": "يمنع الخوارزميات الرقمية من قبول أي مدخل فئوي. في النموذج للتنبؤ",
+          "en": "It prevents numerical algorithms from accepting categorical input values. for the model output"
         },
         {
-          "ar": "قد يوحي خطأً بوجود ترتيب رقمي بين الفئات الاسمية.",
-          "en": "It may incorrectly suggest a numerical order among nominal categories."
+          "ar": "قد يوحي خطأً بوجود ترتيب رقمي بين الفئات الاسمية. في هذا الإعداد",
+          "en": "It may incorrectly suggest a numerical order among nominal categories. for the prediction task"
         },
         {
-          "ar": "يضمن تساوي التكرارات بين الفئات الاسمية كلها في البيانات.",
-          "en": "It guarantees identical frequencies across all nominal categories in the dataset."
+          "ar": "يضمن تساوي التكرارات بين الفئات الاسمية كلها في البيانات. للتنبؤ",
+          "en": "It guarantees identical frequencies across all nominal categories in the dataset. in the model"
         }
       ],
       "bank_kind": "practice",
@@ -183,20 +183,20 @@
       "answer": 0,
       "options": [
         {
-          "ar": "حقيبة الكلمات وTF-IDF وتضمينات الكلمات وتضمينات الوثائق",
-          "en": "Bag of Words, TF-IDF, word embeddings, and document embeddings"
+          "ar": "حقيبة الكلمات وTF-IDF وتضمينات الكلمات وتضمينات الوثائق في النموذج",
+          "en": "Bag of Words, TF-IDF, word embeddings, and document embeddings for prediction for the method"
         },
         {
-          "ar": "الدرجة والمركزية والاتصال والمسارات والتضمينات البيانية",
-          "en": "Degree, centrality, connectivity, graph paths, and graph embeddings"
+          "ar": "الدرجة والمركزية والاتصال والمسارات والتضمينات البيانية في النموذج",
+          "en": "Degree, centrality, connectivity, graph paths, and graph embeddings in practice in the model"
         },
         {
-          "ar": "المتوسط والانحراف وDFT وDWT وخصائص الاتجاه والموسمية",
-          "en": "Mean, standard deviation, DFT, DWT, trends, and seasonal features"
+          "ar": "المتوسط والانحراف وDFT وDWT وخصائص الاتجاه والموسمية للتنبؤ عملياً",
+          "en": "Mean, standard deviation, DFT, DWT, trends, and seasonal features for the class in this case"
         },
         {
-          "ar": "Min–Max وZ-score وPCA والتقطيع متساوي العرض ومتساوي التكرار",
-          "en": "Min–Max, z-score, PCA, and both equal-width and equal-frequency discretization"
+          "ar": "Min–Max وZ-score وPCA والتقطيع متساوي العرض ومتساوي التكرار للتنبؤ",
+          "en": "Min–Max, z-score, PCA, and both equal-width and equal-frequency discretization for the class"
         }
       ],
       "bank_kind": "practice",
@@ -216,20 +216,20 @@
       "answer": 1,
       "options": [
         {
-          "ar": "حافة بيانية واحدة بلا تمثيل رقمي لعقدها",
-          "en": "A single graph edge without any node representation"
+          "ar": "حافة بيانية واحدة بلا تمثيل رقمي لعقدها للمقارنة",
+          "en": "A single graph edge without any node representation for the prediction task"
         },
         {
-          "ar": "متجه رقمي مثل [0.12, 0.45, 0.08, 0.71, …]",
-          "en": "A numerical vector such as [0.12, 0.45, 0.08, 0.71, …]"
+          "ar": "متجه رقمي مثل [0.12, 0.45, 0.08, 0.71, …] للتنبؤ",
+          "en": "A numerical vector such as [0.12, 0.45, 0.08, 0.71, …] for the model output"
         },
         {
-          "ar": "تسلسل من التسميات الفئوية دون قيم رقمية",
-          "en": "A sequence of category labels with no numerical representation"
+          "ar": "تسلسل من التسميات الفئوية دون قيم رقمية للمقارنة",
+          "en": "A sequence of category labels with no numerical representation in the model"
         },
         {
-          "ar": "فقرة نصية خام تعالجها الخوارزمية مباشرة",
-          "en": "A raw paragraph that numerical algorithms process unchanged"
+          "ar": "فقرة نصية خام تعالجها الخوارزمية مباشرة للمقارنة",
+          "en": "A raw paragraph that numerical algorithms process unchanged for the learner"
         }
       ],
       "bank_kind": "practice",
@@ -249,20 +249,20 @@
       "answer": 0,
       "options": [
         {
-          "ar": "عمود ثنائي لكل فئة",
-          "en": "a binary column per category"
+          "ar": "عمود ثنائي لكل فئة في النموذج",
+          "en": "a binary column per category for the prediction task"
         },
         {
-          "ar": "عمود واحد لكل الفئات",
-          "en": "one column for all the categories"
+          "ar": "عمود واحد لكل الفئات للمقارنة",
+          "en": "one column for all the categories in the given model"
         },
         {
-          "ar": "قيمة متوسطة واحدة",
-          "en": "a single numeric average value"
+          "ar": "قيمة متوسطة واحدة لهذه الحالة",
+          "en": "a single numeric average value as a plausible answer"
         },
         {
-          "ar": "قائمة نصية مرتبة",
-          "en": "a sorted list of the text here"
+          "ar": "قائمة نصية مرتبة كقاعدة للفئة",
+          "en": "a sorted list of the words for the task as an answer"
         }
       ],
       "bank_kind": "practice",
@@ -278,7 +278,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-11-04T18:38:07Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

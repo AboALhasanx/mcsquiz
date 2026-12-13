@@ -37,7 +37,7 @@
       "bank_kind": "practice",
       "concept_id": "cert_definition",
       "explanation": {
-        "ar": "الشهادة الرقمية وثيقة إلكترونية تربط مفتاحاً عاماً بهوية كيان ما.",
+        "ar": "الشهادة الرقمية اعتماد إلكتروني يربط Public Key بهوية كيان.",
         "en": "A certificate is an electronic credential that binds a public key to an entity's identity."
       }
     },
@@ -70,7 +70,7 @@
       "bank_kind": "practice",
       "concept_id": "cert_x509_fields",
       "explanation": {
-        "ar": "شهادة X.509 تحتوي على صاحب الشهادة، والمفتاح العام، وجهة الإصدار، وفترة الصلاحية، وتوقيع جهة الإصدار — وما تحتوي أبداً على النص الصريح للرسالة الموقّعة.",
+        "ar": "تتضمن شهادة X.509 هوية صاحب الشهادة وPublic Key والجهة المُصدرة وفترة الصلاحية والتوقيع الرقمي للجهة المُصدرة، ولا تتضمن النص الصريح للرسالة الموقعة.",
         "en": "An X.509 certificate holds the subject, the public key, the issuer, the validity period and the issuer's digital signature — never the plaintext of the signed message."
       }
     },
@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "cert_issuer_signature_role",
       "explanation": {
-        "ar": "توقيع جهة الإصدار هو الحقل اللي يحوّل قائمة الادعاءات إلى وثيقة موثوقة، لأنه ما يقدر ينتجه إلا الـ CA المُصدِرة.",
+        "ar": "توقّع جهة الإصدار CA الشهادة بمفتاحها الخاص. يتيح التحقق من التوقيع التأكد من أن الجهة الموثوق بها أقرّت بيانات الشهادة.",
         "en": "The issuer's digital signature is the field that turns a list of claims into a trusted credential, because only the issuing CA could have produced it."
       }
     },
@@ -235,7 +235,7 @@
       "bank_kind": "practice",
       "concept_id": "pki_issuance",
       "explanation": {
-        "ar": "الإصدار هي العملية اللي تتحقّق فيها الـ CA من الهوية المزعومة وبعدها توقّع الشهادة بمفتاحها الخاص.",
+        "ar": "في إصدار الشهادة، تتحقق CA من الهوية المدعاة ثم توقّع الشهادة باستخدام Private Key الخاص بها.",
         "en": "Issuance is the operation in which the CA verifies the claimed identity and then signs the certificate with its private key."
       }
     },
@@ -400,7 +400,7 @@
       "bank_kind": "practice",
       "concept_id": "diginotar_case",
       "explanation": {
-        "ar": "DigiNotar كانت جهة إصدار هولندية اختُرقت سنة 2011، والشهادات المزيّفة اللي أصدرتها استُخدمت بهجمات وسيط على Gmail.",
+        "ar": "كانت DigiNotar جهة إصدار هولندية تعرّضت للاختراق عام 2011. واستُخدمت شهادات مزوّرة صدرت عنها في هجمات وسيط استهدفت Gmail.",
         "en": "DigiNotar was a Dutch CA compromised in 2011, and the fraudulent certificates it issued were used to mount man-in-the-middle attacks on Gmail."
       }
     }
@@ -410,7 +410,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

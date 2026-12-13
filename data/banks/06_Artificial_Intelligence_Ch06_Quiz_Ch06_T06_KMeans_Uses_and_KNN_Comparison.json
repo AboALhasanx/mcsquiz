@@ -1,0 +1,417 @@
+{
+  "topic": {
+    "ar": "استخدامات K-Means وحدوده ومقارنته مع KNN",
+    "en": "K-Means uses, limits, and KNN comparison"
+  },
+  "quiz_id": "Quiz_Ch06_T06_KMeans_Uses_and_KNN_Comparison",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في تجميع K-Means، كيف يتم تقسيم العملاء؟",
+        "en": "In K-Means clustering, how is customer segmentation done?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "طلب تسمياتهم للمقارنة كإجابة",
+          "en": "Ask for their labels for the class"
+        },
+        {
+          "ar": "تجميع حسب عادات الشراء للفئة",
+          "en": "Group by buying habits in practice"
+        },
+        {
+          "ar": "الترتيب حسب اسم الحساب للفئة",
+          "en": "Sort by account name for the class"
+        },
+        {
+          "ar": "عدّ المنتجات للمقارنة كإجابة",
+          "en": "Count the products in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "segmentation",
+      "explanation": {
+        "ar": "يُجمَّع العملاء حسب عادات الشراء أو سلوك الموقع كي تحصل كل مجموعة على عرض مختلف. أما التسميات والأسماء والعدد فليست أساس التجميع.",
+        "en": "Customers are grouped by purchasing habits or website behaviour so each segment can get a different offer. Labels, names and counts are not the grouping basis."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في تجميع K-Means، كيف تستخدم ضغط الصور المراكز؟",
+        "en": "In K-Means clustering, how does image compression use centroids?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "حذف كل الألوان في النموذج للتنبؤ",
+          "en": "Delete all colours in this case for prediction"
+        },
+        {
+          "ar": "تسمية كل بكسل عملياً لهذه الحالة",
+          "en": "Label each pixel for prediction for the method"
+        },
+        {
+          "ar": "ترتيب البكسلات بالاسم في النموذج",
+          "en": "Sort pixels by name for the class in this case"
+        },
+        {
+          "ar": "استبدال البكسل بلون المركز للفئة",
+          "en": "Replace pixels by centroid colour in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "compression",
+      "explanation": {
+        "ar": "بعد تجميع ألوان البكسلات نستخدم لون الـ Centroid الذي يمثّل الـ Cluster الخاص بكل بكسل.",
+        "en": "Pixel colours are clustered and each pixel is replaced by its centroid colour. Deleting colours, labelling or name sorting is not the method."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في تجميع K-Means، كيف تُكتشف الشذوذات؟",
+        "en": "In K-Means clustering, how are anomalies found?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "النقاط البعيدة عن كل مركز لهذه المهمة",
+          "en": "Points far from every centre for prediction"
+        },
+        {
+          "ar": "النقاط ذات التسميات المعروفة للمقارنة",
+          "en": "Points with known labels in this comparison"
+        },
+        {
+          "ar": "النقاط المشتركة في الاسم كقاعدة للفئة",
+          "en": "Points sharing a name as a plausible answer"
+        },
+        {
+          "ar": "النقاط القريبة من الأصل للتنبؤ عملياً",
+          "en": "Points near the origin for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "anomaly_detection",
+      "explanation": {
+        "ar": "تُعلَّم النقطة البعيدة عن كل Centroid كأنها مشبوهة. أما التسميات المعروفة أو تشابه الاسم أو القرب من الأصل فليست المعيار.",
+        "en": "A point far from every centroid is flagged as suspicious. Known labels, shared names and origin proximity are not the criterion."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في تجميع K-Means، كيف تُجمَّع المستندات؟",
+        "en": "In K-Means clustering, how are documents grouped?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "باستخدام أسماء الملفات فقط للمقارنة",
+          "en": "Use file names only for the stated task"
+        },
+        {
+          "ar": "باستخدام عمر المؤلف للمقارنة كإجابة",
+          "en": "Use author age in this learning setting"
+        },
+        {
+          "ar": "باستخدام متجهات إحصاء الكلمات للفئة",
+          "en": "Use word-statistic vectors in this case"
+        },
+        {
+          "ar": "باستخدام لون الصفحة للمقارنة كإجابة",
+          "en": "Use page colour for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "documents",
+      "explanation": {
+        "ar": "تُحوَّل المقالات إلى متجهات إحصاء الكلمات وتُجمَّع المتشابهة. أما اسم الملف وعمر المؤلف ولون الصفحة فليست التمثيل.",
+        "en": "Articles become word-statistic vectors and similar ones are grouped. File names, author age and page colour are not the representation."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في تجميع K-Means، كيف يساعد في البيانات الكبيرة؟",
+        "en": "In K-Means clustering, how does it help with large data?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تسمية كل سجل كقاعدة للفئة",
+          "en": "Label every record for the prediction task"
+        },
+        {
+          "ar": "تقسيمها إلى مقاطع متشابهة",
+          "en": "Split it into similar chunks for the class"
+        },
+        {
+          "ar": "حذف المكررات كقاعدة للفئة",
+          "en": "Delete the duplicates for the model output"
+        },
+        {
+          "ar": "طباعة كل نقطة لهذه المهمة",
+          "en": "Print every point in this learning setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "organizing_data",
+      "explanation": {
+        "ar": "يمكن تقسيم البيانات الكبيرة إلى مقاطع أصغر متشابهة أسهل في التخزين والبحث والتحليل. أما التسمية والحذف والطباعة فليست الغرض.",
+        "en": "A large dataset can be split into smaller similar chunks that are easier to store, search or analyze. Labels, deletion and printing are not the purpose."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في تجميع K-Means، ما الذي يجعل الحسابات ممكنة دون حاسوب؟",
+        "en": "In K-Means clustering, what makes the calculations manageable without a computer?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يجد الأمثل دائماً في النموذج",
+          "en": "Always finds the optimum in this case"
+        },
+        {
+          "ar": "لا يحتاج بيانات عددية عملياً",
+          "en": "Needs no numeric data in this setting"
+        },
+        {
+          "ar": "لا يحتاج k أبداً لهذه المهمة",
+          "en": "Never needs k for the prediction task"
+        },
+        {
+          "ar": "سهل الحساب يدوياً في النموذج",
+          "en": "Easy to calculate by hand in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "advantage_simple",
+      "explanation": {
+        "ar": "الخطوات بسيطة بما يكفي للحساب يدوياً. لا يضمن الأمثل، ويحتاج أرقاماً، ويحتاج k.",
+        "en": "The steps are simple enough to do by hand. It does not guarantee the optimum, needs numbers and requires k."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في تجميع K-Means، لماذا يتوسع مع البيانات الكبيرة؟",
+        "en": "In K-Means clustering, why does it scale to large data?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "كل جولة قليلة التكلفة عملياً",
+          "en": "Each round is cheap in this setting"
+        },
+        {
+          "ar": "يتخطى كل المسافات في النموذج",
+          "en": "It skips all distances in this case"
+        },
+        {
+          "ar": "يستخدم التسميات كقاعدة للفئة",
+          "en": "It uses labels for the model output"
+        },
+        {
+          "ar": "لا يتكرر أبداً للتنبؤ عملياً",
+          "en": "It never repeats in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "advantage_fast",
+      "explanation": {
+        "ar": "كل تكرار قليل التكلفة، لذلك يتعامل مع مجموعات كبيرة. لا يتخطى المسافات ولا يستخدم التسميات ولا يتجنب التكرار.",
+        "en": "Each iteration is inexpensive, so the method handles large sets. It does not skip distances, use labels or avoid repetition."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "ما أشكال الـ Clusters التي يصعب على K-Means تمثيلها بسبب شكلها أو تفاوت أحجامها؟",
+        "en": "In K-Means clustering, which cluster geometries violate its round, similar-size assumption?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "المجموعات المدورة المدمجة في النموذج",
+          "en": "Compact round groups in this case"
+        },
+        {
+          "ar": "المجموعات المتساوية الحجم في النموذج",
+          "en": "Equal-sized groups for prediction"
+        },
+        {
+          "ar": "المجموعات الطويلة أو المنحنية عملياً",
+          "en": "Long or curved groups in practice"
+        },
+        {
+          "ar": "المجموعات جيدة الفصل للمقارنة كإجابة",
+          "en": "Well separated groups in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "shape_limit",
+      "explanation": {
+        "ar": "تعمل K-Means عادةً بصورة أفضل مع Clusters مدمجة ومتقاربة الحجم، وقد لا تمثّل الأشكال الممتدة أو المتداخلة جيدًا.",
+        "en": "K-Means assumes round, similar-size clusters. Compact, equal and well-separated groups are the cases where it works well."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في K-Means التقليدية، هل يمكن أن تبقى نقطة بلا إسناد بعد اكتمال خطوة الإسناد؟",
+        "en": "In K-Means clustering, can a point belong to no cluster?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "نعم، دائماً كقاعدة للفئة",
+          "en": "Yes, always for prediction for the method"
+        },
+        {
+          "ar": "لا، كل نقطة تُسنَد للفئة",
+          "en": "No, every point is assigned for the class"
+        },
+        {
+          "ar": "فقط للنقاط الشاذة عملياً",
+          "en": "Only for outliers for the prediction task"
+        },
+        {
+          "ar": "فقط حين k فوق واحد للفئة",
+          "en": "Only with k above one for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "membership_rule",
+      "explanation": {
+        "ar": "تُنسب كل نقطة إلى Cluster واحد حتى إن كانت بعيدة عن جميع الـ Centroids.",
+        "en": "Every point is assigned to exactly one cluster; there is no none-of-them option. Outliers are still assigned somewhere."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في المقارنة بين K-Means و KNN، كيف يختلف نوع التعلّم؟",
+        "en": "In K-Means versus KNN, how do their learning types differ?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "كلاهما مُشرف في هذا الإعداد",
+          "en": "Both supervised in this case for prediction"
+        },
+        {
+          "ar": "كلاهما غير مُشرف في النموذج",
+          "en": "Both unsupervised for the task as an answer"
+        },
+        {
+          "ar": "معزز مقابل مُشرف في النموذج",
+          "en": "Reinforcement versus supervised in practice"
+        },
+        {
+          "ar": "غير مُشرف مقابل مُشرف للفئة",
+          "en": "Unsupervised versus supervised in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vs_knn_type",
+      "explanation": {
+        "ar": "يجد K-Means مجموعات بلا تسميات، أما KNN فيتنبأ بتسمية أو قيمة من أمثلة موسومة. ليسا معاً مشرفين ولا معاً غير مشرفين.",
+        "en": "K-Means finds groups without labels; KNN predicts a label or value from labelled examples. They are not both supervised or both unsupervised."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "في المقارنة بين K-Means و KNN، ماذا يعني k في كلٍّ؟",
+        "en": "In K-Means versus KNN, what does k mean in each?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "عدد الـ Clusters ثم عدد الجيران",
+          "en": "Clusters versus voters in this setting"
+        },
+        {
+          "ar": "خصائص مقابل تسميات كقاعدة للفئة",
+          "en": "Features versus labels in this setting"
+        },
+        {
+          "ar": "تشغيلات مقابل مراكز لهذه المهمة",
+          "en": "Runs versus centres in this comparison"
+        },
+        {
+          "ar": "شذوذ مقابل مسافات للتنبؤ عملياً",
+          "en": "Outliers versus distances in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vs_knn_k",
+      "explanation": {
+        "ar": "في K-Means تحدّد k عدد الـ Clusters، وفي KNN تحدّد عدد الجيران المشاركين في التصويت.",
+        "en": "In K-Means k is the number of clusters; in KNN k is the number of neighbours that vote. Features, runs and outliers are not what k counts."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في المقارنة بين K-Means و KNN، أين يقع العبء الأكبر؟",
+        "en": "In K-Means versus KNN, where does the heavier cost fall?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "التنبؤ مقابل الملاءمة عملياً",
+          "en": "Prediction versus fitting in practice"
+        },
+        {
+          "ar": "كلاهما عند الملاءمة للمقارنة",
+          "en": "Both at fitting as a plausible answer"
+        },
+        {
+          "ar": "الملاءمة مقابل التنبؤ عملياً",
+          "en": "Fitting versus prediction in practice"
+        },
+        {
+          "ar": "كلاهما عند التنبؤ في النموذج",
+          "en": "Both at prediction in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "vs_knn_cost",
+      "explanation": {
+        "ar": "تتركز كلفة K-Means في حساب المراكز أثناء التدريب، ثم يسهل إسناد نقطة جديدة إلى أقرب مركز. أما KNN فتخزّن أمثلة التدريب وتتحمّل معظم الكلفة عند البحث عن الجيران وقت التنبؤ.",
+        "en": "K-Means spends work fitting centres then assigns new points cheaply; KNN stores data and costs more at prediction. The costs are not both in one phase."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

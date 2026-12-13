@@ -69,7 +69,8 @@
     banks: {},          // quiz_id -> bank json
     subjectFilter: null,   // subject_id — always selected, no "all"
     chapterFilter: null,   // chapter_no — always selected, no "all"
-    lang: 'ar',         // 'ar' | 'en' | 'both'
+    lang: 'ar',
+    explanationLang: 'auto', // 'ar' | 'en' | 'auto' (follow the question language)
     sound: true,
     session: null,      // {sub, ch, title, chapterLabel, questions, picks, dwells, idx, hash, finished, ..., replay}
     saved: {},          // saveKey -> {origin, snapshot, savedAt}
@@ -99,6 +100,7 @@
         savedSubject: S.savedSubject, savedChapter: S.savedChapter, savedChapterOpen: null, savedExpanded: S.savedExpanded,
         savedHideAnswers: S.savedHideAnswers,
         lang: S.lang,
+        explanationLang: S.explanationLang,
         statsRange: S.statsRange,
       }));
     } catch (e) {}
@@ -115,6 +117,7 @@
       if (u.savedHideAnswers !== undefined) S.savedHideAnswers = Boolean(u.savedHideAnswers);
       if (u.statsRange !== undefined && u.statsRange !== null) S.statsRange = Number(u.statsRange);
       if (u.lang === 'en' || u.lang === 'ar') S.lang = u.lang;
+      S.explanationLang = ['ar', 'en', 'auto'].includes(u.explanationLang) ? u.explanationLang : 'auto';
     } catch (e) {}
   }
 
@@ -1258,7 +1261,7 @@
 
   function renderSearch() {
     if (window.PortalSearchUI && window.PortalSearchUI.render) {
-      window.PortalSearchUI.render(S.index, S.banks, startReviewPractice);
+      window.PortalSearchUI.render(S.index, S.banks, startReviewPractice, renderExplanation);
     }
   }
 
@@ -1288,7 +1291,7 @@
         stemPair: stemPair,
         optsPair: optsPair,
         explText: explText,
-        explanationHtml: explanationHtml,
+        renderExplanation: renderExplanation,
         lettersFor: lettersFor,
         richHtml: richHtml
       });
@@ -1688,19 +1691,26 @@
 
   function toggleLang() { setLang(S.lang === 'en' ? 'ar' : 'en'); }
 
-  // The switch: Arabic <-> English for the question, the options and the
-  // explanation — in the quiz, in the saved questions, in the review and in VS mode.
+  // Question and option language is independent of the explanation preference.
   function setLang(lang) {
     S.lang = (lang === 'en') ? 'en' : 'ar';
     try { document.documentElement.setAttribute('lang', S.lang); } catch (e) {}
     saveUI();
     syncLangButtons();
     try {
-      if (S.session && !$('quiz-view').classList.contains('hidden')) renderQuestion();
-      else if (S.session && S.lastResults && !$('results-view').classList.contains('hidden')) renderResults(S.lastResults);
+      if (S.session && !$('quiz-view').classList.contains('hidden')) renderQuestion(true);
+      else if (S.session && S.lastResults && !$('results-view').classList.contains('hidden')) {
+        const expanded = Array.from($('results-view').querySelectorAll('.expl-body'), el => !el.hidden);
+        renderResults(S.lastResults);
+        $('results-view').querySelectorAll('.expl-body').forEach((body, i) => {
+          const box = body.parentElement;
+          if (expanded[i]) setExplOpen(box, box.querySelector('.expl-toggle'), body, true);
+        });
+      }
       else if (!$('saved-view').classList.contains('hidden')) renderSaved();
       else if (!$('deck-catalog').classList.contains('hidden')) renderCatalog();
       else if (!$('vs-view').classList.contains('hidden')) updateVsLanguage();
+      if (S.explanationLang === 'auto') refreshMountedExplanations();
     } catch (e) {}
   }
 
@@ -1720,14 +1730,35 @@
     return [{ t: ar || en, lang: 'ar' }];
   }
   function explText(q) {
-    return S.lang === 'en' ? (explEn(q) || explAr(q)) : (explAr(q) || explEn(q));
+    const lang = S.explanationLang === 'auto' ? S.lang : S.explanationLang;
+    return lang === 'en' ? (explEn(q) || explAr(q)) : (explAr(q) || explEn(q));
   }
-  function explanationHtml(q) {
-    return richHtml(explText(q));
+  // Refresh just the text in mounted panels. Detached cards can be collected.
+  const explanationBindings = new WeakMap();
+  function renderExplanation(body, q, highlight) {
+    const text = explText(q);
+    const arabic = AR_RE.test(text);
+    body.lang = arabic ? 'ar' : 'en';
+    body.dir = arabic ? 'rtl' : 'ltr';
+    body.innerHTML = richHtml(text);
+    if (highlight) highlight(body);
+    body.dataset.explanation = '';
+    explanationBindings.set(body, { q, highlight });
+  }
+  function refreshMountedExplanations() {
+    document.querySelectorAll('[data-explanation]').forEach(body => {
+      const binding = explanationBindings.get(body);
+      if (binding) renderExplanation(body, binding.q, binding.highlight);
+    });
+  }
+  function setExplanationLang(lang) {
+    S.explanationLang = ['en', 'auto'].includes(lang) ? lang : 'ar';
+    saveUI();
+    refreshMountedExplanations();
   }
   function lettersFor(lang) { return lang === 'en' ? ['A', 'B', 'C', 'D'] : ['أ', 'ب', 'ج', 'د']; }
 
-  function renderQuestion() {
+  function renderQuestion(keepExplanationOpen = false) {
     const ses = S.session;
     const q = ses.questions[ses.idx];
     const letters = qLetters();
@@ -1789,10 +1820,9 @@
     const showBox = answered && !!expl;
     boxEl.classList.toggle('hidden', !showBox);
     if (showBox) {
-      explBody.innerHTML = explanationHtml(q);
-      explBody.setAttribute('dir', 'auto');
-      setExplOpen(boxEl, explToggle, explBody, wasWrong);
-      if (wasWrong) {
+      renderExplanation(explBody, q);
+      setExplOpen(boxEl, explToggle, explBody, keepExplanationOpen ? !explBody.hidden : wasWrong);
+      if (wasWrong && !keepExplanationOpen) {
         requestAnimationFrame(() => {
           const bnav = document.querySelector('.bottom-nav');
           const navH = bnav ? bnav.offsetHeight : 0;
@@ -1802,6 +1832,10 @@
           }
         });
       }
+    } else {
+      explanationBindings.delete(explBody);
+      explBody.removeAttribute('data-explanation');
+      explBody.replaceChildren();
     }
     if (ses.idx === ses.questions.length - 1) {
       $('next-btn-text').textContent = 'إنهاء الكوز';
@@ -2154,9 +2188,10 @@
           '<span>الشرح</span>' +
           '<i data-lucide="chevron-down" class="expl-chevron"></i>' +
           '</button>' +
-          '<div class="expl-body" dir="auto" hidden>' + explanationHtml(q) + '</div>';
+          '<div class="expl-body" hidden></div>';
         const tg = exp.querySelector('.expl-toggle');
         const body = exp.querySelector('.expl-body');
+        renderExplanation(body, q);
         tg.addEventListener('click', () => {
           const open = exp.classList.toggle('collapsed') === false;
           tg.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -2703,6 +2738,9 @@
     icons();
   }
   function syncMenuToggles() {
+    document.querySelectorAll('input[name="explanation-lang"]').forEach(input => {
+      input.checked = input.value === S.explanationLang;
+    });
     const ms = $('menu-sound-icon');
     if (ms) ms.setAttribute('data-lucide', S.sound ? 'volume-2' : 'volume-x');
     const ml = $('menu-sound-label');
@@ -3728,6 +3766,9 @@
     });
     $('menu-sound').addEventListener('click', () => { setSound(!S.sound); });
     $('menu-theme').addEventListener('click', () => toggleTheme());
+    document.querySelectorAll('input[name="explanation-lang"]').forEach(input => {
+      input.addEventListener('change', () => { if (input.checked) setExplanationLang(input.value); });
+    });
     const expBtn = $('btn-export-data');
     if (expBtn) expBtn.addEventListener('click', exportData);
     const hideBtn = $('btn-league-hide');
@@ -4193,7 +4234,7 @@ const weekBar = $('league-week-bar');
 
   // ---------------- boot ----------------
   // ---------------- version guard: never run a stale shell ----------------
-  const SHELL_VERSION = '1.13.5';
+  const SHELL_VERSION = '1.14.0';
   async function guardShell() {
     try {
       const marker = localStorage.getItem('portal_shell_version');

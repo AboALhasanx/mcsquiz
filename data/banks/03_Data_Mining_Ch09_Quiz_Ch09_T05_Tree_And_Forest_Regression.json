@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "انحدار شجرة القرار والغابة العشوائية",
+    "en": "Decision tree and random forest regression"
+  },
+  "quiz_id": "Quiz_Ch09_T05_Tree_And_Forest_Regression",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في انحدار شجرة القرار، كيف تُقسَّم الملاحظات؟",
+        "en": "In decision tree regression, how are observations divided?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "بحذف كل المتنبئات للفئة في هذا الإعداد لهذه المهمة",
+          "en": "By deleting all predictors for the method in this setting"
+        },
+        {
+          "ar": "بقواعد مبنية على الخصائص إلى مجموعات متتابعة للفئة",
+          "en": "By feature-based rules into successive groups in practice"
+        },
+        {
+          "ar": "بتسميات فئات عشوائية للمقارنة كإجابة في هذه الحالة",
+          "en": "By random class labels for the learner in the given model"
+        },
+        {
+          "ar": "بترتيب قيم الهدف فقط للمقارنة كإجابة في هذه الحالة",
+          "en": "By sorting the target values only for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_tree_splitting",
+      "explanation": {
+        "ar": "كل عقدة داخلية تُطبّق قاعدة على خاصية.",
+        "en": "Each internal node applies a rule on a feature."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في انحدار شجرة القرار، ماذا يُتنبأ به عادةً عند الورقة؟",
+        "en": "In decision tree regression, what is commonly predicted at a leaf?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "احتمال فئة من كل الأوراق لهذه الطريقة كقاعدة للفئة",
+          "en": "A class probability from all leaves for the learner in the given model"
+        },
+        {
+          "ar": "أكبر قيمة متنبئ عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "The largest predictor value in the training stage for the model output"
+        },
+        {
+          "ar": "الحد الأدنى العام للهدف في هذا الإعداد لهذه المهمة",
+          "en": "The global minimum of the target in practice in the model for the task"
+        },
+        {
+          "ar": "متوسط هدف ملاحظات التدريب في تلك الورقة في النموذج",
+          "en": "The average target of training observations in that leaf for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_tree_leaf_prediction",
+      "explanation": {
+        "ar": "الورقة تعمل كمجموعة محلية بقيمة ممثلة واحدة.",
+        "en": "The leaf acts as a local group with one representative value."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في الانحدار، لماذا تستطيع شجرة القرار التقاط التفاعلات؟",
+        "en": "In regression, why can a decision tree capture interactions?"
+      },
+      "bloom": "Analyze",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لأن التقسيمات المتتالية يمكن أن تعتمد على خصائص مختلفة للفئة",
+          "en": "Because successive splits can depend on different features as an answer"
+        },
+        {
+          "ar": "لأنها تُعدّل خطاً مستقيماً عاماً واحداً للفئة في هذا الإعداد",
+          "en": "Because it fits one global straight line for the method in this setting"
+        },
+        {
+          "ar": "لأنها تتجاهل الهدف أثناء التقسيم لهذه الحالة للمقارنة كإجابة",
+          "en": "Because it ignores the target while splitting for the task as an answer"
+        },
+        {
+          "ar": "لأنها تستخدم تسميات الفئات فقط للمقارنة كإجابة في هذه الحالة",
+          "en": "Because it uses class labels only in practice in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_tree_nonlinear",
+      "explanation": {
+        "ar": "المسار داخل الشجرة يجمع شروطاً على عدة خصائص.",
+        "en": "A path through the tree combines conditions on several features."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في انحدار شجرة القرار، لماذا يلزم تحجيم قليل للخصائص؟",
+        "en": "In decision tree regression, why is little feature scaling required?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "الهدف يُعيَّر دائماً لهذه الحالة للمقارنة كإجابة",
+          "en": "The target is always standardised in this setting for the learner"
+        },
+        {
+          "ar": "التحجيم جزء من كل تقسيم في النموذج للتنبؤ عملياً",
+          "en": "Scaling is part of every split for the learner in the given model"
+        },
+        {
+          "ar": "التقسيمات تقارن القيم داخل خاصية واحدة في كل مرة",
+          "en": "Splits compare values within one feature at a time for prediction"
+        },
+        {
+          "ar": "تُحوَّل كل الخصائص إلى فئات أولاً في هذا الإعداد",
+          "en": "All features are converted to classes first as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_tree_scaling",
+      "explanation": {
+        "ar": "مقارنات الحدود لا تتأثر بالمقياس العام للخاصية.",
+        "en": "Threshold comparisons are insensitive to the overall scale of a feature."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في انحدار شجرة القرار، ماذا يحدث عبر عمق الشجرة؟",
+        "en": "In decision tree regression, what happens when a tree becomes very deep?"
+      },
+      "bloom": "Analyze",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "تضمن تنبؤات مثالية ببيانات جديدة لهذه المهمة",
+          "en": "It guarantees perfect new-data predictions in practice"
+        },
+        {
+          "ar": "قد تُفرط في ملاءمة أنماط خاصة بالتدريب للفئة",
+          "en": "It can overfit training-specific patterns as an answer"
+        },
+        {
+          "ar": "تتحول دائماً إلى خط مستقيم في النموذج للتنبؤ",
+          "en": "It always becomes a straight line for the model output"
+        },
+        {
+          "ar": "تتوقف عن الحاجة إلى عمود الهدف للتنبؤ عملياً",
+          "en": "It stops needing a target column as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_tree_overfit",
+      "explanation": {
+        "ar": "الأشجار العميقة تحفظ تفاصيل دقيقة قد لا تعمّم.",
+        "en": "Deep trees memorise fine details that may not generalise."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في انحدار شجرة القرار، لماذا تُغيّر بيانات قليلة الشجرة؟",
+        "en": "In decision tree regression, why can small data changes alter the tree?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تُستبعد قيم الهدف في هذا الإعداد لهذه المهمة في النموذج",
+          "en": "The target values are discarded in practice in the model for the task"
+        },
+        {
+          "ar": "كل تقسيم يستخدم قاعدة ثابتة غير ذات صلة للمقارنة كإجابة",
+          "en": "Every split uses a fixed unrelated rule for prediction for the method"
+        },
+        {
+          "ar": "الشجرة تتجاهل بيانات التدريب تماماً لهذه الطريقة كقاعدة",
+          "en": "The tree ignores training data completely in this case for prediction"
+        },
+        {
+          "ar": "اختيارات التقسيم تعتمد على الملاحظات المتاحة بدقة للفئة",
+          "en": "Split choices depend on the exact observations available as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_tree_instability",
+      "explanation": {
+        "ar": "عيّنات مختلفة قد تُنتج قرارات تقسيم جشعة مختلفة.",
+        "en": "Different samples can yield different greedy split decisions."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في انحدار شجرة القرار، كيف تبدو التنبؤات عبر مدى المدخلات؟",
+        "en": "In decision tree regression, how are predictions shaped across the input range?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "كقيم ثابتة في مناطق منفصلة في النموذج",
+          "en": "As constant values in separate regions in practice"
+        },
+        {
+          "ar": "كمنحنى مستمر ناعم واحد في هذا الإعداد",
+          "en": "As one smooth continuous curve for the stated task"
+        },
+        {
+          "ar": "كاحتمالات انتماء إلى فئات لهذه المهمة",
+          "en": "As probabilities of class membership for the class"
+        },
+        {
+          "ar": "كخط مستقيم تماماً لهذه الطريقة كقاعدة",
+          "en": "As a perfectly straight line as a plausible answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_tree_piecewise",
+      "explanation": {
+        "ar": "الشكل الثابت المتقطع ناتج عن متوسطات الأوراق.",
+        "en": "The piecewise-constant form follows from leaf averages."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "في انحدار الغابة العشوائية، كيف تُدرَّب الأشجار الفردية؟",
+        "en": "In random forest regression, how are the individual trees trained?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "على تسميات الفئات فقط عملياً لهذه الحالة للمقارنة كإجابة",
+          "en": "On class labels only for the model output in this learning setting"
+        },
+        {
+          "ar": "على بيانات الاختبار فقط للفئة في هذا الإعداد لهذه المهمة",
+          "en": "On test data only in this learning setting for the prediction task"
+        },
+        {
+          "ar": "على عيّنات إعادة أخذ مع مجموعات عشوائية من الخصائص للفئة",
+          "en": "On bootstrap samples with random subsets of features for the class"
+        },
+        {
+          "ar": "على البيانات الكاملة نفسها وبالخصائص ذاتها للتنبؤ عملياً",
+          "en": "On the exact same full dataset with identical features in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_forest_bootstrap",
+      "explanation": {
+        "ar": "العشوائية في العيّنات والخصائص تُقلّل ارتباط الأشجار.",
+        "en": "Randomness in samples and features decorrelates the trees."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "في انحدار الغابة العشوائية، كيف تُنتج التنبؤ النهائي؟",
+        "en": "In random forest regression, how is the final prediction produced?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "بضرب كل التنبؤات للمقارنة كإجابة",
+          "en": "By multiplying all predictions for the prediction task"
+        },
+        {
+          "ar": "بمتوسط تنبؤات الأشجار في النموذج",
+          "en": "By averaging the predictions of the trees as an answer"
+        },
+        {
+          "ar": "بأكثر تسمية فئة تكراراً للمقارنة",
+          "en": "By taking the most frequent class label for prediction"
+        },
+        {
+          "ar": "باختيار الشجرة الأعمق فقط كإجابة",
+          "en": "By choosing the deepest tree only for the model output"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_forest_averaging",
+      "explanation": {
+        "ar": "متوسط تنبؤات الأشجار يُقلّل تباين شجرة واحدة لأن أخطاءها لا تترابط تماماً.",
+        "en": "Averaging reduces the variance of a single tree."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في الانحدار، لماذا تكون الغابة العشوائية عادةً أكثر ثباتاً من شجرة واحدة؟",
+        "en": "In regression, why is a random forest usually more stable than one tree?"
+      },
+      "bloom": "Analyze",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "لأنها تستخدم خطاً مستقيماً عاماً واحداً للمقارنة",
+          "en": "It uses a single global straight line for the stated task"
+        },
+        {
+          "ar": "لأنها تتجاهل معظم بيانات التدريب للمقارنة كإجابة",
+          "en": "It discards most of the training data for the stated task"
+        },
+        {
+          "ar": "لأنها تتنبأ دائماً بمتوسط التدريب في هذا الإعداد",
+          "en": "It always predicts the training mean for the model output"
+        },
+        {
+          "ar": "لأن أشجاراً كثيرة غير مرتبطة تُمتوسط معاً كإجابة",
+          "en": "Many decorrelated trees are averaged together in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "d9_forest_stability",
+      "explanation": {
+        "ar": "أخطاء الأشجار الفردية تُلغى جزئياً عند المتوسط، فيقل تباين التنبؤ مقارنة بشجرة واحدة.",
+        "en": "Errors of individual trees partially cancel in the average."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.م.د. أحمد شاكر عبد الرضا",
+    "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
+  },
+  "subject_id": "03_Data_Mining",
+  "updated_at": "2026-12-13T16:35:42Z",
+  "subject_title": "تنقيب البيانات",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

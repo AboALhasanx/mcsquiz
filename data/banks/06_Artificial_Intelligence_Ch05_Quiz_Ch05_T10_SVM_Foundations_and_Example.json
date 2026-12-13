@@ -1,0 +1,450 @@
+{
+  "topic": {
+    "ar": "أساسيات SVM ومثال محسوب",
+    "en": "SVM foundations and worked example"
+  },
+  "quiz_id": "Quiz_Ch05_T10_SVM_Foundations_and_Example",
+  "has_math": true,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في تصنيف SVM، ماذا يسعى النموذج؟",
+        "en": "In SVM classification, what does the model seek?"
+      },
+      "bloom": "Remember",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "أقصر شجرة في النموذج",
+          "en": "The shortest tree in this comparison"
+        },
+        {
+          "ar": "هامشاً فاصلاً عريضاً",
+          "en": "A wide separating margin in practice"
+        },
+        {
+          "ar": "أقرب جار لهذه المهمة",
+          "en": "The nearest neighbor in this setting"
+        },
+        {
+          "ar": "أعلى كسب لهذه المهمة",
+          "en": "The highest gain for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_goal",
+      "explanation": {
+        "ar": "تختار خوارزمية SVM في حالة الفصل التام الـHyperplane الذي يحقق أكبر Margin بين الفئتين. لا يعتمد هذا الاختيار على بناء شجرة أو تصويت الجيران أو حساب كسب المعلومات.",
+        "en": "SVM selects a separating hyperplane with the widest possible margin between classes. Trees, neighbors and gain belong to other methods."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في تصنيف SVM، كيف تُكتب تسميتا الفئتين؟",
+        "en": "In SVM classification, how are the two class labels written?"
+      },
+      "bloom": "Remember",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "ك صفر وواحد في النموذج",
+          "en": "As zero and one as a plausible answer"
+        },
+        {
+          "ar": "كنعم ولا في هذه الحالة",
+          "en": "As yes and no for the prediction task"
+        },
+        {
+          "ar": "ك A و B في هذا الإعداد",
+          "en": "As A and B for the class in this case"
+        },
+        {
+          "ar": "ك سالب واحد وموجب واحد",
+          "en": "As minus one and plus one in practice"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_labels",
+      "explanation": {
+        "ar": "تستخدم صيغة Hard Margin تسميات سالب واحد وموجب واحد. أما صفر وواحد ونعم ولا والأحرف فليست التسمية المستخدمة في شرط الهامش.",
+        "en": "The hard-margin formulation uses labels of minus one and plus one. Zero-one, yes-no and letter labels are not the convention used for the margin condition."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "في تصنيف SVM، ماذا يُلاءَم لفصل الفئات؟",
+        "en": "In SVM classification, what is fitted to separate the classes?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "مستوى فاصل لهذه المهمة",
+          "en": "A separating hyperplane for the class"
+        },
+        {
+          "ar": "شجرة احتمالية للمقارنة",
+          "en": "A probability tree in this comparison"
+        },
+        {
+          "ar": "جدول مسافات في النموذج",
+          "en": "A distance table for the model output"
+        },
+        {
+          "ar": "عدد تنعيم لهذه الطريقة",
+          "en": "A smoothing count for the stated task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_hyperplane",
+      "explanation": {
+        "ar": "يتعلّم نموذج SVM الخطي موضع الـHyperplane الفاصل، ثم يستخدم إشارة دالة القرار لتحديد الجهة التي تقع فيها النقطة الجديدة. لا يتعلّم شجرة أو جدول مسافات أو عددًا للتنعيم.",
+        "en": "A linear SVM fits a hyperplane and uses its score sign for prediction. Trees, distance tables and smoothing counts are not the fitted object here."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "ما نقاط التدريب التي تمثّل Support Vectors في نموذج SVM ذي الهامش الصلب؟",
+        "en": "Which training points are support vectors in a hard-margin SVM?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "كل نقاط الفئة الأكبر حجمًا",
+          "en": "All points in the larger class"
+        },
+        {
+          "ar": "أبعد النقاط عن الحد الفاصل",
+          "en": "Points farthest from the separator"
+        },
+        {
+          "ar": "النقاط على حدّي الهامش",
+          "en": "Points on the margin boundaries"
+        },
+        {
+          "ar": "جميع نقاط الفئة نفسها",
+          "en": "All points sharing the same label"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_support_vectors",
+      "explanation": {
+        "ar": "في نموذج SVM ذي الهامش الصلب Hard Margin تقع نقاط التدريب المسمّاة Support Vectors على حدّي الهامش Margin وتحدّد موضع Hyperplane الفاصل. لا تتحدّد هذه النقاط بحجم الفئة أو تسميتها أو بُعدها الكبير عن الفاصل.",
+        "en": "In a hard-margin SVM, support vectors lie on the margin boundaries and determine the separating hyperplane. A shared label or large distance from the separator does not define them."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "في تصنيف SVM، كيف يُعبَّر عن العرض الكامل للهامش؟",
+        "en": "In SVM classification, how is the full margin width expressed?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "نصف معيار الأوزان لهذه المهمة",
+          "en": "Half the weight norm for the model output"
+        },
+        {
+          "ar": "ضعف مقلوب معيار الأوزان للفئة",
+          "en": "Twice the inverse weight norm in practice"
+        },
+        {
+          "ar": "معيار الأوزان نفسه في النموذج",
+          "en": "The weight norm itself in this comparison"
+        },
+        {
+          "ar": "عدد الفئات عملياً لهذه الحالة",
+          "en": "The class count for the task as an answer"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_margin_width",
+      "explanation": {
+        "ar": "المسافة بين حدّي Margin تساوي ضعف مقلوب معيار الأوزان. أما النصف والمعيار وحده وعدد الفئات فليست العرض الكامل.",
+        "en": "The two margin boundaries are separated by twice the inverse of the weight norm. Half, the norm alone and class counts are not the full width."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "في تصنيف SVM، كيف تُوسَم نقطة جديدة؟",
+        "en": "In SVM classification, how is a new point labeled?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "بالتسمية الأقرب في النموذج",
+          "en": "By the nearest label in this comparison"
+        },
+        {
+          "ar": "بعدد الفئات في هذا الإعداد",
+          "en": "By the class count for the model output"
+        },
+        {
+          "ar": "بترتيب الملفات لهذه المهمة",
+          "en": "By stored order for the prediction task"
+        },
+        {
+          "ar": "بإشارة الناتج لهذه الطريقة",
+          "en": "By the sign of the score for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_prediction",
+      "explanation": {
+        "ar": "تُسنَد الفئة بإشارة ناتج القرار. أما التسمية الأقرب وعدد الفئات وترتيب الملفات فلا تُستخدم في هذا التنبؤ.",
+        "en": "The sign of the decision score assigns the class. Nearest labels, class counts and file order are not used for this prediction."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "في تصنيف SVM، ماذا يعني ناتج قرار موجب؟",
+        "en": "In SVM classification, what does a positive decision score mean?"
+      },
+      "bloom": "Remember",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تنبؤ بالفئة الموجبة للفئة",
+          "en": "Predict the positive class for prediction"
+        },
+        {
+          "ar": "تنبؤ بالفئة السالبة للفئة",
+          "en": "Predict the negative class for prediction"
+        },
+        {
+          "ar": "لا تنبؤ في النموذج للتنبؤ",
+          "en": "No prediction is made for the stated task"
+        },
+        {
+          "ar": "تُستبعد النقطة في النموذج",
+          "en": "The point is discarded in this comparison"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_positive_score",
+      "explanation": {
+        "ar": "يُنسَب الناتج الموجب إلى الفئة الموجبة، والسالب إلى الفئة السالبة. لا تُستبعد النقطة ولا تُترك بلا تنبؤ.",
+        "en": "A positive score is mapped to the positive class and a negative score to the negative class. It is never discarded or left unpredicted."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "ما الشرط الواجب تحقّقه لكل نقطة تدريب في نموذج SVM ذي الهامش الصلب؟",
+        "en": "What must hold for every training point in a hard-margin SVM?"
+      },
+      "bloom": "Remember",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "يجب وجود تجاوزات للهامش",
+          "en": "Some margin violations are required"
+        },
+        {
+          "ar": "يجب تساوي حجمي الفئتين",
+          "en": "Both classes must have equal sizes"
+        },
+        {
+          "ar": "يجب فصل الفئتين تمامًا",
+          "en": "All points must be classified correctly"
+        },
+        {
+          "ar": "يجب توحيد مقاييس الخصائص",
+          "en": "All input features must use the same scale"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_hard_margin",
+      "explanation": {
+        "ar": "يتطلّب Hard Margin تصنيف كل نقطة تدريب تصنيفًا صحيحًا على حدّ الهامش الخاص بفئتها أو خارجه. المساواة مسموحة، أما تساوي حجمي الفئتين وتطبيق Feature Scaling فليسا من شروط التعريف.",
+        "en": "Every point must be correctly classified and lie on or beyond its own margin boundary. Equality is allowed. Class balance and feature scaling are not the defining constraints."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "بماذا يسمح نموذج SVM ذو الهامش اللين أثناء التدريب؟",
+        "en": "What does a soft-margin SVM permit during training?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الفصل التام دون سواه",
+          "en": "Only perfect separation"
+        },
+        {
+          "ar": "بعض تجاوزات الهامش",
+          "en": "Some margin violations"
+        },
+        {
+          "ar": "حذف تسميات الفئات",
+          "en": "Deletion of class labels"
+        },
+        {
+          "ar": "إزالة كل الخصائص",
+          "en": "Removal of all features"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_soft_margin",
+      "explanation": {
+        "ar": "يسمح Soft Margin بوقوع بعض النقاط داخل الهامش أو حتى على الجانب الخطأ من الحدّ الفاصل مع فرض عقوبة. لذلك لا يشترط الفصل التام ولا يتطلّب حذف التسميات أو الخصائص.",
+        "en": "A soft margin allows points inside the margin or even on the wrong side of the decision boundary, subject to a penalty. It does not require deleting labels or features."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "في تصنيف SVM، ماذا يفعل معامل العقوبة الأكبر؟",
+        "en": "In SVM classification, what does a larger penalty parameter do?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "يتجاهل كل التجاوزات كإجابة",
+          "en": "Ignores all violations in this setting"
+        },
+        {
+          "ar": "يحذف متجهات الدعم للمقارنة",
+          "en": "Removes support vectors for prediction"
+        },
+        {
+          "ar": "يُصغّر البيانات في النموذج",
+          "en": "Shrinks the dataset in this comparison"
+        },
+        {
+          "ar": "يعاقب التجاوزات أكثر للفئة",
+          "en": "Penalizes violations more in the model"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_penalty",
+      "explanation": {
+        "ar": "في Soft Margin تؤدي زيادة قيمة المعامل C إلى زيادة عقوبة تجاوز الهامش، فيصبح النموذج أقل تسامحًا مع التجاوزات. لا يعني ذلك تجاهلها أو حذف نقاط الدعم أو تصغير البيانات.",
+        "en": "A larger parameter raises the cost of margin violations, so the fit tolerates them less. It does not ignore everything, delete support vectors or shrink data."
+      }
+    },
+    {
+      "id": "q11",
+      "stem": {
+        "ar": "ماذا تتيح دالة Kernel غير الخطية لنموذج SVM في فضاء المدخلات الأصلي؟",
+        "en": "What can a nonlinear kernel enable an SVM to do in the original input space?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "تمثيل حدود قرار غير خطية",
+          "en": "Model a nonlinear boundary"
+        },
+        {
+          "ar": "حذف تسميات بيانات التدريب",
+          "en": "Discard the training labels"
+        },
+        {
+          "ar": "عدّ سجلات بيانات التدريب",
+          "en": "Count the training records"
+        },
+        {
+          "ar": "تخزين ملفات البيانات الأصلية",
+          "en": "Store the original data files"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_kernel",
+      "explanation": {
+        "ar": "تتيح دالة Kernel المناسبة تمثيل حدّ قرار غير خطي في فضاء المدخلات الأصلي باستخدام فاصل خطي في فضاء الخصائص المحوّل. ليست وظيفتها حذف التسميات أو عدّ السجلات أو تخزين الملفات.",
+        "en": "A suitable kernel lets a linear separator in a transformed feature space represent a nonlinear decision boundary in the original space. It does not remove labels, count records or store files."
+      }
+    },
+    {
+      "id": "q12",
+      "stem": {
+        "ar": "في SVM، الأوزان (1,0) والانحياز −2. باستخدام $w_1x_1+w_2x_2+b=0$، ما حدّ القرار؟",
+        "en": "An SVM has weights (1,0) and bias −2. Using $w_1x_1+w_2x_2+b=0$, what is the decision boundary?"
+      },
+      "bloom": "Apply",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "خط أفقي عند اثنين لهذه المهمة",
+          "en": "A horizontal line at two in practice"
+        },
+        {
+          "ar": "خط عمودي عند صفر لهذه الطريقة",
+          "en": "A vertical line at zero in the model"
+        },
+        {
+          "ar": "خط عمودي عند اثنين في النموذج",
+          "en": "A vertical line at two for the class"
+        },
+        {
+          "ar": "خط مائل عند اثنين لهذه المهمة",
+          "en": "A diagonal line at two for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_example_boundary",
+      "explanation": {
+        "ar": "لأن متجه الأوزان له مركبة أولى فقط والإزاحة سالب اثنين، يكون حد القرار خطاً عمودياً عند اثنين.",
+        "en": "The fitted weight vector has only a first component and the bias is negative two, so the boundary is the vertical line at two."
+      }
+    },
+    {
+      "id": "q13",
+      "stem": {
+        "ar": "في SVM، الأوزان (1,0) والانحياز −2. باستخدام $f(x)=w_1x_1+w_2x_2+b$، ما فئة النقطة (5,2) بحسب إشارة الناتج؟",
+        "en": "An SVM has weights (1,0) and bias −2. Using $f(x)=w_1x_1+w_2x_2+b$, what class does the sign of the score give for (5,2)?"
+      },
+      "bloom": "Apply",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "الفئة السالبة في النموذج",
+          "en": "Negative class in practice"
+        },
+        {
+          "ar": "الفئة الموجبة في النموذج",
+          "en": "Positive class in practice"
+        },
+        {
+          "ar": "غير مصنفة في هذا الإعداد",
+          "en": "Unclassified for the class"
+        },
+        {
+          "ar": "الفئتان معاً لهذه المهمة",
+          "en": "Both classes for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "svm_example_query",
+      "explanation": {
+        "ar": "ناتج القرار لنقطة الاستعلام موجب، لذلك تُسنَد إلى الفئة الموجبة. ليست سالبة ولا غير مصنفة.",
+        "en": "The decision score for the query is positive, so the point is assigned to the positive class. It is not negative or left unclassified."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. سيف علي السعيدي",
+    "en": "Prof. Dr. Saif Ali Al-Saidi"
+  },
+  "subject_id": "06_Artificial_Intelligence",
+  "updated_at": "2026-12-13T21:32:49Z",
+  "subject_title": "الذكاء الاصطناعي",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}

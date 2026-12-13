@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "enc_metadata",
       "explanation": {
-        "ar": "المصافحة نفسها مرئية حتى لو الحمولة مو مرئية، فبصمتها تقدر تعرّف عميلاً أو أداة بلا فكّ أي تشفير.",
+        "ar": "قد تظل بعض خصائص المصافحة ظاهرة رغم تشفير الحمولة. ويمكن أن تساعد بصمتها في تمييز نوع العميل أو الأداة من دون قراءة المحتوى.",
         "en": "The handshake itself is visible even when the payload is not, so its fingerprint can identify a client or a tool without decrypting anything."
       }
     },
@@ -136,15 +136,15 @@
       "bank_kind": "practice",
       "concept_id": "enc_eta",
       "explanation": {
-        "ar": "يتعلّم شكل التدفقات مو محتواها، ولهذا يشتغل بلا فكّ تشفير.",
+        "ar": "يتعلّم النموذج خصائص التدفقات لا محتوى الرسائل، لذلك يمكنه تحليلها دون فك تشفير الحمولة.",
         "en": "It learns what flows look like rather than what they contain, which is why it works without decryption."
       }
     },
     {
       "id": "q5",
       "stem": {
-        "ar": "كيف تُنمذَج كثافة احتمال التدفق بذلك القسم؟",
-        "en": "How is the probability density of a flow modelled in that section?"
+        "ar": "في نمذجة سمات التدفّقات المشفّرة باستخدام GMM، كيف تُحسب كثافة احتمال التدفّق؟",
+        "en": "When encrypted flow features are modeled with a GMM, how is the probability density of a flow computed?"
       },
       "bloom": "Remember",
       "answer": 0,
@@ -169,7 +169,7 @@
       "bank_kind": "practice",
       "concept_id": "enc_gmm_formula",
       "explanation": {
-        "ar": "الخليط يسمح لنموذج واحد يمثّل عدة أنماط طبيعية للسلوك بدل ما يفترض عنقوداً واحداً.",
+        "ar": "يسمح GMM بتمثيل عدة أنماط للسلوك بمجموع مرجّح من توزيعات Gaussian بدل افتراض توزيع واحد.",
         "en": "A mixture allows one model to represent several normal modes of behaviour instead of assuming a single cluster."
       }
     },
@@ -202,7 +202,7 @@
       "bank_kind": "practice",
       "concept_id": "enc_gmm_threshold",
       "explanation": {
-        "ar": "الاحتمال المنخفض يعني إن التدفق ما يشبه الأنماط الطبيعية المتعلَّمة، وهذا شك مو دليل.",
+        "ar": "يعني الاحتمال المنخفض أن التدفق لا يشبه الأنماط الطبيعية التي تعلّمها النموذج. وهذا مؤشر يستدعي التحقق، لا دليل قاطع على ضرر.",
         "en": "Low likelihood means the flow does not resemble the learned normal modes, which is suspicion and not proof."
       }
     },
@@ -235,7 +235,7 @@
       "bank_kind": "practice",
       "concept_id": "enc_features",
       "explanation": {
-        "ar": "هذي الثلاثة تنجو من التشفير لأنها تصف شكل المحادثة مو محتواها.",
+        "ar": "تصف الخصائص الثلاث نمط تبادل البيانات لا مضمون الرسائل، ولذلك يمكن ملاحظتها حتى عند تشفير المحتوى.",
         "en": "Those three survive encryption because they describe the shape of the conversation rather than its content."
       }
     },
@@ -443,7 +443,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

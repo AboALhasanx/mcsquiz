@@ -37,7 +37,7 @@
       "bank_kind": "practice",
       "concept_id": "prev_four_actions",
       "explanation": {
-        "ar": "بخلاف الـ IDS اللي يكتشف وينبّه فقط، الـ IPS يتصرّف، وهذي الأربعة هي الإجراءات اللي يذكرها الفصل.",
+        "ar": "يكتشف IDS النشاط ويصدر تنبيهًا، بينما يستطيع IPS التدخل مباشرةً. وتمثّل الإجراءات الأربعة المذكورة في الفصل صورًا لهذا التدخل.",
         "en": "Unlike an IDS, which only detects and alerts, an IPS acts, and those four are the actions the listed items are."
       }
     },
@@ -70,7 +70,7 @@
       "bank_kind": "practice",
       "concept_id": "prev_action_purpose",
       "explanation": {
-        "ar": "تحديد المعدّل يعالج الحجم مو المحتوى، ولهذا يلائم الفيض أكثر من الإجراءات على مستوى الحزمة.",
+        "ar": "يتحكم تحديد المعدّل في حجم حركة المرور لا في مضمونها. لذلك يناسب الحد من التدفق المفرط أكثر من معالجة محتوى حزمة منفردة.",
         "en": "Rate-limiting addresses volume rather than content, which is why it fits flooding better than the packet-level actions."
       }
     },
@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "prev_tradeoff",
       "explanation": {
-        "ar": "الـ IDS اللي يغلط يزعج محلّلاً فقط، أما الـ IPS اللي يغلط فيحجب شيئاً فعلاً، فكلفة الخطأ أعلى.",
+        "ar": "قد يكلّف التنبيه الخاطئ في IDS وقتًا للمراجعة، بينما قد يحجب IPS اتصالًا مشروعًا عند الخطأ نفسه، فتكون الكلفة التشغيلية أعلى.",
         "en": "An IDS that is wrong only annoys an analyst, whereas an IPS that is wrong actually blocks something, so the cost of error is higher."
       }
     },
@@ -136,7 +136,7 @@
       "bank_kind": "practice",
       "concept_id": "prev_fp_hurts_availability",
       "explanation": {
-        "ar": "لأن الجهاز داخل المسار، فالقرار الخاطئ مو مجرد تنبيه مزعج؛ الحزمة فعلاً تُسقط.",
+        "ar": "لأن الجهاز يعمل داخل مسار الاتصال، قد يؤدي القرار الخاطئ إلى إسقاط حزمة مشروعة فعلًا بدل إصدار تنبيه خاطئ فقط.",
         "en": "Because the device sits in the path, a wrong decision is not just a noisy alert; the packet is actually discarded."
       }
     },
@@ -374,8 +374,8 @@
     {
       "id": "q12",
       "stem": {
-        "ar": "أي كميّتين مرصودتين تقاربان الاحتمالين المشروطين بالمعادلة؟",
-        "en": "Which observed quantities approximate the two likelihoods in that formula?"
+        "ar": "في تطبيق قاعدة بايز على إنذارات كشف التسلّل، ما المعدّلان المرصودان اللذان يقدّران احتمال الإنذار عند وجود هجوم وعند غيابه؟",
+        "en": "When applying Bayes' rule to intrusion alerts, which observed rates estimate the likelihood of an alert given an attack and given no attack?"
       },
       "bloom": "Understand",
       "answer": 1,
@@ -443,7 +443,7 @@
     "en": "Asst. Prof. Dr. Huda Lafta Majeed"
   },
   "subject_id": "01_Cyber_Security",
-  "updated_at": "2026-10-27T14:03:52Z",
+  "updated_at": "2026-12-13T21:32:46Z",
   "subject_title": "الأمن السيبراني",
   "schema_version": 3,
   "semester_label": "كورس أول"

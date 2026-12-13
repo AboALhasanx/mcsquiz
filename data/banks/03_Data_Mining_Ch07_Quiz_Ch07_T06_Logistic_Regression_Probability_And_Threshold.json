@@ -37,7 +37,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_purpose",
       "explanation": {
-        "ar": "فئة معينة",
+        "ar": "يقدّر نموذج Logistic Regression احتمال انتماء السجل إلى فئة محددة في ضوء خصائصه، مثل احتمال نجاح طالب بناءً على ساعات الدراسة.",
         "en": "Logistic Regression is a supervised machine learning algorithm used mainly for classification. It estimates the probability that an observation belongs to a particular class. Although its name contains the word “regression,” it is commonly used for classification tasks."
       }
     },
@@ -70,7 +70,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_name",
       "explanation": {
-        "ar": "التصنيف",
+        "ar": "تُستخدم Logistic Regression أساسًا للتصنيف رغم اسمها، إذ تقدّر احتمال الانتماء إلى فئة ثم تحوّل الاحتمال إلى قرار تصنيفي.",
         "en": "Course: Data Mining | Topic: Classification Techniques"
       }
     },
@@ -103,7 +103,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_binary",
       "explanation": {
-        "ar": "إحدى فئتين",
+        "ar": "تتعامل Binary Logistic Regression مع فئتين فقط. يقدّر النموذج احتمال إحداهما ويستخدم عتبة القرار للاختيار بينهما.",
         "en": "Binary Logistic Regression: predicts one of two classes, such as Yes or No."
       }
     },
@@ -136,7 +136,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_multinomial",
       "explanation": {
-        "ar": "إحدى ثلاث فئات غير مرتبة أو أكثر",
+        "ar": "تُستخدم Multinomial Logistic Regression للاختيار بين ثلاث فئات أو أكثر لا يجمعها ترتيب طبيعي، مثل أنواع وسائل النقل.",
         "en": "Multinomial Logistic Regression: predicts one of three or more unordered classes."
       }
     },
@@ -169,7 +169,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_ordinal",
       "explanation": {
-        "ar": "فئات لها ترتيب ذو معنى",
+        "ar": "تُستخدم Ordinal Logistic Regression عندما يكون لترتيب الفئات معنى، مثل منخفض ومتوسط ومرتفع، حتى إن لم تكن الفروق بينها متساوية.",
         "en": "Ordinal Logistic Regression: models categories that have a meaningful order, such as Low, Medium, and High. Specific ordinal models use assumptions that differ from ordinary binary Logistic Regression."
       }
     },
@@ -202,7 +202,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_linear_score",
       "explanation": {
-        "ar": "يحسب درجة خطية من خصائص الإدخال",
+        "ar": "قبل تطبيق دالة Sigmoid، يحسب نموذج Logistic Regression درجة خطية بجمع حاصل ضرب كل خاصية في معاملها وإضافة الحد الثابت. هذه الدرجة ليست احتمالًا بعد.",
         "en": "Logistic Regression first calculates a linear score from the input features. It then applies the sigmoid function to convert that score into a value between 0 and 1, interpreted as a probability."
       }
     },
@@ -235,7 +235,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_intercept",
       "explanation": {
-        "ar": "المقطع",
+        "ar": "يمثّل b₀ الحد الثابت في الدرجة الخطية. إذا كانت قيم جميع الخصائص صفرًا بقي هذا الحد وحده، بخلاف معاملات الخصائص التي تُضرب في قيمها.",
         "en": "where x is the number of hours studied. The intercept and coefficient are assumed to have been learned during training."
       }
     },
@@ -268,7 +268,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_sigmoid_map",
       "explanation": {
-        "ar": "بين 0 و1 حصراً",
+        "ar": "تحوّل دالة Sigmoid أي درجة خطية منتهية إلى احتمال أكبر من 0 وأصغر من 1. يقترب الناتج من الطرفين دون أن يبلغهما.",
         "en": "The sigmoid function maps any real-valued score z to a value strictly between 0 and 1. This output can be interpreted as the estimated probability of the positive class."
       }
     },
@@ -400,7 +400,7 @@
       "bank_kind": "practice",
       "concept_id": "c7_lr_probability_vs_accuracy",
       "explanation": {
-        "ar": "احتمال 78 بالمئة للفئة 1",
+        "ar": "تعني القيمة 0.78 أن النموذج يقدّر احتمال انتماء هذا السجل إلى الفئة 1 بنسبة 78 بالمئة. ولا تعني أن دقة النموذج على جميع السجلات تساوي 78 بالمئة.",
         "en": "Example: if the predicted probability is 0.78 and the threshold is 0.5, the predicted class is 1. This does not mean the model is 78% accurate; it means the model estimates a 78% probability for Class 1."
       }
     }
@@ -410,7 +410,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-11-04T16:24:54Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

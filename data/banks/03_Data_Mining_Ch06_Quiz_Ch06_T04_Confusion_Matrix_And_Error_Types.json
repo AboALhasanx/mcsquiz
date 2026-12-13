@@ -18,26 +18,26 @@
       "answer": 3,
       "options": [
         {
-          "ar": "إحدى الفئات المحددة مسبقاً",
-          "en": "one of a set of predefined classes"
+          "ar": "إحدى الفئات المحددة مسبقاً في النموذج",
+          "en": "one of a set of predefined classes for the prediction task"
         },
         {
-          "ar": "عدد القواعد المتولدة لكل فئة",
-          "en": "the number of rules generated for each class"
+          "ar": "عدد القواعد المتولدة لكل فئة للمقارنة",
+          "en": "the number of rules generated for each class for the class"
         },
         {
-          "ar": "الخصائص في تسمية فئة واحدة",
-          "en": "features into a single class label"
+          "ar": "الخصائص في تسمية فئة واحدة في النموذج",
+          "en": "features into a single class label for the prediction task"
         },
         {
-          "ar": "التنبؤات الصحيحة والخاطئة",
-          "en": "correct and incorrect predictions"
+          "ar": "التنبؤات الصحيحة والخاطئة لهذه الحالة",
+          "en": "correct and incorrect predictions in practice in the model"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_confusion_matrix",
       "explanation": {
-        "ar": "التنبؤات الصحيحة والخاطئة",
+        "ar": "تُظهر Confusion Matrix أعداد التنبؤات الصحيحة والخاطئة لكل فئة بمقارنة الفئات الفعلية بالفئات التي توقّعها النموذج.",
         "en": "A confusion matrix shows the correct and incorrect predictions made by a classification model."
       }
     },
@@ -51,59 +51,59 @@
       "answer": 0,
       "options": [
         {
-          "ar": "إيجابي حقيقي",
-          "en": "True Positive"
+          "ar": "إيجابي حقيقي في النموذج",
+          "en": "True Positive in the model"
         },
         {
-          "ar": "سلبي حقيقي",
-          "en": "True Negative"
+          "ar": "سلبي حقيقي كقاعدة للفئة",
+          "en": "True Negative in the model"
         },
         {
-          "ar": "إيجابي كاذب",
-          "en": "False Positive"
+          "ar": "إيجابي كاذب لهذه الحالة",
+          "en": "False Positive in practice"
         },
         {
-          "ar": "العمق الأقصى",
-          "en": "maximum depth"
+          "ar": "العمق الأقصى في النموذج",
+          "en": "maximum depth in the model"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_true_positive",
       "explanation": {
-        "ar": "إيجابي حقيقي",
+        "ar": "المريض مصاب فعلاً والنموذج تنبأ بالإصابة، فهذه حالة إيجابي حقيقي.",
         "en": "A patient has cancer. The model predicts cancer. This is a True Positive ."
       }
     },
     {
       "id": "q3",
       "stem": {
-        "ar": "مريض غير مصاب بالسرطان والنموذج يتنبأ بعدم الإصابة. ما هذه النتيجة؟",
-        "en": "A patient does not have cancer and the model predicts no cancer. Which outcome is this?"
+        "ar": "يقول النموذج إن مريضاً سليماً سليم. أي خلية في مصفوفة الالتباس تسجّل ذلك؟",
+        "en": "The model says a healthy patient is healthy. Which cell of the confusion matrix records this?"
       },
       "bloom": "Apply",
       "answer": 2,
       "options": [
         {
-          "ar": "إيجابي صحيح",
-          "en": "True Positive"
+          "ar": "إيجابي صحيح في النموذج",
+          "en": "True Positive in the model"
         },
         {
-          "ar": "سلبي كاذب",
-          "en": "False Negative"
+          "ar": "سلبي كاذب كقاعدة للفئة",
+          "en": "False Negative in practice"
         },
         {
-          "ar": "سلبي حقيقي",
-          "en": "True Negative"
+          "ar": "سلبي حقيقي لهذه الحالة",
+          "en": "True Negative in the model"
         },
         {
-          "ar": "إيجابي كاذب",
-          "en": "False Positive"
+          "ar": "إيجابي كاذب في النموذج",
+          "en": "False Positive in practice"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_true_negative",
       "explanation": {
-        "ar": "سلبي حقيقي",
+        "ar": "المريض غير مصاب والنموذج تنبأ بعدم الإصابة، فهذه حالة سلبي حقيقي.",
         "en": "The model predicts no cancer. This is a True Negative ."
       }
     },
@@ -117,26 +117,26 @@
       "answer": 3,
       "options": [
         {
-          "ar": "سلبي حقيقي",
-          "en": "True Negative"
+          "ar": "سلبي حقيقي لهذه الحالة",
+          "en": "True Negative in the model"
         },
         {
-          "ar": "سلبي كاذب",
-          "en": "False Negative"
+          "ar": "سلبي كاذب كقاعدة للفئة",
+          "en": "False Negative in practice"
         },
         {
-          "ar": "إيجابي صحيح",
-          "en": "True Positive"
+          "ar": "إيجابي صحيح في النموذج",
+          "en": "True Positive in the model"
         },
         {
-          "ar": "إيجابي كاذب",
-          "en": "False Positive"
+          "ar": "إيجابي كاذب في النموذج",
+          "en": "False Positive in practice"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_false_positive",
       "explanation": {
-        "ar": "إيجابي كاذب",
+        "ar": "الإيجابي الكاذب هو أن يتنبأ النموذج بوجود الحالة وهي غير موجودة فعلاً.",
         "en": "Both false positives and false negatives are important"
       }
     },
@@ -150,26 +150,26 @@
       "answer": 2,
       "options": [
         {
-          "ar": "موجب صحيح",
-          "en": "True Positive"
+          "ar": "موجب صحيح للمقارنة",
+          "en": "True Positive in the model"
         },
         {
-          "ar": "إيجابي كاذب",
-          "en": "False Positive"
+          "ar": "إيجابي كاذب للتنبؤ",
+          "en": "False Positive in practice"
         },
         {
-          "ar": "سلبي كاذب",
-          "en": "False Negative"
+          "ar": "سلبي كاذب للمقارنة",
+          "en": "False Negative in practice"
         },
         {
-          "ar": "سلبي صحيح",
-          "en": "True Negative"
+          "ar": "سلبي صحيح للمقارنة",
+          "en": "True Negative in the model"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_false_negative",
       "explanation": {
-        "ar": "سلبي كاذب",
+        "ar": "السلبي الكاذب هو أن يتنبأ النموذج بغياب الحالة وهي موجودة فعلاً.",
         "en": "Both false positives and false negatives are important"
       }
     },
@@ -183,26 +183,26 @@
       "answer": 1,
       "options": [
         {
-          "ar": "مجهولة",
-          "en": "unknown"
+          "ar": "مجهولة للفئة",
+          "en": "unknown for the class"
         },
         {
-          "ar": "سلبية",
-          "en": "negative"
+          "ar": "سلبية للتنبؤ",
+          "en": "negative in the model"
         },
         {
-          "ar": "جزأين",
-          "en": "two parts"
+          "ar": "جزأين للتنبؤ",
+          "en": "two parts in practice"
         },
         {
-          "ar": "موجبة",
-          "en": "positive"
+          "ar": "موجبة للتنبؤ",
+          "en": "positive in the model"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_fp_actual",
       "explanation": {
-        "ar": "سلبية",
+        "ar": "الحالة السلبية هي الحالة التي لا تنتمي إلى الفئة المستهدفة، ويجب أن يتعرف عليها النموذج بوصفها سلبية.",
         "en": "Both false positives and false negatives are important"
       }
     },
@@ -216,26 +216,26 @@
       "answer": 0,
       "options": [
         {
-          "ar": "سلبية",
-          "en": "negative"
+          "ar": "سلبية للتنبؤ",
+          "en": "negative in the model"
         },
         {
-          "ar": "مجهولة",
-          "en": "unknown"
+          "ar": "مجهولة للفئة",
+          "en": "unknown for the class"
         },
         {
-          "ar": "موجبة",
-          "en": "positive"
+          "ar": "موجبة للتنبؤ",
+          "en": "positive in the model"
         },
         {
-          "ar": "جزأين",
-          "en": "two parts"
+          "ar": "جزأين للتنبؤ",
+          "en": "two parts in practice"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_fn_predicted",
       "explanation": {
-        "ar": "سلبية",
+        "ar": "الحالة السلبية التي يتعرف عليها النموذج بشكل صحيح تُحسب ضمن السلبيات الحقيقية في المصفوفة.",
         "en": "Both false positives and false negatives are important"
       }
     },
@@ -249,26 +249,26 @@
       "answer": 1,
       "options": [
         {
-          "ar": "السلبيات الحقيقية",
-          "en": "true negatives"
+          "ar": "السلبيات الحقيقية في النموذج",
+          "en": "true negatives for the class"
         },
         {
-          "ar": "السلبيات الكاذبة",
-          "en": "false negatives"
+          "ar": "السلبيات الكاذبة لهذه الحالة",
+          "en": "false negatives in the model"
         },
         {
-          "ar": "الإيجابيات الحقيقية",
-          "en": "true positives"
+          "ar": "الإيجابيات الحقيقية للمقارنة",
+          "en": "true positives for the class"
         },
         {
-          "ar": "تسميات غير صحيحة",
-          "en": "incorrect labels"
+          "ar": "تسميات غير صحيحة لهذه الحالة",
+          "en": "incorrect labels in practice"
         }
       ],
       "bank_kind": "practice",
       "concept_id": "c6_fn_medical",
       "explanation": {
-        "ar": "السلبيات الكاذبة",
+        "ar": "السلبيات الكاذبة هي حالات سلبية تنبأ بها النموذج خطأً، وهي مهمة لأنها قد تفوّت حالة حقيقية.",
         "en": "Both false positives and false negatives are important"
       }
     }
@@ -278,7 +278,7 @@
     "en": "Asst. Prof. Dr. Ahmed Shakir Abd Al-Rida"
   },
   "subject_id": "03_Data_Mining",
-  "updated_at": "2026-10-27T22:03:42Z",
+  "updated_at": "2026-12-13T21:32:47Z",
   "subject_title": "تنقيب البيانات",
   "schema_version": 3,
   "semester_label": "كورس أول"

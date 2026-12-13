@@ -1,0 +1,351 @@
+{
+  "topic": {
+    "ar": "النمل الحقيقي والجسر المزدوج ونموذج تحسين مستعمرة النمل",
+    "en": "Real ants, the double bridge, and the ACO model"
+  },
+  "quiz_id": "Quiz_Ch07_T02_Real_Ants_And_ACO_Model",
+  "has_math": false,
+  "semester": 1,
+  "bank_kind": "practice",
+  "questions": [
+    {
+      "id": "q1",
+      "stem": {
+        "ar": "في تجربة الجسر المزدوج، لماذا ينقسم النمل بالتساوي في البداية؟",
+        "en": "In the double-bridge experiment, why do ants split about evenly at first?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "أحد الفروع مخصص للعائدين فقط لهذه الطريقة كقاعدة",
+          "en": "One branch is reserved for returning ants only for the class in this case"
+        },
+        {
+          "ar": "لا يحمل أي فرع فيروموناً بعد، فلا يُفضَّل أحدهما",
+          "en": "Both branches carry no pheromone yet, so neither is preferred in practice"
+        },
+        {
+          "ar": "الفرع القصير مسدود في البداية عملياً لهذه الحالة",
+          "en": "The short branch is physically blocked at the start in the training stage"
+        },
+        {
+          "ar": "النمل يعرف مسبقاً أي فرع أقصر عملياً لهذه الحالة",
+          "en": "Ants already know which branch is shorter in this setting for the learner"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_double_bridge_first",
+      "explanation": {
+        "ar": "ومع غياب المسار على كلا الفرعين يختار النمل الأول عشوائياً تقريباً.",
+        "en": "With no trail on either branch, the first ants choose essentially at random."
+      }
+    },
+    {
+      "id": "q2",
+      "stem": {
+        "ar": "في تجربة الجسر المزدوج، ما الذي يجعل الفرع القصير يكتسب فيروموناً أكثر؟",
+        "en": "In the double-bridge experiment, what makes the short branch gain even more pheromone?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الفرع الطويل يُنظَّف بنشاط من العائدين لهذه الحالة للمقارنة كإجابة",
+          "en": "The long branch is actively cleaned by returning ants as a plausible answer in the training stage"
+        },
+        {
+          "ar": "قائد يوجّه كل النمل اللاحق إلى الفرع القصير لهذه المهمة في النموذج",
+          "en": "A leader directs all later ants to the short branch for the model output in this learning setting"
+        },
+        {
+          "ar": "الفرع القصير أوسع وأسهل للمشي في النموذج للتنبؤ عملياً لهذه الحالة",
+          "en": "The short branch is wider and easier to walk in the model for the task as an answer for the class"
+        },
+        {
+          "ar": "النمل يعود منه أولاً ويعلّمه مجدداً، فيفضّل اللاحقون المسار الأقوى",
+          "en": "Ants return from it first and mark it again, so later ants prefer the stronger trail in this case"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_double_bridge_positive",
+      "explanation": {
+        "ar": "الدورة الأقصر تعني تعليم الفرع مرتين أسرع، فيجذب نملاً أكثر، وهي تغذية راجعة إيجابية.",
+        "en": "A shorter round trip means the branch gets marked twice sooner, which recruits even more ants — positive feedback."
+      }
+    },
+    {
+      "id": "q3",
+      "stem": {
+        "ar": "لماذا التبخر ضروري في تجربة الجسر المزدوج؟",
+        "en": "Why is evaporation essential in the double-bridge experiment?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "يزيل المسار الأقل استخداماً كي لا يواصل المستعمرة اتباع خيار قديم للفئة",
+          "en": "It removes the less-used trail so the colony does not keep following an old choice for the model output"
+        },
+        {
+          "ar": "يجعل الفرع الطويل أقوى دائماً لهذه الحالة للمقارنة كإجابة في هذه الحالة",
+          "en": "It makes the long branch permanently stronger in the given model for the stated task in this comparison"
+        },
+        {
+          "ar": "يمنع أي نملة من العودة إلى العش في هذه الحالة لهذه الطريقة كقاعدة للفئة",
+          "en": "It prevents any ant from returning to the nest for the class in this case for prediction for the method"
+        },
+        {
+          "ar": "يُضاعف الفيرومون على كل حافة للمقارنة كإجابة في هذه الحالة لهذه الطريقة",
+          "en": "It doubles the amount of pheromone on every edge as an answer for the class in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_double_bridge_evap",
+      "explanation": {
+        "ar": "الفرع الطويل يُزار أقل، فيتلاشى مساره وتتقارب المستعمرة على الفرع القصير.",
+        "en": "The long branch is visited less often, so its trail fades and the colony converges on the short one."
+      }
+    },
+    {
+      "id": "q4",
+      "stem": {
+        "ar": "في مستعمرة النمل الاصطناعية، ما يقابل المسار من العش إلى الغذاء؟",
+        "en": "In an artificial ant colony, what corresponds to a path from nest to food?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "عدد النمل في كل تكرار في هذه الحالة",
+          "en": "The number of ants per iteration for the class"
+        },
+        {
+          "ar": "المرغوبية الحدسية لأقرب مدينة للفئة",
+          "en": "The heuristic desirability of the nearest city"
+        },
+        {
+          "ar": "حلّ مثل جولة بائع متجول لهذه الحالة",
+          "en": "A solution, such as a travelling-salesman tour"
+        },
+        {
+          "ar": "معدل تبخر الفيرومون للمقارنة كإجابة",
+          "en": "The pheromone evaporation rate in this setting"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_aco_path_solution",
+      "explanation": {
+        "ar": "يُمثَّل المسار الحقيقي بحل مقترح، والمسار القصير بجولة منخفضة الكلفة.",
+        "en": "A real path is modelled as a candidate solution, and a short path as a low-cost tour."
+      }
+    },
+    {
+      "id": "q5",
+      "stem": {
+        "ar": "كم فيروموناً تضع النملة الاصطناعية في نموذج تحسين مستعمرة النمل الأساسي؟",
+        "en": "How much pheromone does an artificial ant deposit in the basic ACO model?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "مقدار يتناسب مع عدد المدن في هذه الحالة",
+          "en": "An amount proportional to the number of cities in this comparison"
+        },
+        {
+          "ar": "مقدار يتناسب عكسياً مع طول جولتها للفئة",
+          "en": "An amount inversely proportional to its tour length for the class"
+        },
+        {
+          "ar": "مقدار ثابت بغض النظر عن الجولة للمقارنة",
+          "en": "A fixed amount regardless of the tour in this case for prediction"
+        },
+        {
+          "ar": "مقدار يساوي معدل التبخر للمقارنة كإجابة",
+          "en": "An amount equal to the evaporation rate in the model for the task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_aco_deposit",
+      "explanation": {
+        "ar": "الإيداع هو Q مقسوماً على طول الجولة، فالجولات الأقصر تقوّي حوافها أكثر.",
+        "en": "The deposit is Q over tour length, so shorter tours reinforce their edges more strongly."
+      }
+    },
+    {
+      "id": "q6",
+      "stem": {
+        "ar": "كيف يتبخر الفيرومون في تحسين مستعمرة النمل؟",
+        "en": "How is pheromone evaporated in ACO?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "تُضرب أفضل حافة في رو فقط في النموذج للتنبؤ عملياً",
+          "en": "Only the best edge is multiplied by rho in this setting for the learner"
+        },
+        {
+          "ar": "تُصفَّر كل المسارات بعد كل نملة عملياً لهذه الحالة",
+          "en": "All trails are set to zero after each ant for prediction for the method"
+        },
+        {
+          "ar": "يتضاعف الفيرومون على الحواف غير المستخدمة للمقارنة",
+          "en": "Pheromone is doubled on unused edges for the learner in the given model"
+        },
+        {
+          "ar": "يُضرب كل مسار في واحد ناقص رو في كل تكرار للمقارنة",
+          "en": "Every trail is multiplied by one minus rho each iteration for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_aco_evaporation_rule",
+      "explanation": {
+        "ar": "التبخر يضرب كل حافة في واحد ناقص رو قبل أن تضع النمل فيروموناً جديداً.",
+        "en": "Evaporation multiplies every edge by one minus rho before the ants deposit new pheromone."
+      }
+    },
+    {
+      "id": "q7",
+      "stem": {
+        "ar": "عند غياب التبخر تماماً، ما الذي يهيمن على بحث مستعمرة النمل؟",
+        "en": "With no evaporation at all, what dominates an ant colony search?"
+      },
+      "bloom": "Understand",
+      "answer": 0,
+      "options": [
+        {
+          "ar": "لا يُنسى شيء ويهيمن الحظ المبكر على البحث",
+          "en": "Nothing is forgotten and early luck dominates the search"
+        },
+        {
+          "ar": "أحدث تكرار فقط هو الذي يُحسب لهذه الطريقة",
+          "en": "Only the most recent iteration counts in this comparison"
+        },
+        {
+          "ar": "يصبح الفيرومون سالباً لهذه الطريقة كقاعدة",
+          "en": "Pheromone becomes negative for prediction for the method"
+        },
+        {
+          "ar": "يتوقف النمل عن بناء الجولات في هذه الحالة",
+          "en": "The ants stop building tours in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_aco_rho_zero",
+      "explanation": {
+        "ar": "بدون تبخر لا تضعف الإيداعات المبكرة، فقد تنغلق المستعمرة على مسارٍ ضعيف في البداية.",
+        "en": "With no evaporation, early deposits are never weakened, so the colony may lock onto an early poor path."
+      }
+    },
+    {
+      "id": "q8",
+      "stem": {
+        "ar": "عند اكتمال التبخر وبقاء المسارات الأحدث فقط، ماذا يحدث للخيارات القديمة؟",
+        "en": "When evaporation is complete and only the newest trails remain, what happens to older choices?"
+      },
+      "bloom": "Understand",
+      "answer": 2,
+      "options": [
+        {
+          "ar": "تتجاهل قاعدة الانتقال المسافة تماماً في هذا الإعداد",
+          "en": "The transition rule ignores distance entirely in practice"
+        },
+        {
+          "ar": "تتبع كل نملة الجولة نفسها للتنبؤ عملياً لهذه الحالة",
+          "en": "Every ant follows an identical tour in the training stage"
+        },
+        {
+          "ar": "أحدث تكرار فقط هو الذي يسهم بالفيرومون لهذه الطريقة",
+          "en": "Only the last iteration contributes pheromone in practice"
+        },
+        {
+          "ar": "ينمو الفيرومون بلا حد لهذه المهمة في النموذج للتنبؤ",
+          "en": "Pheromone grows without bound in this case for prediction"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_aco_rho_one",
+      "explanation": {
+        "ar": "التبخر الكامل يمحو كل الذاكرة المتراكمة في كل تكرار، ولا يبقى إلا الإيداع الأحدث.",
+        "en": "Full evaporation wipes all accumulated memory each iteration, leaving only the newest deposits."
+      }
+    },
+    {
+      "id": "q9",
+      "stem": {
+        "ar": "أي قدرة إضافية تملكها النملة الاصطناعية ولا تملكها الحقيقية؟",
+        "en": "What extra ability does an artificial ant have that a real ant does not?"
+      },
+      "bloom": "Understand",
+      "answer": 1,
+      "options": [
+        {
+          "ar": "حواس أقوى للمسافة بين المدن للتنبؤ عملياً لهذه الحالة",
+          "en": "A stronger sense of distance between cities in the training stage for the model output"
+        },
+        {
+          "ar": "ذاكرة بالمدن التي زارها كي تبقى الجولة صحيحة للمقارنة",
+          "en": "A memory of the cities it has already visited, so every tour stays valid for the class"
+        },
+        {
+          "ar": "القدرة على شمّ الفيرومون على الأرض عملياً لهذه الحالة",
+          "en": "The ability to smell pheromone on the ground for the class in this case for prediction"
+        },
+        {
+          "ar": "القدرة على العودة إلى العش في هذه الحالة لهذه الطريقة",
+          "en": "The ability to return to the nest in the model for the task as an answer for the class"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_ant_memory",
+      "explanation": {
+        "ar": "الذاكرة والمعلومة الحدسية والزمن المتقطع والبحث المحلي الاختياري هي ما يضيفه النمل الاصطناعي.",
+        "en": "Memory, heuristic information, discrete time, and optional local search are what artificial ants add."
+      }
+    },
+    {
+      "id": "q10",
+      "stem": {
+        "ar": "ما المرغوبية الحدسية في قاعدة انتقال تحسين مستعمرة النمل؟",
+        "en": "What is the heuristic desirability in the ACO transition rule?"
+      },
+      "bloom": "Understand",
+      "answer": 3,
+      "options": [
+        {
+          "ar": "الفيرومون على الحافة مقسوماً على عدد النمل",
+          "en": "The pheromone on the edge divided by the number of ants in this case"
+        },
+        {
+          "ar": "رتبة النملة في المستعمرة في النموذج للتنبؤ",
+          "en": "The rank of the ant in the colony for the learner in the given model"
+        },
+        {
+          "ar": "معدل التبخر مرفوعاً إلى أس للمقارنة كإجابة",
+          "en": "The evaporation rate raised to a power for prediction for the method"
+        },
+        {
+          "ar": "مقلوب المسافة إلى المدينة التالية للمقارنة",
+          "en": "The inverse of the distance to the next city for the prediction task"
+        }
+      ],
+      "bank_kind": "practice",
+      "concept_id": "s7_heuristic_eta",
+      "explanation": {
+        "ar": "المرغوبية الحدسية إتا تساوي واحداً على المسافة، فتعرف النملة قرب المدينة التالية.",
+        "en": "The heuristic eta equals one over distance, letting an ant see how near the next city is."
+      }
+    }
+  ],
+  "instructor": {
+    "ar": "أ.د. عبد الهادي محمد ادخيل",
+    "en": "Prof. Dr. Abdul Hadi Mohammed Adkhil"
+  },
+  "subject_id": "05_Soft_Computing",
+  "updated_at": "2026-12-13T18:13:43Z",
+  "subject_title": "الحوسبة المرنة",
+  "schema_version": 3,
+  "semester_label": "كورس أول"
+}
