@@ -437,9 +437,9 @@ body, .app-container, button, input, select, textarea, .filter-chip, .menu-item 
 
 /* Stepper bar */
 .league-stepper {
-  display: flex;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
-  justify-content: space-between;
   gap: 0.5rem;
   padding: 0.45rem 0.65rem;
   border-radius: 12px;
@@ -461,9 +461,17 @@ body, .app-container, button, input, select, textarea, .filter-chip, .menu-item 
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  min-height: 36px;
+  min-height: 44px;
+  min-width: 44px;
   transition: all 0.15s ease;
 }
+.league-stepper [hidden] { display: none !important; }
+.league-stepper[hidden] { display: none !important; }
+.league-week-return-row { grid-column: 1 / -1; display: flex; justify-content: center; margin: -.35rem 0 .1rem; }
+.league-week-return-row:has(> [hidden]) { display: none; }
+.league-week-return[hidden] { display: none !important; }
+.league-week-return { min-height: 44px; padding: .35rem .65rem; color: var(--accent); background: transparent; border: 1px solid transparent; border-radius: 999px; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+.league-week-return:hover { background: var(--accent-subtle); }
 .stepper-nav-btn:hover {
   border-color: var(--border-card);
   color: var(--text-main);
@@ -502,6 +510,34 @@ body, .app-container, button, input, select, textarea, .filter-chip, .menu-item 
   flex: 1;
   min-width: 0;
 }
+.stepper-week-title { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; border: 0; background: transparent; font-family: inherit; cursor: pointer; border-radius: 7px; padding: 0.3rem 0.45rem; min-height: 44px; max-width: 100%; }
+.league-week-picker-date { display: inline-flex; align-items: center; justify-content: center; gap: .25rem; }
+.league-week-picker-date > i, .league-week-picker-date > svg { width: 14px; height: 14px; flex: 0 0 auto; }
+.stepper-week-title:hover { background: var(--accent-subtle); }
+.stepper-week-title:focus-visible,
+.league-week-option:focus-visible,
+.league-week-sheet-head .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.league-week-option:focus-visible { outline-offset: -2px; }
+.league-week-dialog { position: fixed; inset: 0; z-index: 10000; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; display: grid; align-items: end; }
+.league-week-dialog.hidden { display: none; }
+.league-week-scrim { position: absolute; inset: 0; border: 0; background: rgba(0,0,0,.58); }
+.league-week-sheet { position: relative; width: min(100%, 620px); max-height: min(78dvh, 720px); margin: 0 auto; padding: .65rem 1rem max(1rem, env(safe-area-inset-bottom)); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-bottom: 0; border-radius: 20px 20px 0 0; display: flex; flex-direction: column; box-shadow: 0 -12px 40px rgba(0,0,0,.24); }
+.league-week-sheet-head { position: relative; display: flex; justify-content: center; align-items: center; min-height: 48px; }
+.league-week-sheet-head h2 { position: absolute; left: 50%; transform: translateX(-50%); }
+.league-week-sheet-head h2 { margin: 0; font-size: 1rem; }
+.league-week-sheet-head .icon-btn { position: absolute; inset-inline-end: 0; min-width: 44px; min-height: 44px; }
+.league-week-sheet-handle { grid-column: 1 / -1; justify-self: center; width: 38px; height: 4px; margin: 0 0 .35rem; border-radius: 4px; background: var(--border-card); }
+.league-week-picker-message { min-height: 1.35em; margin: .25rem 0 .5rem; color: var(--text-muted); font-size: .82rem; }
+.league-week-options { overflow-y: auto; overscroll-behavior: contain; }
+.league-week-month { margin: .75rem 0 .3rem; color: var(--text-muted); font-size: .78rem; font-weight: 700; }
+.league-week-option { display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; min-height: 48px; padding: .55rem .7rem; color: var(--text-main); background: transparent; border: 1px solid transparent; border-radius: 10px; font: inherit; text-align: right; cursor: pointer; }
+.league-week-option:hover { background: var(--bg-card); }
+.league-week-option[aria-pressed="true"] { background: var(--accent-subtle); border-color: var(--accent-border); color: var(--accent); font-weight: 700; }
+.league-week-selected-mark { visibility: hidden; color: var(--accent); }
+.league-week-option[aria-pressed="true"] .league-week-selected-mark { visibility: visible; }
+.league-week-option-current { color: var(--text-muted); font-size: .75rem; }
+@media (min-width: 700px) { .league-week-dialog { align-items: center; padding: 1rem; } .league-week-sheet { border-bottom: 1px solid var(--border-subtle); border-radius: 18px; } }
+@media (prefers-reduced-motion: reduce) { .league-week-sheet, .league-week-option { scroll-behavior: auto; transition: none; } }
 .stepper-week-title {
   font-size: 0.86rem;
   font-weight: 700;

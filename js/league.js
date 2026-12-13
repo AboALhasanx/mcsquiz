@@ -141,6 +141,46 @@
     return weekStart(new Date(curMonday.getTime() - 7 * 86400000));
   }
 
+  // Week IDs are calendar dates (not timestamps); parse them in local time so
+  // week arithmetic stays aligned to Monday across daylight-saving changes.
+  function parseWeekId(id) {
+    if (typeof id !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(id)) {
+      throw new TypeError('invalid-week-id');
+    }
+    var parts = id.split('-').map(Number);
+    var date = new Date(parts[0], parts[1] - 1, parts[2]);
+    if (date.getFullYear() !== parts[0] || date.getMonth() !== parts[1] - 1 ||
+        date.getDate() !== parts[2] || date.getDay() !== 1) {
+      throw new TypeError('invalid-week-id');
+    }
+    date.setHours(0, 0, 0, 0);
+    return date;
+  }
+
+  function shiftWeek(id, delta) {
+    var date = parseWeekId(id);
+    if (!Number.isInteger(delta)) throw new TypeError('invalid-week-delta');
+    date.setDate(date.getDate() + delta * 7);
+    return weekStart(date);
+  }
+
+  async function firstWeek() {
+    var sb = await withTimeout(client(), 6000);
+    var result = await withTimeout(
+      sb.from('league_xp').select('week_id').eq('hidden', false)
+        .order('week_id', { ascending: true }).limit(1),
+      8000
+    );
+    if (result.error) throw new Error(result.error.message || 'read-failed');
+    var rows = Array.isArray(result.data) ? result.data : [];
+    if (!rows.length) return null;
+    var id = rows[0] && rows[0].week_id;
+    // Reject malformed or impossible server values rather than silently
+    // exposing an invalid archive boundary.
+    parseWeekId(id);
+    return id;
+  }
+
   function weekRemaining(now) {
     var t = now ? new Date(now) : new Date();
     var curMonStr = weekStart(t);
@@ -363,6 +403,8 @@
     userId: myUserId,
     weekStart: weekStart,
     prevWeekStart: prevWeekStart,
+    firstWeek: firstWeek,
+    shiftWeek: shiftWeek,
     weekRemaining: weekRemaining,
     allTimeBoard: allTimeBoard,
     weeklyXp: weeklyXp,

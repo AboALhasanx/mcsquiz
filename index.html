@@ -852,18 +852,28 @@
 
             <!-- Week stepper: previous vs current week -->
             <div class="league-stepper" id="league-week-bar" role="group" aria-label="اختيار الأسبوع">
-                <button type="button" class="stepper-nav-btn" data-week="prev" aria-label="الأسبوع السابق" title="الأسبوع السابق">
+                <button type="button" class="stepper-nav-btn" data-week="prev" aria-label="الأسبوع الأقدم" title="الأسبوع الأقدم">
                     <i data-lucide="chevron-right"></i>
-                    <span class="stepper-btn-label">الأسبوع السابق</span>
                 </button>
                 <div class="stepper-center">
-                    <span id="league-week-title" class="stepper-week-title">26 أكتوبر – 1 نوفمبر</span>
-                    <span id="league-week-status" class="league-status-pill is-live"></span>
+                    <button type="button" id="league-week-picker" class="stepper-week-title" aria-label="اختيار الأسبوع" aria-describedby="league-week-title league-week-status" aria-haspopup="dialog" aria-expanded="false" aria-controls="league-week-dialog"><span class="league-week-picker-date"><span id="league-week-title"></span><i data-lucide="chevron-down" aria-hidden="true"></i></span><span id="league-week-status" class="league-status-pill is-live"></span></button>
                 </div>
-                <button type="button" class="stepper-nav-btn active" data-week="current" aria-label="الأسبوع الحالي" title="الأسبوع الحالي">
-                    <span class="stepper-btn-label">الأسبوع الحالي</span>
+                <button type="button" class="stepper-nav-btn" data-week="next" aria-label="الأسبوع الأحدث" title="الأسبوع الأحدث">
                     <i data-lucide="chevron-left"></i>
                 </button>
+                <div class="league-week-return-row"><button type="button" class="league-week-return" data-week="current" hidden>العودة إلى الأسبوع الحالي</button></div>
+            </div>
+            <div id="league-week-dialog" class="league-week-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="league-week-dialog-title" aria-hidden="true">
+                <button type="button" class="league-week-scrim" data-week-picker-close tabindex="-1" aria-label="إغلاق اختيار الأسبوع"></button>
+                <section class="league-week-sheet">
+                    <div class="league-week-sheet-head">
+                        <span class="league-week-sheet-handle" aria-hidden="true"></span>
+                        <h2 id="league-week-dialog-title">اختيار الأسبوع</h2>
+                        <button type="button" class="icon-btn" data-week-picker-close aria-label="إغلاق"><i data-lucide="x"></i></button>
+                    </div>
+                    <p class="league-week-picker-message hidden" role="status" aria-live="polite"></p>
+                    <div class="league-week-options" role="group" aria-label="الأسابيع المتاحة"></div>
+                </section>
             </div>
 
             <!-- Winner celebration banner for concluded week -->

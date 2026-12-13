@@ -205,6 +205,37 @@ def run():
         page.wait_for_timeout(200)
 
         # ---- previous-week winner banner: only legends study the closed week here
+        # Keep one real public student in the archived week. This guards the
+        # disclosure path without relying on an empty board being treated as a win.
+        page.evaluate("""() => {
+          const L = window.PortalLeague;
+          const previous = L.shiftWeek(L.weekStart(Date.now()), -1);
+          const earliest = L.shiftWeek(previous, -40);
+          const human = {week_id: previous, user_id: 'tg:9001', name: 'مها', username: '',
+            avatar: '', hidden: false, xp: 1, answered: 2, per_subject: {}};
+          L._setClient({from(table) {
+            const filters = [];
+            let selected = '';
+            const q = {select(columns){selected=columns;return q}, eq(k,v){filters.push([k,String(v)]);return q},
+              neq(){return q}, order(){return q}, limit(){return q}, maybeSingle(){return Promise.resolve({data:null,error:null})},
+              then(resolve, reject) {
+                if (table !== 'league_xp') return Promise.resolve({data:[],error:null}).then(resolve,reject);
+                if (selected === 'week_id') return Promise.resolve({
+                  data:[{week_id:earliest}],error:null
+                }).then(resolve,reject);
+                const week = (filters.find(x => x[0] === 'week_id') || [])[1];
+                const data = week === previous ? [human] : [];
+                return Promise.resolve({data,error:null}).then(resolve,reject);
+              }, upsert(){return Promise.resolve({error:null})}};
+            return q;
+          }});
+          window.__leagueArchivedHuman = human;
+          window.__portal.S.leagueFirstWeek = undefined;
+          window.__portal.S.leagueRows = null;
+          window.__portal.S.leagueStamp = 0;
+          window.getLeagueUI().renderLeague();
+        }""")
+        page.wait_for_function("() => window.__portal.S.leagueFirstWeek === window.PortalLeague.shiftWeek(window.PortalLeague.shiftWeek(window.PortalLeague.weekStart(Date.now()),-1),-40)")
         page.locator('#league-week-bar button[data-week="prev"]').click()
         page.wait_for_function("""() => {
           const b = document.querySelector('#league-winner-banner');
@@ -213,6 +244,10 @@ def run():
         banner = page.locator('#league-winner-banner').inner_text()
         check('a virtual weekly winner is labelled in the banner',
               'كريستيانو' in banner and 'افتراضي' in banner, banner)
+        check('the archived week contains a public human row',
+              page.evaluate("() => window.__leagueArchivedHuman.xp === 1"))
+        check('the public human is actually rendered in the archive',
+              page.locator('#league-board .league-row:not(.is-bot)').filter(has_text='مها').count() == 1)
         page.locator('#league-week-bar button[data-week="current"]').click()
         page.wait_for_timeout(400)
 

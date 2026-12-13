@@ -5,6 +5,12 @@ versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.13.4] — 2026-12-13
+
+### Changed
+- feat: archive historical weekly league standings
+
+
 ### Security
 - restrict direct Data API execution of the internal PIN rate-limit helpers
 

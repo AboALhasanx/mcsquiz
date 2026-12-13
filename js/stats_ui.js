@@ -229,7 +229,7 @@
           })
           : []);
 
-      document.querySelectorAll('.range-opt').forEach(function (b) {
+      document.querySelectorAll('#stats-view .range-opt[data-range]').forEach(function (b) {
         var on = Number(b.dataset.range) === days;
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');

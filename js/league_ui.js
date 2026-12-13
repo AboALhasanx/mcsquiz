@@ -16,6 +16,24 @@
     var openDrawer = ctx.openDrawer;
 
     var leagueRenderSeq = 0;
+    var firstWeekPromise = null;
+
+    function ensureFirstWeek(L) {
+      if (!L || typeof L.firstWeek !== 'function') { S.leagueFirstWeek = null; return Promise.resolve(null); }
+      if (S.leagueFirstWeek !== undefined) return Promise.resolve(S.leagueFirstWeek);
+      if (!firstWeekPromise) {
+        firstWeekPromise = Promise.resolve().then(function () { return L.firstWeek(); }).then(function (week) {
+          S.leagueFirstWeek = week || null;
+          firstWeekPromise = null;
+          return S.leagueFirstWeek;
+        }, function (error) {
+          S.leagueFirstWeek = undefined;
+          firstWeekPromise = null;
+          throw error;
+        });
+      }
+      return firstWeekPromise;
+    }
 
     function scopeRows(rows, subjectId) {
       if (!subjectId) return rows;
@@ -61,29 +79,41 @@
       var bar = $('league-mode-bar');
       if (!bar) return;
       bar.querySelectorAll('button[data-mode]').forEach(function (b) {
-        b.classList.toggle('active', (S.leagueMode || 'weekly') === b.dataset.mode);
+        var active = (S.leagueMode || 'weekly') === b.dataset.mode;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
     }
 
-    function renderLeagueWeekBar(isPrev, rangeText, rem) {
+    function renderLeagueWeekBar(isPast, rangeText, rem) {
       var bar = $('league-week-bar');
       if (!bar) return;
       if (S.leagueMode === 'alltime') {
-        bar.style.display = 'none';
+        bar.hidden = true;
         return;
       }
-      bar.style.display = 'flex';
+      bar.hidden = false;
       bar.querySelectorAll('button[data-week]').forEach(function (b) {
         var active = (S.leagueWeek || 'current') === b.dataset.week;
         b.classList.toggle('active', active);
+        if (b.dataset.week === 'prev') {
+          var L = window.PortalLeague;
+          var selectedWeek = (S.leagueWeek || 'current') === 'current'
+            ? (L && L.weekStart ? L.weekStart(Date.now()) : '')
+            : S.leagueWeek;
+          b.disabled = !S.leagueFirstWeek || !selectedWeek || selectedWeek <= S.leagueFirstWeek;
+        }
+        if (b.dataset.week === 'next') b.disabled = !(S.leagueWeek && S.leagueWeek !== 'current');
       });
+      var currentButton = bar.querySelector('button[data-week="current"]');
+      if (currentButton) currentButton.hidden = (S.leagueWeek || 'current') === 'current';
       var titleEl = $('league-week-title');
       if (titleEl) titleEl.textContent = rangeText || '';
       var statusEl = $('league-week-status');
       if (statusEl) {
-        if (isPrev) {
+        if (isPast) {
           statusEl.className = 'league-status-pill is-concluded';
-          statusEl.innerHTML = '<i data-lucide="trophy"></i><span>أسبوع منتهي</span>';
+          statusEl.innerHTML = '<i data-lucide="trophy"></i><span>انتهى الأسبوع</span>';
         } else {
           statusEl.className = 'league-status-pill is-live';
           statusEl.innerHTML = '<span class="pulse-dot"></span><span>مباشر · ' + ((rem && rem.label) || 'ينتهي الأحد') + '</span>';
@@ -95,11 +125,11 @@
       var el = $('league-winner-banner');
       if (!el) return;
       if (isPrev && Array.isArray(rows) && rows.length > 0 && rows[0].xp > 0) {
-        el.innerHTML = '<i data-lucide="crown"></i><span>بطل الأسبوع الماضي: <b>' +
+        el.innerHTML = '<i data-lucide="crown"></i><span>بطل الأسبوع: <b>' +
           escapeHtml(rows[0].name || 'لاعب') + '</b>' +
           (isVirtualRow(rows[0]) ? ' ' + virtualBadgeHtml('podium') : '') +
-          ' برصيد ' + rows[0].xp + ' إجابة ودقة ' +
-          (accuracyOf(rows[0]) !== null ? accuracyOf(rows[0]) + '%' : '—') + '</span>';
+          ' برصيد ' + rows[0].xp + ' إجابة' +
+          (!S.leagueSubject ? ' ودقة ' + (accuracyOf(rows[0]) !== null ? accuracyOf(rows[0]) + '%' : '—') : '') + '</span>';
         el.classList.remove('hidden');
       } else {
         el.classList.add('hidden');
@@ -184,6 +214,7 @@
     }
 
     function mergeLeagueLegends(realRows, opts) {
+      if (opts && opts.isPast && (!realRows || !realRows.length)) return [];
       if (window.PortalLeague && window.PortalLeague.isMock && window.PortalLeague.isMock()) return realRows || [];
       if (!window.PortalVSBot || !window.PortalVSBot.getLeagueRows) return realRows || [];
       var humanList = Array.isArray(realRows) ? realRows : [];
@@ -221,32 +252,43 @@
       var offEl = $('league-offline-note');
       var L = window.PortalLeague;
       var isAllTime = S.leagueMode === 'alltime';
-      var isPrev = S.leagueWeek === 'prev';
-      var wk = L ? (isPrev ? (L.prevWeekStart ? L.prevWeekStart(Date.now()) : '') : (L.weekStart ? L.weekStart(Date.now()) : '')) : '';
+      var isCurrent = !S.leagueWeek || S.leagueWeek === 'current';
+      var isPast = !isAllTime && !isCurrent;
+      var wk = L ? (isCurrent ? (L.weekStart ? L.weekStart(Date.now()) : '') : S.leagueWeek) : '';
+      var firstWeekTask = !isAllTime && L && S.leagueFirstWeek === undefined && typeof L.firstWeek === 'function'
+        ? ensureFirstWeek(L).catch(function () { return undefined; }) : Promise.resolve(S.leagueFirstWeek);
       var wl = $('league-week-line');
       var rangeText = '';
       var rem = null;
       if (wk && L) {
         var start = new Date(wk + 'T00:00:00');
-        var end = new Date(start.getTime() + 6 * 86400000);
+        var end = new Date(start.getTime());
+        end.setDate(end.getDate() + 6);
         var dayFmt = new Intl.DateTimeFormat('ar', { day: 'numeric' });
         var monFmt = new Intl.DateTimeFormat('ar', { month: 'long' });
+        var yearFmt = new Intl.DateTimeFormat('ar', { year: 'numeric' });
         rangeText = start.getMonth() === end.getMonth()
           ? dayFmt.format(start) + ' – ' + dayFmt.format(end) + ' ' + monFmt.format(start)
           : dayFmt.format(start) + ' ' + monFmt.format(start) + ' – ' + dayFmt.format(end) + ' ' + monFmt.format(end);
+        rangeText += ' ' + yearFmt.format(end);
         if (L.weekRemaining) rem = L.weekRemaining(Date.now());
       }
       if (wl) {
         if (isAllTime) {
           wl.textContent = 'الترتيب العام التراكمي';
         } else if (wk) {
-          wl.textContent = isPrev ? ('الأسبوع السابق · ' + rangeText) : rangeText;
+          wl.textContent = '';
         } else {
           wl.textContent = '';
         }
       }
       renderLeagueModeBar();
-      renderLeagueWeekBar(isPrev, rangeText, rem);
+      renderLeagueWeekBar(isPast, rangeText, rem);
+      var shareControl = $('btn-league-share');
+      if (shareControl) {
+        shareControl.hidden = isPast;
+        shareControl.classList.toggle('hidden', isPast);
+      }
       renderLeagueChips();
 
       if (!L || !L.configured()) {
@@ -265,13 +307,31 @@
       if (chipsBar) chipsBar.style.display = '';
       if (offEl) offEl.classList.toggle('hidden', navigator.onLine !== false);
       if (emptyEl) emptyEl.classList.add('hidden');
+      if (box) box.innerHTML = leagueSkeletonHtml();
+      renderPodium([], null, '');
+      var loadingRestLabel = $('league-rest-label');
+      if (loadingRestLabel) loadingRestLabel.classList.add('hidden');
+      renderLeagueWinnerBanner([], false);
+      renderLeagueJoinCallout(null, false);
+      updateLeagueMe(null, []);
 
-      var cachedRows = isAllTime
+      var userCacheId = (L.userId && L.userId()) || 'guest';
+      if (S.leagueCacheUserId !== userCacheId) {
+        S.leagueCacheUserId = userCacheId;
+        S.leagueRows = S.leagueRowsAllTime = null;
+        S.leagueMe = S.leagueMeAllTime = null;
+        S.leagueStamp = S.leagueStampAllTime = 0;
+        S.leagueArchiveCache = Object.create(null);
+      }
+      var archiveCache = S.leagueArchiveCache || (S.leagueArchiveCache = Object.create(null));
+      var archiveKey = wk + '|' + userCacheId;
+      var archiveCached = isPast ? archiveCache[archiveKey] : null;
+      var cachedRows = archiveCached ? archiveCached.rows : isAllTime
         ? S.leagueRowsAllTime
-        : (isPrev ? S.leagueRowsPrev : S.leagueRows);
-      var cachedMe = isAllTime
+        : isCurrent ? S.leagueRows : null;
+      var cachedMe = archiveCached ? archiveCached.me : isAllTime
         ? S.leagueMeAllTime
-        : (isPrev ? S.leagueMePrev : S.leagueMe);
+        : isCurrent ? S.leagueMe : null;
       var hasCache = Array.isArray(cachedRows) && cachedRows.length > 0;
 
       if (!hasCache && navigator.onLine !== false && box) {
@@ -284,6 +344,7 @@
         if (!hasCache && navigator.onLine === false) {
           throw new Error('offline');
         }
+        if (renderSeq !== leagueRenderSeq) return;
         if (isAllTime) {
           var freshAll = Array.isArray(S.leagueRowsAllTime) && Date.now() - (S.leagueStampAllTime || 0) < 45000;
           if (freshAll) {
@@ -291,6 +352,7 @@
             me = S.leagueMeAllTime || null;
           } else {
             var rawAll = L.allTimeBoard ? await L.allTimeBoard() : await L.board();
+            if (renderSeq !== leagueRenderSeq) return;
             rows = mergeLeagueLegends(rawAll, { isAllTime: true, weekId: wk });
             var myIdAll = (L.userId ? L.userId() : null) || (window.PortalCloud && window.PortalCloud.userId ? window.PortalCloud.userId() : null);
             me = myIdAll ? ((rows || []).find(function (r) { return r.user_id === myIdAll; }) || null) : null;
@@ -299,21 +361,23 @@
             S.leagueStampAllTime = Date.now();
           }
         } else {
-          var fresh = isPrev
-            ? (Array.isArray(S.leagueRowsPrev) && Date.now() - (S.leagueStampPrev || 0) < 45000)
+          var fresh = isPast ? !!archiveCached
             : (Array.isArray(S.leagueRows) && Date.now() - (S.leagueStamp || 0) < 45000);
           if (fresh) {
-            rows = isPrev ? S.leagueRowsPrev : S.leagueRows;
-            me = isPrev ? (S.leagueMePrev || null) : (S.leagueMe || null);
+            rows = archiveCached ? archiveCached.rows : S.leagueRows;
+            me = archiveCached ? archiveCached.me : (S.leagueMe || null);
           } else {
             var pair = await Promise.all([
               L.board(wk),
-              (L.linked && L.linked()) ? L.myRow(wk) : Promise.resolve(null)
+              (isCurrent && L.linked && L.linked()) ? L.myRow(wk) : (isPast && L.linked && L.linked() ? L.myRow(wk).catch(function () { return null; }) : Promise.resolve(null)),
+              firstWeekTask
             ]);
+            if (renderSeq !== leagueRenderSeq) return;
             var resRows = pair[0];
             var resMe = pair[1];
             rows = mergeLeagueLegends(resRows, {
-              isPrev: isPrev,
+              isPrev: isPast,
+              isPast: isPast,
               weekId: wk,
               myXp: resMe ? Number(resMe.xp) || 0 : 0
             });
@@ -322,18 +386,19 @@
               var foundMe = rows.find(function (r) { return r.user_id === me.user_id; });
               if (foundMe) me.rank = foundMe.rank;
             }
-            if (isPrev) {
-              S.leagueRowsPrev = rows;
-              S.leagueMePrev = me;
-              S.leagueStampPrev = Date.now();
+            if (isPast) {
+              archiveCache[archiveKey] = { rows: rows, me: me };
             } else {
               S.leagueRows = rows;
               S.leagueMe = me;
               S.leagueStamp = Date.now();
             }
-            if (!isPrev && L.linked && L.linked() && navigator.onLine !== false && Date.now() - (S.leagueSyncStamp || 0) > 600000) {
+            if (isCurrent && L.linked && L.linked() && navigator.onLine !== false && Date.now() - (S.leagueSyncStamp || 0) > 600000) {
               S.leagueSyncStamp = Date.now();
+              var syncUserId = userCacheId;
               L.syncWeek().then(function () { return L.board(wk); }).then(function (r2) {
+                if (syncUserId !== ((L.userId && L.userId()) || 'guest') ||
+                    syncUserId !== S.leagueCacheUserId) return;
                 var merged2 = mergeLeagueLegends(r2, {
                   isPrev: false,
                   weekId: wk,
@@ -347,6 +412,7 @@
           }
         }
       } catch (e) {
+        if (renderSeq !== leagueRenderSeq) return;
         if (box) box.innerHTML = '';
         renderPodium([], null, '');
         var restLblErr = $('league-rest-label');
@@ -365,19 +431,22 @@
         icons();
         return;
       }
-      renderLeagueWinnerBanner(rows, !isAllTime && isPrev);
-      renderLeagueJoinCallout(me, !isAllTime && !isPrev);
-
+      try { await firstWeekTask; } catch (_) { /* first-week lookup is retried by the next render */ }
       if (renderSeq !== leagueRenderSeq) return;
+      if (S.leagueFirstWeek !== undefined) renderLeagueWeekBar(isPast, rangeText, rem);
       rows = scopeRows(rows, S.leagueSubject);
+      if (renderSeq !== leagueRenderSeq) return;
       if (me && me.user_id) {
         var foundScoped = rows.find(function (r) { return r.user_id === me.user_id; });
         if (foundScoped) me.rank = foundScoped.rank;
       }
+      if (renderSeq !== leagueRenderSeq) return;
+      renderLeagueWinnerBanner(rows, isPast);
+      renderLeagueJoinCallout(me, !isAllTime && isCurrent);
       if (!rows.length && emptyEl) {
         emptyEl.querySelector('p').textContent = isAllTime
           ? 'لا يوجد متنافسون في الترتيب العام بعد'
-          : (isPrev ? 'لا توجد بيانات للأسبوع السابق' : 'لا أحد في الترتيب بعد هذا الأسبوع · حل أول كويز للانضمام!');
+          : (!isCurrent ? 'لا توجد بيانات لهذا الأسبوع' : 'لا أحد في الترتيب بعد هذا الأسبوع · حل أول كويز للانضمام!');
         emptyEl.classList.remove('hidden');
       }
 
@@ -418,6 +487,7 @@
     function openPlayerCard(r) {
       var card = $('player-card');
       if (!card || !r) return;
+      var historical = S.leagueMode !== 'alltime' && S.leagueWeek && S.leagueWeek !== 'current';
       // In a subject view the points are subject-scoped but total answers are not,
       // so a ratio would be wrong. Show the honest dash instead of a false accuracy.
       var acc = S.leagueSubject ? null : accuracyOf(r);
@@ -481,7 +551,7 @@
           '<div class="player-head-text">' +
             '<h3 dir="auto">' + escapeHtml(r.name || 'لاعب') + '</h3>' +
             (isVirtualRow(r) ? virtualBadgeHtml('podium') : '') +
-            '<p>' + (r.title ? escapeHtml(r.title) + ' · ' : '') + 'المركز ' + escapeHtml(String(r.rank || '—')) + ' هذا الأسبوع</p>' +
+            '<p>' + (r.title ? escapeHtml(r.title) + ' · ' : '') + 'المركز ' + escapeHtml(String(r.rank || '—')) + (historical ? ' في الأسبوع المحدد' : ' هذا الأسبوع') + '</p>' +
           '</div>' +
         '</div>' +
         '<div class="player-stats">' +
@@ -498,7 +568,7 @@
             }).join('') +
             '</div>'
           : '') +
-        '<p class="player-note">' + (isVirtualRow(r) ? 'منافس افتراضي — ليس حساب طالب، ويتفاعل مع وتيرة أدائك وتحدياتك' : 'أرقام هذا الأسبوع فقط — بدون معرّف الحساب ولا أي بيانات شخصية.') + '</p>';
+        '<p class="player-note">' + (isVirtualRow(r) ? 'منافس افتراضي — ليس حساب طالب، ويتفاعل مع وتيرة أدائك وتحدياتك' : (historical ? 'أرقام الأسبوع المحدد فقط — بدون معرّف الحساب ولا أي بيانات شخصية.' : 'أرقام هذا الأسبوع فقط — بدون معرّف الحساب ولا أي بيانات شخصية.')) + '</p>';
       openDrawer('player-drawer');
       icons();
     }
@@ -572,14 +642,14 @@
       var name = (me && me.name) || S.cloudName || 'أنت';
       var photo = (me && me.avatar) || (function () { try { return L.avatarUrl ? L.avatarUrl() : ''; } catch (e) { return ''; } })(); // audit-ignore: avatar lookup
       var facts = [];
-      var isPrev = S.leagueWeek === 'prev';
+      var isPast = S.leagueMode !== 'alltime' && !!S.leagueWeek && S.leagueWeek !== 'current';
       if (mine) facts.push('المركز ' + mine.rank);
       facts.push(ansCount(mine ? mine.xp : (Number(me && me.xp) || 0)));
       var acc = accuracyOf(mine);
       if (acc !== null && !S.leagueSubject) facts.push('دقة ' + acc + '%');
-      if (hidden && !isPrev) facts.push('مخفي');
+      if (hidden && !isPast) facts.push('مخفي');
       var gapLine = '';
-      if (!hidden && mine && mine.rank > 1 && !isPrev) {
+      if (!hidden && mine && mine.rank > 1 && !isPast) {
         var above = (rows || [])[mine.rank - 2];
         if (above) {
           var gap = Math.max(0, above.xp - mine.xp);
@@ -594,13 +664,13 @@
         '<div class="league-me-sub">' + escapeHtml(facts.join(' · ')) + '</div>' +
         (gapLine ? '<div class="league-me-gap">' + escapeHtml(gapLine) + '</div>' : '') +
         '</div>' +
-        '<label class="league-vis">' +
+        (!isPast ? '<label class="league-vis">' +
         '<input type="checkbox" id="league-vis-toggle"' + (hidden ? '' : ' checked') + '>' +
         '<span>ظاهر</span>' +
-        '</label>';
+        '</label>' : '');
 
       var toggle = $('league-vis-toggle');
-      if (toggle) toggle.addEventListener('change', async function () {
+      if (toggle && !isPast) toggle.addEventListener('change', async function () {
         var next = !toggle.checked;
         toggle.disabled = true;
         try {
@@ -877,6 +947,10 @@
     }
 
     async function shareMyRank() {
+      if (S.leagueMode !== 'alltime' && S.leagueWeek && S.leagueWeek !== 'current') {
+        toast('المشاركة متاحة للأسبوع الحالي فقط', 'error');
+        return;
+      }
       if (!navigator.onLine) { toast('تحتاج إنترنت لإنشاء بطاقة الدوري', 'error'); return; }
       var btn = $('btn-league-share');
       if (btn) { btn.disabled = true; btn.classList.add('is-busy'); }

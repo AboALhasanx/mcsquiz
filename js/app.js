@@ -3704,9 +3704,188 @@ const weekBar = $('league-week-bar');
         if (!btn) return;
         const wkMode = btn.dataset.week;
         if ((S.leagueWeek || 'current') === wkMode) return;
-        S.leagueWeek = wkMode;
+        if (wkMode === 'prev' || wkMode === 'next') {
+          const L = window.PortalLeague;
+          const current = S.leagueWeek && S.leagueWeek !== 'current'
+            ? S.leagueWeek
+            : currentLeagueWeekId();
+          if (!current || !L || typeof L.shiftWeek !== 'function' || !S.leagueFirstWeek) return;
+          const shifted = L.shiftWeek(current, wkMode === 'prev' ? -1 : 1);
+          const today = currentLeagueWeekId();
+          if (!shifted || shifted < S.leagueFirstWeek || shifted > today) return;
+          S.leagueWeek = shifted === today ? 'current' : shifted;
+        } else {
+          S.leagueWeek = wkMode;
+        }
         renderLeague();
       });
+    }
+    const weekPicker = $('league-week-picker');
+    const weekDialog = $('league-week-dialog');
+    const weekOptions = weekDialog && weekDialog.querySelector('.league-week-options');
+    if (weekDialog && weekDialog.parentElement !== document.body) document.body.appendChild(weekDialog);
+    let weekScrollLock = null;
+    const currentLeagueWeekId = () => window.PortalLeague.weekStart(new Date());
+    const weekDate = (id) => { const [y, m, d] = id.split('-').map(Number); return new Date(y, m - 1, d); };
+    function closeWeekPicker() {
+      if (!weekDialog || weekDialog.classList.contains('hidden')) return;
+      weekDialog.classList.add('hidden');
+      weekDialog.setAttribute('aria-hidden', 'true');
+      if (weekPicker) weekPicker.setAttribute('aria-expanded', 'false');
+      if (weekScrollLock) {
+        document.body.style.overflow = weekScrollLock.body;
+        document.documentElement.style.overflow = weekScrollLock.root;
+        weekScrollLock = null;
+      }
+      if (weekPicker && weekPicker.isConnected && weekPicker.getClientRects().length) weekPicker.focus({ preventScroll: true });
+    }
+    function openWeekPicker() {
+      if (!weekDialog || !weekOptions) return;
+      weekDialog.classList.remove('hidden');
+      weekDialog.setAttribute('aria-hidden', 'false');
+      if (weekPicker) weekPicker.setAttribute('aria-expanded', 'true');
+      if (!weekScrollLock) weekScrollLock = { body: document.body.style.overflow, root: document.documentElement.style.overflow };
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      const first = S.leagueFirstWeek;
+      if (first === undefined) {
+        const message = weekDialog.querySelector('.league-week-picker-message');
+        message.classList.remove('hidden');
+        message.textContent = 'جارٍ التحقق من أقدم أسبوع…';
+        weekOptions.replaceChildren();
+        const checkBoundary = async (retry) => {
+          if (retry) retry.disabled = true;
+          message.textContent = 'جارٍ التحقق من أقدم أسبوع…';
+          try {
+            await Promise.resolve(renderLeague());
+            if (weekDialog.classList.contains('hidden')) return;
+            if (S.leagueFirstWeek !== undefined) {
+              weekOptions.replaceChildren();
+              if (S.leagueFirstWeek === null) {
+                message.classList.remove('hidden');
+                message.textContent = 'لا توجد أسابيع متاحة بعد.';
+              } else openWeekPicker();
+            } else {
+              message.textContent = 'تعذر تحميل الأسابيع.';
+              if (retry) retry.disabled = false;
+            }
+          } catch (_) {
+            if (weekDialog.classList.contains('hidden')) return;
+            message.textContent = 'تعذر تحميل الأسابيع.';
+            if (retry) retry.disabled = false;
+          }
+        };
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'league-week-option';
+        retry.textContent = 'إعادة المحاولة';
+        retry.addEventListener('click', () => checkBoundary(retry));
+        weekOptions.append(retry);
+        retry.focus();
+        checkBoundary(retry);
+        return;
+      }
+      const pickerMessage = weekDialog.querySelector('.league-week-picker-message');
+      if (first === null) {
+        pickerMessage.classList.remove('hidden');
+        pickerMessage.textContent = 'لا توجد أسابيع متاحة بعد.';
+        weekOptions.replaceChildren();
+        const closeButton = weekDialog.querySelector('.league-week-sheet-head [data-week-picker-close]');
+        if (closeButton) closeButton.focus();
+        return;
+      }
+      pickerMessage.classList.add('hidden');
+      const L = window.PortalLeague;
+      if (!L || typeof L.shiftWeek !== 'function') {
+        const message = weekDialog.querySelector('.league-week-picker-message');
+        message.classList.remove('hidden');
+        message.textContent = 'تعذر تحميل الأسابيع. أعد المحاولة.';
+        return;
+      }
+      weekOptions.replaceChildren();
+      const dayNumber = (date) => new Intl.DateTimeFormat('ar', { day: 'numeric' }).format(date);
+      const monthNumber = (date) => new Intl.DateTimeFormat('ar', { month: 'short' }).format(date);
+      const fullDate = (date) => new Intl.DateTimeFormat('ar', { day: 'numeric', month: 'short' }).format(date);
+      const monthName = (id) => new Intl.DateTimeFormat('ar', { month: 'long', year: 'numeric' }).format(new Date(id + 'T12:00:00'));
+      let previousMonth = '';
+      const today = currentLeagueWeekId();
+      for (let id = today, count = 0; id && id >= first && count < 1000; id = L.shiftWeek(id, -1), count++) {
+        const endDate = weekDate(id);
+        endDate.setDate(endDate.getDate() + 6);
+        const end = endDate.getFullYear() + '-' + String(endDate.getMonth() + 1).padStart(2, '0') + '-' + String(endDate.getDate()).padStart(2, '0');
+        const month = monthName(end);
+        const startDate = weekDate(id);
+        if (month !== previousMonth) {
+          const heading = document.createElement('h3');
+          heading.className = 'league-week-month';
+          heading.textContent = month;
+          weekOptions.append(heading);
+          previousMonth = month;
+        }
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'league-week-option';
+        option.setAttribute('aria-pressed', String((S.leagueWeek || 'current') === id || ((S.leagueWeek || 'current') === 'current' && id === today)));
+        option.dataset.weekId = id;
+        const range = document.createElement('span');
+        range.textContent = startDate.getMonth() === endDate.getMonth() && startDate.getFullYear() === endDate.getFullYear()
+          ? dayNumber(startDate) + ' – ' + dayNumber(endDate) + ' ' + monthNumber(endDate)
+          : fullDate(startDate) + ' – ' + fullDate(endDate);
+        option.append(range);
+        const selectedMark = document.createElement('span');
+        selectedMark.className = 'league-week-selected-mark';
+        selectedMark.setAttribute('aria-hidden', 'true');
+        selectedMark.textContent = '✓';
+        option.append(selectedMark);
+        if (id === today) {
+          const currentLabel = document.createElement('span');
+          currentLabel.className = 'league-week-option-current';
+          currentLabel.textContent = 'الآن';
+          option.append(currentLabel);
+        }
+        option.addEventListener('click', () => { S.leagueWeek = id === today ? 'current' : id; closeWeekPicker(); renderLeague(); });
+        weekOptions.append(option);
+      }
+      const selected = weekOptions.querySelector('[aria-pressed="true"]') || weekOptions.querySelector('button');
+      if (selected) selected.focus();
+    }
+    if (weekPicker) weekPicker.addEventListener('click', openWeekPicker);
+    if (weekDialog) {
+      weekDialog.addEventListener('click', (e) => { if (e.target.closest('[data-week-picker-close]')) closeWeekPicker(); });
+      weekDialog.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeWeekPicker(); return; }
+        if (e.key !== 'Tab') return;
+      const focusables = [...weekDialog.querySelectorAll('button:not([disabled]):not(.league-week-scrim)')];
+        const first = focusables[0], last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+      let touchX = 0, touchY = 0;
+      const bar = $('league-week-bar');
+      if (bar) {
+        bar.addEventListener('touchstart', (e) => { const t = e.touches[0]; touchX = t.clientX; touchY = t.clientY; }, { passive: true });
+        bar.addEventListener('touchend', (e) => {
+          const t = e.changedTouches[0], dx = t.clientX - touchX, dy = t.clientY - touchY;
+          if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+          const btn = bar.querySelector(`[data-week="${dx < 0 ? 'next' : 'prev'}"]`);
+          if (btn && !btn.disabled) btn.click();
+        }, { passive: true });
+      }
+      let sheetStartY = 0;
+      const sheetHead = weekDialog.querySelector('.league-week-sheet-head');
+      if (sheetHead) {
+        sheetHead.addEventListener('touchstart', (e) => { sheetStartY = e.touches[0].clientY; }, { passive: true });
+        sheetHead.addEventListener('touchend', (e) => { if (e.changedTouches[0].clientY - sheetStartY > 80) closeWeekPicker(); }, { passive: true });
+      }
+      weekOptions.addEventListener('keydown', (e) => {
+        if (!['ArrowUp', 'ArrowDown'].includes(e.key)) return;
+        const buttons = [...weekOptions.querySelectorAll('button')];
+        const index = buttons.indexOf(document.activeElement);
+        if (index < 0) return;
+        e.preventDefault();
+        buttons[Math.max(0, Math.min(buttons.length - 1, index + (e.key === 'ArrowDown' ? 1 : -1)))].focus();
+      });
+      window.addEventListener('hashchange', closeWeekPicker);
     }
     // Pre-warm league client in idle time so opening league is instant
     if (window.requestIdleCallback) {
@@ -3850,7 +4029,7 @@ const weekBar = $('league-week-bar');
       try { lsSet('portal_installed_v1', '1'); } catch (e) {}
       setTimeout(refreshInstallRow, 0);
     });
-    document.querySelectorAll('.range-opt').forEach((b) => {
+    document.querySelectorAll('#stats-view .range-opt[data-range]').forEach((b) => {
       b.addEventListener('click', () => {
         S.statsRange = Number(b.dataset.range);
         S.historyPage = 1;
@@ -3958,7 +4137,7 @@ const weekBar = $('league-week-bar');
 
   // ---------------- boot ----------------
   // ---------------- version guard: never run a stale shell ----------------
-  const SHELL_VERSION = '1.13.3';
+  const SHELL_VERSION = '1.13.4';
   async function guardShell() {
     try {
       const marker = localStorage.getItem('portal_shell_version');
