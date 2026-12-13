@@ -279,6 +279,9 @@
   // "new questions published" appear without a redeploy of the whole app.
   const BANKS_KEY = 'portal_banks_v1';
   const SEEN_KEY = 'portal_seen_v1';
+  let bankStore = {};
+  let bankStoreSaveTimer = null;
+  const bankLoads = new Map();
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -292,6 +295,14 @@
 
   function saveBankStore(store) {
     try { lsSet(BANKS_KEY, JSON.stringify(store)); } catch (e) {}
+  }
+
+  function scheduleBankStoreSave() {
+    if (bankStoreSaveTimer) return;
+    bankStoreSaveTimer = setTimeout(() => {
+      bankStoreSaveTimer = null;
+      saveBankStore(bankStore);
+    }, 500);
   }
 
   function loadSeen() {
@@ -367,6 +378,7 @@
   async function loadData() {
     const t0 = performance.now();
     const store = loadBankStore();
+    bankStore = store;
     const seen = loadSeen();
     let idx = null;
     let source = 'static';
@@ -431,36 +443,13 @@
     S.contentVersion = Number(idx.version || 0);
     S.contentSource = source;
 
-    const jobs = [];
     idx.subjects.forEach((sub) => sub.chapters.forEach((ch) => {
       const want = Number(ch.version || 1);
       const cached = store[ch.quiz_id];
       if (cached && Number(cached.v) === want) {
         S.banks[ch.quiz_id] = cached.b;
-        return;
       }
-      const load = source === 'portal'
-        ? window.PortalContent.bank(ch.quiz_id)
-        : fetch('data/' + ch.bank + '?v=' + want, { cache: 'no-store' })
-          .then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
-      jobs.push(Promise.resolve(load).then((raw) => {
-        if (!raw) throw new Error('empty bank ' + ch.quiz_id);
-        const bank = normalizeBank(raw, (ch.topic && ch.topic.ar) || '');
-        const errs = validateBank(bank);
-        if (errs.length) throw new Error(ch.quiz_id + ': ' + errs.join('; '));
-        S.banks[ch.quiz_id] = bank;
-        store[ch.quiz_id] = { v: want, b: bank };
-      }).catch((e) => {
-        // a missing bank from the portal must not kill the whole boot: keep the
-        // cached copy if there is one
-        if (cached && cached.b) { S.banks[ch.quiz_id] = cached.b; return; }
-        dbg('bank load failed (isolated):', ch.quiz_id, (e && e.message) || e);
-      }));
     }));
-    if (jobs.length) {
-      await Promise.all(jobs);
-      saveBankStore(store);
-    }
 
     // the first run sets the baseline: what is there now is not "new"
     const seenExisted = !!lsGet(SEEN_KEY);
@@ -491,7 +480,7 @@
     }));
     S.freshChapters = freshChapters;
     setTimeout(notifyNewContent, 1200);
-    dbg('data loaded in ms:', Math.round(performance.now() - t0), 'banks:', Object.keys(S.banks), 'fresh:', freshChapters.length);
+    dbg('manifest loaded in ms:', Math.round(performance.now() - t0), 'cached banks:', Object.keys(S.banks).length, 'fresh:', freshChapters.length);
   }
 
   function validateBank(b) {
@@ -518,6 +507,57 @@
       }
     });
     return errs;
+  }
+
+  function ensureBank(quizId) {
+    if (S.banks[quizId]) return Promise.resolve(S.banks[quizId]);
+    if (bankLoads.has(quizId)) return bankLoads.get(quizId);
+    const ch = findChapter(quizId);
+    if (!ch) return Promise.reject(new Error('unknown quiz'));
+    const want = Number(ch.version || 1);
+    const cached = bankStore[quizId];
+    const load = (S.contentSource === 'portal' && window.PortalContent && window.PortalContent.configured())
+      ? window.PortalContent.bank(quizId)
+      : fetch('data/' + ch.bank + '?v=' + want, { cache: 'no-store' })
+        .then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .catch(() => fetch('data/' + ch.bank, { cache: 'no-store' })
+          .then((r) => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }));
+    const pending = Promise.resolve(load).then((raw) => {
+      if (!raw) throw new Error('empty bank ' + quizId);
+      const bank = normalizeBank(raw, (ch.topic && ch.topic.ar) || '');
+      const errs = validateBank(bank);
+      if (errs.length) throw new Error(quizId + ': ' + errs.join('; '));
+      S.banks[quizId] = bank;
+      bankStore[quizId] = { v: want, b: bank };
+      scheduleBankStoreSave();
+      const catalog = $('deck-catalog');
+      if (catalog && !catalog.classList.contains('hidden')) renderCatalog();
+      return bank;
+    }).catch((err) => {
+      if (cached && cached.b) {
+        S.banks[quizId] = cached.b;
+        return cached.b;
+      }
+      dbg('bank load failed:', quizId, (err && err.message) || err);
+      throw err;
+    }).finally(() => bankLoads.delete(quizId));
+    bankLoads.set(quizId, pending);
+    return pending;
+  }
+
+  async function ensureAllBanks() {
+    const chapters = [];
+    ((S.index && S.index.subjects) || []).forEach((sub) =>
+      (sub.chapters || []).forEach((ch) => chapters.push(ch.quiz_id)));
+    let next = 0;
+    const worker = async () => {
+      while (next < chapters.length) {
+        const id = chapters[next++];
+        try { await ensureBank(id); }
+        catch (e) { dbg('background bank unavailable:', id, (e && e.message) || e); }
+      }
+    };
+    await Promise.all(Array.from({ length: 4 }, worker));
   }
 
   // ---------------- catalog ----------------
@@ -912,13 +952,13 @@
     box.innerHTML = '';
     let count = 0;
     visibleChapters().forEach(({ sub, ch }) => {
-      const bank = S.banks[ch.quiz_id];
-      if (!bank) return;
       count++;
+      const bank = S.banks[ch.quiz_id] || null;
       const best = getBest(ch.quiz_id);
       const row = document.createElement('div');
       row.className = 'sketch-row';
-      const title = topicTitle(bank);
+      const title = bank ? topicTitle(bank) :
+        (typeof ch.topic === 'object' ? ((S.lang === 'en' && ch.topic.en) || ch.topic.ar || ch.topic.en || '') : String(ch.topic || ''));
       const topicLabel = ch.topicLabel || 'موضوع: 1';
       const isFresh = !!(S.freshChapters || []).some((f) => f.quiz_id === ch.quiz_id && !f.read);
       row.innerHTML =
@@ -933,11 +973,14 @@
           '</div>' +
           '<div class="sketch-title" dir="' + (isRtlText(title) ? 'rtl' : 'ltr') + '">' + escapeHtml(title) + '</div>' +
           '<div class="sketch-meta-line">' +
-            '<span class="sketch-count-tag">' + qCount(bank.questions.length) + '</span>' +
+            '<span class="sketch-count-tag">' + qCount(bank ? bank.questions.length : Number(ch.count || 0)) + '</span>' +
             (best ? '<span class="sketch-meta-dot">·</span><span class="sketch-score-label ' + pctClass(best.pct) + '">' + Math.round(best.pct) + '%</span>' : '') +
           '</div></a>' +
         '<a href="#/quiz/' + encodeURIComponent(sub.subject_id) + '/' + encodeURIComponent(ch.quiz_id) + '" class="sketch-cell sketch-play-cell" aria-label="بدء الكوز مباشرة"><i data-lucide="play"></i></a>';
-      row.querySelector('.row-info-cell').addEventListener('click', () => openInfo(sub, ch, bank));
+      row.querySelector('.row-info-cell').addEventListener('click', async () => {
+        try { openInfo(sub, ch, await ensureBank(ch.quiz_id)); }
+        catch (e) { toast('تعذر تحميل تفاصيل الكوز. تحقق من الاتصال ثم أعد المحاولة.', 'error'); }
+      });
       box.appendChild(row);
     });
     $('catalog-empty-state').classList.toggle('hidden', count !== 0);
@@ -2181,7 +2224,7 @@
   }
 
   // ---------------- routing ----------------
-  function route() {
+  async function route() {
     closeOpenModals();
     closeDrawers();
     if (!S.index) return;
@@ -2203,12 +2246,18 @@
       renderReview();
       show('review-view');
       window.scrollTo(0, 0);
+      ensureAllBanks().then(() => {
+        if (location.hash === h) renderReview();
+      });
     } else if (h === '#/search' || h === '#/search/') {
       S.session = null;
       clearSessionSnapshot();
       renderSearch();
       show('search-view');
       window.scrollTo(0, 0);
+      ensureAllBanks().then(() => {
+        if (location.hash === h) renderSearch();
+      });
     } else if (h === '#/stats' || h === '#/stats/') {
       S.session = null;
       clearSessionSnapshot();
@@ -2233,6 +2282,7 @@
       renderVs(h);
       show('vs-view');
       window.scrollTo(0, 0);
+      ensureAllBanks().catch(() => {});
     } else if (h === '#/practice' || h === '#/practice/') {
       if (S.session && !S.session.finished && !S.session.ch.quiz_id) {
         show(S.session.started ? 'quiz-view' : 'quiz-start-view');
@@ -2247,7 +2297,13 @@
         show(S.session.started ? 'quiz-view' : 'quiz-start-view');
         window.scrollTo(0, 0);
       } else if (!restoreSessionSnapshot(h, qz)) {
-        startSession(decodeURIComponent(m[1]), qz, null);
+        show('quiz-loading');
+        try {
+          await ensureBank(qz);
+          if (location.hash === h) startSession(decodeURIComponent(m[1]), qz, null);
+        } catch (e) {
+          if (location.hash === h) showError('تعذر تحميل الكوز. تحقق من الاتصال ثم أعد المحاولة.');
+        }
       }
     } else {
       S.session = null;
@@ -4137,7 +4193,7 @@ const weekBar = $('league-week-bar');
 
   // ---------------- boot ----------------
   // ---------------- version guard: never run a stale shell ----------------
-  const SHELL_VERSION = '1.13.4';
+  const SHELL_VERSION = '1.13.5';
   async function guardShell() {
     try {
       const marker = localStorage.getItem('portal_shell_version');
@@ -4221,6 +4277,9 @@ const weekBar = $('league-week-bar');
       renderSubjectChips();
       renderChapterChips();
       route();
+      // Warm the rest after the first screen is interactive. Four concurrent
+      // requests cap pressure on slow links and avoid blocking the initial route.
+      setTimeout(() => { ensureAllBanks().catch(() => {}); }, 1500);
       updateSavedBadge(); updateMenuCounts();
       syncMenuToggles();
       updateAccountRow();

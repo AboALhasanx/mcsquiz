@@ -21,6 +21,11 @@ with sync_playwright() as p:
     page.wait_for_selector('#btn-menu-catalog', timeout=30000)
     page.wait_for_function('!!navigator.serviceWorker.controller', timeout=30000)
     page.wait_for_timeout(1500)  # let the install finish caching the shell
+    page.wait_for_function("""() => {
+      try {
+        return Object.keys(JSON.parse(localStorage.getItem('portal_banks_v1') || '{}')).length > 0;
+      } catch (e) { return false; }
+    }""", timeout=30000)  # ensure at least one on-demand bank is persisted before airplane mode
 
     context.set_offline(True)
     page.goto(base, wait_until='domcontentloaded', timeout=30000)

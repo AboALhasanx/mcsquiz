@@ -5,6 +5,12 @@ versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.13.5] — 2026-12-13
+
+### Changed
+- perf: show catalog and quizzes before background bank loading
+
+
 ## [1.13.4] — 2026-12-13
 
 ### Changed

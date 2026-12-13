@@ -10,8 +10,12 @@ with sync_playwright() as p:
     page = context.new_page()
     page.add_init_script("localStorage.setItem('portal_tour_done', '1')")
     page.route('**/supabase.co/**', lambda route: route.abort())
-    page.goto(base, wait_until='domcontentloaded')
+    debug_url = base + ('&' if '?' in base else '?') + 'debug=1'
+    page.goto(debug_url, wait_until='domcontentloaded')
     page.wait_for_selector('#btn-menu-catalog', timeout=30000)
+    page.wait_for_function(
+        "() => window.__portal && Object.values(window.__portal.S.banks).some(b => b && b.questions && b.questions.length >= 5)",
+        timeout=30000)
     context.set_offline(True)
     page.evaluate("location.hash = '#/vs'")
     page.wait_for_function("!document.getElementById('vs-view').classList.contains('hidden')")

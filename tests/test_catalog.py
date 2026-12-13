@@ -59,7 +59,7 @@ def run():
 
         # the first row opens the start card
         rows.first.locator('a').first.click()
-        page.wait_for_timeout(800)
+        page.wait_for_selector('#btn-start-quiz:visible', timeout=15000)
         check('opening a quiz shows the start card',
               'hidden' not in (page.locator('#quiz-start-view').get_attribute('class') or ''))
         start_card = page.locator('#quiz-start-view').inner_text()

@@ -37,8 +37,9 @@
     if (!global.PortalSearch) return;
     var PS = global.PortalSearch;
 
-    // 1. Build search index if not yet ready
-    if (!PS.isReady() && index && banks) {
+    // Rebuild on each render so a route's background bank hydration can
+    // expand the index without delaying the initial screen.
+    if (index && banks) {
       PS.buildIndex(index, banks);
     }
 
