@@ -281,8 +281,12 @@ def run():
         page.locator('#vs-btn-start-legend').click()
         page.wait_for_selector('#vs-arena:not(.hidden)', timeout=20000)
         page.wait_for_function("() => vsState.roundDeadlineMs > 0")
-        page.evaluate("() => { vsState.roundDeadlineMs = Date.now() - 1; }")
-        page.locator('.vs-opt-btn').first.click()
+        # Move the deadline into the past and click synchronously, so the
+        # 100ms interval cannot resolve the round between the two steps.
+        page.evaluate("""() => {
+          vsState.roundDeadlineMs = Date.now() - 1;
+          document.querySelector('.vs-opt-btn').click();
+        }""")
         page.wait_for_function("() => !document.getElementById('vs-round-flash').classList.contains('hidden')")
         flash = page.locator('#vs-round-flash').inner_text()
         check('late click after deadline is a timeout, never a correct answer', 'انتهى الوقت' in flash and page.evaluate("() => vsState.myPick === -1 && vsState.myScore === 0"), flash)
