@@ -34,6 +34,7 @@ SPECS = [
     'test_vs_offline_competition.py',
     'test_offline_cold_start.py',
     'test_vs.py',
+    'test_vs_revamp.py',
     'test_player_card.py',
     'test_share.py',
     'test_tour.py',

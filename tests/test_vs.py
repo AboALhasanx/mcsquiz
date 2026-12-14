@@ -42,16 +42,18 @@ def run():
         scores = page.evaluate("""() => {
           const vs = window.PortalVS;
           return {
-            wrong: vs.computeScore(false, 1000, 12000, false),
-            fast: vs.computeScore(true, 1000, 12000, false),
-            slow: vs.computeScore(true, 11000, 12000, false),
-            finalFast: vs.computeScore(true, 1000, 12000, true),
-            finalSlow: vs.computeScore(true, 11000, 12000, true)
+            wrong: vs.computeScore(false, 1000, 30000, false),
+            fast: vs.computeScore(true, 3000, 30000, false),
+            slow: vs.computeScore(true, 25000, 30000, false),
+            finalFast: vs.computeScore(true, 3000, 30000, true),
+            finalSlow: vs.computeScore(true, 25000, 30000, true),
+            mid: vs.computeScore(true, 15000, 30000, false)
           };
         }""")
         check('wrong answer yields 0 points', scores['wrong'] == 0, scores['wrong'])
         check('fast answer scores higher than slow answer', scores['fast'] > scores['slow'], '%s vs %s' % (scores['fast'], scores['slow']))
-        check('fast answer is in 900-1000 range', 900 <= scores['fast'] <= 1000, scores['fast'])
+        check('30s scoring is 700 + speed bonus (3s = 970)', scores['fast'] == 970, scores['fast'])
+        check('midpoint correct answer still earns 850 (speed is 30%)', scores['mid'] == 850, scores['mid'])
         check('final round doubles the score', scores['finalFast'] == scores['fast'] * 2, '%s vs %s' % (scores['finalFast'], scores['fast']))
 
         # 3. RPC contract with a local fake. Never create/delete production rooms
@@ -135,7 +137,9 @@ def run():
         opt_count = page.evaluate("() => document.getElementById('vs-select-subject').options.length")
         check('subject select is populated with options', opt_count > 1, opt_count)
 
-        # 6. PIN Input Auto-Advance
+        # 6. PIN Input Auto-Advance (inside the live-friend tab)
+        page.click('#vs-tab-live')
+        page.wait_for_selector('#vs-panel-live:not(.hidden)')
         page.click('#vs-pin-1')
         page.keyboard.type('4')
         active_id = page.evaluate("() => document.activeElement ? document.activeElement.id : ''")

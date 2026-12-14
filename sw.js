@@ -1,7 +1,7 @@
 /* MCQ Portal service worker â€” static + data cache, no API fabrication.
  * Telemetry POSTs do not exist in the portal, so failed POSTs are never
  * answered with fake 200s (unlike the Master-Studio sw.js defect). */
-const VERSION = '1.14.0';
+const VERSION = '1.15.0';
 const CACHE = 'mcq-portal-' + VERSION;
 const CORE = [
   './',
@@ -37,6 +37,7 @@ const CORE = [
   './js/supabase-config.js',
   './js/tg-config.js',
   './js/vs.js',
+  './js/vs_rewards.js',
   './js/vs_adaptive.js',
   './js/vs_bot.js',
   './js/vs_ui.js',

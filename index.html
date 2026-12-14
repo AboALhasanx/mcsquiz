@@ -539,6 +539,37 @@
                     <div id="stats-overall" class="stats-summary-grid"></div>
                 </div>
 
+                <section id="stats-vs-section" class="stats-block vs-weekly-block hidden" aria-label="نشاط هذا الأسبوع">
+                    <div class="stats-block-head">
+                        <div class="stats-block-title-group">
+                            <h3>نشاط هذا الأسبوع</h3>
+                            <span id="vs-weekly-range" class="stats-block-sub"></span>
+                        </div>
+                    </div>
+                    <div class="vs-weekly-hero">
+                        <div class="vs-weekly-total-wrap">
+                            <span class="vs-weekly-total" id="vs-weekly-total">0</span>
+                            <span class="vs-weekly-total-label">نقطة</span>
+                        </div>
+                        <div class="vs-weekly-split">
+                            <span>الاختبارات <b id="vs-weekly-quiz" dir="ltr">0</b></span>
+                            <span>التحديات <b id="vs-weekly-vs" dir="ltr">+0</b></span>
+                        </div>
+                    </div>
+                    <div class="vs-weekly-bar" aria-hidden="true"><span id="vs-weekly-bar-quiz" class="vs-weekly-bar-quiz"></span><span id="vs-weekly-bar-vs" class="vs-weekly-bar-vs"></span></div>
+                    <div class="vs-weekly-metrics">
+                        <div class="vs-weekly-metric"><span class="vs-weekly-metric-value" id="vs-weekly-played" dir="ltr">0</span><span class="vs-weekly-metric-label">مباراة</span></div>
+                        <div class="vs-weekly-metric"><span class="vs-weekly-metric-value" id="vs-weekly-winloss" dir="ltr">0 / 0 / 0</span><span class="vs-weekly-metric-label">فوز / خسارة / تعادل</span></div>
+                        <div class="vs-weekly-metric"><span class="vs-weekly-metric-value" id="vs-weekly-accuracy" dir="ltr">—</span><span class="vs-weekly-metric-label">دقة الإجابات</span></div>
+                        <div class="vs-weekly-metric"><span class="vs-weekly-metric-value" id="vs-weekly-avgtime">—</span><span class="vs-weekly-metric-label">متوسط زمن الإجابة</span></div>
+                    </div>
+                    <div class="vs-weekly-cap">
+                        <div class="vs-weekly-cap-head"><span>مساهمة التحديات الأسبوعية</span><span id="vs-weekly-cap-text" dir="ltr">0 / 75</span></div>
+                        <div class="vs-weekly-cap-track"><span id="vs-weekly-cap-bar"></span></div>
+                    </div>
+                    <p id="vs-weekly-note" class="vs-weekly-note"></p>
+                </section>
+
                 <section class="stats-block" aria-label="تطوّر النتائج">
                     <div class="stats-block-head">
                         <div class="stats-block-title-group">
@@ -909,209 +940,126 @@
 
             <!-- Sub-view 1: Lobby -->
             <div id="vs-lobby">
-                <div class="vs-hero-card">
-                    <span class="vs-badge-hero">
-                        <i data-lucide="swords" aria-hidden="true"></i>
-                        <span>مباشر · 1 ضد 1</span>
-                    </span>
-                    <h2 class="vs-hero-title">التحدي المباشر</h2>
-                    <p class="vs-hero-desc">تنافس حي على نفس الأسئلة وبنفس اللحظة. الفائز من يحصد نقاطاً أعلى بالدقة والسرعة.</p>
+                <div class="vs-lobby-head">
+                    <h2 class="vs-hero-title">التحديات</h2>
+                    <p class="vs-hero-desc">اختر النطاق والمنافس. كل تحدٍّ 5 أسئلة و30 ثانية لكل سؤال.</p>
                 </div>
 
-                <div class="vs-actions-grid">
-                    <!-- Host card -->
-                    <div class="vs-box">
-                        <div class="vs-box-header">
-                            <span class="vs-step-num" aria-hidden="true">1</span>
-                            <h3>إنشاء غرفة جديدة</h3>
-                        </div>
-                        <p class="vs-box-sub">اختر المادة والفصل ثم شارك الرمز</p>
+                <div class="vs-scope-card">
+                    <div class="vs-field-group">
+                        <label for="vs-select-subject" class="field-label">المادة</label>
+                        <select id="vs-select-subject" aria-label="اختيار مادة التحدي"></select>
+                    </div>
+                    <div class="vs-field-group">
+                        <label for="vs-select-chapter" class="field-label">نطاق التحدي</label>
+                        <select id="vs-select-chapter" aria-label="اختيار نطاق التحدي"></select>
+                    </div>
+                    <p id="vs-scope-note" class="vs-scope-note">اختر الفصل كاملًا بكل مواضيع</p>
+                </div>
 
-                        <div class="vs-field-group">
-                            <label for="vs-select-subject" class="field-label">المادة</label>
-                            <select id="vs-select-subject" aria-label="اختيار مادة التحدي"></select>
-                        </div>
+                <div class="vs-mode-tabs" role="tablist" aria-label="نوع التحدي">
+                    <button type="button" class="vs-mode-tab is-active" id="vs-tab-legends" data-vs-tab="legends" role="tab" aria-selected="true" aria-controls="vs-panel-legends">الأساطير</button>
+                    <button type="button" class="vs-mode-tab" id="vs-tab-live" data-vs-tab="live" role="tab" aria-selected="false" aria-controls="vs-panel-live">تحدي صديق</button>
+                </div>
 
-                        <div class="vs-field-group">
-                            <label for="vs-select-chapter" class="field-label">الفصل</label>
-                            <select id="vs-select-chapter" aria-label="اختيار فصل التحدي"></select>
-                        </div>
-
-                        <button id="vs-btn-create-room" class="action-btn primary-btn vs-cta-btn" type="button">
-                            <span>إنشاء الغرفة</span>
-                            <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <div id="vs-panel-legends" class="vs-tab-panel" role="tabpanel" aria-labelledby="vs-tab-legends">
+                    <div class="vs-panel-head">
+                        <h3>اختر منافسك</h3>
+                        <span class="vs-panel-sub">منافسون افتراضيون · يتكيفون مع أدائك</span>
+                    </div>
+                    <div class="vs-legends-grid" id="vs-legends-grid" role="radiogroup" aria-label="اختيار منافس من الأساطير">
+                        <button type="button" class="vs-legend-card is-selected" data-legend="ronaldinho" role="radio" aria-checked="true">
+                            <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-ronaldinho.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
+                            <span class="vs-legend-meta">
+                                <span class="vs-legend-name">رونالدينيو</span>
+                                <span class="vs-legend-title">الساحر المباغت</span>
+                                <span class="vs-legend-rivalry" id="vs-rival-ronaldinho">المواجهات: لم تواجهه بعد</span>
+                            </span>
+                            <span class="vs-legend-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="vs-legend-card" data-legend="maldini" role="radio" aria-checked="false">
+                            <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-maldini.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
+                            <span class="vs-legend-meta">
+                                <span class="vs-legend-name">مالديني</span>
+                                <span class="vs-legend-title">الجدار المتزن</span>
+                                <span class="vs-legend-rivalry" id="vs-rival-maldini">المواجهات: لم تواجهه بعد</span>
+                            </span>
+                            <span class="vs-legend-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="vs-legend-card" data-legend="messi" role="radio" aria-checked="false">
+                            <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-messi.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
+                            <span class="vs-legend-meta">
+                                <span class="vs-legend-name">ميسي</span>
+                                <span class="vs-legend-title">الموهبة الخارقة</span>
+                                <span class="vs-legend-rivalry" id="vs-rival-messi">المواجهات: لم تواجهه بعد</span>
+                            </span>
+                            <span class="vs-legend-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="vs-legend-card" data-legend="cristiano" role="radio" aria-checked="false">
+                            <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-cristiano.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
+                            <span class="vs-legend-meta">
+                                <span class="vs-legend-name">كريستيانو</span>
+                                <span class="vs-legend-title">الحاسم تحت الضغط</span>
+                                <span class="vs-legend-rivalry" id="vs-rival-cristiano">المواجهات: لم تواجهه بعد</span>
+                            </span>
+                            <span class="vs-legend-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="vs-legend-card" data-legend="maradona" role="radio" aria-checked="false">
+                            <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-maradona.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
+                            <span class="vs-legend-meta">
+                                <span class="vs-legend-name">مارادونا</span>
+                                <span class="vs-legend-title">العبقري المندفع</span>
+                                <span class="vs-legend-rivalry" id="vs-rival-maradona">المواجهات: لم تواجهه بعد</span>
+                            </span>
+                            <span class="vs-legend-check" aria-hidden="true"></span>
                         </button>
                     </div>
+                    <button id="vs-btn-start-legend" class="action-btn primary-btn vs-cta-btn" type="button">
+                        <span id="vs-start-legend-text">تحدَّ رونالدينيو</span>
+                        <i data-lucide="zap" aria-hidden="true"></i>
+                    </button>
+                </div>
 
-                    <!-- Guest card -->
-                    <div class="vs-box">
-                        <div class="vs-box-header">
-                            <span class="vs-step-num" aria-hidden="true">2</span>
-                            <h3>الانضمام برمز الغرفة</h3>
-                        </div>
-                        <p class="vs-box-sub">أدخل الرمز المكون من 4 أرقام</p>
-
-                        <div class="vs-code-inputs" dir="ltr">
-                            <input type="text" id="vs-pin-1" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الأول" autocomplete="off">
-                            <input type="text" id="vs-pin-2" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الثاني" autocomplete="off">
-                            <input type="text" id="vs-pin-3" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الثالث" autocomplete="off">
-                            <input type="text" id="vs-pin-4" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الرابع" autocomplete="off">
-                        </div>
-
-                        <div id="vs-join-status" class="vs-status-note hidden" role="alert"></div>
-
-                        <div class="vs-join-actions">
-                            <button id="vs-btn-join-room" class="action-btn secondary-btn vs-cta-btn" type="button">
-                                <span>دخول الغرفة</span>
+                <div id="vs-panel-live" class="vs-tab-panel hidden" role="tabpanel" aria-labelledby="vs-tab-live">
+                    <div class="vs-actions-grid">
+                        <div class="vs-box">
+                            <div class="vs-box-header">
+                                <span class="vs-step-num" aria-hidden="true">1</span>
+                                <h3>إنشاء غرفة جديدة</h3>
+                            </div>
+                            <p class="vs-box-sub">اختر المادة والفصل بالأعلى ثم شارك الرمز</p>
+                            <button id="vs-btn-create-room" class="action-btn primary-btn vs-cta-btn" type="button">
+                                <span>إنشاء الغرفة</span>
                                 <i data-lucide="arrow-left" aria-hidden="true"></i>
                             </button>
-                            <button id="vs-btn-scan-qr" class="action-btn text-btn vs-scan-btn" type="button" aria-label="مسح رمز الاستجابة السريعة">
-                                <i data-lucide="qr-code" aria-hidden="true"></i>
-                                <span>مسح رمز QR</span>
-                            </button>
+                        </div>
+
+                        <div class="vs-box">
+                            <div class="vs-box-header">
+                                <span class="vs-step-num" aria-hidden="true">2</span>
+                                <h3>الانضمام برمز الغرفة</h3>
+                            </div>
+                            <p class="vs-box-sub">أدخل الرمز المكوّن من 4 أرقام</p>
+                            <div class="vs-code-inputs" dir="ltr">
+                                <input type="text" id="vs-pin-1" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الأول" autocomplete="off">
+                                <input type="text" id="vs-pin-2" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الثاني" autocomplete="off">
+                                <input type="text" id="vs-pin-3" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الثالث" autocomplete="off">
+                                <input type="text" id="vs-pin-4" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الرابع" autocomplete="off">
+                            </div>
+                            <div id="vs-join-status" class="vs-status-note hidden" role="alert"></div>
+                            <div class="vs-join-actions">
+                                <button id="vs-btn-join-room" class="action-btn secondary-btn vs-cta-btn" type="button">
+                                    <span>دخول الغرفة</span>
+                                    <i data-lucide="arrow-left" aria-hidden="true"></i>
+                                </button>
+                                <button id="vs-btn-scan-qr" class="action-btn text-btn vs-scan-btn" type="button" aria-label="مسح رمز الاستجابة السريعة">
+                                    <i data-lucide="qr-code" aria-hidden="true"></i>
+                                    <span>مسح رمز QR</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="vs-divider-row" aria-hidden="true">
-                    <span>أو منافسة أساطير كرة القدم</span>
-                </div>
-
-                <!-- Legends Challenge Shelf (Collapsible at bottom) -->
-                <details class="vs-legends-section">
-                    <summary class="vs-section-header vs-legends-summary">
-                        <div class="vs-section-title-wrap">
-                            <i data-lucide="trophy" class="vs-section-icon" aria-hidden="true"></i>
-                            <h3 class="vs-section-title">تحدي أساطير كرة القدم</h3>
-                            <span class="vs-section-tag">ذكاء محاكاة بشري</span>
-                        </div>
-                        <i data-lucide="chevron-down" class="vs-summary-chevron" aria-hidden="true"></i>
-                    </summary>
-                    <p class="vs-section-sub">تنافس حياً وبشكل فوري مع نجوم التفكير التكتيكي وفق أسلوب ووتيرة كل أسطورة</p>
-                    <p class="vs-section-sub">منافسون افتراضيون؛ يتكيف المستوى تدريجياً خلال الجلسة ويُصفّر عند إعادة التحميل.</p>
-
-                    <div class="vs-legends-grid">
-                        <!-- Ronaldinho -->
-                        <div class="vs-legend-card" data-legend="ronaldinho">
-                            <div class="vs-legend-top">
-                                <div class="vs-legend-av-wrap">
-                                    <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-ronaldinho.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
-                                </div>
-                                <div class="vs-legend-meta">
-                                    <div class="vs-legend-title-row">
-                                        <h4 class="vs-legend-name">رونالدينيو</h4>
-                                    </div>
-                                    <span class="vs-legend-title">الساحر المباغت</span>
-                                </div>
-                            </div>
-                            <div class="vs-legend-traits">
-                                <span class="vs-trait-badge">حدسي عفوي</span>
-                                <span class="vs-trait-badge">يقع في فخاخ النفي</span>
-                            </div>
-                            <div class="vs-legend-rivalry" id="vs-rival-ronaldinho">المواجهات: لم تواجهه بعد</div>
-                            <button type="button" class="vs-legend-btn" data-legend="ronaldinho" aria-label="تحدي رونالدينيو">
-                                <span>تحدي الآن</span>
-                                <i data-lucide="zap" aria-hidden="true"></i>
-                            </button>
-                        </div>
-
-                        <!-- Maldini -->
-                        <div class="vs-legend-card" data-legend="maldini">
-                            <div class="vs-legend-top">
-                                <div class="vs-legend-av-wrap">
-                                    <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-maldini.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
-                                </div>
-                                <div class="vs-legend-meta">
-                                    <div class="vs-legend-title-row">
-                                        <h4 class="vs-legend-name">مالديني</h4>
-                                    </div>
-                                    <span class="vs-legend-title">الجدار المتزن</span>
-                                </div>
-                            </div>
-                            <div class="vs-legend-traits">
-                                <span class="vs-trait-badge">انضباط تكتيكي</span>
-                                <span class="vs-trait-badge">محصن ضد المشتتات</span>
-                            </div>
-                            <div class="vs-legend-rivalry" id="vs-rival-maldini">المواجهات: لم تواجهه بعد</div>
-                            <button type="button" class="vs-legend-btn" data-legend="maldini" aria-label="تحدي مالديني">
-                                <span>تحدي الآن</span>
-                                <i data-lucide="zap" aria-hidden="true"></i>
-                            </button>
-                        </div>
-
-                        <!-- Messi -->
-                        <div class="vs-legend-card" data-legend="messi">
-                            <div class="vs-legend-top">
-                                <div class="vs-legend-av-wrap">
-                                    <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-messi.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
-                                </div>
-                                <div class="vs-legend-meta">
-                                    <div class="vs-legend-title-row">
-                                        <h4 class="vs-legend-name">ميسي</h4>
-                                    </div>
-                                    <span class="vs-legend-title">الموهبة الخارقة</span>
-                                </div>
-                            </div>
-                            <div class="vs-legend-traits">
-                                <span class="vs-trait-badge">ذكي متزن</span>
-                                <span class="vs-trait-badge">التقاط الأنماط</span>
-                            </div>
-                            <div class="vs-legend-rivalry" id="vs-rival-messi">المواجهات: لم تواجهه بعد</div>
-                            <button type="button" class="vs-legend-btn" data-legend="messi" aria-label="تحدي ميسي">
-                                <span>تحدي الآن</span>
-                                <i data-lucide="zap" aria-hidden="true"></i>
-                            </button>
-                        </div>
-
-                        <!-- Cristiano -->
-                        <div class="vs-legend-card" data-legend="cristiano">
-                            <div class="vs-legend-top">
-                                <div class="vs-legend-av-wrap">
-                                    <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-cristiano.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
-                                </div>
-                                <div class="vs-legend-meta">
-                                    <div class="vs-legend-title-row">
-                                        <h4 class="vs-legend-name">كريستيانو</h4>
-                                    </div>
-                                    <span class="vs-legend-title">الحاسم تحت الضغط</span>
-                                </div>
-                            </div>
-                            <div class="vs-legend-traits">
-                                <span class="vs-trait-badge">مقاتل تنافسي</span>
-                                <span class="vs-trait-badge">حاسم في الجولة 5</span>
-                            </div>
-                            <div class="vs-legend-rivalry" id="vs-rival-cristiano">المواجهات: لم تواجهه بعد</div>
-                            <button type="button" class="vs-legend-btn" data-legend="cristiano" aria-label="تحدي كريستيانو">
-                                <span>تحدي الآن</span>
-                                <i data-lucide="zap" aria-hidden="true"></i>
-                            </button>
-                        </div>
-
-                        <!-- Maradona -->
-                        <div class="vs-legend-card" data-legend="maradona">
-                            <div class="vs-legend-top">
-                                <div class="vs-legend-av-wrap">
-                                    <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-maradona.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
-                                </div>
-                                <div class="vs-legend-meta">
-                                    <div class="vs-legend-title-row">
-                                        <h4 class="vs-legend-name">مارادونا</h4>
-                                    </div>
-                                    <span class="vs-legend-title">العبقري المندفع</span>
-                                </div>
-                            </div>
-                            <div class="vs-legend-traits">
-                                <span class="vs-trait-badge">مجازف متقلب</span>
-                                <span class="vs-trait-badge">عفوي وجريء</span>
-                            </div>
-                            <div class="vs-legend-rivalry" id="vs-rival-maradona">المواجهات: لم تواجهه بعد</div>
-                            <button type="button" class="vs-legend-btn" data-legend="maradona" aria-label="تحدي مارادونا">
-                                <span>تحدي الآن</span>
-                                <i data-lucide="zap" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                    </div>
-                </details>
 
                 <!-- QR Code Scanner Modal -->
                 <div id="vs-qr-modal" class="vs-qr-modal hidden" role="dialog" aria-modal="true" aria-label="قارئ رمز QR">
@@ -1166,52 +1114,37 @@
 
             <!-- Sub-view 3: Arena -->
             <div id="vs-arena" class="hidden">
-                <div class="vs-scoreboard-pro">
-                    <!-- Player 1 Pod (Me) -->
+                <div class="vs-scoreboard-pro" aria-label="لوحة النتيجة">
                     <div class="vs-pod is-me" id="vs-pod-me">
-                        <div class="vs-pod-av-wrap">
-                            <span class="vs-pod-avatar" id="vs-me-avatar" aria-hidden="true">أ</span>
-                            <span class="vs-pod-tag" id="vs-me-badge">أنت</span>
+                        <span class="vs-pod-avatar" id="vs-me-avatar" aria-hidden="true">أ</span>
+                        <span class="vs-pod-name" id="vs-me-name">أنا</span>
+                        <div class="vs-pod-score-row">
+                            <span class="vs-pod-score" id="vs-me-score">0</span>
                         </div>
-                        <div class="vs-pod-info">
-                            <span class="vs-pod-name" id="vs-me-name">أنا</span>
-                            <div class="vs-pod-score-row">
-                                <span class="vs-pod-score" id="vs-me-score">0</span>
-                                <span class="vs-pod-pts">نقطة</span>
-                            </div>
-                        </div>
+                        <span class="vs-pod-tag" id="vs-me-badge">أنت</span>
                     </div>
 
-                    <!-- Center Duel Engine & Circular SVG Timer -->
                     <div class="vs-engine-center">
-                        <div class="vs-timer-dial" aria-label="الوقت المتبقي">
+                        <div class="vs-timer-dial" id="vs-timer-dial" role="timer" aria-label="الوقت المتبقي 30 ثانية">
                             <svg class="vs-timer-svg" viewBox="0 0 54 54" aria-hidden="true">
                                 <circle class="vs-timer-bg" cx="27" cy="27" r="23"></circle>
                                 <circle class="vs-timer-progress" id="vs-timer-svg-circle" cx="27" cy="27" r="23"></circle>
                             </svg>
-                            <span class="vs-timer-digit" id="vs-timer-text">12</span>
+                            <span class="vs-timer-digit" id="vs-timer-text">30</span>
                         </div>
-                        <div class="vs-round-tracker">
-                            <span class="vs-round-badge" id="vs-round-pill">الجولة 1 / 5</span>
-                        </div>
+                        <span class="vs-round-badge" id="vs-round-pill">الجولة 1/5</span>
                     </div>
 
-                    <!-- Player 2 Pod (Opponent) -->
                     <div class="vs-pod is-opp" id="vs-pod-opp">
-                        <div class="vs-pod-info">
-                            <span class="vs-pod-name" id="vs-opp-name">المنافس</span>
-                            <div class="vs-pod-score-row">
-                                <span class="vs-pod-score" id="vs-opp-score">0</span>
-                                <span class="vs-pod-pts">نقطة</span>
-                            </div>
+                        <span class="vs-pod-avatar" id="vs-opp-avatar" aria-hidden="true">م</span>
+                        <span class="vs-pod-name" id="vs-opp-name">المنافس</span>
+                        <div class="vs-pod-score-row">
+                            <span class="vs-pod-score" id="vs-opp-score">0</span>
                         </div>
-                        <div class="vs-pod-av-wrap">
-                            <span class="vs-pod-avatar" id="vs-opp-avatar" aria-hidden="true">م</span>
-                            <span class="vs-pod-tag" id="vs-opp-badge">المنافس</span>
-                            <span class="vs-opp-locked-bubble hidden" id="vs-opp-locked-bubble" title="المنافس اختار إجابته" aria-label="المنافس اختار إجابته">
-                                <i data-lucide="zap" aria-hidden="true"></i>
-                            </span>
-                        </div>
+                        <span class="vs-pod-tag" id="vs-opp-badge">المنافس</span>
+                        <span class="vs-opp-locked-bubble hidden" id="vs-opp-locked-bubble" title="المنافس اختار إجابته" aria-label="المنافس اختار إجابته">
+                            <i data-lucide="zap" aria-hidden="true"></i>
+                        </span>
                     </div>
                 </div>
 
@@ -1226,7 +1159,7 @@
 
                 <div class="vs-question-card">
                     <div class="vs-question-head">
-                        <span class="vs-category-pill" id="vs-category-pill">سؤال تنافسي</span>
+                        <span class="vs-category-pill" id="vs-category-pill"></span>
                         <button type="button" class="vs-inline-lang-btn" id="vs-inline-lang-btn" aria-label="تبديل لغة السؤال">
                             <i data-lucide="languages" aria-hidden="true"></i>
                             <span id="vs-inline-lang-text">English</span>
@@ -1248,11 +1181,11 @@
                     </div>
 
                     <h2 class="vs-result-title" id="vs-result-title">فوز مستحق!</h2>
-                    <p class="vs-result-sub" id="vs-result-sub">أداء استثنائي ودقة وسرعة في الإجابة</p>
+                    <p class="vs-result-sub" id="vs-result-sub"></p>
 
                     <div class="vs-final-scores">
                         <div class="vs-final-col">
-                            <span class="vs-final-label" id="vs-final-p1-label">نقاطي</span>
+                            <span class="vs-final-label" id="vs-final-p1-label">أنت</span>
                             <span class="vs-final-value" id="vs-final-p1-score">0</span>
                         </div>
                         <span class="vs-final-divider">مقابل</span>
@@ -1262,15 +1195,49 @@
                         </div>
                     </div>
 
+                    <div class="vs-result-breakdown">
+                        <div class="vs-result-stat">
+                            <span class="vs-result-stat-label">نسبة الأداء</span>
+                            <strong class="vs-result-stat-value" id="vs-result-ratio" dir="ltr">0%</strong>
+                        </div>
+                        <div class="vs-result-stat">
+                            <span class="vs-result-stat-label">المساهمة الأسبوعية</span>
+                            <strong class="vs-result-stat-value" id="vs-result-reward" dir="ltr">+0.00</strong>
+                        </div>
+                        <div class="vs-result-stat">
+                            <span class="vs-result-stat-label">الإجابات الصحيحة</span>
+                            <strong class="vs-result-stat-value" id="vs-result-correct" dir="ltr">0 / 5</strong>
+                        </div>
+                        <div class="vs-result-stat">
+                            <span class="vs-result-stat-label">متوسط زمن الإجابة</span>
+                            <strong class="vs-result-stat-value" id="vs-result-avgtime">—</strong>
+                        </div>
+                    </div>
+                    <p class="vs-result-note" id="vs-result-reward-note"></p>
+
                     <div class="vs-result-actions">
+                        <button id="vs-btn-review" class="action-btn secondary-btn" type="button">
+                            <i data-lucide="book-open-check" aria-hidden="true"></i>
+                            <span>مراجعة الأسئلة</span>
+                        </button>
                         <button id="vs-btn-rematch" class="action-btn primary-btn" type="button">
                             <i data-lucide="rotate-cw" aria-hidden="true"></i>
-                            <span>تحدٍ جديد</span>
+                            <span>إعادة التحدي</span>
                         </button>
                         <button id="vs-btn-exit" class="action-btn secondary-btn" type="button">
-                            <span>العودة للمكتبة</span>
+                            <span>العودة للتحديات</span>
                         </button>
                     </div>
+                </div>
+
+                <div id="vs-review" class="vs-review hidden" aria-label="مراجعة أسئلة التحدي">
+                    <div class="vs-review-head">
+                        <h3>مراجعة الأسئلة</h3>
+                        <button type="button" id="vs-btn-close-review" class="icon-btn" aria-label="إغلاق المراجعة">
+                            <i data-lucide="x" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div id="vs-review-list" class="vs-review-list"></div>
                 </div>
             </div>
         </div>
@@ -1697,6 +1664,7 @@
     <script src="js/supabase-config.js" defer></script>
     <script src="js/content.js" defer></script>
     <script src="js/cloud.js" defer></script>
+    <script src="js/vs_rewards.js" defer></script>
     <script src="js/league.js" defer></script>
     <script src="js/vs.js" defer></script>
     <script src="js/vs_bot.js" defer></script>

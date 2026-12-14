@@ -5,6 +5,12 @@ versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.15.0] — 2026-12-14
+
+### Changed
+- feat: VS challenges revamp — responsive 3-column arena, 30s rounds with 70/30 scoring, subject-or-chapter scope, weekly league contribution (max 4 performance + 1 win, 5/day, 75 cap), post-match review with save
+
+
 ## [1.14.0] — 2026-12-14
 
 ### Changed

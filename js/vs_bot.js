@@ -9,8 +9,8 @@
  *    - Length & Detail Bias under doubt
  *    - Buzzer Panic under expiration (< 2.5s remaining)
  * 4. Human Latency Distribution:
- *    - Reading latency based on stem word count + option scanning
- *    - Deliberation & hesitation jitter (3.4s to 9.6s, never instantaneous)
+ *    - Reading latency based on stem word count + difficulty classification
+ *    - Deliberation & hesitation jitter scaled to the 30s round (3.4s to 24s)
  * 5. Psychological States:
  *    - Hot-hand confidence streak (+1 to +3)
  *    - Tilt & second-guessing after mistakes (-1 to -2)
@@ -124,6 +124,43 @@
   var NEGATION_REGEX = /(?:ما\s*عدا|باستثناء|\bليس(?:ت)?\b|لا\s+(?:ي|ت)|\bnot\b|\bexcept\b|\bnever\b|\bincorrect\b|\bfalse\b|\bwrong\b)/i;
   var RIVALRY_KEY = 'portal_vs_rivals';
 
+  // Timing categories inferred from the question text itself (no bank metadata).
+  // Windows match the 30s round: simple 3-7s, conceptual 5-11s,
+  // analysis 7-15s, long/negation 9-18s, quantitative 10-23s.
+  var TIMING_PROFILES = {
+    simple:         { readFactor: 0.85, delibFactor: 0.75, minMs: 3400,  maxMs: 7000  },
+    conceptual:     { readFactor: 0.95, delibFactor: 1.15, minMs: 5000,  maxMs: 11000 },
+    analysis:       { readFactor: 1.10, delibFactor: 1.55, minMs: 7000,  maxMs: 15000 },
+    long_negation:  { readFactor: 1.20, delibFactor: 2.00, minMs: 9000,  maxMs: 18000 },
+    quantitative:   { readFactor: 1.30, delibFactor: 3.20, minMs: 10000, maxMs: 23000 }
+  };
+
+  var MATH_KEYWORD_REGEX = /(?:احسب|ناتج|compute|calculate)/i;
+  // Arithmetic operator adjacent to a digit (Latin or Arabic-Indic digits).
+  var MATH_OPERATOR_REGEX = /(?:[+\-*/×÷^%]\s*[0-9\u0660-\u0669]|[0-9\u0660-\u0669]\s*[+\-*/×÷^%])/;
+  var ANALYSIS_REGEX = /(?:قارن|مقارنة|الفرق|أي\s+من|أيّ\s+من|أفضل|لماذا|كيف|حلل|تحليل|فسر|اشرح|يميز|يختلف|العلاقة|\bcompare\b|\bcomparison\b|\bdifference\b|\bdifferences\b|\bwhy\b|\bhow\b|\banaly[sz]e\b|\banalysis\b|\bevaluate\b|\bexplain\b|\brelationship\b|\bbest\b|\bmost\b|\bleast\b|\badvantage\b|\bdisadvantage\b)/i;
+  var CONCEPT_REGEX = /(?:مفهوم|المفهوم|الهدف|الغرض|دور|وظيفة|خصائص|خواص|شرح|\bconcept\b|\bconceptual\b|\bpurpose\b|\brole\b|\bproperties\b|\bexplain\b)/i;
+
+  function classifyQuestion(q) {
+    if (!q) return 'conceptual';
+    var stem = getStemText(q).trim();
+    var stemWords = stem ? stem.split(/\s+/).filter(Boolean).length : 14;
+
+    if (q.has_math || stem.indexOf('$') >= 0 || MATH_KEYWORD_REGEX.test(stem) || MATH_OPERATOR_REGEX.test(stem)) {
+      return 'quantitative';
+    }
+    if (NEGATION_REGEX.test(stem) || stemWords >= 24) {
+      return 'long_negation';
+    }
+    if (ANALYSIS_REGEX.test(stem) || stemWords >= 15) {
+      return 'analysis';
+    }
+    if (CONCEPT_REGEX.test(stem) || stemWords >= 9) {
+      return 'conceptual';
+    }
+    return 'simple';
+  }
+
   function getLegends() {
     return LEGENDS.slice();
   }
@@ -211,43 +248,51 @@
 
     var trapIdx = findPlausibleTrap(question, correctIdx, optsCount);
 
-    // 1. Human Reading Latency Calculation
+    // 1. Human Reading Latency Calculation (classified by stem difficulty)
+    var category = classifyQuestion(question);
+    var profile = TIMING_PROFILES[category] || TIMING_PROFILES.conceptual;
     var stemWords = stem ? stem.split(/\s+/).filter(Boolean).length : 14;
     var wpm = legend.readingRateWpm || 200;
     var msPerWord = (60000 / wpm) * 0.65; // High-tempo skimming rate
-    var readDelayMs = Math.round(Math.max(1600, Math.min(4200, stemWords * msPerWord)));
+    var readDelayMs = Math.round(Math.max(1200, Math.min(6500, stemWords * msPerWord * profile.readFactor)));
 
     // 2. Human Deliberation & Elimination Time
     var delibMin = legend.deliberationMs[0];
     var delibMax = legend.deliberationMs[1];
-    var delibMs = delibMin + Math.random() * (delibMax - delibMin);
+    var delibMs = (delibMin + Math.random() * (delibMax - delibMin)) * profile.delibFactor;
 
     // Streak & psychological momentum adjustments
     if (botStreak > 1) {
       // Hot-hand flow: confident, faster deliberation
-      delibMs -= Math.min(600, botStreak * 220);
+      delibMs -= Math.min(1200, botStreak * 400);
     } else if (botStreak < 0) {
       var tiltLevel = Math.abs(botStreak);
       if (legend.tiltTendency === 'rush') {
         // Ronaldinho / Maradona: impatience, hasty lock-in
-        delibMs -= Math.min(500, tiltLevel * 180);
+        delibMs -= Math.min(900, tiltLevel * 300);
       } else if (legend.tiltTendency === 'cautious') {
         // Zidane: cautious second-guessing, extra reading
-        delibMs += Math.min(900, tiltLevel * 300);
+        delibMs += Math.min(1600, tiltLevel * 500);
       } else if (legend.tiltTendency === 'focus') {
         // Cristiano: sharpens rhythm
-        delibMs -= Math.min(300, tiltLevel * 120);
+        delibMs -= Math.min(600, tiltLevel * 200);
       }
     }
 
     // Double points final round pressure (Round 5)
     if (roundIndex >= 4) {
-      delibMs += 400; // tense deliberation
+      delibMs += 800; // tense deliberation
     }
 
     var finalTimeMs = Math.round(readDelayMs + delibMs);
-    // Humans never answer in < 3.4 seconds (reading floor) and finish before the 12s clock expires
-    finalTimeMs = Math.max(3400, Math.min(10200, finalTimeMs));
+    // Humans never answer in < 3.4 seconds (reading floor), stay within the
+    // question's difficulty window, and finish well before the 30s clock expires.
+    finalTimeMs = Math.max(profile.minMs, Math.min(profile.maxMs, finalTimeMs));
+    finalTimeMs = Math.max(3400, Math.min(24000, finalTimeMs));
+
+    // Keep reading strictly before lock-in so stage timers stay ordered.
+    var maxReadDelay = Math.max(0, finalTimeMs - 600);
+    if (readDelayMs > maxReadDelay) readDelayMs = Math.round(maxReadDelay);
 
     // 3. Dynamic Human Accuracy Calculation
     var currentAccuracy = legend.baseAccuracy;
@@ -278,8 +323,8 @@
       else if (legend.tiltTendency === 'volatile') currentAccuracy += (Math.random() > 0.5 ? 0.08 : -0.12);
     }
 
-    // Panic blunder under clock expiration
-    if (finalTimeMs > 9000) {
+    // Panic blunder under clock expiration (roughly last 8s of the 30s clock)
+    if (finalTimeMs > 22000) {
       currentAccuracy -= 0.14;
     }
 
@@ -293,7 +338,7 @@
 
     if (isCorrect) {
       pickIndex = correctIdx;
-      decisionReason = (finalTimeMs < 4800) ? 'حسم سريع بالبديهة' : 'استبعاد وتحليل منهجي';
+      decisionReason = (finalTimeMs < 7000) ? 'حسم سريع بالبديهة' : 'استبعاد وتحليل منهجي';
     } else {
       // Human error: 80%+ of human errors fall into the plausible trap
       var fallsForTrap = (Math.random() < legend.trapAttraction);
@@ -311,22 +356,28 @@
         } else {
           pickIndex = trapIdx;
         }
-        decisionReason = (finalTimeMs > 8800) ? 'داهمه الوقت وتسرع' : 'تردد ومفاضلة خاطئة';
+        decisionReason = (finalTimeMs > 19000) ? 'داهمه الوقت وتسرع' : 'تردد ومفاضلة خاطئة';
       }
     }
 
-    // 5. Observable Cognitive Stages during the 12-second round
+    // 5. Observable Cognitive Stages during the 30-second round
     var stages = [
       { delayMs: 0, text: 'يقرأ', phase: 'reading' },
       { delayMs: Math.round(readDelayMs), text: 'يفاضل', phase: 'deliberating' }
     ];
 
-    if (finalTimeMs - readDelayMs > 2400) {
-      stages.push({
-        delayMs: Math.round(readDelayMs + 1800),
-        text: 'يتردد',
-        phase: 'hesitating'
-      });
+    var remainingDelib = finalTimeMs - readDelayMs;
+    if (remainingDelib > 2400) {
+      var hesitateAt = Math.round(readDelayMs + Math.min(2600, remainingDelib * 0.55));
+      if (hesitateAt <= readDelayMs) hesitateAt = readDelayMs + 1;
+      if (hesitateAt >= finalTimeMs) hesitateAt = finalTimeMs - 1;
+      if (hesitateAt > readDelayMs && hesitateAt < finalTimeMs) {
+        stages.push({
+          delayMs: hesitateAt,
+          text: 'يتردد',
+          phase: 'hesitating'
+        });
+      }
     }
 
     stages.push({
@@ -619,6 +670,7 @@
   global.PortalVSBot = {
     getLegends: getLegends,
     getLegend: getLegend,
+    classifyQuestion: classifyQuestion,
     decide: decide,
     getRivalStats: getRivalStats,
     recordMatchResult: recordMatchResult,

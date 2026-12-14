@@ -103,7 +103,7 @@ try:
     common.check('player drawer opened from league', drawer_open)
 
     card_text = p.locator('#player-card').inner_text()
-    common.check('player card renders accurately', 'إجابة' in card_text and 'المركز' in card_text)
+    common.check('player card renders accurately', 'نقطة' in card_text and 'المركز' in card_text)
     common.check('player card never leaks handle', '@' not in card_text)
 
     # Close player drawer

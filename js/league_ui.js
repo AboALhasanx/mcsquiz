@@ -128,7 +128,7 @@
         el.innerHTML = '<i data-lucide="crown"></i><span>بطل الأسبوع: <b>' +
           escapeHtml(rows[0].name || 'لاعب') + '</b>' +
           (isVirtualRow(rows[0]) ? ' ' + virtualBadgeHtml('podium') : '') +
-          ' برصيد ' + rows[0].xp + ' إجابة' +
+          ' برصيد ' + rows[0].xp + ' نقطة' +
           (!S.leagueSubject ? ' ودقة ' + (accuracyOf(rows[0]) !== null ? accuracyOf(rows[0]) + '%' : '—') : '') + '</span>';
         el.classList.remove('hidden');
       } else {
@@ -475,7 +475,7 @@
             escapeHtml(r.name || 'لاعب') +
           '</span>' +
           (isVirtualRow(r) ? virtualBadgeHtml() : '') +
-          '<span class="league-row-xp">' + r.xp + '<small>إجابة</small></span>' +
+          '<span class="league-row-xp">' + r.xp + '<small>نقطة</small></span>' +
           (!S.leagueSubject ? '<span class="league-row-acc">' + (accuracyOf(r) !== null ? accuracyOf(r) + '%' : '—') + '</span>' : '');
         wirePlayerCard(row, r);
         box.appendChild(row);
@@ -492,6 +492,7 @@
       // so a ratio would be wrong. Show the honest dash instead of a false accuracy.
       var acc = S.leagueSubject ? null : accuracyOf(r);
       var subs = Object.keys(r.per_subject || {})
+        .filter(function (id) { return id.charAt(0) !== '_'; })
         .map(function (id) {
           var v = r.per_subject[id] || {};
           return { id: id, title: v.title || id, n: Number(v.n) || 0, xp: Number(v.xp) || 0 };
@@ -555,7 +556,7 @@
           '</div>' +
         '</div>' +
         '<div class="player-stats">' +
-          stat('إجابة', r.xp) +
+          stat('نقطة', r.xp) +
           stat('الدقة', acc === null ? '—' : acc + '%') +
           stat('المركز', r.rank || '—') +
         '</div>' +
@@ -606,7 +607,7 @@
           '</span>' +
           '<span class="podium-name" dir="auto">' + escapeHtml(r.name || 'لاعب') + '</span>' +
           (isVirtualRow(r) ? virtualBadgeHtml('podium') : '') +
-          '<span class="podium-xp">' + r.xp + ' <small>إجابة</small></span>' +
+          '<span class="podium-xp">' + r.xp + ' <small>نقطة</small></span>' +
           '<span class="podium-block">' + r.rank + '</span>';
         wirePlayerCard(slot, r);
         el.appendChild(slot);
@@ -644,7 +645,8 @@
       var facts = [];
       var isPast = S.leagueMode !== 'alltime' && !!S.leagueWeek && S.leagueWeek !== 'current';
       if (mine) facts.push('المركز ' + mine.rank);
-      facts.push(ansCount(mine ? mine.xp : (Number(me && me.xp) || 0)));
+      var myPts = mine ? Number(mine.xp) || 0 : (Number(me && me.xp) || 0);
+      facts.push(myPts + ' نقطة');
       var acc = accuracyOf(mine);
       if (acc !== null && !S.leagueSubject) facts.push('دقة ' + acc + '%');
       if (hidden && !isPast) facts.push('مخفي');

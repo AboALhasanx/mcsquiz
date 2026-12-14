@@ -36,17 +36,22 @@ with sync_playwright() as p:
     page.evaluate("location.hash = '#/vs'")
     page.wait_for_function("!document.getElementById('vs-view').classList.contains('hidden')")
     assert page.locator('#vs-lobby').is_visible()
-    page.locator('.vs-legends-summary').click()
-    assert page.locator('.vs-legend-btn').count() == 5
+    assert page.locator('#vs-panel-legends').is_visible()
+    assert page.locator('.vs-legend-card').count() == 5
 
-    # A live room cannot be created offline; it must fail visibly, not hang.
-    page.locator('#vs-btn-create-room').click()
+    # A live room cannot be created offline; the live panel fails visibly
+    # with a toast instead of hanging, and legends stay usable.
+    page.locator('#vs-tab-live').click()
+    page.wait_for_selector('#vs-panel-live:not(.hidden)')
+    if not page.locator('#vs-btn-create-room').is_disabled():
+        page.locator('#vs-btn-create-room').click()
     page.wait_for_function(
-        "() => { const r = document.getElementById('toast-region'); return r && r.textContent.includes('تعذر إنشاء الغرفة'); }",
+        "() => { const r = document.getElementById('toast-region'); return r && r.textContent.includes('تعذر'); }",
         timeout=20000)
     print('PASS cold start offline: live room fails visibly, legends stay usable')
+    page.locator('#vs-tab-legends').click()
 
-    page.locator('.vs-legend-btn').first.click()
+    page.locator('#vs-btn-start-legend').click()
     page.wait_for_selector('#vs-arena:not(.hidden)', timeout=20000)
     for index in range(5):
         page.wait_for_function(

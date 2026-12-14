@@ -414,7 +414,7 @@ def run():
         check('wrong answer in regular round yields 0', score_res['wrongRegular'] == 0)
         check('wrong answer in final double-points round still yields 0 (no false reward)', score_res['wrongFinalDouble'] == 0)
         check('negative time taken is clamped to at most 1000 points', score_res['negativeTimeClamped'] == 1000)
-        check('over-time taken yields base 500 points', score_res['overTimeClamped'] == 500)
+        check('over-time taken yields base 700 points', score_res['overTimeClamped'] == 700)
 
         # Check browser errors
         check('no unhandled browser runtime errors', len(errors) == 0, errors)

@@ -60,12 +60,19 @@
     };
   }
 
-  // Deterministically selects and shuffles questions according to room seed
+  var ROUND_MS = 30000;
+  var MAX_MATCH_SCORE = 6000;
+
+  // Deterministically selects and shuffles questions according to room seed.
+  // Sort first so two peers that loaded banks in a different order still see
+  // the same questions in the same order.
   function pickVsQuestions(allQuestions, seed, count) {
     count = count || 5;
     if (!Array.isArray(allQuestions) || allQuestions.length === 0) return [];
     var rng = mulberry32(seed);
-    var pool = allQuestions.slice();
+    var pool = allQuestions.slice().sort(function (a, b) {
+      return String((a && (a._vsKey || a.id)) || '').localeCompare(String((b && (b._vsKey || b.id)) || ''));
+    });
     for (var i = pool.length - 1; i > 0; i--) {
       var j = Math.floor(rng() * (i + 1));
       var temp = pool[i];
@@ -75,12 +82,66 @@
     return pool.slice(0, Math.min(count, pool.length));
   }
 
-  // Speed-based scoring formula: max 1000 pts per regular question, 2000 on final question
+  // Balanced deterministic picker: one question per chapter (full subject) or
+  // per topic bank (single chapter) before filling any remaining slots. This
+  // keeps a 5-question match from landing in a single topic by chance.
+  function pickBalancedQuestions(pool, seed, count, groupKey) {
+    count = count || 5;
+    if (!Array.isArray(pool) || !pool.length) return [];
+    var rng = mulberry32(seed);
+    var sorted = pool.slice().sort(function (a, b) {
+      return String((a && a._vsKey) || '').localeCompare(String((b && b._vsKey) || ''));
+    });
+    var groups = {}, order = [];
+    sorted.forEach(function (q) {
+      var g = String((q && groupKey && q[groupKey]) || (q && q._vsTopic) || (q && q._vsChapter) || 'all');
+      if (!groups[g]) { groups[g] = []; order.push(g); }
+      groups[g].push(q);
+    });
+    order.sort();
+    // shuffle group order and each group's internal order deterministically
+    for (var i = order.length - 1; i > 0; i--) {
+      var j = Math.floor(rng() * (i + 1));
+      var t = order[i]; order[i] = order[j]; order[j] = t;
+    }
+    order.forEach(function (g) {
+      var arr = groups[g];
+      for (var k = arr.length - 1; k > 0; k--) {
+        var m = Math.floor(rng() * (k + 1));
+        var tmp = arr[k]; arr[k] = arr[m]; arr[m] = tmp;
+      }
+    });
+    var picked = [], seen = {};
+    var probes = order.map(function () { return 0; });
+    var cursor = 0;
+    function take() {
+      for (var step = 0; step < order.length; step++) {
+        var g = (cursor + step) % order.length;
+        var arr = groups[order[g]];
+        while (probes[g] < arr.length) {
+          var q = arr[probes[g]++];
+          var key = String((q && q._vsKey) || (q && q.id) || 'q') + '|' + g;
+          if (seen[key]) continue;
+          seen[key] = 1;
+          picked.push(q);
+          cursor = (g + 1) % order.length;
+          return true;
+        }
+      }
+      return false;
+    }
+    while (picked.length < count && take()) {}
+    return picked;
+  }
+
+  // Scoring: 70% for correctness, 30% for speed (max 1000 per regular question,
+  // doubled on the final round -> 6000 maximum match score). Wrong = 0.
   function computeScore(isCorrect, timeTakenMs, totalTimeMs, isFinal) {
     if (!isCorrect) return 0;
-    totalTimeMs = totalTimeMs || 12000;
-    var ratio = Math.max(0, Math.min(1, (totalTimeMs - timeTakenMs) / totalTimeMs));
-    var base = 500 + Math.floor(500 * ratio);
+    totalTimeMs = totalTimeMs || ROUND_MS;
+    var taken = Math.max(0, Math.min(totalTimeMs, Number(timeTakenMs) || 0));
+    var ratio = Math.max(0, Math.min(1, (totalTimeMs - taken) / totalTimeMs));
+    var base = 700 + Math.floor(300 * ratio);
     return isFinal ? base * 2 : base;
   }
 
@@ -208,12 +269,12 @@
     });
   }
 
-  function sendLockedIn(timeMs) {
+  function sendLockedIn(timeMs, qIndex) {
     if (!currentChannel) return;
     currentChannel.send({
       type: 'broadcast',
       event: 'vs_locked_in',
-      payload: { timeMs: timeMs }
+      payload: { timeMs: timeMs, qIndex: qIndex }
     });
   }
 
@@ -258,7 +319,10 @@
     sendReveal: sendReveal,
     sendReaction: sendReaction,
     leaveRoom: leaveRoom,
+    ROUND_MS: ROUND_MS,
+    MAX_MATCH_SCORE: MAX_MATCH_SCORE,
     pickVsQuestions: pickVsQuestions,
+    pickBalancedQuestions: pickBalancedQuestions,
     computeScore: computeScore,
     mulberry32: mulberry32,
     _setClient: _setClient

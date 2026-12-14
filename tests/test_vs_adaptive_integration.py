@@ -38,8 +38,8 @@ with sync_playwright() as p:
 
     page.evaluate("location.hash = '#/vs'")
     page.wait_for_function("!document.getElementById('vs-view').classList.contains('hidden')")
-    page.locator('.vs-legends-summary').click()
-    page.locator('.vs-legend-btn').first.click()
+    page.locator('.vs-legend-card').first.click()
+    page.locator('#vs-btn-start-legend').click()
     page.wait_for_selector('#vs-arena:not(.hidden)', timeout=15000)
 
     used = page.evaluate("window.__legendUsed")

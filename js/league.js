@@ -212,7 +212,7 @@
     return { total: total, bySub: bySub };
   }
 
-  function weeklyXp(history, weekId) {
+  function weeklyXp(history, weekId, vsMatches) {
     var monday = new Date(weekId + 'T00:00:00');
     var end = new Date(monday.getTime() + 7 * 86400000);
     var total = 0, answered = 0, bySub = {};
@@ -227,7 +227,65 @@
       bySub[sid].xp += c;
       bySub[sid].n += 1;
     });
-    return { total: total, answered: answered, bySub: bySub };
+    var quizXp = total;
+    var vs = (vsMatches !== undefined ? vsMatches : loadVsMatches());
+    var vsSummary = window.PortalVSMatches && window.PortalVSMatches.computeWeek
+      ? window.PortalVSMatches.computeWeek(vs || [], weekId)
+      : { reward: 0, correct: 0, total: 0, played: 0, perSubject: {} };
+    var vsReward = Number(vsSummary.reward) || 0;
+    // Contributions stay fractional while the week accumulates; the league
+    // board receives one rounded integer total per week.
+    var combined = Math.max(0, Math.min(5075, Math.round(quizXp + vsReward)));
+    ['wins', 'losses', 'ties', 'eligible', 'played', 'correct', 'total'].forEach(function (k) {
+      if (vsSummary[k] === undefined) return;
+      bySub['_vs'] = bySub['_vs'] || { title: 'التحديات', reward: 0, matches: 0 };
+      if (k === 'played') bySub['_vs'].matches = Number(vsSummary[k]) || 0;
+      else if (k === 'correct' || k === 'total') bySub['_vs'][k] = Number(vsSummary[k]) || 0;
+      else bySub['_vs'][k] = Number(vsSummary[k]) || 0;
+    });
+    bySub['_vs'] = bySub['_vs'] || { title: 'التحديات', reward: 0, matches: 0 };
+    bySub['_vs'].reward = vsReward;
+    bySub['_meta'] = {
+      quizXp: quizXp,
+      vsReward: vsReward,
+      correct: (Number(vsSummary.correct) || 0) + (historyAnsweredCorrect(history, monday, end)),
+      answers: answered + (Number(vsSummary.total) || 0),
+      total: combined
+    };
+    Object.keys(vsSummary.perSubject || {}).forEach(function (sid) {
+      var src = vsSummary.perSubject[sid] || {};
+      if (!bySub[sid]) bySub[sid] = { title: src.title || sid, xp: 0, n: 0 };
+      bySub[sid].xp = Math.round((Number(bySub[sid].xp) || 0) + (Number(src.reward) || 0));
+      bySub[sid].vsReward = Number(src.reward) || 0;
+    });
+    return {
+      total: combined,
+      answered: Math.max(0, Math.min(20000, answered + (Number(vsSummary.total) || 0))),
+      bySub: bySub,
+      quizXp: quizXp,
+      vsReward: vsReward,
+      quizCorrect: quizXp,
+      vsSummary: vsSummary
+    };
+  }
+
+  function historyAnsweredCorrect(history, monday, end) {
+    var correct = 0;
+    (history || []).forEach(function (h) {
+      var t = Number(h.t) || 0;
+      if (t >= monday.getTime() && t < end.getTime()) correct += Number(h.correct) || 0;
+    });
+    return correct;
+  }
+
+  function loadVsMatches() {
+    if (window.PortalVSMatches && window.PortalVSMatches.loadMatches) {
+      return window.PortalVSMatches.loadMatches();
+    }
+    try {
+      var arr = JSON.parse(localStorage.getItem('portal_vs_matches_v1') || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
   }
 
   function loadLocal() {
@@ -238,7 +296,7 @@
         : (JSON.parse(localStorage.getItem(LS_SAVED) || '{}') || {});
     } catch (e) {}
     try { history = JSON.parse(localStorage.getItem(LS_HISTORY) || '[]') || []; } catch (e) {}
-    return { saved: saved, history: history, bests: bests };
+    return { saved: saved, history: history, bests: bests, vsMatches: loadVsMatches() };
   }
 
   async function syncWeek() {
@@ -247,7 +305,7 @@
     var u = tgUser() || {};
     var wid = weekStart(Date.now());
     var local = loadLocal();
-    var w = weeklyXp(local.history, wid);
+    var w = weeklyXp(local.history, wid, local.vsMatches);
     var row = {
       user_id: myUserId(),
       week_id: wid,
@@ -255,7 +313,7 @@
       username: (u.username || '').slice(0, 40),
       avatar: avatarOf(u).slice(0, 300),
       hidden: await isHidden(sb, myUserId(), wid),
-      xp: Math.max(0, Math.min(5000, w.total)),
+      xp: Math.max(0, Math.min(5075, w.total)),
       answered: Math.max(0, Math.min(20000, w.answered)),
       per_subject: w.bySub,
       updated_at: new Date().toISOString(),
@@ -278,12 +336,12 @@
     if (!uid) throw new Error('not-linked');
     var wid = weekStart(Date.now());
     var local = loadLocal();
-    var w = weeklyXp(local.history, wid);
+    var w = weeklyXp(local.history, wid, local.vsMatches);
     var u = tgUser() || {};
     var res = await sb.from('league_xp').upsert({
       user_id: uid, week_id: wid,
       name: displayName(u).slice(0, 40), username: (u.username || '').slice(0, 40), avatar: avatarOf(u).slice(0, 300),
-      hidden: !!hidden, xp: Math.max(0, Math.min(5000, w.total)), answered: Math.max(0, Math.min(20000, w.answered)), per_subject: w.bySub,
+      hidden: !!hidden, xp: Math.max(0, Math.min(5075, w.total)), answered: Math.max(0, Math.min(20000, w.answered)), per_subject: w.bySub,
       updated_at: new Date().toISOString(),
     }, { onConflict: 'user_id,week_id' });
     if (res.error) throw new Error(res.error.message || 'upsert-failed');

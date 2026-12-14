@@ -30,7 +30,14 @@
   // The league talks in correct answers, not an abstract currency.
   const ansCount = (n) => (n === 1 ? 'إجابة واحدة' : n === 2 ? 'إجابتان'
     : n >= 3 && n <= 10 ? n + ' إجابات' : n + ' إجابة');
-  const accuracyOf = (r) => (r && r.answered > 0 ? Math.round((r.xp / r.answered) * 100) : null);
+  const accuracyOf = (r) => {
+    if (!r) return null;
+    const meta = r.per_subject && r.per_subject._meta;
+    if (meta && Number(meta.answers) > 0) {
+      return Math.round((Number(meta.correct) || 0) / Number(meta.answers) * 100);
+    }
+    return r.answered > 0 ? Math.round((r.xp / r.answered) * 100) : null;
+  };
 
   function dbg(...args) {
     if (!DEBUG) return;
@@ -3395,7 +3402,8 @@
   function getVsUI() {
     if (!_vsUI && window.PortalVsUI && window.PortalVsUI.create) {
       _vsUI = window.PortalVsUI.create({
-        S, $, escapeHtml, richHtml, stemPair, optsPair, qLetters, icons, toast, showToast: toast, goHash
+        S, $, escapeHtml, richHtml, stemPair, optsPair, qLetters, icons, toast, showToast: toast, goHash,
+        ensureBank: ensureBank, toggleSavedKey: toggleSavedKey, saveKeyOf: saveKeyOf, updateSavedBadge: updateSavedBadge
       });
     }
     return _vsUI;
@@ -4234,7 +4242,7 @@ const weekBar = $('league-week-bar');
 
   // ---------------- boot ----------------
   // ---------------- version guard: never run a stale shell ----------------
-  const SHELL_VERSION = '1.14.0';
+  const SHELL_VERSION = '1.15.0';
   async function guardShell() {
     try {
       const marker = localStorage.getItem('portal_shell_version');

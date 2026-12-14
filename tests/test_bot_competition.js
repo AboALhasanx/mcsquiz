@@ -65,12 +65,97 @@ for (const legend of bot.getLegends()) {
     const rate = accuracyRate(bot, legend.id, round, 0, 0, 1500);
     assert.ok(rate > 0.3 && rate < 0.97, `${legend.id} round ${round} rate ${rate}`);
     const decision = bot.decide(legend, QUESTION, round, 0, 0, 0);
-    assert.ok(decision.timeMs >= 3400 && decision.timeMs <= 10200, 'time inside the human window');
+    assert.ok(decision.timeMs >= 3400 && decision.timeMs <= 24000, 'time inside the 30s human window');
     assert.ok(decision.pickIndex >= 0 && decision.pickIndex < 4, 'pick inside the options');
     assert.equal(decision.isCorrect, decision.pickIndex === QUESTION.answer);
+    assert.ok(Array.isArray(decision.stages) && decision.stages.length >= 3, 'stage timeline present');
+    assert.equal(decision.stages[0].phase, 'reading');
+    assert.equal(decision.stages[0].delayMs, 0);
+    assert.equal(decision.stages[decision.stages.length - 1].phase, 'locked');
+    assert.equal(decision.stages[decision.stages.length - 1].delayMs, decision.timeMs);
+    for (let i = 1; i < decision.stages.length; i++) {
+      assert.ok(decision.stages[i].delayMs >= decision.stages[i - 1].delayMs, 'stages are ordered');
+    }
+    for (const stage of decision.stages) {
+      assert.ok(stage.delayMs >= 0 && stage.delayMs <= decision.timeMs, 'stage delay never exceeds timeMs');
+    }
   }
 }
 console.log('PASS all legends stay inside accuracy and timing bounds');
+
+// 3b. Difficulty classification and timing separation.
+const questions = {
+  simple: { question: 'What is a firewall?', options: ['a', 'b', 'c', 'd'], answer: 0 },
+  conceptual: {
+    question: 'What is the main concept behind symmetric key encryption?',
+    options: ['a', 'b', 'c', 'd'], answer: 0
+  },
+  analysis: {
+    question: 'Compare the advantages and disadvantages of RSA and AES in practice.',
+    options: ['a', 'b', 'c', 'd'], answer: 0
+  },
+  longNegation: {
+    question: 'Which of these is NOT one of the five properties of a secure system?',
+    options: ['a', 'b', 'c', 'd'], answer: 0
+  },
+  quantitative: { question: 'احسب ناتج 15 + 27', options: ['a', 'b', 'c', 'd'], answer: 0 }
+};
+assert.equal(bot.classifyQuestion(questions.simple), 'simple');
+assert.equal(bot.classifyQuestion(questions.conceptual), 'conceptual');
+assert.equal(bot.classifyQuestion(questions.analysis), 'analysis');
+assert.equal(bot.classifyQuestion(questions.longNegation), 'long_negation');
+assert.equal(bot.classifyQuestion(questions.quantitative), 'quantitative');
+assert.equal(bot.classifyQuestion({ question: 'x + 2 = 5', options: ['a', 'b', 'c', 'd'], answer: 0 }), 'quantitative');
+assert.equal(bot.classifyQuestion({ question: 'plain', has_math: true, options: ['a', 'b', 'c', 'd'], answer: 0 }), 'quantitative');
+assert.equal(bot.classifyQuestion({ question: 'Calculate the cost: $5 per item', options: ['a', 'b', 'c', 'd'], answer: 0 }), 'quantitative');
+
+const shortMean = (() => {
+  let sum = 0, count = 0;
+  for (const legend of bot.getLegends()) {
+    for (let i = 0; i < 400; i++) {
+      sum += bot.decide(legend, questions.simple, 0, 0, 0, 0).timeMs;
+      count++;
+    }
+  }
+  return sum / count;
+})();
+const arithmeticMean = (() => {
+  let sum = 0, count = 0;
+  for (const legend of bot.getLegends()) {
+    for (let i = 0; i < 400; i++) {
+      sum += bot.decide(legend, questions.quantitative, 0, 0, 0, 0).timeMs;
+      count++;
+    }
+  }
+  return sum / count;
+})();
+assert.ok(arithmeticMean > shortMean + 1000,
+  `arithmetic should be slower than short definitions: ${arithmeticMean.toFixed(0)} vs ${shortMean.toFixed(0)}`);
+console.log(`PASS arithmetic mean (${arithmeticMean.toFixed(0)}ms) slower than short definition mean (${shortMean.toFixed(0)}ms)`);
+
+// 3c. Timing bounds and ordered stages across every category, legend and round.
+for (const legend of bot.getLegends()) {
+  for (let round = 0; round < 5; round++) {
+    for (const q of Object.values(questions)) {
+      for (let i = 0; i < 20; i++) {
+        const d = bot.decide(legend, q, round, 0, 0, i % 5 - 2);
+        assert.ok(d.timeMs >= 3400 && d.timeMs <= 24000,
+          `${legend.id} r${round} ${q.question}: ${d.timeMs}`);
+        assert.ok(d.readDelayMs >= 0 && d.readDelayMs <= d.timeMs, 'reading delay <= total');
+        let prevDelay = -1;
+        for (const stage of d.stages) {
+          assert.ok(stage.delayMs >= prevDelay, 'stage delays are ordered');
+          assert.ok(stage.delayMs >= 0 && stage.delayMs <= d.timeMs, 'stage delay <= total time');
+          prevDelay = stage.delayMs;
+        }
+        assert.equal(d.stages[0].delayMs, 0);
+        assert.equal(d.stages[d.stages.length - 1].delayMs, d.timeMs);
+        assert.equal(d.stages[d.stages.length - 1].phase, 'locked');
+      }
+    }
+  }
+}
+console.log('PASS timing bounds and stage ordering hold across categories, legends and rounds');
 
 // 4. Only genuine negation markers penalise the opponent.
 const negation = [

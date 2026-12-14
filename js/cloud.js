@@ -282,6 +282,7 @@
       localStorage.removeItem('portal_review_v1');
       localStorage.removeItem('portal_days_v1');
       localStorage.removeItem('portal_flags_v1');
+      localStorage.removeItem('portal_vs_matches_v1');
       for (var i = localStorage.length - 1; i >= 0; i--) {
         var k = localStorage.key(i);
         if (k && (k.indexOf(LS_BEST_PREFIX) === 0 || k === 'portal_data_touched_v1' ||
@@ -382,13 +383,15 @@
     try { touched = Number(localStorage.getItem('portal_data_touched_v1')) || 0; } catch (e) {}
     var clearedAt = 0;
     try { clearedAt = Number(localStorage.getItem('portal_history_cleared_v1')) || 0; } catch (e) {}
-    var review = {}, days = {}, flags = {};
+    var review = {}, days = {}, flags = {}, vsMatches = [];
     try { review = JSON.parse(localStorage.getItem('portal_review_v1') || '{}') || {}; } catch (e) {}
     try { days = JSON.parse(localStorage.getItem('portal_days_v1') || '{}') || {}; } catch (e) {}
     try { flags = JSON.parse(localStorage.getItem('portal_flags_v1') || '{}') || {}; } catch (e) {}
+    try { vsMatches = JSON.parse(localStorage.getItem('portal_vs_matches_v1') || '[]') || []; } catch (e) {}
+    if (!Array.isArray(vsMatches)) vsMatches = [];
     return { app: 'mcq-portal', version: 2, exportedAt: new Date().toISOString(), updatedAt: touched || Date.now(),
              saved: saved, history: history, bests: bests, removed: removed, clearedAt: clearedAt,
-             review: review, days: days, flags: flags };
+             review: review, days: days, flags: flags, vsMatches: vsMatches };
   }
 
   async function applyBundle(d) {
@@ -443,6 +446,9 @@
     if (d.flags && typeof d.flags === 'object') {
       try { localStorage.setItem('portal_flags_v1', JSON.stringify(d.flags)); } catch (e) {}
     }
+    if (Array.isArray(d.vsMatches) && global.PortalVSMatches && global.PortalVSMatches.saveMatches) {
+      try { global.PortalVSMatches.saveMatches(d.vsMatches); } catch (e) {}
+    }
     // the downloaded copy is the current state: remember its write time so the
     // next comparison is a tie and the server keeps winning it
     try { localStorage.setItem('portal_data_touched_v1', String(Number(d.updatedAt) || Date.now())); } catch (e) {}
@@ -451,6 +457,10 @@
   function localCount() {
     var n = Object.keys(savedSnapshot().saved || {}).length;
     try { n += (JSON.parse(localStorage.getItem(LS_HISTORY) || '[]') || []).length; } catch (e) {}
+    try {
+      var vm = JSON.parse(localStorage.getItem('portal_vs_matches_v1') || '[]');
+      if (Array.isArray(vm)) n += vm.length;
+    } catch (e) {}
     return n;
   }
 
@@ -757,6 +767,18 @@
   function tieWinner(a, b) {
     return JSON.stringify(stableValue(a)) >= JSON.stringify(stableValue(b)) ? a : b;
   }
+  function mergeById(a, b) {
+    var map = {};
+    [a, b].forEach(function (arr) {
+      (Array.isArray(arr) ? arr : []).forEach(function (item) {
+        if (!item || typeof item !== 'object') return;
+        var id = String(item.id || item.qKey || JSON.stringify(item));
+        if (!map[id]) map[id] = item;
+      });
+    });
+    return Object.keys(map).map(function (k) { return map[k]; });
+  }
+
   function mergeBundles(a, b) {
     a = a || {}; b = b || {};
     var out = {
@@ -858,8 +880,14 @@
       });
     }
 
+    if (a.vsMatches || b.vsMatches) {
+      out.vsMatches = global.PortalVSMatches && global.PortalVSMatches.mergeMatches
+        ? global.PortalVSMatches.mergeMatches(a.vsMatches || [], b.vsMatches || [])
+        : mergeById(a.vsMatches, b.vsMatches);
+    }
+
     // preserve forward-compatible sections (e.g. review store, study days)
-    var known = { app: 1, version: 1, exportedAt: 1, updatedAt: 1, saved: 1, history: 1, bests: 1, removed: 1, clearedAt: 1, review: 1, days: 1, flags: 1 };
+    var known = { app: 1, version: 1, exportedAt: 1, updatedAt: 1, saved: 1, history: 1, bests: 1, removed: 1, clearedAt: 1, review: 1, days: 1, flags: 1, vsMatches: 1 };
     var allKeys = {};
     Object.keys(a).concat(Object.keys(b)).forEach(function (k) {
       if (!known[k]) allKeys[k] = 1;

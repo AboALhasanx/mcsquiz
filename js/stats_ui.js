@@ -66,6 +66,73 @@
       return STATS_RANGES.indexOf(r) >= 0 ? r : 30;
     }
 
+    function currentWeekBounds() {
+      var L = window.PortalLeague;
+      var wid = L && L.weekStart ? L.weekStart(Date.now()) : null;
+      if (!wid) {
+        var d = new Date();
+        var day = (d.getDay() + 6) % 7;
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() - day);
+        var m = String(d.getMonth() + 1), dd = String(d.getDate());
+        wid = d.getFullYear() + '-' + (m.length < 2 ? '0' + m : m) + '-' + (dd.length < 2 ? '0' + dd : dd);
+      }
+      var parts = wid.split('-').map(Number);
+      var start = new Date(parts[0], parts[1] - 1, parts[2]).getTime();
+      return { weekId: wid, start: start, end: start + 7 * 86400000 };
+    }
+
+    function renderWeeklyVsActivity(allHistory) {
+      var section = $('stats-vs-section');
+      if (!section) return { played: 0, quizXp: 0, vsReward: 0 };
+      var bounds = currentWeekBounds();
+      var history = (Array.isArray(allHistory) ? allHistory : []).filter(function (h) {
+        var t = Number(h && h.t) || 0;
+        return t >= bounds.start && t < bounds.end;
+      });
+      var quizXp = history.reduce(function (a, h) { return a + (Number(h.correct) || 0); }, 0);
+      var X = window.PortalVSMatches;
+      var vs = (X && X.weeklySummary) ? X.weeklySummary(Date.now()) : { played: 0, wins: 0, losses: 0, ties: 0, correct: 0, total: 0, accuracy: null, avgTimeMs: 0, reward: 0, cap: 75 };
+      var reward = Number(vs.reward) || 0;
+      var total = Math.round(quizXp + reward);
+      var fmtReward = function (v) {
+        var r = Math.round((Number(v) || 0) * 100) / 100;
+        return (r > 0 ? '+' : '') + (Math.round(r * 10) / 10).toString();
+      };
+      var range = $('vs-weekly-range');
+      if (range) range.textContent = bounds.weekId + ' · الاثنين إلى الأحد';
+      var totalEl = $('vs-weekly-total');
+      if (totalEl) totalEl.textContent = String(total);
+      var quizEl = $('vs-weekly-quiz');
+      if (quizEl) quizEl.textContent = String(quizXp);
+      var vsEl = $('vs-weekly-vs');
+      if (vsEl) vsEl.textContent = fmtReward(reward);
+      var sum = Math.max(1, quizXp + reward);
+      var barQuiz = $('vs-weekly-bar-quiz');
+      var barVs = $('vs-weekly-bar-vs');
+      if (barQuiz) barQuiz.style.width = (quizXp / sum * 100) + '%';
+      if (barVs) barVs.style.width = (reward / sum * 100) + '%';
+      var setText = function (id, text) { var el = $(id); if (el) el.textContent = text; };
+      setText('vs-weekly-played', String(Number(vs.played) || 0));
+      setText('vs-weekly-winloss', (Number(vs.wins) || 0) + ' / ' + (Number(vs.losses) || 0) + ' / ' + (Number(vs.ties) || 0));
+      setText('vs-weekly-accuracy', vs.accuracy === null || vs.accuracy === undefined ? '—' : (vs.accuracy + '%'));
+      setText('vs-weekly-avgtime', vs.avgTimeMs ? ((Math.round((vs.avgTimeMs / 1000) * 10) / 10) + ' ث') : '—');
+      setText('vs-weekly-cap-text', (Math.round(reward * 10) / 10) + ' / ' + (Number(vs.cap) || 75));
+      var bar = $('vs-weekly-cap-bar');
+      if (bar) bar.style.width = Math.max(0, Math.min(100, reward / (Number(vs.cap) || 75) * 100)) + '%';
+      var note = $('vs-weekly-note');
+      if (note) {
+        if (!vs.played) {
+          note.textContent = 'لا توجد تحديات هذا الأسبوع. كل مباراة مكتملة تضيف حتى 5 نقاط أسبوعية، بحد أقصى 5 مباريات مؤهلة يوميًا.';
+        } else if (vs.capped) {
+          note.textContent = 'وصلت مساهمة التحديات إلى سقف 75 نقطة هذا الأسبوع. تستمر المباريات للتدريب دون نقاط إضافية.';
+        } else {
+          note.textContent = 'أول 5 مباريات مكتملة يوميًا مؤهلة. كل سؤال صحيح جديد يضيف جزءًا من 4 نقاط، والفوز يضيف نقطة، والتعادل نصف نقطة مع 3 إجابات صحيحة على الأقل.';
+        }
+      }
+      return { played: vs.played, quizXp: quizXp, vsReward: reward };
+    }
+
     function statsBand(pct) {
       if (pct >= 85) return 'good';
       if (pct >= PASS_MARK) return 'ok';
@@ -245,11 +312,15 @@
 
       $('stats-total-line').textContent = '';
 
+      var weeklyVs = renderWeeklyVsActivity(ALL);
+      var vsSection = $('stats-vs-section');
+      var hasVs = !!(weeklyVs && weeklyVs.played > 0);
       var empty = $('stats-empty');
-      var hasAny = ALL.length > 0;
+      var hasAny = ALL.length > 0 || hasVs;
       if (empty) empty.classList.toggle('hidden', hasAny);
       var ledger = document.querySelector('.stats-ledger');
       if (ledger) ledger.classList.toggle('hidden', !hasAny);
+      if (vsSection) vsSection.classList.toggle('hidden', !hasAny);
       ['stats-hero', 'stats-overall', 'stats-trend', 'stats-insight', 'stats-subjects', 'history-section'].forEach(function (id) {
         var el = $(id);
         if (el) el.classList.toggle('hidden', !hasAny);
@@ -667,9 +738,10 @@
 
     function exportData() {
       try {
+        var vsMatches = window.PortalVSMatches ? window.PortalVSMatches.loadMatches() : [];
         var data = {
           app: 'mcq-portal', version: 1, exportedAt: new Date().toISOString(),
-          saved: S.saved, history: S.history, bests: collectBests(),
+          saved: S.saved, history: S.history, bests: collectBests(), vsMatches: vsMatches,
         };
         var blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
         var a = document.createElement('a');
@@ -687,7 +759,7 @@
       rd.onload = function () {
         try {
           var d = JSON.parse(rd.result);
-          if (!d || typeof d !== 'object' || (!d.saved && !Array.isArray(d.history) && !d.bests)) {
+          if (!d || typeof d !== 'object' || (!d.saved && !Array.isArray(d.history) && !d.bests && !Array.isArray(d.vsMatches))) {
             toast('ملف غير صالح أو فارغ', 'error');
             return;
           }
@@ -729,6 +801,12 @@
                 } catch (e) {} // audit-ignore: optional storage write
               }
             });
+            restoredCount++;
+          }
+          if (Array.isArray(d.vsMatches) && d.vsMatches.length > 0 && window.PortalVSMatches) {
+            var merged = window.PortalVSMatches.mergeMatches(window.PortalVSMatches.loadMatches(), d.vsMatches);
+            window.PortalVSMatches.saveMatches(merged);
+            touchData();
             restoredCount++;
           }
           if (restoredCount === 0) {

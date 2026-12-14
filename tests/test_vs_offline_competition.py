@@ -22,8 +22,9 @@ with sync_playwright() as p:
     assert page.locator('#vs-lobby').is_visible()
     assert page.locator('#vs-btn-create-room').is_disabled()
     assert page.locator('#vs-btn-join-room').is_disabled()
-    page.locator('.vs-legends-summary').click()
-    page.locator('.vs-legend-btn').first.click()
+    assert page.locator('#vs-panel-legends').is_visible()
+    page.locator('.vs-legend-card').first.click()
+    page.locator('#vs-btn-start-legend').click()
     page.wait_for_selector('#vs-arena:not(.hidden)', timeout=15000)
     for index in range(5):
         page.wait_for_function("i => document.querySelector('#vs-dot-' + i).classList.contains('is-current')", arg=index, timeout=20000)

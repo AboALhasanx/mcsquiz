@@ -46,7 +46,7 @@ def run():
         name = page.locator('.league-row').first.locator('.league-row-name').inner_text().strip()
         check('the card names the player', name in card, card[:80])
         check('the card shows the rank', 'المركز' in card, card[:80])
-        check('the card shows answers and accuracy', 'إجابة' in card and 'الدقة' in card, card[:120])
+        check('the card shows points and accuracy', 'نقطة' in card and 'الدقة' in card, card[:120])
         check('the card never prints the handle', 'secret_handle' not in card and '@' not in card, card)
         check('the card says it is this week only', 'هذا الأسبوع' in card, card[-80:])
 
