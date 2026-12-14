@@ -525,8 +525,12 @@
             await enterVsArenaAsGuest(room);
           } catch (e) {
             if (joinStatus) {
-              joinStatus.textContent = (e && e.message && e.message.indexOf('أسئلة') >= 0)
-                ? e.message : 'تعذر الانضمام: الرمز غير صحيح أو الغرفة ممتلئة';
+              var em = (e && e.message) || '';
+              joinStatus.textContent = em.indexOf('أسئلة') >= 0
+                ? em
+                : (em.indexOf('room_not_found') >= 0
+                  ? 'تعذر الانضمام: لا توجد غرفة بهذا الرمز أو انتهت صلاحيتها'
+                  : 'تعذر الانضمام: الرمز غير صحيح أو الغرفة ممتلئة');
               joinStatus.classList.remove('hidden');
             }
           } finally {
@@ -888,6 +892,9 @@
     }
 
     async function enterVsArenaAsGuest(roomData) {
+      if (!roomData || roomData.ok === false || !roomData.room_id || !roomData.seed || !roomData.code) {
+        throw new Error('room_not_found');
+      }
       var scopeSub = roomData.subject_id || 'all';
       var scopeCh = roomData.chapter_id || 'all';
       var loaded = await ensureScopeBanks(scopeSub, scopeCh);

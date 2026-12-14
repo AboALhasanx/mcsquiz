@@ -156,6 +156,9 @@
       p_host_avatar: hostAvatar || ''
     });
     if (r.error) throw new Error(r.error.message || 'create-failed');
+    if (!r.data || r.data.ok !== true || !r.data.room_id || !r.data.code) {
+      throw new Error((r.data && r.data.error) || 'create-failed');
+    }
     return r.data;
   }
 
@@ -169,6 +172,9 @@
       p_guest_avatar: guestAvatar || ''
     });
     if (r.error) throw new Error(r.error.message || 'join-failed');
+    if (!r.data || r.data.ok !== true || !r.data.room_id || !r.data.seed) {
+      throw new Error((r.data && r.data.error) || 'room_not_found');
+    }
     return r.data;
   }
 

@@ -167,6 +167,34 @@ def run():
         check('legends tab is the default', page.locator('#vs-panel-legends').is_visible() and not page.locator('#vs-panel-live').is_visible())
         check('five compact legend rows are rendered', page.locator('.vs-legend-card').count() == 5)
         check('one start button is shown for legends', page.locator('#vs-btn-start-legend').count() == 1)
+
+        # Invalid room code: the RPC answers {ok:false} without a PostgREST error.
+        # It must never open an arena.
+        invalid_room = page.evaluate("""async () => {
+          window.PortalVS._setClient({ rpc: async (name) => name === 'portal_join_vs_room'
+            ? { data: { ok: false, error: 'room_not_found' }, error: null }
+            : { data: { ok: false, error: 'create-failed' }, error: null } });
+          let msg = '';
+          try { await window.PortalVS.joinRoom('1234', 'u:guest', 'ضيف'); } catch (e) { msg = e.message; }
+          let createMsg = '';
+          try { await window.PortalVS.createRoom('03_Data_Mining', 'all', 'u:host', 'مضيف'); } catch (e) { createMsg = e.message; }
+          return { msg, createMsg };
+        }""")
+        check('joinRoom rejects the {ok:false} RPC payload', invalid_room['msg'] == 'room_not_found', invalid_room)
+        check('createRoom rejects an {ok:false} RPC payload', invalid_room['createMsg'] == 'create-failed', invalid_room)
+        page.click('#vs-tab-live')
+        page.wait_for_selector('#vs-panel-live:not(.hidden)')
+        for pin_id, digit in [('vs-pin-1', '1'), ('vs-pin-2', '2'), ('vs-pin-3', '3'), ('vs-pin-4', '4')]:
+            page.fill('#' + pin_id, digit)
+        page.click('#vs-btn-join-room')
+        page.wait_for_selector('#vs-join-status:not(.hidden)', timeout=5000)
+        check('typing any invalid code shows an error and stays in the lobby',
+              'لا توجد غرفة' in page.locator('#vs-join-status').inner_text() and
+              page.locator('#vs-arena').is_hidden() and
+              page.evaluate("() => !vsState.room && !window.vsState.room"),
+              page.locator('#vs-join-status').inner_text())
+        page.click('#vs-tab-legends')
+        page.wait_for_selector('#vs-panel-legends:not(.hidden)')
         page.select_option('#vs-select-subject', '03_Data_Mining')
         page.wait_for_function("() => document.getElementById('vs-select-chapter').options.length > 1")
         opts = page.evaluate("""() => [...document.getElementById('vs-select-chapter').options].map(o => ({v:o.value, t:o.textContent, d:o.disabled}))""")

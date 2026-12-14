@@ -5,6 +5,12 @@ versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.15.1] — 2026-12-14
+
+### Changed
+- fix: reject invalid VS room codes so a non-existent room never opens an arena
+
+
 ## [1.15.0] — 2026-12-14
 
 ### Changed
