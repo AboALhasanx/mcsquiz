@@ -231,12 +231,15 @@
   /**
    * Decide the opponent's reaction time, cognitive stages, and choice.
    */
-  function decide(legend, question, roundIndex, myScore, oppScore, botStreak) {
+  function decide(legend, question, roundIndex, myScore, oppScore, botStreak, totalRounds) {
     legend = legend || LEGENDS[0];
     roundIndex = (typeof roundIndex === 'number') ? roundIndex : 0;
     myScore = (typeof myScore === 'number') ? myScore : 0;
     oppScore = (typeof oppScore === 'number') ? oppScore : 0;
     botStreak = (typeof botStreak === 'number') ? botStreak : 0;
+    var total = Math.max(1, Number(totalRounds) || 5);
+    var isFinalRound = roundIndex >= total - 1;
+    var pressureStart = Math.max(0, total - 2);
 
     var stem = getStemText(question);
     var isNegation = NEGATION_REGEX.test(stem);
@@ -279,8 +282,8 @@
       }
     }
 
-    // Double points final round pressure (Round 5)
-    if (roundIndex >= 4) {
+    // Double points final round pressure (last round of any match length)
+    if (isFinalRound) {
       delibMs += 800; // tense deliberation
     }
 
@@ -297,9 +300,9 @@
     // 3. Dynamic Human Accuracy Calculation
     var currentAccuracy = legend.baseAccuracy;
 
-    // Clutch round bonus, with diminishing returns so accurate legends do not
+    // Clutch bonus, with diminishing returns so accurate legends do not
     // all flatten onto the same ceiling in the deciding rounds.
-    if (roundIndex >= 3) {
+    if (roundIndex >= pressureStart) {
       var headroom = Math.max(0, 1 - Math.max(0, currentAccuracy - 0.5) / 0.40);
       currentAccuracy += legend.clutchFocus * headroom;
     }

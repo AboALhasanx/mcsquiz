@@ -165,7 +165,7 @@ def run():
         page.evaluate("() => { localStorage.removeItem('portal_vs_matches_v1'); location.hash = '#/vs'; }")
         page.wait_for_function("() => !document.getElementById('vs-view').classList.contains('hidden')")
         check('legends tab is the default', page.locator('#vs-panel-legends').is_visible() and not page.locator('#vs-panel-live').is_visible())
-        check('five compact legend rows are rendered', page.locator('.vs-legend-card').count() == 5)
+        check('six compact legend cards are rendered (5 legends + random)', page.locator('.vs-legend-card').count() == 6 and page.locator('.vs-legend-card[data-legend="random"]').count() == 1)
         check('one start button is shown for legends', page.locator('#vs-btn-start-legend').count() == 1)
 
         # Invalid room code: the RPC answers {ok:false} without a PostgREST error.
@@ -213,18 +213,26 @@ def run():
               page.locator('.vs-legend-card.is-selected').count() == 1 and 'ميسي' in page.locator('#vs-start-legend-text').inner_text())
 
         # 6. Arena: 30s timer, language direction, no overflow across widths ---------
+        page.evaluate("""() => {
+          const realDecide = PortalVSBot.decide;
+          PortalVSBot.decide = function () { const d = realDecide.apply(this, arguments); d.timeMs = 300; return d; };
+        }""")
         page.locator('#vs-btn-start-legend').click()
         page.wait_for_selector('#vs-arena:not(.hidden)', timeout=20000)
+        page.wait_for_function("() => vsState.phaseInMatch === 'arena' && vsState.roundStartMs > 0", timeout=10000)
         check('arena starts at 30 seconds', page.locator('#vs-timer-text').inner_text().strip() == '30', page.locator('#vs-timer-text').inner_text())
         check('selected scoped match is chapter 5', page.evaluate("() => vsState.room.chapter_id === 'ch:5' && vsState.questions.every(q => q._vsChapter === 5)"))
         page.wait_for_timeout(1200)
         check('timer counts down from 30', int(page.locator('#vs-timer-text').inner_text()) <= 29, page.locator('#vs-timer-text').inner_text())
         check('timer ring advances', float(page.evaluate("() => parseFloat(document.getElementById('vs-timer-svg-circle').style.strokeDashoffset || '0')")) > 0)
-        page.click('#vs-inline-lang-btn')
+        # The single translation control lives in the app bar; the in-card duplicate is gone.
+        check('question card has no duplicate inline language button', page.locator('#vs-inline-lang-btn').count() == 0 and page.locator('#lang-toggle-catalog').is_visible())
+        page.click('#lang-toggle-catalog')
         page.wait_for_function("() => document.getElementById('vs-question-stem').getAttribute('dir') === 'ltr'")
         check('English question is LTR and options are LTR with A-D letters',
               page.locator('.vs-opt-btn').first.get_attribute('dir') == 'ltr' and page.locator('.vs-opt-letter').first.inner_text().strip() == 'A')
-        page.click('#vs-inline-lang-btn')
+        check('document language stays Arabic while the question switches', page.evaluate("() => document.documentElement.getAttribute('lang') === 'ar'"))
+        page.click('#lang-toggle-catalog')
         page.wait_for_function("() => document.getElementById('vs-question-stem').getAttribute('dir') === 'rtl'")
         check('Arabic question returns to RTL', page.locator('.vs-opt-btn').first.get_attribute('dir') == 'rtl')
 
@@ -308,14 +316,14 @@ def run():
         page.wait_for_function("() => !document.getElementById('vs-lobby').classList.contains('hidden')")
         page.locator('#vs-btn-start-legend').click()
         page.wait_for_selector('#vs-arena:not(.hidden)', timeout=20000)
-        page.wait_for_function("() => vsState.roundDeadlineMs > 0")
+        page.wait_for_function("() => vsState.phaseInMatch === 'arena' && vsState.roundDeadlineMs > 0 && vsState.roundStartMs > 0")
         # Move the deadline into the past and click synchronously, so the
         # 100ms interval cannot resolve the round between the two steps.
         page.evaluate("""() => {
           vsState.roundDeadlineMs = Date.now() - 1;
           document.querySelector('.vs-opt-btn').click();
         }""")
-        page.wait_for_function("() => !document.getElementById('vs-round-flash').classList.contains('hidden')")
+        page.wait_for_function("() => !document.getElementById('vs-round-flash').classList.contains('hidden')", timeout=5000)
         flash = page.locator('#vs-round-flash').inner_text()
         check('late click after deadline is a timeout, never a correct answer', 'انتهى الوقت' in flash and page.evaluate("() => vsState.myPick === -1 && vsState.myScore === 0"), flash)
         page.evaluate("() => window.__portal.getVsUI().cleanupVsTimers()")

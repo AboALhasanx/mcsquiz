@@ -1,14 +1,10 @@
 /* MCQ Portal — vs_rewards.js
- * Weekly contribution of 1v1 / legend duels.
- *
- * A match never adds its raw arena score to the league. Performance is
- * normalised to the 6000-point match ceiling and turns into at most 4 weekly
- * points, plus 1 for a win (0.5 for a tie) when at least three newly-correct
- * questions were answered. Only the first 5 completed matches of a local day
- * qualify, only the first correct answer to a question in a week earns
- * performance points, and the weekly contribution is capped at 75 points.
- * All arithmetic is deterministic from the stored match list so two devices
- * that merge the same matches (by id) obtain the same reward.
+ * Weekly VS contribution ledger. A qualified match's newly-correct answers
+ * are normalised to that match's ceiling and turn into up to 4 * (count / 5)
+ * weekly points. Bonus: 1 for a win / 0.5 for a tie when enough newly-correct
+ * questions were answered (60% of the chosen length). Only the first 5
+ * completed, non-forfeit matches of a local day are eligible; weekly total is
+ * capped at 75 points. Matches live in localStorage and sync with cloud backup.
  */
 (function (global) {
   'use strict';
@@ -21,6 +17,27 @@
   var WEEKLY_CAP = 75;
   var MAX_SCORE = 6000;
   var MAX_STORED = 500;
+  var QUESTION_COUNTS = [3, 5, 7, 10];
+  var COUNT_META = {
+    3: { maxScore: 4000, maxPerf: 2.4, minNewCorrect: 2 },
+    5: { maxScore: 6000, maxPerf: 4, minNewCorrect: 3 },
+    7: { maxScore: 8000, maxPerf: 5.6, minNewCorrect: 5 },
+    10: { maxScore: 11000, maxPerf: 8, minNewCorrect: 6 }
+  };
+
+  function normalizeQuestionCount(count) {
+    var n = Number(count);
+    return QUESTION_COUNTS.indexOf(n) >= 0 ? n : 5;
+  }
+  function maxScoreForCount(count) {
+    return COUNT_META[normalizeQuestionCount(count)].maxScore;
+  }
+  function maxPerfForCount(count) {
+    return COUNT_META[normalizeQuestionCount(count)].maxPerf;
+  }
+  function minNewCorrectForCount(count) {
+    return COUNT_META[normalizeQuestionCount(count)].minNewCorrect;
+  }
 
   function round4(v) {
     return Math.round((Number(v) || 0) * 10000) / 10000;
@@ -59,8 +76,12 @@
         timeMs: Math.max(0, Math.min(30000, Number(a.timeMs) || 0))
       };
     }) : [];
-    var myScore = Math.max(0, Math.min(MAX_SCORE, Number(raw.myScore) || 0));
-    var oppScore = Math.max(0, Math.min(MAX_SCORE, Number(raw.oppScore) || 0));
+    var count = (raw.questionCount !== undefined && raw.questionCount !== null)
+      ? normalizeQuestionCount(raw.questionCount)
+      : (QUESTION_COUNTS.indexOf(answers.length) >= 0 ? answers.length : 5);
+    var maxScore = maxScoreForCount(count);
+    var myScore = Math.max(0, Math.min(maxScore, Number(raw.myScore) || 0));
+    var oppScore = Math.max(0, Math.min(maxScore, Number(raw.oppScore) || 0));
     var outcome = raw.outcome === 'win' || raw.outcome === 'loss' || raw.outcome === 'tie'
       ? raw.outcome : (myScore > oppScore ? 'win' : (myScore < oppScore ? 'loss' : 'tie'));
     return {
@@ -72,11 +93,13 @@
       arena: raw.arena === 'live' ? 'live' : 'bot',
       opponentId: String(raw.opponentId || ''),
       opponentName: String(raw.opponentName || 'المنافس'),
+      questionCount: count,
       myScore: myScore,
       oppScore: oppScore,
       outcome: outcome,
       completed: raw.completed !== false,
       forfeit: raw.forfeit === true,
+      forfeitWin: raw.forfeitWin === true,
       answers: answers
     };
   }
@@ -105,6 +128,8 @@
 
   // Compute rewards for one week. Matches are walked in chronological order;
   // a question only contributes once per week, and day counts are local-time.
+  // A forfeit is never qualified and never earns anything; a win caused by
+  // the opponent's forfeit keeps the performance points only, never bonus.
   function computeWeek(matches, wid) {
     wid = wid || weekId(Date.now());
     var weekMatches = (Array.isArray(matches) ? matches : []).map(normalizeMatch).filter(Boolean)
@@ -146,8 +171,12 @@
           newScore += a.score;
         });
       }
-      var perfRaw = qualified ? (newScore / MAX_SCORE) * PERF_MAX : 0;
-      var bonusRaw = qualified && newCorrect >= 3
+      var count = m.questionCount;
+      var maxScore = maxScoreForCount(count);
+      var perfCap = maxPerfForCount(count); // 4 * count / 5
+      var perfRaw = qualified ? (newScore / maxScore) * perfCap : 0;
+      var needed = minNewCorrectForCount(count);
+      var bonusRaw = (qualified && !m.forfeitWin && newCorrect >= needed)
         ? (m.outcome === 'win' ? WIN_BONUS : (m.outcome === 'tie' ? TIE_BONUS : 0)) : 0;
       var remaining = Math.max(0, WEEKLY_CAP - weeklyAwarded);
       var rawTotal = perfRaw + bonusRaw;
@@ -177,6 +206,7 @@
         id: m.id,
         t: m.t,
         outcome: m.outcome,
+        questionCount: count,
         qualified: qualified,
         newCorrect: newCorrect,
         performance: perfAwarded,
@@ -224,7 +254,7 @@
       matches.push(m);
       saveMatches(matches);
       matches = loadMatches();
-      existing = m;
+      existing = matches.find(function (x) { return x.id === m.id; }) || m;
     }
     var summary = computeWeek(matches, existing.weekId || weekId(existing.t));
     var rec = summary.records.find(function (r) { return r.id === existing.id; }) || null;
@@ -263,6 +293,11 @@
     DAILY_LIMIT: DAILY_LIMIT,
     WEEKLY_CAP: WEEKLY_CAP,
     MAX_SCORE: MAX_SCORE,
+    QUESTION_COUNTS: QUESTION_COUNTS,
+    normalizeQuestionCount: normalizeQuestionCount,
+    maxScoreForCount: maxScoreForCount,
+    maxPerfForCount: maxPerfForCount,
+    minNewCorrectForCount: minNewCorrectForCount,
     weekId: weekId,
     dayKey: dayKey,
     loadMatches: loadMatches,
@@ -273,6 +308,7 @@
     recordMatch: recordMatch,
     mergeMatches: mergeMatches,
     clearMatches: clearMatches,
-    round2: round2
+    round2: round2,
+    round4: round4
   };
 })(window);

@@ -1,7 +1,7 @@
 # Engineering review — MCSQuiz portal
 
-> **Context:** a personal study app for the student and classmates. Six subjects, 39 question
-> banks, one student account model, a content portal and an offline PWA. It is **not a commercial
+> **Context:** a personal study app for the student and classmates. Six subjects, 303
+> visible quiz banks, one student account model, a content portal and an offline PWA. It is **not a commercial
 > product**: no paying users, no SLA, no regulated data. The review still applies the standard
 > engineering criteria — a small app can be engineered properly without enterprise weight.
 
@@ -15,10 +15,10 @@
 - **SemVer + Keep a Changelog**, and a definition of done that a reviewer can check without
   redoing the work.
 
-**Verdict:** functionally complete. Engineering-wise **81 / 100** for this class of project —
-well above a hobby build. After the security pass (rate-limited PIN, encrypted personal data,
-row-scoped tables, strict CSP, account deletion, a vendored client, crash reporting) the remaining
-gap is the session proof, the CI that actually runs, and the single-file front end.
+> **Score status:** the 81 / 100 score and most checklist ratings below are a historical
+> assessment from 2026-11-13, not a re-scored review of release 1.13.5. The latest
+> performance, CI and device evidence is appended at the end; do not treat the old score
+> or outdated checklist counts as current.
 
 ## Checklist
 
@@ -51,13 +51,13 @@ Legend: ✅ done · 🟡 partial / acceptable for this project · ❌ missing
 ### 4. Testing
 | # | Item | Status | Evidence |
 |---|---|---|---|
-| 4.1 | Automated behaviour suite | ✅ | 121 checks, 9 specs (`tests/run_all.py`) |
-| 4.2 | Real-device verification | ✅ | tablet sweeps, offline sweep, cross-device sync (vault `tools/qa/`) |
+| 4.1 | Automated behaviour suite | ✅ | 504 checks in the release 1.13.5 gate (`tests/run_all.py`) |
+| 4.2 | Real-device verification | ✅ | release 1.13.5 reloaded and opened a quiz on an Infinix X6878; offline mode was Chrome DevTools emulation, not airplane mode |
 | 4.3 | Runtime leak/zombie audit | ✅ | `tools/audit_runtime.js` (found and fixed two leaks) |
 | 4.4 | Regression tests for fixed bugs | 🟡 | leave guard and sync are covered; the two timer leaks are audit-only |
 | 4.5 | Security regression suite | ✅ | `tests/test_security.py` (18 checks: rate limit, encryption, row scoping, deletion) |
 | 4.6 | Coverage measured | ❌ | no coverage number; tests are scenario-level |
-| 4.7 | Performance/load tested | ❌ | no Lighthouse or load run |
+| 4.7 | Performance/load tested | 🟡 | one network-profile comparison and one phone reload; not a controlled benchmark or Lighthouse/load test |
 
 ### 5. Security and privacy
 | # | Item | Status | Evidence |
@@ -111,9 +111,9 @@ Legend: ✅ done · 🟡 partial / acceptable for this project · ❌ missing
 ### 10. CI/CD and release
 | # | Item | Status | Evidence |
 |---|---|---|---|
-| 10.1 | One command gate | ✅ | `python tools/ci.py` (audit + 121 checks) |
+| 10.1 | One command gate | ✅ | `python tools/ci.py` (audit + 504 checks at release 1.13.5) |
 | 10.2 | SemVer + changelog | ✅ | `VERSION`, `CHANGELOG.md`, `tools/release.py` (1.0.0 → 1.0.2 exercised) |
-| 10.3 | CI on push/PR | 🟡 | workflow committed, **no git remote → never runs** |
+| 10.3 | CI on push/PR | 🟡 | GitHub remote and workflow are configured; a workflow run for this release was not independently inspected |
 | 10.4 | Rollback procedure | 🟡 | Vercel keeps deployments; not documented |
 | 10.5 | Deploy automated after green | ❌ | manual `vercel --prod` |
 | 10.6 | Migrations as code | ✅ | `db/*.sql` applied by `tools/db_apply.py` (transactional, repeatable) |
@@ -156,8 +156,30 @@ than release automation), and they sum to 100.
 | Process | 4 | 3.2 | strong for one developer |
 | **Total** | **100** | **81.5** | **81 / 100** |
 
-The missing 19 points are concentrated: **the session is still client-asserted (3.0)**,
-**unmeasured testing (2.0)**, **no CI that actually runs (1.2)** and **no performance data (1.5)**.
+The missing points were estimated in the 2026-11-13 review and have not been recalculated.
+The former claims of no Git remote and no performance data are stale; current CI-run
+provenance, a controlled performance baseline, session proof and the single-file front end
+still need separate review.
+
+## Release 1.13.5 update — 2026-12-13
+
+- Deferred startup is deployed: manifest-first catalog, on-demand quiz bank, and at most
+  four background bank workers. The release gate passed 504 checks; QA cleanup reported
+  two synthetic accounts removed.
+- On the physical Infinix X6878 PWA, reload showed shell `1.13.5`, an active service
+  worker and the catalog; opening a quiz showed its start card without answering.
+  Chrome DevTools offline emulation reloaded the cached catalog successfully.
+- One pre-release network-profile run showed local-new versus production-old catalog /
+  first-quiz times of 2.86/3.87 s vs 49.39/49.79 s (fast), 6.96/7.59 s vs
+  51.03/51.19 s (typical), and 20.97/22.76 s vs 62.02/62.18 s (slow). These are
+  single-run cross-target measurements and do not establish a precise production
+  latency improvement. A later phone reload measured 8.06 s once.
+- The first-quiz path had one bank request before readiness, versus 303 observed in the
+  prior startup. This proves lower initial request fan-out, not lower eventual transfer
+  volume; background hydration still fetches remaining banks.
+- Repeat same-target, multi-run cold/warm measurements before setting an SLO or revising
+  the historical score. See
+  [`docs/engineering/testing-and-risks.md`](docs/engineering/testing-and-risks.md).
 
 ## What would move it to ~90
 

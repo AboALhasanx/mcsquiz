@@ -23,6 +23,12 @@ card's design changes — it just gets a second line of numbers.
 
 ## Done
 
+- **2026-12-13** — **deferred quiz-bank startup** (1.13.5): catalog renders from the
+  manifest, the selected bank loads on demand, and remaining banks hydrate with at most
+  four background workers. Search/review/VS render before hydration and refresh later.
+  Full gate: 504 checks, zero failures; deployed phone reload and simulated offline
+  catalog checks passed. Timing results are preliminary; see
+  [testing evidence](docs/engineering/testing-and-risks.md#startup-performance-evidence).
 - **2026-11-13** — **source-faithful ASE question track** (1.12.0): 21 source
   banks / 252 original MCQs across Ch01–09, separated from conceptual practice,
   original English order preserved, disputed keys ungraded, live content v111.

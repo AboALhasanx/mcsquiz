@@ -4,7 +4,7 @@ Start with [AGENTS.md](../../AGENTS.md) for repository rules and [README.md](../
 for the project overview. These pages complement the existing canonical documentation:
 
 - [Architecture and features](architecture.md): application structure, quiz flows,
-  source/practice contracts, and design implementation.
+  source/practice contracts, startup and deferred bank hydration.
 - [Operations](operations.md): content ownership, publishing, PWA updates, checks,
   and approval boundaries.
 - [Security and data](security-and-data.md): storage and sync paths, trust boundaries,

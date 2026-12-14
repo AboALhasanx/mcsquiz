@@ -92,6 +92,16 @@ design. No row contents, credentials, addresses, or user data are included.
 
 Advisor remediation references: [RLS enabled without policy](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy), [mutable search path](https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable), [anon executable `SECURITY DEFINER`](https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable), [authenticated executable `SECURITY DEFINER`](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable).
 
+### Later verified change
+
+On 2026-12-12, migration `db/008_restrict_rate_limit_helpers.sql` was applied. A
+read-only catalog check confirmed `portal_bump_attempt` and `portal_block_until` are
+executable only by owner `postgres`; `anon`, `authenticated`, and `service_role` are
+denied, while the four intended account RPCs retain their grants. The earlier 14-function
+advisor counts above are historical and were not refreshed as a complete advisor scan.
+See the dated operational record in [project memory](../../.agents/memory.md) and the
+global project memory; re-query the live advisor before making current claims.
+
 To refresh, query the Supabase project's **Security Advisor** (or `get_advisors` with
 `type: "security"`) and record the observation time. Do not copy secrets or personal
 data into this document. For current migration and regression-test pointers, see

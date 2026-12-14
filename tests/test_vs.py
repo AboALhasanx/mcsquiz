@@ -65,22 +65,37 @@ def run():
             code: '4321',
             seed: 456789,
             subject_id: '01_Cyber_Security',
-            chapter_id: 'Quiz_Ch01'
+            chapter_id: 'Quiz_Ch01',
+            host_token: 'local-host-capability'
           };
           window.__vsMockCalls = [];
           window.PortalVS._setClient({
             rpc: async (name, params) => {
               window.__vsMockCalls.push({ name, params });
               if (name === 'portal_create_vs_room') {
-                return { data: { ...room }, error: null };
+                window.__vsMockRoom = { ...room, host_id: params.p_host_id };
+                return { data: { ...window.__vsMockRoom }, error: null };
               }
               if (name === 'portal_join_vs_room') {
+                const savedRoom = window.__vsMockRoom;
+                if (params.p_guest_id === savedRoom.host_id) {
+                  return {
+                    data: {
+                      ...savedRoom,
+                      role: 'host',
+                      rejoin: true,
+                      room_token: params.p_room_token
+                    },
+                    error: null
+                  };
+                }
                 return {
                   data: {
-                    ...room,
+                    ...savedRoom,
                     guest_id: params.p_guest_id,
                     guest_name: params.p_guest_name,
-                    role: 'guest'
+                    role: 'guest',
+                    room_token: 'local-guest-capability'
                   },
                   error: null
                 };
@@ -96,11 +111,15 @@ def run():
           const vs = window.PortalVS;
           const hostId = 'u:test_h_' + Date.now();
           const created = await vs.createRoom('01_Cyber_Security', 'Quiz_Ch01', hostId, 'مضيف تجريبي');
+          const hostRejoin = await vs.joinRoom(created.code, hostId, 'مضيف تجريبي');
           const guestId = 'u:test_g_' + Date.now();
           const joined = await vs.joinRoom(created.code, guestId, 'ضيف تجريبي');
-          return { created, joined };
+          vs.setRoomToken(created.room_token);
+          const finish = await vs.finishMatch(created.room_id, 4200, 3100, hostId, hostId);
+          return { created, hostRejoin, joined, finish };
         }""")
         created = room_info['created']
+        host_rejoin = room_info['hostRejoin']
         joined = room_info['joined']
 
         check('createRoom returns 4-digit code', bool(created and len(str(created.get('code', ''))) == 4), created)
@@ -108,17 +127,26 @@ def run():
         check('joinRoom accepts the 4-digit code', bool(joined and joined.get('ok')), joined)
         check('joinRoom assigns guest role', joined.get('role') == 'guest', joined.get('role'))
         check('both participants receive the identical seed', joined.get('seed') == created.get('seed'), '%s vs %s' % (joined.get('seed'), created.get('seed')))
+        check('same-session host rejoin forwards and keeps its room capability',
+              host_rejoin.get('rejoin') is True and
+              host_rejoin.get('room_token') == 'local-host-capability',
+              host_rejoin)
+        check('room capabilities are returned for the host and guest',
+              created.get('room_token') == 'local-host-capability' and joined.get('room_token') == 'local-guest-capability',
+              (created.get('room_token'), joined.get('room_token')))
         # 4. Finish Match RPC
-        finish_res = page.evaluate("""async (roomId) => {
-          const vs = window.PortalVS;
-          return await vs.finishMatch(roomId, 4200, 3100, 'u:host');
-        }""", created['room_id'])
+        finish_res = room_info['finish']
         check('finishMatch marks match completed', bool(finish_res and finish_res.get('ok')), finish_res)
         rpc_calls = page.evaluate('() => window.__vsMockCalls')
         check('room lifecycle uses the expected local RPC contract',
               [call['name'] for call in rpc_calls] == [
-                  'portal_create_vs_room', 'portal_join_vs_room', 'portal_finish_vs_match'
+                  'portal_create_vs_room', 'portal_join_vs_room', 'portal_join_vs_room',
+                  'portal_finish_vs_match'
               ], [call['name'] for call in rpc_calls])
+        check('rejoin and authenticated room RPC include the room capability',
+              rpc_calls[1]['params'].get('p_room_token') == 'local-host-capability' and
+              rpc_calls[3]['params'].get('p_room_token') == 'local-host-capability',
+              (rpc_calls[1]['params'], rpc_calls[3]['params']))
 
         # 5. UI Route & Lobby Rendering
         page.evaluate("() => { location.hash = '#/vs'; }")
@@ -131,7 +159,7 @@ def run():
         legend_count = page.evaluate("() => window.PortalVSBot.getLegends().length")
         check('5 football legends available in bot engine', legend_count == 5, legend_count)
         rendered_cards = page.locator(".vs-legend-card").count()
-        check('5 legend challenge cards rendered in lobby', rendered_cards == 5, rendered_cards)
+        check('6 legend challenge cards rendered in lobby (5 legends + random)', rendered_cards == 6 and page.locator('.vs-legend-card[data-legend="random"]').count() == 1, rendered_cards)
 
         # Verify subject options in lobby
         opt_count = page.evaluate("() => document.getElementById('vs-select-subject').options.length")

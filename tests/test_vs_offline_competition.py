@@ -23,6 +23,10 @@ with sync_playwright() as p:
     assert page.locator('#vs-btn-create-room').is_disabled()
     assert page.locator('#vs-btn-join-room').is_disabled()
     assert page.locator('#vs-panel-legends').is_visible()
+    page.evaluate("""() => {
+      const realDecide = PortalVSBot.decide;
+      PortalVSBot.decide = function () { const d = realDecide.apply(this, arguments); d.timeMs = 300; return d; };
+    }""")
     page.locator('.vs-legend-card').first.click()
     page.locator('#vs-btn-start-legend').click()
     page.wait_for_selector('#vs-arena:not(.hidden)', timeout=15000)

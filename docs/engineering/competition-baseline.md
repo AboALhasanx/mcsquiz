@@ -117,6 +117,14 @@ results and all implementation changes below as work proceeds.
   device-specific claims as that earlier snapshot only.
 - Committed locally and pushed as `cf74998` (no Vercel deploy).
 
+## Later device availability correction — 2026-12-13
+
+The earlier note that no device was available was true for that session only. An Infinix
+X6878 was later connected over USB. This did not change the competition baseline above:
+the release check only reloaded the deployed PWA, opened one quiz start card without
+answering, and verified the catalog under Chrome DevTools offline emulation. No VS match,
+league mutation, account action, or airplane-mode test was performed.
+
 ## Deeper audit — measured gaps (2026-11-13)
 
 Measured against the 2,533 shipped questions and the current source.

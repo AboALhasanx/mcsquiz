@@ -5,6 +5,22 @@ versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.16.1] — 2026-12-15
+
+### Changed
+- fix(vs): secure room RPCs and harden match recovery
+
+
+### Fixed
+- fix(vs): preserve locked answers across live reloads, verify outcomes with the server, retry transient round/finish failures, and add wrong-answer practice without competitive rewards
+- security(vs): deploy room-capability RPCs and revoke direct room-table access; validate migration with PostgreSQL regression coverage
+
+## [1.16.0] — 2026-12-14
+
+### Changed
+- feat(vs): VS 2.0 — challenge lengths slider, two-column legend cards, shared pause/forfeit/reconnect flow, count-aware weekly rewards, authoritative live rooms and hardening tests
+
+
 ## [1.15.1] — 2026-12-14
 
 ### Changed

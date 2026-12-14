@@ -17,7 +17,8 @@
       try { __u = JSON.parse(localStorage.getItem('portal_ui_v1') || 'null'); } catch (e) {}
       var __l = (__u && (__u.lang === 'en' || __u.lang === 'ar')) ? __u.lang : 'ar';
       document.documentElement.setAttribute('data-qlang', __l);
-      document.documentElement.setAttribute('lang', __l);
+      // The app shell stays Arabic/RTL; only question/option/explanation nodes
+      // carry their own lang/dir when the question language switches.
     } catch (e) {}
     </script>
     <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -26,6 +27,7 @@
     <script src="js/lucide.min.js" defer></script>
     <link rel="stylesheet" href="css/quiz.css">
     <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="js/vendor/nouislider/nouislider.min.css">
     <link rel="stylesheet" href="css/portal.css">
     <link rel="stylesheet" href="css/driver.css">
     <link rel="stylesheet" href="js/vendor/katex/katex.min.css">
@@ -940,9 +942,17 @@
 
             <!-- Sub-view 1: Lobby -->
             <div id="vs-lobby">
+                <div id="vs-resume-banner" class="vs-resume-banner hidden" role="status">
+                    <p id="vs-resume-text"></p>
+                    <div class="vs-resume-actions">
+                        <button id="vs-btn-resume-match" class="action-btn primary-btn" type="button">استئناف التحدي</button>
+                        <button id="vs-btn-discard-match" class="action-btn secondary-btn" type="button">انسحاب وتجاهل</button>
+                    </div>
+                </div>
+
                 <div class="vs-lobby-head">
                     <h2 class="vs-hero-title">التحديات</h2>
-                    <p class="vs-hero-desc">اختر النطاق والمنافس. كل تحدٍّ 5 أسئلة و30 ثانية لكل سؤال.</p>
+                    <p class="vs-hero-desc">اختر النطاق وطول التحدي والمنافس.</p>
                 </div>
 
                 <div class="vs-scope-card">
@@ -954,7 +964,11 @@
                         <label for="vs-select-chapter" class="field-label">نطاق التحدي</label>
                         <select id="vs-select-chapter" aria-label="اختيار نطاق التحدي"></select>
                     </div>
-                    <p id="vs-scope-note" class="vs-scope-note">اختر الفصل كاملًا بكل مواضيع</p>
+                    <div class="vs-slider-block">
+                        <span class="field-label vs-slider-heading" id="vs-count-heading">طول التحدي</span>
+                        <div id="vs-count-slider" class="vs-count-slider" data-level="1"></div>
+                    </div>
+                    <p id="vs-scope-note" class="vs-scope-note">جميع فصول المادة</p>
                 </div>
 
                 <div class="vs-mode-tabs" role="tablist" aria-label="نوع التحدي">
@@ -968,52 +982,66 @@
                         <span class="vs-panel-sub">منافسون افتراضيون · يتكيفون مع أدائك</span>
                     </div>
                     <div class="vs-legends-grid" id="vs-legends-grid" role="radiogroup" aria-label="اختيار منافس من الأساطير">
-                        <button type="button" class="vs-legend-card is-selected" data-legend="ronaldinho" role="radio" aria-checked="true">
+                        <button type="button" class="vs-legend-card is-selected" data-legend="ronaldinho" role="radio" aria-checked="true" tabindex="0">
                             <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-ronaldinho.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
                             <span class="vs-legend-meta">
                                 <span class="vs-legend-name">رونالدينيو</span>
                                 <span class="vs-legend-title">الساحر المباغت</span>
-                                <span class="vs-legend-rivalry" id="vs-rival-ronaldinho">المواجهات: لم تواجهه بعد</span>
+                                <span class="vs-legend-rivalry" id="vs-rival-ronaldinho">لم تواجهه بعد</span>
                             </span>
                             <span class="vs-legend-check" aria-hidden="true"></span>
                         </button>
-                        <button type="button" class="vs-legend-card" data-legend="maldini" role="radio" aria-checked="false">
+                        <button type="button" class="vs-legend-card" data-legend="maldini" role="radio" aria-checked="false" tabindex="-1">
                             <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-maldini.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
                             <span class="vs-legend-meta">
                                 <span class="vs-legend-name">مالديني</span>
                                 <span class="vs-legend-title">الجدار المتزن</span>
-                                <span class="vs-legend-rivalry" id="vs-rival-maldini">المواجهات: لم تواجهه بعد</span>
+                                <span class="vs-legend-rivalry" id="vs-rival-maldini">لم تواجهه بعد</span>
                             </span>
                             <span class="vs-legend-check" aria-hidden="true"></span>
                         </button>
-                        <button type="button" class="vs-legend-card" data-legend="messi" role="radio" aria-checked="false">
+                        <button type="button" class="vs-legend-card" data-legend="messi" role="radio" aria-checked="false" tabindex="-1">
                             <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-messi.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
                             <span class="vs-legend-meta">
                                 <span class="vs-legend-name">ميسي</span>
                                 <span class="vs-legend-title">الموهبة الخارقة</span>
-                                <span class="vs-legend-rivalry" id="vs-rival-messi">المواجهات: لم تواجهه بعد</span>
+                                <span class="vs-legend-rivalry" id="vs-rival-messi">لم تواجهه بعد</span>
                             </span>
                             <span class="vs-legend-check" aria-hidden="true"></span>
                         </button>
-                        <button type="button" class="vs-legend-card" data-legend="cristiano" role="radio" aria-checked="false">
+                        <button type="button" class="vs-legend-card" data-legend="cristiano" role="radio" aria-checked="false" tabindex="-1">
                             <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-cristiano.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
                             <span class="vs-legend-meta">
                                 <span class="vs-legend-name">كريستيانو</span>
                                 <span class="vs-legend-title">الحاسم تحت الضغط</span>
-                                <span class="vs-legend-rivalry" id="vs-rival-cristiano">المواجهات: لم تواجهه بعد</span>
+                                <span class="vs-legend-rivalry" id="vs-rival-cristiano">لم تواجهه بعد</span>
                             </span>
                             <span class="vs-legend-check" aria-hidden="true"></span>
                         </button>
-                        <button type="button" class="vs-legend-card" data-legend="maradona" role="radio" aria-checked="false">
+                        <button type="button" class="vs-legend-card" data-legend="maradona" role="radio" aria-checked="false" tabindex="-1">
                             <span class="vs-legend-img-av avatar-default" style="background-image:url('assets/avatars/legend-maradona.png'),url('assets/avatar-default.svg');" aria-hidden="true"></span>
                             <span class="vs-legend-meta">
                                 <span class="vs-legend-name">مارادونا</span>
                                 <span class="vs-legend-title">العبقري المندفع</span>
-                                <span class="vs-legend-rivalry" id="vs-rival-maradona">المواجهات: لم تواجهه بعد</span>
+                                <span class="vs-legend-rivalry" id="vs-rival-maradona">لم تواجهه بعد</span>
+                            </span>
+                            <span class="vs-legend-check" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="vs-legend-card vs-legend-random" data-legend="random" role="radio" aria-checked="false" tabindex="-1">
+                            <span class="vs-legend-img-av vs-legend-random-av" aria-hidden="true"><i data-lucide="shuffle"></i></span>
+                            <span class="vs-legend-meta">
+                                <span class="vs-legend-name">منافس عشوائي</span>
+                                <span class="vs-legend-title">اختيار مفاجئ</span>
+                                <span class="vs-legend-rivalry">من الأساطير الخمسة</span>
                             </span>
                             <span class="vs-legend-check" aria-hidden="true"></span>
                         </button>
                     </div>
+                    <p id="vs-legend-info" class="vs-legend-info"></p>
+                    <details id="vs-rules" class="vs-rules">
+                        <summary>كيف تُحتسب النقاط والمكافآت؟</summary>
+                        <div id="vs-rules-body" class="vs-rules-body"></div>
+                    </details>
                     <button id="vs-btn-start-legend" class="action-btn primary-btn vs-cta-btn" type="button">
                         <span id="vs-start-legend-text">تحدَّ رونالدينيو</span>
                         <i data-lucide="zap" aria-hidden="true"></i>
@@ -1027,7 +1055,7 @@
                                 <span class="vs-step-num" aria-hidden="true">1</span>
                                 <h3>إنشاء غرفة جديدة</h3>
                             </div>
-                            <p class="vs-box-sub">اختر المادة والفصل بالأعلى ثم شارك الرمز</p>
+                            <p class="vs-box-sub">اختر المادة والفصل والطول بالأعلى ثم شارك الرمز. يحتاج الطرفان إلى نفس إصدار المحتوى.</p>
                             <button id="vs-btn-create-room" class="action-btn primary-btn vs-cta-btn" type="button">
                                 <span>إنشاء الغرفة</span>
                                 <i data-lucide="arrow-left" aria-hidden="true"></i>
@@ -1041,10 +1069,10 @@
                             </div>
                             <p class="vs-box-sub">أدخل الرمز المكوّن من 4 أرقام</p>
                             <div class="vs-code-inputs" dir="ltr">
-                                <input type="text" id="vs-pin-1" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الأول" autocomplete="off">
-                                <input type="text" id="vs-pin-2" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الثاني" autocomplete="off">
-                                <input type="text" id="vs-pin-3" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الثالث" autocomplete="off">
-                                <input type="text" id="vs-pin-4" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الرابع" autocomplete="off">
+                                <input type="text" id="vs-pin-1" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الأول" autocomplete="one-time-code" aria-describedby="vs-join-status">
+                                <input type="text" id="vs-pin-2" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الثاني" autocomplete="off" aria-describedby="vs-join-status">
+                                <input type="text" id="vs-pin-3" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الثالث" autocomplete="off" aria-describedby="vs-join-status">
+                                <input type="text" id="vs-pin-4" class="vs-pin-digit" inputmode="numeric" maxlength="1" pattern="[0-9]*" aria-label="الرقم الرابع" autocomplete="off" aria-describedby="vs-join-status">
                             </div>
                             <div id="vs-join-status" class="vs-status-note hidden" role="alert"></div>
                             <div class="vs-join-actions">
@@ -1096,7 +1124,9 @@
                         <span id="vs-waiting-code" class="vs-big-code" dir="ltr">----</span>
                     </div>
 
-                    <p class="vs-waiting-instructions">شارك الرمز أو امسح الباركود على جهاز المنافس للبدء فوراً</p>
+                    <p id="vs-waiting-meta" class="vs-waiting-meta"></p>
+                    <p class="vs-waiting-instructions">شارك الرمز أو امسح الباركود على جهاز المنافس. تبدأ المباراة بعد جاهزية الطرفين.</p>
+                    <div id="vs-waiting-countdown" class="vs-waiting-countdown hidden" role="status" aria-live="polite"></div>
 
                     <div id="vs-qr-container" class="vs-qr-wrap" aria-label="رمز الاستجابة السريعة للانضمام"></div>
 
@@ -1114,6 +1144,29 @@
 
             <!-- Sub-view 3: Arena -->
             <div id="vs-arena" class="hidden">
+                <div class="vs-arena-bar">
+                    <button id="vs-btn-leave" class="vs-bar-btn vs-bar-leave" type="button" aria-label="الانسحاب من التحدي">
+                        <i data-lucide="log-out" aria-hidden="true"></i>
+                        <span>خروج</span>
+                    </button>
+                    <span id="vs-arena-status" class="vs-arena-status" role="status" aria-live="polite"></span>
+                    <button id="vs-btn-pause" class="vs-bar-btn vs-bar-pause" type="button" aria-label="إيقاف مؤقت">
+                        <i data-lucide="pause" aria-hidden="true"></i>
+                        <span>إيقاف</span>
+                    </button>
+                </div>
+                <div id="vs-countdown-overlay" class="vs-countdown-overlay hidden" role="status" aria-live="assertive">
+                    <span>الاستعداد للتحدي</span>
+                    <strong id="vs-countdown-num">3</strong>
+                </div>
+                <div id="vs-connection-banner" class="vs-banner hidden" role="status" aria-live="polite">
+                    <span class="vs-banner-text"></span>
+                    <span class="vs-banner-actions">
+                        <button id="vs-connection-retry" class="vs-banner-btn" type="button">إعادة المحاولة</button>
+                        <button id="vs-connection-leave" class="vs-banner-btn" type="button">انسحاب</button>
+                    </span>
+                </div>
+                <div id="vs-pause-banner" class="vs-banner vs-pause-banner hidden" role="status" aria-live="polite"></div>
                 <div class="vs-scoreboard-pro" aria-label="لوحة النتيجة">
                     <div class="vs-pod is-me" id="vs-pod-me">
                         <span class="vs-pod-avatar" id="vs-me-avatar" aria-hidden="true">أ</span>
@@ -1148,26 +1201,27 @@
                     </div>
                 </div>
 
-                <!-- 5-Segment Match Progression Track -->
-                <div class="vs-round-dots-bar" id="vs-round-dots-bar" aria-label="تقدم الجولات الخمس">
-                    <span class="vs-dot is-current" id="vs-dot-0" title="الجولة 1"></span>
-                    <span class="vs-dot" id="vs-dot-1" title="الجولة 2"></span>
-                    <span class="vs-dot" id="vs-dot-2" title="الجولة 3"></span>
-                    <span class="vs-dot" id="vs-dot-3" title="الجولة 4"></span>
-                    <span class="vs-dot" id="vs-dot-4" title="الجولة 5 — نقاط مضاعفة"></span>
-                </div>
+                <!-- Match progression track: one segment per question (3/5/7/10) -->
+                <div class="vs-round-dots-bar" id="vs-round-dots-bar" aria-label="تقدم الجولات"></div>
 
-                <div class="vs-question-card">
+                <div class="vs-question-card" id="vs-question-card">
                     <div class="vs-question-head">
                         <span class="vs-category-pill" id="vs-category-pill"></span>
-                        <button type="button" class="vs-inline-lang-btn" id="vs-inline-lang-btn" aria-label="تبديل لغة السؤال">
-                            <i data-lucide="languages" aria-hidden="true"></i>
-                            <span id="vs-inline-lang-text">English</span>
-                        </button>
                     </div>
 
-                    <div id="vs-question-stem" class="vs-question-stem" dir="auto"></div>
+                    <div id="vs-question-stem" class="vs-question-stem" dir="auto" tabindex="-1"></div>
                     <div id="vs-options-list" class="vs-options-list" role="radiogroup" aria-label="خيارات الإجابة"></div>
+                </div>
+
+                <div id="vs-pause-overlay" class="vs-pause-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="vs-pause-title" aria-describedby="vs-pause-body">
+                    <div class="vs-pause-card">
+                        <span class="vs-pause-icon" aria-hidden="true"><i data-lucide="pause"></i></span>
+                        <h3 id="vs-pause-title">إيقاف مؤقت</h3>
+                        <p id="vs-pause-body"></p>
+                        <strong id="vs-pause-timer" class="vs-pause-timer" dir="ltr">00:30</strong>
+                        <p id="vs-pause-budget" class="vs-pause-budget"></p>
+                        <button id="vs-btn-resume" class="action-btn primary-btn" type="button">استئناف المباراة</button>
+                    </div>
                 </div>
 
                 <div id="vs-round-flash" class="vs-round-flash hidden" aria-live="polite"></div>
@@ -1213,7 +1267,17 @@
                             <strong class="vs-result-stat-value" id="vs-result-avgtime">—</strong>
                         </div>
                     </div>
+                    <p class="vs-result-reason hidden" id="vs-result-reason"></p>
                     <p class="vs-result-note" id="vs-result-reward-note"></p>
+
+                    <div id="vs-rematch-status" class="vs-rematch-status hidden" role="status" aria-live="polite"></div>
+                    <div id="vs-rematch-prompt" class="vs-rematch-prompt hidden" role="status" aria-live="polite">
+                        <p id="vs-rematch-text"></p>
+                        <div class="vs-rematch-actions">
+                            <button id="vs-btn-rematch-accept" class="action-btn primary-btn" type="button">قبول</button>
+                            <button id="vs-btn-rematch-decline" class="action-btn secondary-btn" type="button">رفض</button>
+                        </div>
+                    </div>
 
                     <div class="vs-result-actions">
                         <button id="vs-btn-review" class="action-btn secondary-btn" type="button">
@@ -1223,6 +1287,10 @@
                         <button id="vs-btn-rematch" class="action-btn primary-btn" type="button">
                             <i data-lucide="rotate-cw" aria-hidden="true"></i>
                             <span>إعادة التحدي</span>
+                        </button>
+                        <button id="vs-btn-retry-finish" class="action-btn secondary-btn hidden" type="button">
+                            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                            <span>إعادة محاولة تأكيد النتيجة</span>
                         </button>
                         <button id="vs-btn-exit" class="action-btn secondary-btn" type="button">
                             <span>العودة للتحديات</span>
@@ -1237,6 +1305,12 @@
                             <i data-lucide="x" aria-hidden="true"></i>
                         </button>
                     </div>
+                    <div class="vs-review-filters" role="group" aria-label="تصفية المراجعة">
+                        <button type="button" class="vs-review-filter is-active" data-filter="all" aria-pressed="true">الكل</button>
+                        <button type="button" class="vs-review-filter" data-filter="wrong" aria-pressed="false">الأخطاء</button>
+                        <button type="button" class="vs-review-filter" data-filter="unanswered" aria-pressed="false">لم تُجب</button>
+                    </div>
+                    <button type="button" id="vs-practice-wrong" class="action-btn secondary-btn hidden">تدرّب على أخطائك</button>
                     <div id="vs-review-list" class="vs-review-list"></div>
                 </div>
             </div>
@@ -1530,6 +1604,20 @@
             </div>
         </div>
 
+        <!-- VS leave/forfeit confirmation -->
+        <div id="vs-leave-modal" class="modal-overlay hidden" aria-hidden="true">
+            <div class="modal-card leave-card" role="alertdialog" aria-modal="true" aria-labelledby="vs-leave-title" aria-describedby="vs-leave-body">
+                <span class="leave-icon" aria-hidden="true"><i data-lucide="alert-triangle"></i></span>
+                <h3 id="vs-leave-title">الانسحاب من التحدي؟</h3>
+                <p id="vs-leave-body">سيُحسب الانسحاب خسارة، ولن تحصل على نقاط أسبوعية لهذه المباراة.</p>
+                <p class="leave-hint" id="vs-leave-hint"></p>
+                <div class="modal-actions leave-actions">
+                    <button id="vs-leave-stay" class="action-btn primary-btn" type="button">متابعة التحدي</button>
+                    <button id="vs-leave-go" class="action-btn danger-outline" type="button">تأكيد الانسحاب</button>
+                </div>
+            </div>
+        </div>
+
         <!-- Leave-exam confirmation -->
         <div id="leave-modal" class="modal-overlay hidden" aria-hidden="true">
             <div class="modal-card leave-card" role="alertdialog" aria-modal="true" aria-labelledby="leave-title" aria-describedby="leave-body">
@@ -1672,6 +1760,7 @@
     <script src="js/qrcode.min.js" defer></script>
     <script src="js/jsqr.min.js" defer></script>
     <script src="js/vendor/katex/katex.min.js" defer></script>
+    <script src="js/vendor/nouislider/nouislider.min.js" defer></script>
     <script src="js/saved_store.js" defer></script>
     <script src="js/saved_ui.js" defer></script>
     <script src="js/stats_ui.js" defer></script>

@@ -265,33 +265,48 @@ def run():
         page.wait_for_timeout(500)
 
         ghost_timer_test = page.evaluate("""async () => {
-            // Click Messi card to start a bot challenge
+            // Start an actual bot challenge (select Messi, then press start).
             const messiBtn = document.querySelector('[data-legend="messi"]');
             if (messiBtn) messiBtn.click();
-            await new Promise(r => setTimeout(r, 150));
+            const startBtn = document.getElementById('vs-btn-start-legend');
+            if (startBtn) startBtn.click();
+            await new Promise(r => setTimeout(r, 450));
+            // Wait until the arena / countdown is active.
+            for (let i = 0; i < 60; i++) {
+              if (window.vsState && window.vsState.room && window.vsState.phaseInMatch) break;
+              await new Promise(r => setTimeout(r, 100));
+            }
+            const started = !!(window.vsState && window.vsState.room);
+            const activeBefore = !!(window.__portal && window.__portal.getVsUI().isMatchActive());
 
-            // Immediately interrupt mid-countdown by navigating to #/catalog
+            // Try to navigate away mid-duel: the leave guard must intercept.
             location.hash = '#/catalog';
-            await new Promise(r => setTimeout(r, 200));
+            await new Promise(r => setTimeout(r, 300));
+            const guarded = !document.getElementById('vs-leave-modal')?.classList.contains('hidden');
+            const hashWhileGuarded = location.hash;
+            // Confirm the forfeit explicitly.
+            const go = document.getElementById('vs-leave-go');
+            if (go) go.click();
+            await new Promise(r => setTimeout(r, 500));
 
-            // Inspect vsState to verify all timers are dead
-            const vsUI = window.PortalVsUI ? window.PortalVsUI.create() : null;
-            
             // Wait 1.5 seconds to see if any ghost timers trigger
             await new Promise(r => setTimeout(r, 1500));
 
             const inArena = !document.getElementById('vs-arena')?.classList.contains('hidden');
-            const inLobby = !document.getElementById('vs-lobby')?.classList.contains('hidden');
             const currentHash = location.hash;
-
+            const st = window.vsState || {};
+            const forfeits = window.PortalVSMatches ? window.PortalVSMatches.loadMatches().filter(m => m.forfeit).length : 0;
             return {
-                inArena,
-                inLobby,
-                currentHash
+              started, activeBefore, guarded, hashWhileGuarded,
+              inArena, currentHash, forfeits,
+              timersDead: !st.roundTimer && !st.botTimer && !st.nextRoundTimer && !st.countdownTimer
             };
         }""")
-        check('sudden navigation away from VS duel safely stops bot match timers',
-              not ghost_timer_test['inArena'] and ghost_timer_test['currentHash'] == '#/catalog',
+        check('sudden navigation away from VS duel is guarded, then forfeits cleanly with no ghost timers',
+              ghost_timer_test['started'] and ghost_timer_test['guarded'] and
+              ghost_timer_test['hashWhileGuarded'] == '#/vs' and
+              not ghost_timer_test['inArena'] and ghost_timer_test['currentHash'] == '#/catalog' and
+              ghost_timer_test['timersDead'] and ghost_timer_test['forfeits'] >= 1,
               ghost_timer_test)
 
         # =========================================================================

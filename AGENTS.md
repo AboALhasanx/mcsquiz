@@ -36,7 +36,8 @@ python -m http.server 8081 &                     # the suite drives a real brows
 PORTAL_BASE_URL=http://127.0.0.1:8081 python tools/ci.py
 ```
 
-- Green means **audit + the whole behaviour suite** (currently 220 checks).
+- Green means **audit + the whole behaviour suite** (504 checks at release 1.13.5;
+  use the run's summary as the authority when the suite changes).
 - Never report "done" on a red or unrun gate. If a spec fails for an environmental
   reason (rate limit, flaky device), say so explicitly instead of calling it a flake.
 - The specs create real accounts on the live Supabase project; `tools/ci.py` sweeps
@@ -49,13 +50,21 @@ PORTAL_BASE_URL=http://127.0.0.1:8081 python tools/ci.py
 ```bash
 python tools/release.py patch|minor|major --note "one line for the changelog"
 PORTAL_BASE_URL=http://127.0.0.1:8081 python tools/ci.py
-git add -A && git commit && git push origin master
-npx -y vercel@latest --prod --yes
+git add <reviewed-release-files> && git commit && git push origin master
+npx -y vercel@latest deploy --prod --yes --project mcq-portal --verify
 ```
 
 - `VERSION` is SemVer and drives the manifest, `SHELL_VERSION` and the SW cache name
   (`mcq-portal-<version>`). A new shell only reaches a device after a reload — verify
   on the device **after** reloading, never on the already-open page.
+- Startup paints the catalog from the manifest and loads the chosen bank on demand;
+  remaining banks warm in the background with at most four workers. Search, review and
+  VS may render before hydration and refresh when banks arrive. Test first-screen and
+  background behavior separately.
+- Pass `--project mcq-portal` when deploying from a fresh/unlinked worktree. Without an
+  explicit project, Vercel may create a new project instead of updating production.
+- If the checkout is dirty, preserve its changes and stage only reviewed release files;
+  do not use `git add -A` or pull over unreviewed bank/source changes.
 - Content needs no deploy: `portal_content.py sync` + `pull` is enough. Deploy the
   shell only when the bundle/precache changed.
 - Deploys are explicit: ask before shipping a release the student did not ask for.

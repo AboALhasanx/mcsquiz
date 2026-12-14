@@ -24,10 +24,31 @@ python tools/release.py major
 A deploy is one command after the gate is green:
 
 ```bash
-python tools/ci.py && npx -y vercel@latest --prod --yes
+python tools/ci.py
+npx -y vercel@latest deploy --prod --yes --project mcq-portal --verify
 ```
 
 ## The gates
+
+### Standalone VS database check (local only)
+
+The browser suite simulates live rooms. To exercise the SQL separately, run
+this from the repository root in PowerShell with Node installed:
+
+```powershell
+$pg = Join-Path $env:TEMP 'opencode\vs-pg-check'
+npm install --prefix $pg --ignore-scripts --no-audit --no-fund @electric-sql/pglite@0.6.3
+$env:NODE_PATH = Join-Path $pg 'node_modules'
+node tests/vs_room_postgres.cjs
+```
+
+The test creates an in-memory PostgreSQL instance with `pgcrypto`, loads
+006, 011 and 012, and calls the room RPCs as a client role. It covers RLS/
+grants, capability separation/revocation, joining/rejoining, readiness,
+content mismatch, host-only transitions, answer privacy, scoring, finish/
+forfeit idempotency, and heartbeat-based disconnect claims. It does not
+exercise PostgREST, Realtime, production migrations or concurrent hosted
+connections; passing it is not approval to apply a migration.
 
 ### 1. `tools/audit.py` — static deep audit
 
@@ -91,6 +112,8 @@ The tablet sweeps (`sync_cross_device.py`, `tablet_sweep.js`,
 `tests/test_security.py` covers rate limiting, encrypted personal payloads,
 row scoping, and account deletion. It requires the explicit
 `PORTAL_ALLOW_PRODUCTION_MUTATIONS=1` opt-in because it calls live RPCs directly.
+The account and PIN-change specs also create temporary live QA accounts. Run the
+mutation-enabled gate only after explicit approval, and verify the cleanup summary.
 
 The local suite uses `tests/gzip_server.py` for text assets. The cold-start 3.5 MB
 budget measures gzip-encoded `PerformanceResourceTiming.transferSize`; stock
@@ -123,10 +146,13 @@ python tools/ci.py --fast   # audit only
 
 Exit 1 on any failure. `.github/workflows/ci.yml` runs the same thing on push and pull request
 (Python 3.12 + Playwright's Chromium; `tests/common.py` falls back to it when Thorium is absent).
+At release 1.13.5, the full gate completed with 504 checks and zero failures; treat that as a
+dated baseline and use the current run summary for later changes.
 
 ## What CI does not do
 
-- It does not deploy. Deploys are explicit (`vercel --prod`) after a green gate.
+- It does not deploy. Deploys are explicit (`vercel deploy --prod --project mcq-portal`)
+  after a green gate and authorization.
 - It does not touch the content portal. Banks ship with `portal_content.py sync` (see
   `00_STUDIO_HUB/guides/QUIZ_BANK_PROTOCOL.md` in the vault).
 - It does not run the tablet harnesses (they need the device).

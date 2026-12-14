@@ -23,10 +23,12 @@ This is an operator map, not a replacement for the canonical procedures. See
   do not by themselves require a shell deploy ([README.md](../../README.md#content),
   [QUALITY.md](../../QUALITY.md#what-ci-does-not-do)).
 - At runtime the client asks the content RPC for a manifest, downloads changed banks,
-  and stores manifest/banks locally. When unavailable it tries the last-seen local
-  manifest, then the static bundled `data/` copy. A first-ever offline visit therefore
-  needs the shell's precached bundle ([js/app.js](../../js/app.js),
-  [js/content.js](../../js/content.js)).
+  and stores manifest/banks locally. Startup renders from the manifest and cached banks;
+  opening a quiz calls `ensureBank()` for that bank. Up to four workers warm remaining
+  banks in the background after the first route. Search/review/VS refresh after hydration.
+  When the portal is unavailable it tries the last-seen local manifest, then the static
+  bundled `data/` copy. A first-ever offline visit therefore needs the shell's precached
+  bundle ([js/app.js](../../js/app.js), [js/content.js](../../js/content.js)).
 
 ## PWA shell updates and cache
 
@@ -44,6 +46,10 @@ This is an operator map, not a replacement for the canonical procedures. See
   the new worker controls the page. For diagnosis, `?t=<timestamp>` makes the worker
   try the network first, but it can still fall back to cache; `?debug=1` exposes diagnostics and must not be left open
   on a student's device ([AGENTS.md](../../AGENTS.md#7-devices)).
+- From an unlinked checkout, always target the existing Vercel project explicitly:
+  `npx -y vercel@latest deploy --prod --yes --project mcq-portal --verify`. The generic
+  `vercel --prod` command can create a new project rather than update the production
+  alias.
 
 ## Safe checks and QA cleanup
 
@@ -87,7 +93,8 @@ the owner's approval. Device runtime/offline sweeps are separate and require a d
    `npx -y vercel@latest --prod --yes` for the intended project/account. Do not deploy
    merely because a command appears in this runbook ([AGENTS.md](../../AGENTS.md),
    [QUALITY.md](../../QUALITY.md)).
-4. Verify the deployed version and behavior on a reloaded phone/tablet-width client.
+4. Verify the deployed version and behavior on a reloaded phone/tablet-width client,
+   including service-worker control and one quiz opened from the catalog.
    Deployment rollback is not rehearsed/documented here; if rollback is needed, stop
    and obtain the operator's direction rather than guessing at a production action
    ([ENGINEERING_REVIEW.md](../../ENGINEERING_REVIEW.md#10-cicd-and-release)).

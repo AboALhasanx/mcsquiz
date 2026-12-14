@@ -1692,8 +1692,6 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       b.classList.toggle('active', on);
     });
-    const inlineText = $('vs-inline-lang-text');
-    if (inlineText) inlineText.textContent = ar ? 'English' : 'عربي';
   }
 
   function toggleLang() { setLang(S.lang === 'en' ? 'ar' : 'en'); }
@@ -1701,7 +1699,8 @@
   // Question and option language is independent of the explanation preference.
   function setLang(lang) {
     S.lang = (lang === 'en') ? 'en' : 'ar';
-    try { document.documentElement.setAttribute('lang', S.lang); } catch (e) {}
+    // The shell stays Arabic/RTL (html lang="ar" in index.html); question,
+    // option and explanation nodes carry their own lang/dir attributes.
     saveUI();
     syncLangButtons();
     try {
@@ -1762,6 +1761,7 @@
     S.explanationLang = ['en', 'auto'].includes(lang) ? lang : 'ar';
     saveUI();
     refreshMountedExplanations();
+    try { if (!$('vs-view').classList.contains('hidden')) updateVsLanguage(); } catch (e) {}
   }
   function lettersFor(lang) { return lang === 'en' ? ['A', 'B', 'C', 'D'] : ['أ', 'ب', 'ج', 'د']; }
 
@@ -2257,7 +2257,7 @@
   function closeOpenModals() {
     let closed = false;
     document.querySelectorAll('.modal-overlay:not(.hidden)').forEach((m) => {
-      if (m.id === 'leave-modal') return;
+      if (m.id === 'leave-modal' || m.id === 'vs-leave-modal') return;
       m.classList.add('hidden');
       m.setAttribute('aria-hidden', 'true');
       closed = true;
@@ -2266,6 +2266,18 @@
   }
 
   // ---------------- routing ----------------
+  let vsNavBypass = false;
+  function forceVsNav(h) {
+    const target = h || '#/vs';
+    if (location.hash === target) {
+      vsNavBypass = false;
+      route();
+    } else {
+      vsNavBypass = true;
+      location.hash = target;
+    }
+  }
+
   async function route() {
     closeOpenModals();
     closeDrawers();
@@ -2562,6 +2574,11 @@
   }
 
   function goHash(h) {
+    const vsui = getVsUI();
+    if (vsui && vsui.isMatchActive && vsui.isMatchActive()) {
+      vsui.openLeaveConfirm(h);
+      return;
+    }
     if (dirtySession() && h !== S.session.hash) {
       navPending = h;
       showLeaveModal();
@@ -2609,6 +2626,7 @@
     closeOpenModals();
     closeDrawers();
     if (!S.index) return;
+    if (vsNavBypass) { vsNavBypass = false; route(); return; }
     if (navBypass) { navBypass = false; route(); return; }
     if (dirtySession()) {
       const h = location.hash;
@@ -2619,6 +2637,14 @@
         showLeaveModal();
         return;
       }
+    }
+    const vsui = getVsUI();
+    if (vsui && vsui.isMatchActive && vsui.isMatchActive()) {
+      const target = location.hash || '#/vs';
+      vsNavBypass = true;
+      if (location.hash !== '#/vs') location.hash = '#/vs';
+      vsui.openLeaveConfirm(target);
+      return;
     }
     route();
   }
@@ -3403,6 +3429,8 @@
     if (!_vsUI && window.PortalVsUI && window.PortalVsUI.create) {
       _vsUI = window.PortalVsUI.create({
         S, $, escapeHtml, richHtml, stemPair, optsPair, qLetters, icons, toast, showToast: toast, goHash,
+        forceVsNav: forceVsNav,
+        startReviewPractice,
         ensureBank: ensureBank, toggleSavedKey: toggleSavedKey, saveKeyOf: saveKeyOf, updateSavedBadge: updateSavedBadge
       });
     }
@@ -3464,6 +3492,7 @@
     function bindClick(id, fn) { const el = $(id); if (el) el.addEventListener('click', fn); }
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' || e.key === 'Esc') {
+        try { const vsui = getVsUI(); if (vsui && vsui.handleEscape && vsui.handleEscape()) return; } catch (e2) {}
         if (!$('leave-modal').classList.contains('hidden')) { hideLeaveModal(); return; }
         if (!$('tour-overlay').classList.contains('hidden')) return; // tour has its own skip
         if (closeOpenModals()) return;
@@ -3474,8 +3503,13 @@
     window.addEventListener('hashchange', onHashChange);
     // a refresh, a swipe-down on the page or the system killing the tab: keep
     // the running quiz on disk so the next boot can put the student back in it
-    window.addEventListener('pagehide', saveSessionSnapshot);
+    window.addEventListener('pagehide', () => {
+      saveSessionSnapshot();
+      try { const vsui = getVsUI(); if (vsui && vsui.onPageHide) vsui.onPageHide(); } catch (e) {}
+    });
     document.addEventListener('visibilitychange', () => {
+      const hidden = document.visibilityState === 'hidden';
+      try { const vsui = getVsUI(); if (vsui && vsui.onVisibilityChange) vsui.onVisibilityChange(hidden); } catch (e) {}
       if (document.visibilityState === 'hidden') {
         saveSessionSnapshot();
       } else if (document.visibilityState === 'visible') {
@@ -4055,7 +4089,7 @@ const weekBar = $('league-week-bar');
     document.querySelectorAll('.lang-opt').forEach((b) => {
       b.addEventListener('click', () => setLang(b.dataset.lang));
     });
-    ['lang-toggle-catalog', 'lang-toggle-session', 'vs-inline-lang-btn'].forEach((id) => {
+    ['lang-toggle-catalog', 'lang-toggle-session'].forEach((id) => {
       const b = $(id);
       if (b) b.addEventListener('click', toggleLang);
     });
@@ -4102,7 +4136,7 @@ const weekBar = $('league-week-bar');
     bindClick('notif-read-all', markAllNotifsRead);
     document.querySelectorAll('.modal-overlay').forEach((ov) => {
       ov.addEventListener('click', (e) => {
-        if (e.target === ov && ov.id !== 'leave-modal' && ov.id !== 'tour-overlay') {
+        if (e.target === ov && ov.id !== 'leave-modal' && ov.id !== 'vs-leave-modal' && ov.id !== 'tour-overlay') {
           ov.classList.add('hidden');
           ov.setAttribute('aria-hidden', 'true');
         }
@@ -4242,7 +4276,7 @@ const weekBar = $('league-week-bar');
 
   // ---------------- boot ----------------
   // ---------------- version guard: never run a stale shell ----------------
-  const SHELL_VERSION = '1.15.1';
+  const SHELL_VERSION = '1.16.1';
   async function guardShell() {
     try {
       const marker = localStorage.getItem('portal_shell_version');
@@ -4429,6 +4463,13 @@ const weekBar = $('league-week-bar');
               toast('تحديث جديد متوفر — سيتفعّل عند انتهاء الاختبار', 'info');
               return;
             }
+            try {
+              const vsui = getVsUI();
+              if (vsui && vsui.isMatchActive && vsui.isMatchActive()) {
+                toast('تحديث جديد متوفر — سيتفعّل بعد انتهاء التحدي', 'info');
+                return;
+              }
+            } catch (e2) {}
             if (tourIdx >= 0) sessionStorage.setItem('portal_tour_resume', String(tourIdx));
             location.reload();
           }

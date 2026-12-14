@@ -1,6 +1,6 @@
 # MCSQuiz architecture
 
-This page describes the repository implementation, not a live deployment. It was checked against the source tree on 2026-11-13. No deployed-site or device inspection was performed; visual notes below are derived from markup and CSS, not a comprehensive visual review. Treat the code as authoritative when it changes.
+This page describes the repository implementation. Core structure was checked against the source tree on 2026-11-13; the deferred bank-loading path was checked against release 1.13.5 and the deployed phone PWA on 2026-12-13. Visual notes below are derived from markup and CSS, not a comprehensive visual review. Treat the code as authoritative when it changes.
 
 For run, release and content-authoring procedures, see [README.md](../../README.md) and the vault protocols linked there. Security boundaries and known trade-offs are in [SECURITY.md](../../SECURITY.md); gates and CI are in [QUALITY.md](../../QUALITY.md). Retrieve the current shell/content versions from `VERSION`, `sw.js`, `js/app.js` and the content manifest; retrieve current test totals from the gate output. This document intentionally duplicates neither volatile value.
 
@@ -17,7 +17,7 @@ Static shell + bundled data/index.json and banks ─┘
                                                      └─ optional league / live challenge
 ```
 
-The browser app is a static site with no build step. The vault, not this repository's `data/` directory, owns authored question content. The checked-in bundle is a deployable fallback and offline copy; content can be published independently of shell deployment. `js/content.js` provides read RPCs for the content manifest and a bank. `js/app.js` caches versioned banks and the last manifest locally, downloads only changed portal banks, and falls back to the bundled `data/` files when the portal is unavailable or not configured. Bank loading is isolated per bank: a cached version can remain usable if a refresh fails.
+The browser app is a static site with no build step. The vault, not this repository's `data/` directory, owns authored question content. The checked-in bundle is a deployable fallback and offline copy; content can be published independently of shell deployment. `js/content.js` provides read RPCs for the content manifest and a bank. At boot, `js/app.js` loads the manifest and valid cached banks, then renders the catalog without waiting for every bank. `ensureBank()` loads a selected bank on demand; versioned static fetches retry the unversioned path for service-worker cache compatibility. A four-worker `ensureAllBanks()` warms remaining banks after the first screen and when search/review/VS needs the full pool. Loaded banks enter memory immediately and are persisted in a debounced local-store write. This reduces startup fan-out, not the eventual bank set fetched during a long session. Per-bank failures are isolated and an older cached bank can remain usable.
 
 The service worker precaches the shell, local libraries, fonts, and bundled content, and uses a versioned cache (`sw.js`). It is an offline shell/content strategy, not an API response simulator. `js/pwa.js` registers the worker, checks for updates, and exposes install prompting. During a running quiz, the app saves a resumable snapshot rather than immediately forcing a shell reload.
 
@@ -25,7 +25,7 @@ The service worker precaches the shell, local libraries, fonts, and bundled cont
 
 1. `index.html` sets Arabic/RTL and dark theme defaults, then applies saved theme and question-language preferences before paint. It also selects the initial catalog/session header from the hash.
 2. Deferred scripts load in dependency order: core helpers and data clients, feature logic, view adapters, then `js/app.js` and `js/pwa.js`. `app.js` boots on `DOMContentLoaded`.
-3. Boot restores preferences and personal state, binds handlers, loads the content index/banks, builds catalog filters, then routes the current hash. A content-load failure displays the error view.
+3. Boot restores preferences and personal state, binds handlers, loads the manifest and cached banks, builds catalog filters, then routes the current hash. An opened quiz awaits its bank; the rest warm after the initial route. A manifest-load failure displays the error view.
 4. `route()` in `js/app.js` handles `#/` (catalog), `#/quiz/<subject>/<quiz>`, `#/practice`, `#/saved`, `#/review`, `#/search`, `#/stats`, `#/account`, `#/league`, and `#/vs`. It clears or restores quiz session state as appropriate. `hashchange` drives subsequent navigation.
 
 `js/app.js` owns the central in-memory state and most application flows. Preferences, filters, content cache, saved questions, history, best scores, review state, and selected account metadata use browser storage; an in-progress quiz snapshot is session-scoped. `js/cloud.js` optionally synchronizes personal data through the available account storage path and handles encryption/merge logic. Account/sign-in state does not gate local study: guest/offline usage remains available. See [SECURITY.md](../../SECURITY.md) for what the account and sync model does—and does not—protect.

@@ -37,7 +37,7 @@ with sync_playwright() as p:
     page.wait_for_function("!document.getElementById('vs-view').classList.contains('hidden')")
     assert page.locator('#vs-lobby').is_visible()
     assert page.locator('#vs-panel-legends').is_visible()
-    assert page.locator('.vs-legend-card').count() == 5
+    assert page.locator('.vs-legend-card').count() == 6
 
     # A live room cannot be created offline; the live panel fails visibly
     # with a toast instead of hanging, and legends stay usable.

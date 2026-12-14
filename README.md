@@ -30,6 +30,21 @@ PORTAL_BASE_URL=http://127.0.0.1:8081 python tests/run_all.py
 
 The suite needs Playwright with Chromium (or set `PORTAL_CHROMIUM` to a local browser).
 
+## Startup and bank loading
+
+The boot path reads the manifest and renders the catalog without waiting for all quiz
+banks. Opening a quiz loads that bank on demand; other banks warm in the background with
+at most four concurrent workers, starting after the first screen. A valid local bank
+cache can satisfy the request immediately. Search, review and VS render before full
+hydration and refresh when banks become available. This improves time to first useful
+screen; it does not eliminate later background downloads.
+
+For release 1.13.5, the first quiz needed one bank request before it was ready, versus
+303 bank RPCs observed before the change. This is a request-count observation, not a
+claim that total eventual downloads or bytes fell by the same percentage. See
+[testing evidence](docs/engineering/testing-and-risks.md#startup-performance-evidence)
+for the timing caveats.
+
 ## The gates
 
 ```bash
@@ -65,7 +80,8 @@ follow it.
 
 ```bash
 python tools/release.py patch --note "fix: the quiz clock stops on leave"
-python tools/ci.py && npx -y vercel@latest --prod --yes
+python tools/ci.py
+npx -y vercel@latest deploy --prod --yes --project mcq-portal --verify
 ```
 
 `CHANGELOG.md` is kept in the Keep a Changelog format. Deploys are explicit; the

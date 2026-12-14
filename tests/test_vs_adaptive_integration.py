@@ -32,7 +32,9 @@ with sync_playwright() as p:
       const decide = window.PortalVSBot.decide;
       window.PortalVSBot.decide = function (legend) {
         window.__legendUsed = legend.baseAccuracy;
-        return decide.apply(this, arguments);
+        const d = decide.apply(this, arguments);
+        d.timeMs = 300;
+        return d;
       };
     }""")
 
@@ -41,6 +43,7 @@ with sync_playwright() as p:
     page.locator('.vs-legend-card').first.click()
     page.locator('#vs-btn-start-legend').click()
     page.wait_for_selector('#vs-arena:not(.hidden)', timeout=15000)
+    page.wait_for_function("() => vsState.phaseInMatch === 'arena' && vsState.roundStartMs > 0", timeout=10000)
 
     used = page.evaluate("window.__legendUsed")
     base_acc = page.evaluate("window.PortalVSBot.getLegend(window.vsState.botLegend.id).baseAccuracy")
@@ -48,7 +51,7 @@ with sync_playwright() as p:
 
     for index in range(5):
         page.wait_for_function(
-            "i => document.querySelector('#vs-dot-' + i).classList.contains('is-current')",
+            "i => document.querySelector('#vs-dot-' + i).classList.contains('is-current') && vsState.phaseInMatch === 'arena' && !vsState.resolved",
             arg=index, timeout=20000)
         page.locator('.vs-opt-btn:not([disabled])').first.click(timeout=10000)
     page.wait_for_selector('#vs-result:not(.hidden)', timeout=20000)

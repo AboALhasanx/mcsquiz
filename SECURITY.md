@@ -17,6 +17,7 @@ what is protected, what is **not**, and what to do when something goes wrong.
 | The personal rows | `portal_data` and the league writes are scoped by row: a request only reaches the row the client claims (`db/003_rls_scope.sql`) |
 | The profile table | `portal_users` has no public policy at all; the app only reaches it through `SECURITY DEFINER` functions |
 | The account creation | handled by `portal_login`, which hashes before it returns |
+| VS room capabilities | `db/012_vs_room_security.sql` is applied to the hosted project; per-player bearer-token hashes protect room RPCs and direct table reads are revoked |
 | The transport | HTTPS only; the service worker refuses to cache anything but its own origin |
 | The runtime | the Supabase client is vendored into `js/vendor/npm/` — no CDN, no third-party code at runtime, and a strict `Content-Security-Policy` (`vercel.json`) |
 | The crash reports | `/api/log` receives a short line (message, file, version). Never a handle, a question or a token |
@@ -33,6 +34,14 @@ what is protected, what is **not**, and what to do when something goes wrong.
 - **The league board is public to read.** It shows a name, an avatar, a score and a
   subject breakdown. That is the point of a league, but it means the class can see each
   other's names.
+- **Live-room security has been migrated, but the matching client release is
+  pending verification.** Migration 012 revokes direct `vs_rooms` reads and
+  requires per-room bearer tokens for the room RPCs. A token authorizes a seat,
+  not the identity or display name claimed when that seat is first taken.
+  Realtime messages are not authenticated by the room RPCs; result and forfeit
+  notifications trigger a server read rather than supplying the final score.
+  Re-check both hosted behavior and the current advisor findings after the
+  matching client deploy.
 - **There is no recovery.** If the PIN is forgotten, the data cannot be decrypted: the
   key is derived from it. A lost PIN means a new account and a fresh start.
 
@@ -72,7 +81,9 @@ again from the lost device's perspective. The old device keeps its local copy un
 next sync, which will be rejected once the account is gone.
 
 **The site looks broken**: the app is a static shell; a broken build is one redeploy
-away. `npx -y vercel@latest --prod --yes` publishes the current commit.
+away. After review and the approved gate, deploy the intended project explicitly:
+`npx -y vercel@latest deploy --prod --yes --project mcq-portal --verify`. From an
+unlinked worktree, omitting `--project` can create a different Vercel project.
 
 ## Reporting a problem
 
