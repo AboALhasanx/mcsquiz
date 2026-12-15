@@ -6,16 +6,73 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import common
 from common import suite, check
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError, sync_playwright
 
 suite('vs2')
 
+FAST_UI_TIMERS = """
+(function () {
+  if (window.__vs2FastUiTimers) return;
+  window.__vs2FastUiTimers = true;
+  window.__PORTAL_TEST_VS_TIMINGS__ = {
+    countdownMs: 40,
+    pauseResumeMs: 40,
+    roundTransitionMs: 40
+  };
+})();
+"""
+
 
 def wait_round(page, idx=0):
-    page.wait_for_function(
-        "i => window.vsState && vsState.phaseInMatch === 'arena' && vsState.roundIndex === i "
-        "&& vsState.roundStartMs > 0 && !vsState.resolved",
-        arg=idx, timeout=20000)
+    try:
+        page.wait_for_function(
+            "i => window.vsState && vsState.phaseInMatch === 'arena' && vsState.roundIndex === i "
+            "&& vsState.roundStartMs > 0 && !vsState.resolved",
+            arg=idx, timeout=20000)
+    except TimeoutError:
+        try:
+            pages = []
+            for i, context_page in enumerate(page.context.pages):
+                try:
+                    state = context_page.evaluate("""() => {
+                      const s = window.vsState;
+                      if (!s) return {available: false};
+                      const roomId = s.room && s.room.room_id || null;
+                      const rematch = s.rematch || {};
+                      const status = document.getElementById('vs-rematch-status');
+                      return {
+                        role: s.role || null,
+                        roomId,
+                        phase: s.phaseInMatch || null,
+                        connection: s.connection || null,
+                        startedCountdown: !!s.startedCountdown,
+                        roundIndex: Number.isInteger(s.roundIndex) ? s.roundIndex : null,
+                        roundStartMs: Number(s.roundStartMs) || 0,
+                        resolved: !!s.resolved,
+                        resultShown: !!s.resultShown,
+                        matchActive: !!s.matchActive,
+                        startAttempts: Number.isFinite(window.startAttempts) ? window.startAttempts : null,
+                        rematch: {
+                          outbound: !!rematch.outbound,
+                          incoming: !!rematch.incoming,
+                          status: status ? status.textContent.trim().slice(0, 100) : ''
+                        },
+                        opponentPresent: !!s.opponentPresent
+                      };
+                    }""")
+                except Exception as exc:
+                    state = {'diagnosticError': type(exc).__name__}
+                pages.append((i, state))
+            room_ids = [state.get('roomId') for _, state in pages if state.get('roomId')]
+            rooms_equal = len(set(room_ids)) <= 1
+            print('wait_round timeout diagnostics:', json.dumps({
+                'expectedRound': idx,
+                'roomsEqual': rooms_equal,
+                'pages': [{'page': i, **state} for i, state in pages]
+            }, ensure_ascii=False, separators=(',', ':')))
+        except Exception as diagnostic_exc:
+            print('wait_round timeout diagnostics failed:', type(diagnostic_exc).__name__)
+        raise
 
 
 def set_count(page, count):
@@ -41,6 +98,8 @@ def answer_both(pages, correct=True, pick_for=None):
 def run_pure_and_bot():
     pw = common.launch()
     browser, page, errors = common.new_page(pw, tour_done=True)
+    page.add_init_script(FAST_UI_TIMERS)
+    page.evaluate(FAST_UI_TIMERS)
     try:
         page.wait_for_function('() => !!window.PortalVS && !!window.PortalVSMatches', timeout=20000)
 
@@ -341,24 +400,41 @@ def run_pure_and_bot():
         timer_before = int(page.locator('#vs-timer-text').inner_text())
         page.click('#vs-btn-pause')
         page.wait_for_selector('#vs-pause-overlay:not(.hidden)', timeout=3000)
-        hidden_q = page.evaluate("() => getComputedStyle(document.getElementById('vs-question-card')).visibility === 'hidden'")
-        page.wait_for_timeout(1300)
+        paused_state = page.evaluate("""() => ({
+          hidden: getComputedStyle(document.getElementById('vs-question-card')).visibility === 'hidden',
+          paused: vsState.botPaused,
+          timerStopped: vsState.roundTimer === null,
+          remaining: vsState.botPauseRemainingMs
+        })""")
+        page.wait_for_timeout(150)
         timer_during = page.locator('#vs-timer-text').inner_text()
         page.click('#vs-btn-resume')
         page.wait_for_function("() => document.getElementById('vs-pause-overlay').classList.contains('hidden')", timeout=3000)
-        page.wait_for_timeout(600)
         timer_after = int(page.locator('#vs-timer-text').inner_text())
+        resumed_state = page.evaluate("""() => ({
+          resumed: !vsState.botPaused && !!vsState.roundTimer,
+          remaining: vsState.roundDeadlineMs - Date.now(),
+          frozen: vsState.botPauseRemainingMs
+        })""")
         check('bot pause hides the question and freezes the clock',
-              hidden_q and abs(int(timer_during) - timer_before) <= 1, (timer_before, timer_during))
-        check('resume restores the same remaining time', timer_after <= int(timer_during) and timer_after >= int(timer_during) - 2,
-              (timer_during, timer_after))
+              paused_state['hidden'] and paused_state['paused'] and paused_state['timerStopped'] and
+              paused_state['remaining'] > 0 and abs(int(timer_during) - timer_before) <= 1,
+              (timer_before, timer_during, paused_state))
+        check('resume restores the same remaining time',
+              timer_after <= int(timer_during) and timer_after >= int(timer_during) - 2 and
+              resumed_state['resumed'] and
+              0 <= paused_state['remaining'] - resumed_state['remaining'] < 1000 and
+              resumed_state['remaining'] <= paused_state['remaining'] + 100,
+              (timer_during, timer_after, paused_state, resumed_state))
 
         # 7. Leave guard: round timer keeps running, stay works, confirm records a forfeit ---
         page.evaluate("() => { location.hash = '#/catalog'; }")
         page.wait_for_selector('#vs-leave-modal:not(.hidden)', timeout=4000)
         hash_guard = page.evaluate("() => location.hash")
         t1 = page.locator('#vs-timer-text').inner_text()
-        page.wait_for_timeout(1300)
+        page.wait_for_function(
+            "before => Number(document.getElementById('vs-timer-text').textContent) < before",
+            arg=int(t1), timeout=1500)
         t2 = page.locator('#vs-timer-text').inner_text()
         check('browser back/navigation during a live duel is intercepted and timer keeps running',
               hash_guard == '#/vs' and int(t2) <= int(t1), (hash_guard, t1, t2))
@@ -522,6 +598,7 @@ def run_live_flow():
     browser = pw.chromium.launch(headless=True, executable_path=exe) if exe else pw.chromium.launch(headless=True)
     ctx = browser.new_context(viewport={'width': 402, 'height': 824}, is_mobile=True, has_touch=True, service_workers='block')
     ctx.route(common.SUPABASE_HOST_RE, lambda route: route.abort())
+    ctx.add_init_script(FAST_UI_TIMERS)
     pages = []
     users = [{'id': 'u_vs2_host', 'name': 'أحمد'}, {'id': 'u_vs2_guest', 'name': 'سارة'}]
     errors = []
@@ -533,9 +610,11 @@ def run_live_flow():
             errs = []
             p.on('pageerror', lambda e, errs=errs: errs.append(str(e).split('\n')[0]))
             errors.append(errs)
-            p.goto(common.APP, wait_until='domcontentloaded', timeout=45000)
-            p.wait_for_function('() => window.__portal && window.__portal.S && window.__portal.S.index && Object.keys(window.__portal.S.banks||{}).length>0', timeout=35000)
             pages.append(p)
+        for p in pages:
+            p.goto(common.APP, wait_until='domcontentloaded', timeout=45000)
+        for p in pages:
+            p.wait_for_function('() => window.__portal && window.__portal.S && window.__portal.S.index && Object.keys(window.__portal.S.banks||{}).length>0', timeout=35000)
         host, guest = pages
         host.evaluate("() => { Object.keys(localStorage).filter(k => k.startsWith('fvs_')).forEach(k => localStorage.removeItem(k)); }")
         for p, u in zip(pages, users):
@@ -558,7 +637,37 @@ def run_live_flow():
         for i, d in enumerate(code):
             guest.fill('#vs-pin-%d' % (i + 1), d)
         guest.click('#vs-btn-join-room')
-        host.wait_for_timeout(1500)
+        for p in pages:
+            try:
+                p.wait_for_function(
+                    "() => vsState.phaseInMatch === 'lobby' && !vsState.room && !vsState.matchActive",
+                    timeout=6000)
+            except TimeoutError:
+                states = []
+                for i, context_page in enumerate(p.context.pages):
+                    try:
+                        state = context_page.evaluate("""() => {
+                          const s = window.vsState;
+                          return s ? {
+                            role: s.role || null,
+                            roomId: s.room && s.room.room_id || null,
+                            phase: s.phaseInMatch || null,
+                            connection: s.connection || null,
+                            matchActive: !!s.matchActive,
+                            resultShown: !!s.resultShown,
+                            opponentPresent: !!s.opponentPresent,
+                            joinInProgress: !!s.joinInProgress
+                          } : {available: false};
+                        }""")
+                    except Exception as exc:
+                        state = {'diagnosticError': type(exc).__name__}
+                    states.append({'page': i, **state})
+                print('content-mismatch rejection timeout diagnostics:', json.dumps({
+                    'waitingPage': pages.index(p),
+                    'pages': states,
+                    'pageErrors': [list(errs) for errs in errors],
+                }, ensure_ascii=False, separators=(',', ':')))
+                raise
         mismatch = {
             'hostLobby': host.locator('#vs-lobby').is_visible(),
             'guestLobby': guest.locator('#vs-lobby').is_visible(),
@@ -661,7 +770,8 @@ def run_live_flow():
         check('live pause starts between rounds, hides questions and lets only the requester resume',
               paused['hostHidden'] and paused['guestHidden'] and (not paused['hostCanResume']) and paused['guestCanResume'] and
               paused['guestUsed'] == 1 and paused['pauseNext'] == 1, paused)
-        guest.wait_for_timeout(400)
+        guest.wait_for_function(
+            "() => vsState.pause.remainingMs < vsState.pause.durationMs", timeout=1500)
         guest.click('#vs-btn-resume')
         wait_round(host, 1)
         wait_round(guest, 1)
@@ -705,7 +815,7 @@ def run_live_flow():
         host.click('#vs-btn-retry-finish')
         host.wait_for_selector('#vs-result:not(.hidden)', timeout=15000)
         guest.wait_for_selector('#vs-result:not(.hidden)', timeout=15000)
-        guest.wait_for_timeout(400)
+        guest.wait_for_function("() => vsState.matchRecorded", timeout=3000)
         res = {
             'hostTitle': host.locator('#vs-result-title').inner_text(),
             'guestTitle': guest.locator('#vs-result-title').inner_text(),
@@ -793,13 +903,20 @@ def run_live_flow():
         host.wait_for_function("() => document.getElementById('vs-connection-banner') && !document.getElementById('vs-connection-banner').classList.contains('hidden')", timeout=6000)
         banner = host.locator('#vs-connection-banner').inner_text()
         frozen_timer = host.locator('#vs-timer-text').inner_text()
-        host.wait_for_timeout(1200)
-        frozen_timer2 = host.locator('#vs-timer-text').inner_text()
+        frozen_state = host.evaluate("() => ({ stopped: vsState.roundTimer === null, remaining: vsState.opponentLeaveFrozenMs })")
+        host.wait_for_timeout(150)
+        frozen_timer_after_tick = host.locator('#vs-timer-text').inner_text()
         guest.evaluate("() => window.__portal.getVsUI().retryConnection()")
         host.wait_for_function("() => document.getElementById('vs-connection-banner').classList.contains('hidden')", timeout=8000)
+        resumed_state = host.evaluate("() => ({ running: !!vsState.roundTimer, remaining: vsState.roundDeadlineMs - Date.now() })")
         check('opponent disconnect shows a grace countdown, freezes the round, and reconnecting resumes it',
-              'انقطع اتصال المنافس' in banner and frozen_timer == frozen_timer2 and
-              host.evaluate("() => vsState.matchActive && !!vsState.room && !vsState.resultShown"), (banner, frozen_timer, frozen_timer2))
+              'انقطع اتصال المنافس' in banner and frozen_state['stopped'] and frozen_state['remaining'] > 0 and
+              frozen_timer == frozen_timer_after_tick and
+              resumed_state['running'] and
+              frozen_state['remaining'] - resumed_state['remaining'] < 1000 and
+              resumed_state['remaining'] <= frozen_state['remaining'] + 100 and
+              host.evaluate("() => vsState.matchActive && !!vsState.room && !vsState.resultShown"),
+              (banner, frozen_timer, frozen_timer_after_tick, frozen_state, resumed_state))
 
         host.locator('.vs-opt-btn').nth(1).click()
         host.reload(wait_until='domcontentloaded')

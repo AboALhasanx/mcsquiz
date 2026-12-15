@@ -229,6 +229,11 @@
     ownData(row.id);
     try { localStorage.removeItem('portal_signed_out_v1'); } catch (e) {}
     try { lsSet('portal_pin_v1', String(pin)); } catch (e) {}
+    try {
+      if (global.PortalAdminFlags && global.PortalAdminFlags.syncPending) {
+        global.PortalAdminFlags.syncPending().catch(function () {});
+      }
+    } catch (e) {}
     return account();
   }
 
@@ -304,6 +309,26 @@
     if (st !== 'ok') throw statusError({ status: st }, 'delete-failed');
     signOut();
     clearPersonal();
+    return true;
+  }
+
+  async function adminFlagRpc(action, report) {
+    var a = account();
+    if (!a || String(a.handle || '').trim().toLowerCase() !== 'aboalhasan') {
+      throw new Error('not-admin');
+    }
+    var pin = String(lsGet('portal_pin_v1') || '');
+    if (!/^[0-9]{4}$/.test(pin)) throw new Error('pin-required');
+    var sb = await sbClient();
+    var r = await sb.rpc('portal_admin_flag', {
+      p_pin: pin,
+      p_action: String(action || ''),
+      p_report: report && typeof report === 'object' ? report : {},
+    });
+    if (r.error) throw new Error(r.error.message || 'admin-flag-failed');
+    var row = Array.isArray(r.data) ? r.data[0] : r.data;
+    if (!row) throw new Error('admin-flag-empty');
+    if (row.status && row.status !== 'ok') throw statusError(row, 'admin-flag-failed');
     return true;
   }
 
@@ -383,15 +408,14 @@
     try { touched = Number(localStorage.getItem('portal_data_touched_v1')) || 0; } catch (e) {}
     var clearedAt = 0;
     try { clearedAt = Number(localStorage.getItem('portal_history_cleared_v1')) || 0; } catch (e) {}
-    var review = {}, days = {}, flags = {}, vsMatches = [];
+    var review = {}, days = {}, vsMatches = [];
     try { review = JSON.parse(localStorage.getItem('portal_review_v1') || '{}') || {}; } catch (e) {}
     try { days = JSON.parse(localStorage.getItem('portal_days_v1') || '{}') || {}; } catch (e) {}
-    try { flags = JSON.parse(localStorage.getItem('portal_flags_v1') || '{}') || {}; } catch (e) {}
     try { vsMatches = JSON.parse(localStorage.getItem('portal_vs_matches_v1') || '[]') || []; } catch (e) {}
     if (!Array.isArray(vsMatches)) vsMatches = [];
     return { app: 'mcq-portal', version: 2, exportedAt: new Date().toISOString(), updatedAt: touched || Date.now(),
              saved: saved, history: history, bests: bests, removed: removed, clearedAt: clearedAt,
-             review: review, days: days, flags: flags, vsMatches: vsMatches };
+             review: review, days: days, vsMatches: vsMatches };
   }
 
   async function applyBundle(d) {
@@ -442,9 +466,6 @@
     }
     if (d.days && typeof d.days === 'object') {
       try { localStorage.setItem('portal_days_v1', JSON.stringify(d.days)); } catch (e) {}
-    }
-    if (d.flags && typeof d.flags === 'object') {
-      try { localStorage.setItem('portal_flags_v1', JSON.stringify(d.flags)); } catch (e) {}
     }
     if (Array.isArray(d.vsMatches) && global.PortalVSMatches && global.PortalVSMatches.saveMatches) {
       try { global.PortalVSMatches.saveMatches(d.vsMatches); } catch (e) {}
@@ -868,18 +889,6 @@
       }
     }
 
-    if (a.flags || b.flags) {
-      out.flags = Object.assign({}, a.flags || {}, b.flags || {});
-      var af = a.flags || {}, bf = b.flags || {};
-      Object.keys(bf).forEach(function (k) {
-        if (!af[k] || (bf[k].updatedAt || 0) > (af[k].updatedAt || 0)) {
-          out.flags[k] = bf[k];
-        } else if ((bf[k].updatedAt || 0) === (af[k].updatedAt || 0)) {
-          out.flags[k] = tieWinner(af[k], bf[k]);
-        }
-      });
-    }
-
     if (a.vsMatches || b.vsMatches) {
       out.vsMatches = global.PortalVSMatches && global.PortalVSMatches.mergeMatches
         ? global.PortalVSMatches.mergeMatches(a.vsMatches || [], b.vsMatches || [])
@@ -887,6 +896,8 @@
     }
 
     // preserve forward-compatible sections (e.g. review store, study days)
+    // Flags used to travel in the personal bundle. Treat that legacy key as
+    // known-but-retired so old reports are not copied into this account store.
     var known = { app: 1, version: 1, exportedAt: 1, updatedAt: 1, saved: 1, history: 1, bests: 1, removed: 1, clearedAt: 1, review: 1, days: 1, flags: 1, vsMatches: 1 };
     var allKeys = {};
     Object.keys(a).concat(Object.keys(b)).forEach(function (k) {
@@ -961,6 +972,11 @@
             // The server copy is encrypted and this device has no PIN yet:
             // keep the local copy and do not overwrite anything.
             return { action: 'needs-pin' };
+          }
+          var flags = global.PortalAdminFlags;
+          if (flags && flags.isAdmin && flags.isAdmin() && flags.migrateLegacyFlags) {
+            var legacyFlagCount = flags.migrateLegacyFlags(remote && remote.flags);
+            if (legacyFlagCount && flags.syncPending) await flags.syncPending();
           }
           var local = collectBundle();
           if (!remote) {
@@ -1124,6 +1140,7 @@
     updateProfile: updateProfile,
     changePin: changePin,
     pinOnDevice: function () { return /^[0-9]{4}$/.test(String(lsGet('portal_pin_v1') || '')); },
+    adminFlagRpc: adminFlagRpc,
     deleteAccount: deleteAccount,
     adopt: adopt,
     signOut: signOut,

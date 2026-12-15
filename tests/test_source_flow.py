@@ -1,4 +1,4 @@
-"""ASE source questions: ordinary presentation, original order and offline snapshots.
+"""ASE source questions: safe option shuffle, answer identity and offline snapshots.
 
 Uses an intercepted local fixture; no database writes and no production content.
 """
@@ -27,8 +27,10 @@ def fixture_bank(qid, kind='source'):
             'id': 'q%d' % (i + 1), 'concept_id': '%s_%d' % (qid, i),
             'stem': {'en': 'Question %d?' % (i + 1), 'ar': 'السؤال %d؟' % (i + 1)},
             'options': [{'en': en, 'ar': ar} for en, ar in zip(
-                ['First option', 'Second option', 'Both A and B', 'None of the above'],
-                ['الخيار الأول', 'الخيار الثاني', 'كلا الخيارين A وB', 'لا شيء مما سبق'])],
+                ['First option', 'Second option', 'Both the first and second choices',
+                 'None of the other choices is correct'],
+                ['الخيار الأول', 'الخيار الثاني', 'الخياران الأول والثاني معًا',
+                 'لا ينطبق أي من الخيارات الأخرى'])],
             'answer': 2,
             'explanation': {'en': 'The first two statements apply.', 'ar': 'تنطبق العبارتان الأولى والثانية.'},
         }
@@ -90,15 +92,32 @@ def run():
         page.locator('#catalog-cards-container a[href*="%s"]' % source_id).first.click()
         page.wait_for_selector('#btn-start-quiz:visible')
         check('preflight contains no provenance notice', page.locator('#start-note').inner_text().strip() == '')
+        page.evaluate("() => { window.__originalRandom = Math.random; Math.random = () => 0; }")
         page.locator('#btn-start-quiz').click()
         page.wait_for_selector('#question-text:visible')
         original = [o['en'] for o in banks[source_id]['questions'][0]['options']]
-        original_ar = [o['ar'] for o in banks[source_id]['questions'][0]['options']]
+        page.evaluate("() => { Math.random = window.__originalRandom; delete window.__originalRandom; }")
+        shuffled_source = page.evaluate("""() => {
+          const q = window.__portal.S.session.questions[0];
+          return {
+            options: q.options.map(o => o.en),
+            optionsAr: q.options.map(o => o.ar),
+            correct: q.options[q.correct].en,
+            correctIndex: q.correct
+          };
+        }""")
         check('source question follows the selected Arabic language',
               page.locator('#question-text').inner_text() == 'السؤال 1؟')
-        check('source options retain their order in Arabic',
-              page.locator('.option-content').all_text_contents() == original_ar)
-        check('source key keeps its original position', page.evaluate('window.__portal.S.session.questions[0].correct') == 2)
+        check('source options shuffle as bilingual pairs',
+              page.locator('.option-content').all_text_contents() == shuffled_source['optionsAr'] and
+              shuffled_source['optionsAr'] == [
+                  next(o['ar'] for o in banks[source_id]['questions'][0]['options'] if o['en'] == en)
+                  for en in shuffled_source['options']])
+        check('source answer text stays the key after shuffling',
+              shuffled_source['options'] != original and
+              shuffled_source['correct'] == original[2] and
+              shuffled_source['options'][shuffled_source['correctIndex']] == original[2],
+              shuffled_source)
         page.screenshot(path=str(artifact_dir / 'ase-source-quiz-dark402.png'))
         page.set_viewport_size({'width': 533, 'height': 874})
         page.evaluate('document.documentElement.setAttribute("data-theme", "light")')
@@ -135,17 +154,27 @@ def run():
           .some(item => item && item.snapshot && item.snapshot.bank_kind === 'source')""",
                                timeout=5000)
         check('saved snapshot retains source identity', page.evaluate('Object.values(window.__portal.S.saved)[0].snapshot.bank_kind') == 'source')
-        # Session restore must not normalize away internal order metadata.
+        # Session restore must not reshuffle the in-progress question.
         page.reload(wait_until='domcontentloaded')
         page.wait_for_function('() => window.__portal && window.__portal.S.session && window.__portal.S.session.started')
-        check('reload preserves source order and answer', page.evaluate('window.__portal.S.session.questions[0].options[2].en') == 'Both A and B')
+        restored = page.evaluate("""() => {
+          const q = window.__portal.S.session.questions[0];
+          return {options:q.options.map(o => o.en), correct:q.options[q.correct].en};
+        }""")
+        check('reload preserves shuffled source order and correct text',
+              restored == {'options': shuffled_source['options'], 'correct': shuffled_source['correct']},
+              restored)
         page.evaluate("""() => {
            const s = window.__portal.S;
            const item = Object.values(s.saved)[0];
            Math.random = () => 0;
            window.__portal.startReviewPractice([item.snapshot], 'مراجعة سؤال', 'review');
-         }""")
-        check('review does not shuffle positional source options', page.evaluate('window.__portal.S.session.questions[0].options[2].en') == 'Both A and B')
+          }""")
+        check('review reshuffles source options without changing the key text',
+              page.evaluate("""() => {
+                const q = window.__portal.S.session.questions[0];
+                return q.options[q.correct].en;
+              }""") == shuffled_source['correct'])
         grade = page.evaluate("""() => {
           const s = window.__portal.S;
           const qs = s.banks['Quiz_Ch01_S01_Source_MCQs'].questions;
@@ -186,11 +215,19 @@ def run():
         page.evaluate("""(id) => {
            const s = window.__portal.S;
            window.__portal.startReviewPractice(s.banks[id].questions, 'مراجعة النتيجة', 'custom');
-         }""", source_id)
+          }""", source_id)
         page.locator('#btn-start-quiz').click()
-        page.locator('.option-tile').nth(2).click()
+        first_pick = page.evaluate("""() => {
+          const q = window.__portal.S.session.questions[0];
+          return q.correct == null ? 0 : q.correct;
+        }""")
+        page.locator('.option-tile').nth(first_pick).click()
         page.locator('#btn-next').click()
-        page.locator('.option-tile').nth(0).click()
+        second_pick = page.evaluate("""() => {
+          const q = window.__portal.S.session.questions[1];
+          return q.correct == null ? 0 : (q.correct + 1) % 4;
+        }""")
+        page.locator('.option-tile').nth(second_pick).click()
         page.locator('#btn-next').click()
         page.locator('.option-tile').nth(0).click()
         page.locator('#btn-next').click()
@@ -199,14 +236,27 @@ def run():
         check('ungraded pick is marked neutral, not wrong',
                page.locator('.review-option-item.ungraded-choice').count() == 1 and
                page.locator('.review-card[data-ok="ungraded"]').count() == 1)
-        page.evaluate("() => { location.hash = '#/'; }")
+        page.locator('#btn-retry-wrong').click()
+        page.wait_for_function("""() => window.__portal && window.__portal.S.session &&
+          window.__portal.S.session.started && window.__portal.S.session.retryWrong""")
+        retry_source = page.evaluate("""() => {
+          const qs = window.__portal.S.session.questions;
+          const q = qs[0];
+          return {count: qs.length, correct: q.options[q.correct].en};
+        }""")
+        check('wrong-only source retry keeps the answer attached to its text',
+              retry_source == {'count': 1, 'correct': original[2]}, retry_source)
+        page.locator('#btn-exit').click()
+        page.wait_for_selector('#leave-go', timeout=3000)
+        page.locator('#leave-go').click()
         page.wait_for_timeout(300)
         check('leaving the quiz keeps the selected language', page.evaluate('window.__portal.S.lang') == 'ar', page.evaluate('window.__portal.S.lang'))
         # A normal practice bank still follows the existing shuffle rule.
         page.evaluate("() => { Math.random = () => 0; location.hash = '#/quiz/04_Advanced_Software_Eng/%s'; }" % practice_id)
         page.wait_for_function('(id) => window.__portal.S.session && window.__portal.S.session.ch.quiz_id === id', arg=practice_id)
         check('practice options still shuffle', page.evaluate('window.__portal.S.session.questions[0].options.map(o => o.en)') != original)
-        check('practice answer remains mapped to its correct text', page.evaluate('window.__portal.S.session.questions[0].options[window.__portal.S.session.questions[0].correct].en') == 'Both A and B')
+        check('practice answer remains mapped to its correct text',
+              page.evaluate('window.__portal.S.session.questions[0].options[window.__portal.S.session.questions[0].correct].en') == original[2])
         for width, theme in [(402, 'dark'), (533, 'light')]:
             page.set_viewport_size({'width': width, 'height': 874})
             page.evaluate('(t) => document.documentElement.setAttribute("data-theme", t)', theme)

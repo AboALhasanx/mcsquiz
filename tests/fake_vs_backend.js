@@ -9,6 +9,38 @@
   var PRES_PREFIX = 'fvs_pres_';
   var EVT_PREFIX = 'fvs_evt_';
 
+  function presenceKey(roomId, role) { return PRES_PREFIX + roomId + '_' + role; }
+  function readPresence(roomId) {
+    var state = {};
+    ['host', 'guest'].forEach(function (role) {
+      try {
+        var value = JSON.parse(localStorage.getItem(presenceKey(roomId, role)) || '[]');
+        if (Array.isArray(value) && value.length) state[role] = value;
+      } catch (e) {}
+    });
+    return state;
+  }
+  function cleanStaleEvents() {
+    var active = {};
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+    } catch (e) { return; }
+    keys.forEach(function (key) {
+      if (key && key.indexOf(PRES_PREFIX) === 0) {
+        var match = key.match(/^fvs_pres_(.+)_(host|guest)$/);
+        if (match) active[match[1]] = true;
+      }
+    });
+    keys.forEach(function (key) {
+      if (!key || key.indexOf(EVT_PREFIX) !== 0) return;
+      var match = key.match(/^fvs_evt_(.+)_\d+_[a-z0-9]+$/);
+      if (match && !active[match[1]]) {
+        try { localStorage.removeItem(key); } catch (e) {}
+      }
+    });
+  }
+
   function readRooms() {
     try { return JSON.parse(localStorage.getItem(ROOMS_KEY) || '{}') || {}; } catch (e) { return {}; }
   }
@@ -361,7 +393,7 @@
     };
     function channel(name, cfg) {
       var roomId = String(name).replace(/^vs_room_/, '');
-      var presKey = PRES_PREFIX + roomId;
+      var presKeys = { host: presenceKey(roomId, 'host'), guest: presenceKey(roomId, 'guest') };
       var role = (cfg && cfg.config && cfg.config.presence && cfg.config.presence.key) || 'guest';
       var handlers = [];
       var subscribed = null;
@@ -369,7 +401,7 @@
       var lastPresence = {};
       var seenEvents = {};
       function safeState() {
-        try { return JSON.parse(localStorage.getItem(presKey) || '{}') || {}; } catch (e) { return {}; }
+        return readPresence(roomId);
       }
       function emitPresenceChange() {
         if (closed) return;
@@ -395,7 +427,7 @@
       }
       function onStorage(ev) {
         if (closed || !ev) return;
-        if (ev.key === presKey) { emitPresenceChange(); return; }
+        if (ev.key === presKeys.host || ev.key === presKeys.guest) { emitPresenceChange(); return; }
         if (ev.key && ev.key.indexOf(EVT_PREFIX + roomId + '_') === 0 && ev.newValue) {
           if (seenEvents[ev.key]) return;
           seenEvents[ev.key] = true;
@@ -415,6 +447,7 @@
         },
         subscribe: function (cb) {
           subscribed = cb;
+          cleanStaleEvents();
           setTimeout(function () {
             if (closed) return;
             lastPresence = clone(safeState());
@@ -424,15 +457,15 @@
         },
         track: function (payload) {
           if (closed) return Promise.resolve('ok');
-          var state = safeState();
-          state[role] = [Object.assign({}, payload, { presenceKey: role })];
-          try { localStorage.setItem(presKey, JSON.stringify(state)); } catch (e) {}
-          lastPresence = clone(state);
+          var state = [Object.assign({}, payload, { presenceKey: role })];
+          try { localStorage.setItem(presKeys[role], JSON.stringify(state)); } catch (e) {}
+          lastPresence = clone(safeState());
           handlers.filter(function (h) { return h.kind === 'presence' && h.event === 'sync'; }).forEach(function (h) { try { h.cb(); } catch (e) {} });
           return Promise.resolve('ok');
         },
         send: function (msg) {
           if (closed) return;
+          cleanStaleEvents();
           var seq = Number(localStorage.getItem(SEQ_KEY) || 0) + 1;
           try { localStorage.setItem(SEQ_KEY, String(seq)); } catch (e) {}
           var key = EVT_PREFIX + roomId + '_' + seq + '_' + Math.random().toString(36).slice(2, 7);
@@ -444,13 +477,9 @@
           closed = true;
           window.removeEventListener('storage', onStorage);
           try {
-            var state = safeState();
-            if (state[role]) {
-              delete state[role];
-              if (Object.keys(state).length) localStorage.setItem(presKey, JSON.stringify(state));
-              else localStorage.removeItem(presKey);
-            }
+            localStorage.removeItem(presKeys[role]);
           } catch (e) {}
+          cleanStaleEvents();
           return 'ok';
         }
       };

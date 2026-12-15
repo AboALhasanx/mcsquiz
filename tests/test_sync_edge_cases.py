@@ -20,7 +20,8 @@ try:
       return {
         tiedSaved: JSON.stringify(ab.saved.k) === JSON.stringify(ba.saved.k),
         tiedBests: JSON.stringify(ab.bests.q) === JSON.stringify(ba.bests.q),
-        tiedFlags: JSON.stringify(ab.flags.k) === JSON.stringify(ba.flags.k),
+        legacyFlagsDropped: !Object.prototype.hasOwnProperty.call(ab, 'flags') &&
+          !Object.prototype.hasOwnProperty.call(ba, 'flags'),
         tiedExtra: ab.extra === ba.extra,
         oldTombstone: !!tomb.removed.old,
         noResurrection: !noResurrection.saved.old,

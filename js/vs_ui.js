@@ -72,6 +72,15 @@
     var RECONNECT_TOTAL_MS = 45000;
     var PAUSE_BUDGET = 30000;
     var PAUSE_MAX_REQ = 2;
+    function harnessDelay(name, fallback) {
+      if (!global.location || !/[?&]debug=1(?:&|$)/.test(global.location.search || '')) return fallback;
+      var timings = global.__PORTAL_TEST_VS_TIMINGS__;
+      var value = Number(timings && timings[name]);
+      return Number.isFinite(value) && value >= 20 && value <= fallback ? Math.floor(value) : fallback;
+    }
+    function matchCountdownMs() { return harnessDelay('countdownMs', 3000); }
+    function pauseResumeMs() { return harnessDelay('pauseResumeMs', 3000); }
+    function roundTransitionMs() { return harnessDelay('roundTransitionMs', 2200); }
 
     var vsState = {
       room: null,
@@ -1718,7 +1727,7 @@
         var countdownToken = ++vsState.startedAtCountdownToken;
         showArenaView(p, legend);
         vsState.phaseInMatch = 'countdown';
-        runCountdown(3000, countdownToken, function () {
+        runCountdown(matchCountdownMs(), countdownToken, function () {
           if (!vsState.room || !vsState.isBot || countdownToken !== vsState.startedAtCountdownToken) return;
           vsState.phaseInMatch = 'arena';
           vsState.matchActive = true;
@@ -2109,8 +2118,9 @@
       var p = vsPlayerInfo();
       showArenaView(p, vsState.opponent);
       renderDots(vsState.questions.length || vsState.questionCount);
-      try { global.PortalVS.sendCountdown(vsState.matchId, 3000); } catch (e) {}
-      runCountdown(3000, token, function () {
+      var duration = matchCountdownMs();
+      try { global.PortalVS.sendCountdown(vsState.matchId, duration); } catch (e) {}
+      runCountdown(duration, token, function () {
         if (!vsState.room || token !== vsState.startedAtCountdownToken) return;
         vsState.phaseInMatch = 'arena';
         vsState.matchActive = true;
@@ -2127,7 +2137,7 @@
       var token = ++vsState.startedAtCountdownToken;
       var p = vsPlayerInfo();
       showArenaView(p, vsState.opponent);
-      runCountdown(3000, token, function () {
+      runCountdown(matchCountdownMs(), token, function () {
         // Guest waits for the host's authoritative start event. A fallback sync
         // request and database read recover a lost start broadcast.
         setTimeout(function () {
@@ -2639,7 +2649,7 @@
             }, 1400);
           }
         }
-      }, 2200);
+      }, roundTransitionMs());
     }
 
     function handleVsOpponentReveal(payload) {
@@ -2868,7 +2878,8 @@
       else if (initiator === 'requester' && !isHost && vsApi()) vsApi().sendPauseEnd(endInfo);
       var token = Date.now();
       vsState._pauseEndingToken = token;
-      var leftSec = 3;
+      var durationMs = pauseResumeMs();
+      var leftSec = Math.max(1, Math.ceil(durationMs / 1000));
       showPauseOverlay({
         title: 'استئناف المباراة',
         body: 'الاستئناف خلال ' + leftSec + '...',
@@ -2880,7 +2891,7 @@
       if (pause.endingTimer) clearInterval(pause.endingTimer);
       pause.endingTimer = setInterval(function () {
         if (vsState._pauseEndingToken !== token) return;
-        var remain = 3000 - (Date.now() - started);
+        var remain = durationMs - (Date.now() - started);
         var body = $('vs-pause-body');
         var timer = $('vs-pause-timer');
         var sec = Math.max(1, Math.ceil(remain / 1000));
@@ -3020,13 +3031,15 @@
       if (vsApi()) vsApi().sendPauseEnd(endInfo);
       var token = Date.now();
       vsState._pauseEndingToken = token;
-      showPauseOverlay({ title: 'استئناف المباراة', body: 'الاستئناف خلال 3...', timer: '00:03', budget: pauseBudgetText(), canResume: false });
+      var durationMs = pauseResumeMs();
+      var seconds = Math.max(1, Math.ceil(durationMs / 1000));
+      showPauseOverlay({ title: 'استئناف المباراة', body: 'الاستئناف خلال ' + seconds + '...', timer: '00:0' + seconds, budget: pauseBudgetText(), canResume: false });
       // Mirror the host ending countdown locally so the UI is ready for start.
       var started = Date.now();
       if (pause.endingTimer) clearInterval(pause.endingTimer);
       pause.endingTimer = setInterval(function () {
         if (vsState._pauseEndingToken !== token) return;
-        var remain = 3000 - (Date.now() - started);
+        var remain = durationMs - (Date.now() - started);
         var body = $('vs-pause-body');
         var timer = $('vs-pause-timer');
         var sec = Math.max(1, Math.ceil(remain / 1000));

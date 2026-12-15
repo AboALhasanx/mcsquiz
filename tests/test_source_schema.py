@@ -48,6 +48,24 @@ def test_source_provenance_anchors_survive_conversion():
     assert q['source']['path'] == 'source.md' and q['source']['line'] == 1
 
 
+def test_source_display_options_replace_only_the_portal_copy():
+    bank = minimal_source()
+    q = bank['questions'][0]
+    q['options'][3] = 'none of the above'
+    q['options_en'][3] = 'none of the above'
+    q['display_options_en'] = ['A', 'B', 'C', 'None of the other options is correct']
+    q['display_options_ar'] = ['أ', 'ب', 'ج', 'لا ينطبق أي من الخيارات الأخرى']
+
+    v3 = ps.to_v3(bank)
+
+    assert q['options_en'][3] == 'none of the above'
+    assert v3['questions'][0]['options'][3] == {
+        'en': 'None of the other options is correct',
+        'ar': 'لا ينطبق أي من الخيارات الأخرى',
+    }
+    assert v3['questions'][0]['source']['id'] == '1.1'
+
+
 def test_source_requires_real_bilingual_options():
     bank = ps.to_v3(minimal_source())
     bank['questions'][0]['options'][0]['ar'] = ''

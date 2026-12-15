@@ -94,6 +94,118 @@ try:
     common.check('stored note matches', crud_res['storedNote'] == 'الجواب الصحيح هو د')
     common.check('export payload has 1 item', crud_res['exportCount'] == 1 and crud_res['exportFlagsLen'] == 1)
     common.check('count after remove is 0', crud_res['countAfterRemove'] == 0)
+    p.evaluate("() => localStorage.removeItem('portal_flags_pending_v1')")
+
+    central = p.evaluate("""async () => {
+        const C = window.PortalCloud;
+        const originalRpc = C.adminFlagRpc;
+        const calls = [];
+        localStorage.setItem('portal_account_v1', JSON.stringify({
+            id: 'owner-test-id', handle: 'aboalhasan', name: 'Owner'
+        }));
+        localStorage.setItem('portal_pin_v1', '1234');
+        C.adminFlagRpc = async (action, report) => {
+            calls.push({action, key: report && report.key});
+            return true;
+        };
+        try {
+            await window.PortalAdminFlags.syncPending();
+            window.PortalAdminFlags.setFlag('central::q1', { tag: 'options', note: 'ملاحظة مركزية' });
+            const personalBundleHasFlags = Object.prototype.hasOwnProperty.call(C.buildLocalBundle(), 'flags');
+            await window.PortalAdminFlags.syncPending();
+            window.PortalAdminFlags.removeFlag('central::q1');
+            await window.PortalAdminFlags.syncPending();
+            window.PortalAdminFlags.setFlag('central::q2', { tag: 'wording', note: 'ملاحظة ثانية' });
+            await window.PortalAdminFlags.syncPending();
+            window.PortalAdminFlags.clearAll();
+            await window.PortalAdminFlags.syncPending();
+            const localCountAfterClear = window.PortalAdminFlags.count();
+            window.PortalAdminFlags.clearAll();
+            await window.PortalAdminFlags.syncPending();
+
+            C.adminFlagRpc = async () => { throw new Error('temporary-network-failure'); };
+            window.PortalAdminFlags.setFlag('central::q3', { tag: 'wording', note: 'تبقى محليًا عند فشل الشبكة' });
+            try { await window.PortalAdminFlags.syncPending(); } catch (e) {}
+            const pendingAfterFailure = window.PortalAdminFlags.pendingCount();
+            C.adminFlagRpc = async (action, report) => {
+                calls.push({action, key: report && report.key});
+                return true;
+            };
+            await window.PortalAdminFlags.syncPending();
+            const oldLegacy = {
+                key: '04_Advanced_Software_Eng|Quiz_Ch01_S01_Source_MCQs|q3',
+                subjectId: '04_Advanced_Software_Eng', subjectTitle: 'Software Engineering',
+                chapterNo: 1, quizId: 'Quiz_Ch01_S01_Source_MCQs', qid: 'q3',
+                stem: 'Old report', tag: 'options', note: 'already cleared',
+                updatedAt: Date.now() - 60000
+            };
+            const remoteLegacy = {
+                key: '04_Advanced_Software_Eng|Quiz_Ch01_S01_Source_MCQs|q4',
+                subjectId: '04_Advanced_Software_Eng', subjectTitle: 'Software Engineering',
+                chapterNo: 1, quizId: 'Quiz_Ch01_S01_Source_MCQs', qid: 'q4',
+                stem: 'Remote report', tag: 'wording', note: 'migrate from old bundle',
+                updatedAt: Date.now() + 5000
+            };
+            const localLegacy = {
+                key: '04_Advanced_Software_Eng|Quiz_Ch01_S01_Source_MCQs|q5',
+                subjectId: '04_Advanced_Software_Eng', subjectTitle: 'Software Engineering',
+                chapterNo: 1, quizId: 'Quiz_Ch01_S01_Source_MCQs', qid: 'q5',
+                stem: 'Local report', tag: 'explanation', note: 'migrate from local cache',
+                updatedAt: Date.now() + 5000
+            };
+            const malformedLegacy = {
+                ...localLegacy,
+                key: '04_Advanced_Software_Eng|Quiz_Ch01_S01_Source_MCQs|other'
+            };
+            localStorage.setItem('portal_flags_v1', JSON.stringify({[localLegacy.key]: localLegacy}));
+            const migrated = window.PortalAdminFlags.migrateLegacyFlags({
+                [oldLegacy.key]: oldLegacy,
+                [remoteLegacy.key]: remoteLegacy,
+                malformed: malformedLegacy
+            });
+            await window.PortalAdminFlags.syncPending();
+            const staleRemote = {
+                ...remoteLegacy,
+                note: 'stale older copy',
+                updatedAt: remoteLegacy.updatedAt - 10
+            };
+            const staleMigration = window.PortalAdminFlags.migrateLegacyFlags({
+                [staleRemote.key]: staleRemote
+            });
+            const migratedAgain = window.PortalAdminFlags.migrateLegacyFlags({
+                [oldLegacy.key]: oldLegacy,
+                [remoteLegacy.key]: remoteLegacy
+            });
+            return {
+                calls,
+                pending: window.PortalAdminFlags.pendingCount(),
+                localCount: window.PortalAdminFlags.count(),
+                localCountAfterClear,
+                pendingAfterFailure,
+                migrated,
+                staleMigration,
+                migratedAgain,
+                personalBundleHasFlags,
+            };
+        } finally {
+            C.adminFlagRpc = originalRpc;
+            localStorage.removeItem('portal_pin_v1');
+        }
+    }""")
+    common.check('central flag queue sends upsert, delete, and clear RPC actions',
+                 [row['action'] for row in central['calls']] ==
+                 ['upsert', 'delete', 'upsert', 'clear', 'clear', 'upsert', 'import', 'import'],
+                 central)
+    common.check('central flag queue drains after successful RPCs',
+                 central['pending'] == 0 and central['localCountAfterClear'] == 0 and
+                 central['localCount'] == 1, central)
+    common.check('a failed central write remains queued until the next successful sync',
+                 central['pendingAfterFailure'] == 1 and central['pending'] == 0, central)
+    common.check('legacy local and bundle reports migrate once without resurrecting cleared reports',
+                 central['migrated'] == 2 and central['migratedAgain'] == 0 and
+                 central['staleMigration'] == 0, central)
+    common.check('reports are excluded from the personal account bundle',
+                 central['personalBundleHasFlags'] is False, central)
 
     # -------------------------------------------------------------
     # 3. In-Quiz UI: Hidden for non-admin vs Visible for aboalhasan
@@ -263,16 +375,10 @@ try:
             }
         };
         const merged = window.PortalCloud.mergeBundles(bundleA, bundleB);
-        return {
-            flagsCount: Object.keys(merged.flags || {}).length,
-            k1Tag: merged.flags && merged.flags['k1'] ? merged.flags['k1'].tag : null,
-            k1Note: merged.flags && merged.flags['k1'] ? merged.flags['k1'].note : null,
-            hasK2: !!(merged.flags && merged.flags['k2'])
-        };
+        return { hasFlags: Object.prototype.hasOwnProperty.call(merged, 'flags') };
     }""")
-    common.check('cloud merge contains 2 flags', merge_res['flagsCount'] == 2)
-    common.check('cloud merge resolved k1 to newer updatedAt', merge_res['k1Tag'] == 'options')
-    common.check('cloud merge retained k2', merge_res['hasK2'] is True)
+    common.check('legacy flags are not reintroduced by personal bundle merging',
+                 merge_res['hasFlags'] is False, merge_res)
 
     print("ALL ADMIN FLAGS TESTS PASSED")
 

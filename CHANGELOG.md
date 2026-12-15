@@ -5,6 +5,12 @@ versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.16.2] — 2026-12-15
+
+### Changed
+- fix: preserve source-question answer meaning and centralize owner QA reports
+
+
 ## [1.16.1] — 2026-12-15
 
 ### Changed

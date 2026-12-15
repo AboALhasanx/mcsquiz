@@ -360,6 +360,12 @@
           opts[i] = { ar: (ar[i] || ''), en: (en[i] || '') };
         }
       }
+      const displayAr = Array.isArray(q.display_options_ar) ? q.display_options_ar : [];
+      const displayEn = Array.isArray(q.display_options_en) ? q.display_options_en : [];
+      for (let i = 0; i < 4; i++) {
+        if (typeof displayAr[i] === 'string' && displayAr[i].trim()) opts[i].ar = displayAr[i];
+        if (typeof displayEn[i] === 'string' && displayEn[i].trim()) opts[i].en = displayEn[i];
+      }
       let answer = q.answer;
       if (typeof answer === 'string' && 'ABCD'.indexOf(answer.toUpperCase()) >= 0) {
         answer = 'ABCD'.indexOf(answer.toUpperCase());
@@ -1036,20 +1042,21 @@
 
   function preparePool(pool) {
     if (!pool.some((q) => q.bank_kind === 'source')) shuffle(pool);
-    // Source options retain their original order: "both A and C" is positional.
-    // The same marker survives saved, retry and review snapshots.
     pool.forEach((q) => {
-      if (q.bank_kind === 'source') return;
       const order = shuffle([0, 1, 2, 3]);
       if (Array.isArray(q.options) && q.options.length && q.options[0] && typeof q.options[0] === 'object') {
-        // v3: the options are {ar, en} pairs, shuffled together
+        // v3: keep each bilingual choice together while shuffling.
         q.options = order.map((i) => q.options[i]);
       } else {
         q.options = order.map((i) => q.options[i]);
         if (Array.isArray(q.options_ar)) q.options_ar = order.map((i) => q.options_ar[i]);
         if (Array.isArray(q.options_en)) q.options_en = order.map((i) => q.options_en[i]);
       }
-      // v3 calls it "answer", the session has always used "correct"
+      // Source display alternatives remove positional wording before reaching
+      // this point. Keep an ungraded source item ungraded while moving choices.
+      const ungradedSource = q.bank_kind === 'source' && q.correct == null && q.answer == null;
+      if (ungradedSource) return;
+      // v3 calls it "answer", the session has always used "correct".
       const key = (typeof q.correct === 'number' && q.correct >= 0) ? q.correct
         : (typeof q.answer === 'number' ? q.answer : -1);
       q.correct = order.indexOf(key);
@@ -1409,7 +1416,7 @@
     updateFlagBtn();
   }
 
-  function saveCurrentFlag() {
+  async function saveCurrentFlag() {
     if (!activeFlagKey || !activeFlagQ) {
       closeFlagModal();
       return;
@@ -1422,8 +1429,9 @@
     const stemPairObj = stemPair(activeFlagQ);
     const stemText = stemPairObj && stemPairObj[0] ? stemPairObj[0].t : '';
 
+    let savedFlag = null;
     if (window.PortalAdminFlags) {
-      window.PortalAdminFlags.setFlag(activeFlagKey, {
+      savedFlag = window.PortalAdminFlags.setFlag(activeFlagKey, {
         subjectId: activeFlagOrigin.subjectId,
         subjectTitle: activeFlagOrigin.subjectTitle,
         chapterNo: activeFlagOrigin.chapterNo,
@@ -1436,20 +1444,35 @@
       });
     }
 
-    toast('تم حفظ ملاحظة التدقيق بنجاح', 'success');
     closeFlagModal();
     updateFlagBtn();
     updateAdminFlagsUI();
+    if (savedFlag && window.PortalAdminFlags.syncPending) {
+      try {
+        await window.PortalAdminFlags.syncPending();
+        toast('تم حفظ ملاحظة التدقيق ومزامنتها', 'success');
+      } catch (e) {
+        toast('حُفظت الملاحظة محليًا؛ ستُزامن عند الاتصال وإدخال رمز حساب المالك.', 'info');
+      }
+    }
   }
 
-  function deleteCurrentFlag() {
+  async function deleteCurrentFlag() {
+    let removed = false;
     if (activeFlagKey && window.PortalAdminFlags) {
-      window.PortalAdminFlags.removeFlag(activeFlagKey);
-      toast('تم حذف ملاحظة التدقيق', 'info');
+      removed = window.PortalAdminFlags.removeFlag(activeFlagKey);
     }
     closeFlagModal();
     updateFlagBtn();
     updateAdminFlagsUI();
+    if (removed && window.PortalAdminFlags.syncPending) {
+      try {
+        await window.PortalAdminFlags.syncPending();
+        toast('تم حذف ملاحظة التدقيق من المركز', 'info');
+      } catch (e) {
+        toast('حُذفت الملاحظة محليًا؛ ستُزامن عند الاتصال وإدخال رمز حساب المالك.', 'info');
+      }
+    }
   }
 
   function updateAdminFlagsUI() {
@@ -3649,13 +3672,25 @@
       // leaving an account is not a one-tap action on a shared device
       const C = cloud();
       const linkable = C && C.account && C.account();
-      if (!confirm('تسجيل الخروج؟\n\n• المزامنة تتوقف على هذا الجهاز\n• محفوظاتك وسجلك تنمسح من هذا الجهاز — وتبقى بحسابك\n• رمزك ينمسح، فتحتاجه لتسجيل الدخول مرة ثانية')) return;
+      const flags = window.PortalAdminFlags;
+      const pendingFlags = flags && flags.isAdmin() ? flags.pendingCount() : 0;
+      const logoutPrompt = 'تسجيل الخروج؟\n\n• المزامنة تتوقف على هذا الجهاز\n• محفوظاتك وسجلك تنمسح من هذا الجهاز — وتبقى بحسابك\n• رمزك ينمسح، فتحتاجه لتسجيل الدخول مرة ثانية' +
+        (pendingFlags ? '\n• توجد ملاحظات تدقيق تنتظر المزامنة' : '');
+      if (!confirm(logoutPrompt)) return;
       if (linkable && C.pinOnDevice && !C.pinOnDevice() && C.needsSync && C.needsSync()) {
         toast('أدخل رمز الدخول لمزامنة التغييرات قبل تسجيل الخروج.', 'error');
         return;
       }
       if (linkable && C.pinOnDevice && C.pinOnDevice()) {
         if (navigator.onLine) {
+          if (pendingFlags && flags.syncPending) {
+            try {
+              await flags.syncPending();
+            } catch (e) {
+              toast('تعذرت مزامنة ملاحظات التدقيق؛ بقيت محفوظة على هذا الجهاز.', 'error');
+              return;
+            }
+          }
           // last chance to keep what this device added while it was offline
           try {
             const result = await C.pullOrPush();
@@ -3669,7 +3704,7 @@
             toast('تعذرت المزامنة؛ بقيت بياناتك على الجهاز.', 'error');
             return;
           }
-        } else if (!confirm('ماكو إنترنت — أي شي أضفته وما انزام راح ينمسح. تكمل؟')) {
+        } else if (!confirm('لا يوجد اتصال — ستبقى ملاحظات التدقيق غير المزامنة على هذا الجهاز، وقد تُفقد بياناتك الشخصية غير المتزامنة. هل تتابع؟')) {
           return;
         }
       }
@@ -3746,13 +3781,18 @@
         toast('تم تصدير ملف التبليغات (JSON)', 'success');
       }
     });
-    bindClick('account-clear-flags', () => {
+    bindClick('account-clear-flags', async () => {
       if (!window.PortalAdminFlags) return;
-      if (confirm('هل أنت متأكد من تفريغ كافة التبليغات المعالجة؟')) {
+      if (confirm('هل تريد حذف جميع ملاحظات التدقيق من المركز؟ لا يمكن التراجع.')) {
         window.PortalAdminFlags.clearAll();
         updateAdminFlagsUI();
         updateFlagBtn();
-        toast('تم تفريغ التبليغات', 'info');
+        try {
+          await window.PortalAdminFlags.syncPending();
+          toast('حُذفت ملاحظات التدقيق من المركز', 'info');
+        } catch (e) {
+          toast('حُذفت محليًا؛ ستُزامن عند الاتصال وإدخال رمز حساب المالك.', 'info');
+        }
       }
     });
     bindClick('link-scan', startScan);
@@ -4276,7 +4316,7 @@ const weekBar = $('league-week-bar');
 
   // ---------------- boot ----------------
   // ---------------- version guard: never run a stale shell ----------------
-  const SHELL_VERSION = '1.16.1';
+  const SHELL_VERSION = '1.16.2';
   async function guardShell() {
     try {
       const marker = localStorage.getItem('portal_shell_version');

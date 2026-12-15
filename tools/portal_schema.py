@@ -152,10 +152,16 @@ def _q_to_v3(q: dict, en_only: bool = False, default_bank_kind: str = "practice"
     else:
         opts_ar = pick_opts_ar(q.get("options_ar"), q.get("options"))
     opts_en = pick_opts_en(q.get("options_en"), q.get("options"))
+    display_ar = q.get("display_options_ar") if isinstance(q.get("display_options_ar"), list) else []
+    display_en = q.get("display_options_en") if isinstance(q.get("display_options_en"), list) else []
     options = []
     for i in range(max(len(opts_ar), len(opts_en))):
         ar = opts_ar[i] if i < len(opts_ar) else ""
         en = opts_en[i] if i < len(opts_en) else ""
+        if i < len(display_ar) and isinstance(display_ar[i], str) and display_ar[i].strip():
+            ar = display_ar[i]
+        if i < len(display_en) and isinstance(display_en[i], str) and display_en[i].strip():
+            en = display_en[i]
         options.append({"ar": ar, "en": en})
     while len(options) < 4:
         options.append({"ar": "", "en": ""})
