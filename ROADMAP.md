@@ -3,23 +3,46 @@
 Ideas that are recorded on purpose. Nothing here is promised for a date — the
 rule is that a feature is only built when the student asks for it.
 
-## Next
+## Current stage
 
-### All-time numbers + streak on the player card
+MCSQuiz is a free MVP being used to learn from real study sessions. The current
+focus is improving question quality and making the very small owner/admin workflow
+clearer. Ideas below are not commitments or scheduled work.
 
-The card shipped with this week's figures only, because `league_xp` is one row per
-week and the per-question history is encrypted on the device (the server cannot
-read it). All-time answers, average score and a streak need an **aggregate column**
-written on every finished quiz (e.g. `portal_users.total_answered`, `total_xp`,
-`last_played_on`, `streak_days`) and one RPC that returns them. Nothing about the
-card's design changes — it just gets a second line of numbers.
+The checked-in catalog snapshot inspected on 2026-12-15 contains six subjects,
+393 bank/catalog entries, and 4,196 listed questions. These are local generated
+bundle counts, **not a live Supabase count**; the content Vault remains the source
+of truth. See [architecture and content ownership](docs/engineering/architecture.md).
 
-## Later
+## Near-term ideas
 
-- **Subject badges**: a small mark on the row when a player passes 80% in a
-  subject's chapter set.
-- **Class group code**: join a specific class (e.g. `CS-2026-A`) so the league
-  can be filtered to classmates only.
+- [Single-owner admin dashboard](https://github.com/AboALhasanx/mcsquiz/issues/1)
+- [Question quality and review workflow](https://github.com/AboALhasanx/mcsquiz/issues/2)
+- [Secure internal AI infrastructure](https://github.com/AboALhasanx/mcsquiz/issues/3)
+
+## Later ideas — not scheduled
+
+### Student study experience
+
+- [Study planning and exam preparation](https://github.com/AboALhasanx/mcsquiz/issues/4)
+- [Concept-level mastery map](https://github.com/AboALhasanx/mcsquiz/issues/5)
+
+### Academic and content workflows
+
+- [Content Studio and publishing workflow](https://github.com/AboALhasanx/mcsquiz/issues/6)
+- [Instructor assignments and exams](https://github.com/AboALhasanx/mcsquiz/issues/7)
+- [Universities, departments, and cohorts](https://github.com/AboALhasanx/mcsquiz/issues/8)
+
+### Community and sustainability
+
+- [Teams, tournaments, and social challenges](https://github.com/AboALhasanx/mcsquiz/issues/9)
+- [Student/content AI features](https://github.com/AboALhasanx/mcsquiz/issues/10)
+- [Subscription and paid-access research](https://github.com/AboALhasanx/mcsquiz/issues/11)
+
+All future proposals are grouped under the repository's
+[`future` issue label](https://github.com/AboALhasanx/mcsquiz/issues?q=label%3Afuture).
+The existing review, weak-question practice, weekly/all-time league, achievements,
+and VS features should be extended rather than rebuilt.
 
 ## Done
 

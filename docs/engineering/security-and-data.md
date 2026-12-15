@@ -60,6 +60,14 @@ The static host sends CSP and related browser headers in [`vercel.json`](../../v
 `/api/avatar` proxies only URLs matching the `https://t.me/i/userpic/` prefix; this is an
 avatar convenience, not an identity check (`api/avatar.js`).
 
+### Admin QA flags
+
+`PortalAdminFlags.isAdmin()` compares the locally available account handle in browser
+JavaScript and gates the current QA controls. It is not a server-side role or an
+authorization boundary. The flags are stored in localStorage and included in the sync
+bundle; encryption depends on the selected sync destination described above. Do not use
+this client check to protect future privileged dashboard actions or data.
+
 ## Known limitations and verification notes
 
 - A four-digit PIN has a small search space. The SQL migrations implement throttling,
@@ -101,6 +109,16 @@ denied, while the four intended account RPCs retain their grants. The earlier 14
 advisor counts above are historical and were not refreshed as a complete advisor scan.
 See the dated operational record in [project memory](../../.agents/memory.md) and the
 global project memory; re-query the live advisor before making current claims.
+
+On 2026-12-15, migration `db/012_vs_room_security.sql` was applied after confirming
+there were no existing VS rooms. A catalog privilege check found direct `SELECT` on
+`public.vs_rooms` denied to both `anon` and `authenticated`, with the token-checking room
+RPC executable. The security advisor continued to report generic
+`SECURITY DEFINER`-callable warnings (including the intentionally public, token-checked
+room wrappers) and three mutable-search-path findings on older functions. These are
+review items, not by themselves proof of exploitability; detailed function grants and
+authorization must be checked before treating the scan as clear. No full two-player
+PostgREST/Realtime match was run.
 
 To refresh, query the Supabase project's **Security Advisor** (or `get_advisors` with
 `type: "security"`) and record the observation time. Do not copy secrets or personal

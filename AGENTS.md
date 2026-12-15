@@ -86,9 +86,10 @@ npx -y vercel@latest deploy --prod --yes --project mcq-portal --verify
 
 - Accounts are **username + 4-digit PIN**. The PIN is the only credential: never log
   it, never send it anywhere but the RPC, never leave it in storage after sign-out.
-- Personal data (history, bookmarks, best scores) is **encrypted on the device** with a
-  key derived from the PIN. The server cannot read it; a device without the PIN must
-  never overwrite the account's copy (`needs-pin`, not "push empty").
+- Personal study data in browser storage is **not encrypted at rest**. Supabase sync
+  encrypts its bundle client-side when Web Crypto and the PIN are available; Telegram
+  CloudStorage does not use that encryption path. A device without a usable PIN must
+  never overwrite the Supabase copy (`needs-pin`, not "push empty"). See `SECURITY.md`.
 - The **service_role key never enters this repo** (or any file under it). Writes go
   through the RPCs in `db/*.sql`, applied with `tools/db_apply.py`.
 - Any destructive database action (delete rows, reset a table, re-publish content)

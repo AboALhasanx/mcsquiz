@@ -20,6 +20,14 @@ the PWA: service worker + cached manifest + cached banks  <- offline first
 For the engineering map, operational runbook, security boundaries, and testing
 notes, start at [docs/engineering/README.md](docs/engineering/README.md).
 
+## Product stage
+
+This is currently a free MVP for hands-on study and feedback, not an academy
+management platform. The future ideas are recorded as unscheduled
+[GitHub issues](https://github.com/AboALhasanx/mcsquiz/issues?q=label%3Afuture)
+and summarized in [ROADMAP.md](ROADMAP.md). Current near-term themes are the
+owner's admin dashboard, question quality, and safe internal AI foundations.
+
 ## Run it locally
 
 ```bash
@@ -131,9 +139,12 @@ python 90_Shared_Toolbox/tools/portal_content.py pull     # refresh the bundled 
 
 ## Security
 
-Read [SECURITY.md](SECURITY.md). In one line: the PIN is salted and hashed, the personal
-payload is encrypted on the device with a key derived from that PIN, the personal tables
-are scoped by row, and no third party sees anything at runtime.
+Read [SECURITY.md](SECURITY.md). Local study data is not encrypted at rest in browser
+storage. Supabase sync encrypts its bundle client-side when supported; Telegram
+CloudStorage does not use that encryption path. The PIN is stored in browser
+`localStorage` while signed in and sent over HTTPS to account RPCs. Row scoping uses a
+client-asserted identity, not proof of identity. Runtime dependencies are self-hosted,
+but the app still uses Supabase, Telegram services, and the avatar proxy.
 
 ## License
 
@@ -141,5 +152,5 @@ MIT — see [LICENSE](LICENSE).
 
 ## Roadmap
 
-Ideas recorded for later — see [ROADMAP.md](ROADMAP.md) (e.g. a public player
-card behind the league rows).
+Ideas recorded for later — see [ROADMAP.md](ROADMAP.md) and the linked
+[`future` issues](https://github.com/AboALhasanx/mcsquiz/issues?q=label%3Afuture).

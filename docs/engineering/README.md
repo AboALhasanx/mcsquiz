@@ -13,6 +13,8 @@ for the project overview. These pages complement the existing canonical document
   limits, and follow-up questions.
 - [Competition baseline](competition-baseline.md): dated record of the scoring,
   league, virtual-opponent and adaptive work, with what was verified and what was not.
+- [Product roadmap](../../ROADMAP.md): current free-MVP focus and links to unscheduled
+  future ideas in the public repository issue tracker.
 
 Maintain these notes when their corresponding behavior changes. Source files,
 `VERSION`, the generated vault state, live configuration and fresh test output are

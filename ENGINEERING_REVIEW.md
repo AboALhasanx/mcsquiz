@@ -1,7 +1,8 @@
 # Engineering review — MCSQuiz portal
 
-> **Context:** a personal study app for the student and classmates. Six subjects, 303
-> visible quiz banks, one student account model, a content portal and an offline PWA. It is **not a commercial
+> **Context:** a free study MVP for the student and classmates. The local generated
+> catalog snapshot inspected on 2026-12-15 has six subjects, 393 bank entries and
+> 4,196 listed questions; these are not a live content count. It is **not yet a commercial
 > product**: no paying users, no SLA, no regulated data. The review still applies the standard
 > engineering criteria — a small app can be engineered properly without enterprise weight.
 
@@ -16,9 +17,9 @@
   redoing the work.
 
 > **Score status:** the 81 / 100 score and most checklist ratings below are a historical
-> assessment from 2026-11-13, not a re-scored review of release 1.13.5. The latest
-> performance, CI and device evidence is appended at the end; do not treat the old score
-> or outdated checklist counts as current.
+> assessment from 2026-11-13, not a re-scored review of release 1.16.1. The latest
+> dated performance, CI and device evidence is appended at the end; do not treat the old
+> score or checklist ratings as current.
 
 ## Checklist
 
@@ -67,11 +68,11 @@ Legend: ✅ done · 🟡 partial / acceptable for this project · ❌ missing
 | 5.3 | Content read-only for anon | ✅ | `content_banks`/`content_meta` SELECT only |
 | 5.4 | Profile and link tables not publicly readable | ✅ | policies dropped (the pin hashes were exposed before) |
 | 5.5 | Server-verified session | 🟡 | the client header is asserted, not proven; the payload is encrypted, so a forged header only reaches unreadable bytes |
-| 5.6 | Personal data protected per user | ✅ | `portal_data` and the league writes are row-scoped (`db/003_rls_scope.sql`) |
+| 5.6 | Personal data protected per user | 🟡 | `portal_data` and league writes are scoped to a client-asserted identity, not a strong authenticated session (`db/003_rls_scope.sql`) |
 | 5.7 | Login rate limiting / lockout | ✅ | 5 wrong tries lock an account for 5 min, 100 lock an address for 10 min (`db/004_rate_limit_tuning.sql`) |
 | 5.8 | Security headers (CSP, etc.) | ✅ | strict CSP, nosniff, referrer and permissions policy in `vercel.json` |
 | 5.9 | Secrets out of git | ✅ | none committed; token in the local MCP store |
-| 5.10 | Personal data encrypted at rest | ✅ | AES-GCM with a PBKDF2 key from the PIN; the server stores unreadable bytes |
+| 5.10 | Personal data encrypted at rest | 🟡 | Browser localStorage is plaintext; Supabase sync encrypts the bundle client-side, while Telegram CloudStorage does not use that encryption path |
 | 5.11 | The student can erase their account | ✅ | «حذف حسابي» in the account page, with a PIN confirmation |
 | 5.12 | No third-party code at runtime | ✅ | the Supabase client is vendored into `js/vendor/npm/` |
 

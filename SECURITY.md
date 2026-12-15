@@ -9,28 +9,31 @@ what is protected, what is **not**, and what to do when something goes wrong.
 
 | Asset | How it is protected |
 |---|---|
-| The PIN | never stored in the clear: a per-account salt plus SHA-256 (`_pin_hash`), and the PIN itself only lives in the device's local storage |
+| The PIN | Supabase stores a salted SHA-256 hash; while signed in, the client also stores the four-digit PIN in browser `localStorage` (`portal_pin_v1`) and sends it over HTTPS to account RPCs. It is removed on sign-out, but is accessible to the browser profile |
 | Changing the PIN | `portal_change_pin` (`db/005_change_pin.sql`) requires the current PIN, rotates the salt, and counts a wrong try exactly like a failed login (5 per account, 100 per address) — a change attempt can never guess faster than the login form |
 | Brute force | `portal_login` counts failures: 5 wrong tries lock one account for 5 minutes, 100 wrong tries lock one address for 10 minutes (`db/004_rate_limit_tuning.sql`) |
 | Rate-limit internals | the attempt-ledger helpers are callable only by the account RPCs, not directly through the Data API (`db/008_restrict_rate_limit_helpers.sql`) |
-| The history and the saved questions | encrypted **on the device** with AES-GCM; the key is derived from the PIN (PBKDF2, 210k rounds) and a per-account salt. The server stores bytes it cannot read |
+| Study history and saved questions | browser `localStorage` is plaintext, not encrypted at rest. Supabase sync encrypts its bundle client-side with AES-GCM when Web Crypto and the PIN are available; Telegram CloudStorage does not use this encryption path. See [`docs/engineering/security-and-data.md`](docs/engineering/security-and-data.md) for derivation details |
 | The personal rows | `portal_data` and the league writes are scoped by row: a request only reaches the row the client claims (`db/003_rls_scope.sql`) |
 | The profile table | `portal_users` has no public policy at all; the app only reaches it through `SECURITY DEFINER` functions |
 | The account creation | handled by `portal_login`, which hashes before it returns |
 | VS room capabilities | `db/012_vs_room_security.sql` is applied to the hosted project; per-player bearer-token hashes protect room RPCs and direct table reads are revoked |
-| The transport | HTTPS only; the service worker refuses to cache anything but its own origin |
-| The runtime | the Supabase client is vendored into `js/vendor/npm/` — no CDN, no third-party code at runtime, and a strict `Content-Security-Policy` (`vercel.json`) |
+| The transport | HTTPS only; the service worker refuses to cache anything but its own origin. The app still uses Supabase and Telegram-related services |
+| The runtime | the Supabase client and UI libraries are self-hosted (no runtime library CDN); the app still communicates with Supabase and Telegram-related services. A strict `Content-Security-Policy` is in `vercel.json` |
 | The crash reports | `/api/log` receives a short line (message, file, version). Never a handle, a question or a token |
 
 ## What is **not** protected — read this before trusting it
 
-- **The PIN is four digits.** The rate limit makes guessing slow, not impossible, and
-  the PIN is the only secret behind the encryption key. Treat the history and the saved
-  questions as private to the class, not as a vault.
+- **Browser-local study data is not encrypted at rest.** Anyone with access to the
+  browser profile or same-origin script execution can read it. The encrypted Supabase
+  backup does not protect the local copy or the Telegram CloudStorage path.
+- **The PIN is four digits and is stored locally while signed in.** Rate limits make
+  guessing slow, not impossible. Do not treat the PIN or local browser storage as a
+  high-security credential vault.
 - **The `x-portal-user` header is client-asserted.** RLS scoping stops the "read every
   row" access, but a caller that claims someone else's id can still reach *their* row.
-  The payload is encrypted, so the bytes are useless without the PIN — that is the real
-  protection. A signed per-device token would be the stronger design.
+  Supabase sync payloads are encrypted client-side, but local browser state is not.
+  A signed per-device token would be the stronger design.
 - **The league board is public to read.** It shows a name, an avatar, a score and a
   subject breakdown. That is the point of a league, but it means the class can see each
   other's names.
@@ -88,10 +91,12 @@ unlinked worktree, omitting `--project` can create a different Vercel project.
 
 ## Reporting a problem
 
-This is a private project, so there is no public issue tracker. Tell the person who
-runs it (the student) with: what you did, what you expected, and the app version
-(**القائمة ← سجل التشخيص** shows the build and the last errors). The diagnostic log stays
-on the device and is never sent unless a crash is reported.
+The repository and its GitHub issue tracker are public. Product ideas and reproducible
+bugs may be filed there; **never include a PIN, account identifier, private diagnostic
+log, or student data in a public issue**. For a suspected security vulnerability, contact
+the maintainer privately before publishing details. Include what happened, expected
+behavior, and app version (**القائمة ← سجل التشخيص** shows the build and recent errors).
+The diagnostic log stays on the device unless a crash report is sent.
 
 ## Before you trust it with something you care about
 

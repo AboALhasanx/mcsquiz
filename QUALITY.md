@@ -148,6 +148,8 @@ Exit 1 on any failure. `.github/workflows/ci.yml` runs the same thing on push an
 (Python 3.12 + Playwright's Chromium; `tests/common.py` falls back to it when Thorium is absent).
 At release 1.13.5, the full gate completed with 504 checks and zero failures; treat that as a
 dated baseline and use the current run summary for later changes.
+For release 1.16.1, the sequential full gate passed 658 checks with zero failures on
+2026-12-15. This is a dated result, not a permanent suite-size promise.
 
 ## What CI does not do
 

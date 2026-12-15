@@ -1,6 +1,6 @@
 # MCSQuiz architecture
 
-This page describes the repository implementation. Core structure was checked against the source tree on 2026-11-13; the deferred bank-loading path was checked against release 1.13.5 and the deployed phone PWA on 2026-12-13. Visual notes below are derived from markup and CSS, not a comprehensive visual review. Treat the code as authoritative when it changes.
+This page describes the repository implementation. Core structure was checked against the source tree on 2026-11-13; deferred bank loading was checked against release 1.13.5 and the deployed phone PWA on 2026-12-13; VS 2.0 deployment state was checked on 2026-12-15. Visual notes below are derived from markup and CSS, not a comprehensive visual review. Treat the code as authoritative when it changes.
 
 For run, release and content-authoring procedures, see [README.md](../../README.md) and the vault protocols linked there. Security boundaries and known trade-offs are in [SECURITY.md](../../SECURITY.md); gates and CI are in [QUALITY.md](../../QUALITY.md). Retrieve the current shell/content versions from `VERSION`, `sw.js`, `js/app.js` and the content manifest; retrieve current test totals from the gate output. This document intentionally duplicates neither volatile value.
 
@@ -43,7 +43,8 @@ The service worker precaches the shell, local libraries, fonts, and bundled cont
 | Account and personal sync | `js/cloud.js`, `js/account_ui.js`, `js/supabase-config.js`, `db/` | Identity/account operations, encrypted sync and merge; database functions/policies are defined in SQL. |
 | League / share card | `js/league.js`, `js/league_ui.js` | Optional network-backed weekly/all-time standings and share presentation. |
 | Versus challenge | `js/vs.js`, `js/vs_bot.js`, `js/vs_ui.js` | Optional realtime room protocol, simulated opponents, and challenge UI. |
-| Achievements / flags | `js/achievements.js`, `js/admin_flags.js` | Achievement evaluation and question-audit reporting. |
+| Achievements / flags | `js/achievements.js`, `js/admin_flags.js` | Achievement evaluation and question-audit reporting. The admin-handle check in `admin_flags.js` is client-side UI gating, not server authorization. |
+| AI | `js/analytics.js` | Deterministic local result analysis; no model/provider integration is present in the 1.16.1 client. Future AI infrastructure and student-facing features are separate proposals in issues #3 and #10. |
 | PWA / diagnostics / guided UI | `js/pwa.js`, `sw.js`, `js/debug.js`, `js/driver.js` | Install/update, offline shell, local diagnostics/crash reporting, and guided tour. |
 | Styling and local libraries | `css/`, `assets/`, `js/vendor/` | Theme/layout layers, self-hosted fonts, icons and bundled runtime libraries. |
 
